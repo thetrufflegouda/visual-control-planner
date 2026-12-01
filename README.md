@@ -97,9 +97,6 @@ dotnet build -c Release
 ./Publish-Portable.ps1 -Destination dist/VCP-Windows-x64
 ```
 
-Run the profile checks with `dotnet run --project Tests/VisualControlPlanner.Tests.csproj -c Release`.
-They use sample profiles and require no game installations or connected controllers.
-
 ## Project status
 
 VCP 1.0 is the current Windows x64 release. See the [changelog](CHANGELOG.md) for what's in this build.
