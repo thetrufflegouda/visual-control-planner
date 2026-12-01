@@ -1,7 +1,5 @@
 # Visual Control Planner
 
-[![PLEASE CONSIDER A SMALL DONATION :)](media/ko-fi-banner.png)](https://ko-fi.com/thetrufflegouda)
-
 Visual Control Planner is an open source Windows app that aims to make planning, binding, and keeping track of your sim control profiles easier and more interactive, all in one place. It makes in-game binding options for supported games searchable and easy to assign to specific controls across multiple devices.
 
 [Screenshots](#screenshots) · [Features](#features) · [Supported games](#supported-games) · [Download and install](#download-and-install) · [Changelog](CHANGELOG.md)
