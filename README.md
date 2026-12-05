@@ -80,14 +80,6 @@ Profile formats, device setup, and export options vary by game. See [Using VCP](
 2. Extract the ZIP and run `VisualControlPlanner.exe`.
 3. Keep `Support` beside the EXE. The portable executable includes the .NET Desktop Runtime.
 
-### Verify the download
-
-Compare the SHA-256 hash with `SHA256SUMS.txt` in the release.
-
-```powershell
-Get-FileHash .\VCP-1.0-Windows-x64.zip -Algorithm SHA256
-```
-
 ## Build from source
 
 Build on Windows with the .NET 8 SDK. Use PowerShell 7 to create the portable ZIP.
