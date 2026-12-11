@@ -17,7 +17,7 @@
         {
           "id": "bezel",
           "name": "Bezel",
-          "image": "Hardware/Images/thrustmaster-mfd-cougar-bezel.jpg",
+          "image": "Hardware/Images/thrustmaster-mfd-cougar-bezel-cutout.png",
           "hotspots": [
             {"controlId": "osb-1", "x": 0.292, "y": 0.173, "width": 0.048, "height": 0.048},
             {"controlId": "osb-2", "x": 0.362, "y": 0.167, "width": 0.048, "height": 0.048},

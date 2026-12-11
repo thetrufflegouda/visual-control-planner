@@ -426,7 +426,7 @@ internal sealed class BindingDiagramWindow : Window
         var surface = new Canvas { Width = source?.PixelWidth ?? 400, Height = source?.PixelHeight ?? 440 };
         if (source is not null)
         {
-            var image = new Image { Source = source, Width = surface.Width, Height = surface.Height };
+            var image = new Image { Source = source, Width = surface.Width, Height = surface.Height, Stretch = Stretch.Fill };
             RenderOptions.SetBitmapScalingMode(image, BitmapScalingMode.HighQuality);
             if (mirror)
             {

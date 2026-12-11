@@ -1,0 +1,28 @@
+<Window x:Class="VisualControlsBinder.Planner.DriverSetupWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Game controller drivers" Width="505" SizeToContent="Height" ResizeMode="NoResize"
+        Background="{StaticResource WindowBackground}" WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False" Closing="KeepOpenWhileInstalling">
+  <StackPanel Margin="24">
+    <TextBlock x:Name="Heading" Text="Set up virtual joystick output?" Style="{StaticResource SectionTitle}"
+               FontSize="20" Margin="0,0,0,10" />
+    <TextBlock x:Name="Description" Style="{StaticResource SecondaryText}" LineHeight="20" />
+    <Border x:Name="ProgressPanel" Margin="0,18,0,0" Padding="12" Visibility="Collapsed"
+            Background="{StaticResource PanelBackground}" BorderBrush="{StaticResource PanelBorder}"
+            BorderThickness="1" CornerRadius="6">
+      <StackPanel>
+        <TextBlock x:Name="SetupStatus" Style="{StaticResource SecondaryText}" Margin="0,0,0,8" />
+        <ProgressBar x:Name="SetupProgress" Height="8" Minimum="0" Maximum="2"
+                     Foreground="{StaticResource Accent}" Background="{StaticResource ControlBackground}"
+                     AutomationProperties.Name="Driver installation progress" />
+      </StackPanel>
+    </Border>
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+      <Button x:Name="ContinueButton" Content="Continue without setup" IsCancel="True" Margin="0,0,8,0"
+              ToolTip="Keep planning offline or write bindings for physical controllers. You can set up vJoy later." />
+      <Button x:Name="InstallButton" Content="Install drivers" Click="Install" IsDefault="True" Style="{StaticResource PrimaryButton}"
+              ToolTip="Install the missing Windows drivers that provide virtual controllers and hide physical devices from games." />
+    </StackPanel>
+  </StackPanel>
+</Window>

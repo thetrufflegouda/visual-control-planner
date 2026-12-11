@@ -1,0 +1,96 @@
+{
+  "manufacturer": "VKB",
+  "devices": [
+    {"id": "vkb-black-mamba-light", "name": "VKB BLACK MAMBA LIGHT", "vendorId": 0, "productId": 0, "layout": "vkb-black-mamba-light-pro"},
+    {"id": "vkb-black-mamba-pro", "name": "VKB BLACK MAMBA PRO", "vendorId": 0, "productId": 0, "layout": "vkb-black-mamba-light-pro"}
+  ],
+  "layouts": [
+    {
+      "id": "vkb-black-mamba-light-pro",
+      "references": [
+        "https://web.archive.org/web/20131114023540/http://flightsimcontrols.com/store/joysticks/vkb-black-mamba-light-joystick-for-eu-customers/",
+        "https://flightsimcontrols.com/2014/02/05/black-mamba-availability-and-new-kits/",
+        "https://forum.vkb-sim.pro/viewtopic.php?p=11452#p11452",
+        "https://forum.dcs.world/topic/108583-joystick-quotblack-mambaquot-from-vkb-fsc-europe/page/3/",
+        "https://forum.il2sturmovik.ru/topic/13996-black-mamba-mkii-и-vkb-mk15-3-москва/",
+        "https://www.manualslib.com/manual/2178314/Defender-Cobra-M5.html?page=2"
+      ],
+      "referenceNotes": [
+        "Stock Cobra M5-derived grip and the single-encoder Black Mamba base documented by VKB FSC Europe.",
+        "VKB offered Pro activation on the Light controller, so both entries share the physical layout.",
+        "Use Input Learn for firmware-specific button assignments. The three-position switch can change which signals the adjacent grip controls send."
+      ],
+      "views": [
+        {
+          "id": "base",
+          "name": "Stick and gimbal",
+          "image": "Hardware/Images/vkb-black-mamba-stock-cutout.png",
+          "source": "https://forum.vkb-sim.pro/download/file.php?id=1445&mode=view",
+          "hotspots": [
+            {"controlId": "stick-x", "x": 0.5214, "y": 0.6269, "width": 0.2491, "height": 0.0775}
+          ]
+        },
+        {
+          "id": "face",
+          "name": "Face buttons, hats and mode switch",
+          "image": "Hardware/Images/vkb-black-mamba-face-cutout.png",
+          "source": "https://forum.vkb-sim.pro/download/file.php?id=1445&mode=view",
+          "hotspots": [
+            {"controlId": "left-button", "x": 0.481, "y": 0.7513, "width": 0.1975, "height": 0.1333},
+            {"controlId": "right-button", "x": 0.8937, "y": 0.3846, "width": 0.1215, "height": 0.1436},
+            {"controlId": "button-hat-up", "x": 0.5671, "y": 0.4667, "width": 0.2304, "height": 0.2179},
+            {"controlId": "pov-up", "x": 0.7443, "y": 0.1949, "width": 0.2076, "height": 0.2615},
+            {"controlId": "mode-bvr", "x": 0.7975, "y": 0.4795, "width": 0.0759, "height": 0.1487}
+          ]
+        },
+        {
+          "id": "triggers",
+          "name": "Index triggers and pinky button",
+          "image": "Hardware/Images/vkb-black-mamba-trigger-cutout.png",
+          "source": "https://forum.il2sturmovik.ru/uploads/monthly_2020_11/IMG_20201105_220827.jpg.e5f70d5548b0f9db6c617743e5b91484.jpg",
+          "hotspots": [
+            {"controlId": "main-trigger", "x": 0.776, "y": 0.461, "width": 0.118, "height": 0.123},
+            {"controlId": "secondary-trigger", "x": 0.6086, "y": 0.4734, "width": 0.0814, "height": 0.1099},
+            {"controlId": "pinky-button", "x": 0.6652, "y": 0.9344, "width": 0.1018, "height": 0.0869}
+          ]
+        },
+        {
+          "id": "encoder",
+          "name": "Base encoder",
+          "image": "Hardware/Images/vkb-black-mamba-encoder-cutout.png",
+          "source": "https://forum.il2sturmovik.ru/uploads/monthly_2020_11/IMG_20201105_220827.jpg.e5f70d5548b0f9db6c617743e5b91484.jpg",
+          "hotspots": [
+            {"controlId": "base-encoder-cw", "x": 0.686, "y": 0.3448, "width": 0.13, "height": 0.2931}
+          ]
+        }
+      ],
+      "controls": [
+        {"id": "stick-x", "name": "Stick X axis", "kind": "Axis", "location": "stick", "suggestedInput": "x"},
+        {"id": "stick-y", "name": "Stick Y axis", "kind": "Axis", "location": "stick", "suggestedInput": "y"},
+        {"id": "left-button", "name": "Left face button", "kind": "Button"},
+        {"id": "right-button", "name": "Right face button", "kind": "Button"},
+        {"id": "button-hat-up", "name": "Four-way button hat up", "kind": "Button", "location": "button-hat"},
+        {"id": "button-hat-right", "name": "Four-way button hat right", "kind": "Button", "location": "button-hat"},
+        {"id": "button-hat-down", "name": "Four-way button hat down", "kind": "Button", "location": "button-hat"},
+        {"id": "button-hat-left", "name": "Four-way button hat left", "kind": "Button", "location": "button-hat"},
+        {"id": "pov-up", "name": "POV hat up", "kind": "Hat", "location": "pov"},
+        {"id": "pov-up-right", "name": "POV hat up-right", "kind": "Hat", "location": "pov"},
+        {"id": "pov-right", "name": "POV hat right", "kind": "Hat", "location": "pov"},
+        {"id": "pov-down-right", "name": "POV hat down-right", "kind": "Hat", "location": "pov"},
+        {"id": "pov-down", "name": "POV hat down", "kind": "Hat", "location": "pov"},
+        {"id": "pov-down-left", "name": "POV hat down-left", "kind": "Hat", "location": "pov"},
+        {"id": "pov-left", "name": "POV hat left", "kind": "Hat", "location": "pov"},
+        {"id": "pov-up-left", "name": "POV hat up-left", "kind": "Hat", "location": "pov"},
+        {"id": "mode-bvr", "name": "Mode selector BVR", "kind": "Button", "location": "mode", "isLatchingSwitch": true},
+        {"id": "mode-nav", "name": "Mode selector NAV", "kind": "Button", "location": "mode", "isLatchingSwitch": true},
+        {"id": "mode-vis", "name": "Mode selector VIS", "kind": "Button", "location": "mode", "isLatchingSwitch": true},
+        {"id": "main-trigger", "name": "Folding index trigger", "kind": "Button"},
+        {"id": "secondary-trigger", "name": "Trigger behind the folding trigger", "kind": "Button"},
+        {"id": "pinky-button", "name": "Pinky lever button", "kind": "Button"},
+        {"id": "base-encoder-cw", "name": "Base encoder clockwise", "kind": "Button", "location": "base-encoder"},
+        {"id": "base-encoder-ccw", "name": "Base encoder counterclockwise", "kind": "Button", "location": "base-encoder"},
+        {"id": "base-encoder-press", "name": "Base encoder press", "kind": "Button", "location": "base-encoder"}
+      ]
+    }
+  ]
+}

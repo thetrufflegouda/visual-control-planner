@@ -1,0 +1,286 @@
+{
+  "manufacturer": "WINWING / WINCTRL",
+  "devices": [
+    {
+      "id": "winctrl-cyber-taurus-ed16",
+      "name": "WINCTRL CYBER TAURUS E.D.16 JOYSTICK BASE",
+      "vendorId": 0,
+      "productId": 0,
+      "layout": "winctrl-cyber-taurus-ed16"
+    },
+    {
+      "id": "winctrl-cyber-taurus-eb29",
+      "name": "WINCTRL CYBER TAURUS E.B.29 JOYSTICK BASE",
+      "vendorId": 0,
+      "productId": 0,
+      "layout": "winctrl-cyber-taurus-eb29"
+    },
+    {
+      "id": "winctrl-cyber-taurus-eb82",
+      "name": "WINCTRL CYBER TAURUS E.B.82 JOYSTICK BASE",
+      "vendorId": 0,
+      "productId": 0,
+      "layout": "winctrl-cyber-taurus-eb82"
+    },
+    {
+      "id": "winctrl-cyber-taurus-combat-rudder",
+      "name": "WINCTRL CYBER TAURUS COMBAT RUDDER PEDALS",
+      "vendorId": 0,
+      "productId": 0,
+      "layout": "winctrl-cyber-taurus-combat-rudder"
+    },
+    {
+      "id": "winctrl-cyber-taurus-airline-rudder",
+      "name": "WINCTRL CYBER TAURUS 32 AIRLINE RUDDER PEDALS",
+      "vendorId": 0,
+      "productId": 0,
+      "layout": "winctrl-cyber-taurus-airline-rudder"
+    }
+  ],
+  "layouts": [
+    {
+      "id": "winctrl-cyber-taurus-ed16",
+      "references": [
+        "https://winctrl.com/mobileview/goods-details.html?id=5845",
+        "https://au.winctrl.com/static/download/QmPeEHsVbPU2BfDBwXPwzQwoVGrafx6ZsvGdxBVS5WGF8b?filename=WINCTRL+Cyber+Taurus+Joystick+Base+User+Manual+20260430.pdf"
+      ],
+      "referenceNotes": [
+        "The manufacturer documents USB HID and Windows game-controller calibration. Use Learn input to identify the Windows axes.",
+        "This layout covers the controls Windows reports. Force feedback configuration is handled by WINCTRL SimAppPro."
+      ],
+      "views": [
+        {
+          "id": "axes",
+          "name": "Base stick axes",
+          "image": "Hardware/Images/winctrl-cyber-taurus-ed16-axes-cutout.png",
+          "hotspots": [
+            {
+              "controlId": "stick-x",
+              "x": 0.745,
+              "y": 0.36,
+              "width": 0.194,
+              "height": 0.194
+            }
+          ],
+          "source": "https://winctrl.com/static/ipfs/QmUEp3RtqGV9oQPnBNrRV4PJCFEDNtWgQbDqL3G1AvmXHw"
+        }
+      ],
+      "controls": [
+        {
+          "id": "stick-x",
+          "name": "Roll (X)",
+          "kind": "Axis",
+          "location": "stick"
+        },
+        {
+          "id": "stick-y",
+          "name": "Pitch (Y)",
+          "kind": "Axis",
+          "location": "stick"
+        }
+      ]
+    },
+    {
+      "id": "winctrl-cyber-taurus-eb29",
+      "references": [
+        "https://uk.winctrl.com/mobileview/goods-details.html?id=5225",
+        "https://au.winctrl.com/static/download/QmPeEHsVbPU2BfDBwXPwzQwoVGrafx6ZsvGdxBVS5WGF8b?filename=WINCTRL+Cyber+Taurus+Joystick+Base+User+Manual+20260430.pdf"
+      ],
+      "referenceNotes": [
+        "The manufacturer documents USB HID and Windows game-controller calibration. Use Learn input to identify the Windows axes.",
+        "This layout covers the controls Windows reports. Force feedback configuration is handled by WINCTRL SimAppPro."
+      ],
+      "views": [
+        {
+          "id": "axes",
+          "name": "Base stick axes",
+          "image": "Hardware/Images/winctrl-cyber-taurus-eb29-axes-cutout.png",
+          "hotspots": [
+            {
+              "controlId": "stick-x",
+              "x": 0.755,
+              "y": 0.343,
+              "width": 0.193,
+              "height": 0.187
+            }
+          ],
+          "source": "https://uk.winctrl.com/static/ipfs/QmQWt4x2fw7HAvxd3yarW5qXc62fPHGAZvqB4U5rkvJeA7"
+        }
+      ],
+      "controls": [
+        {
+          "id": "stick-x",
+          "name": "Roll (X)",
+          "kind": "Axis",
+          "location": "stick"
+        },
+        {
+          "id": "stick-y",
+          "name": "Pitch (Y)",
+          "kind": "Axis",
+          "location": "stick"
+        }
+      ]
+    },
+    {
+      "id": "winctrl-cyber-taurus-eb82",
+      "references": [
+        "https://uk.winctrl.com/mobileview/goods-details.html?id=5285",
+        "https://au.winctrl.com/static/download/QmPeEHsVbPU2BfDBwXPwzQwoVGrafx6ZsvGdxBVS5WGF8b?filename=WINCTRL+Cyber+Taurus+Joystick+Base+User+Manual+20260430.pdf"
+      ],
+      "referenceNotes": [
+        "The manufacturer documents USB HID and Windows game-controller calibration. Use Learn input to identify the Windows axes.",
+        "This layout covers the controls Windows reports. Force feedback configuration is handled by WINCTRL SimAppPro."
+      ],
+      "views": [
+        {
+          "id": "axes",
+          "name": "Base stick axes",
+          "image": "Hardware/Images/winctrl-cyber-taurus-eb82-axes-cutout.png",
+          "hotspots": [
+            {
+              "controlId": "stick-x",
+              "x": 0.752,
+              "y": 0.359,
+              "width": 0.194,
+              "height": 0.193
+            }
+          ],
+          "source": "https://uk.winctrl.com/static/ipfs/Qma54zh8BjoEquCrauc3Zxjj6R7vfXx4KG6dNCeiDveNKh"
+        }
+      ],
+      "controls": [
+        {
+          "id": "stick-x",
+          "name": "Roll (X)",
+          "kind": "Axis",
+          "location": "stick"
+        },
+        {
+          "id": "stick-y",
+          "name": "Pitch (Y)",
+          "kind": "Axis",
+          "location": "stick"
+        }
+      ]
+    },
+    {
+      "id": "winctrl-cyber-taurus-combat-rudder",
+      "references": [
+        "https://winctrl.com/mobileview/goods-details.html?id=3145",
+        "https://au.winctrl.com/static/download/QmNu2Koz6sDJ5YGgUVWx1fKTm4f85RW7kMBTQS9jdkFkwt?filename=WINCTRL+Cyber+Taurus+32+Rudder+Pedals+20260430.pdf"
+      ],
+      "referenceNotes": [
+        "The manufacturer documents USB HID and Windows game-controller calibration. Use Learn input to identify the Windows axes.",
+        "This layout covers the controls Windows reports. Force feedback configuration is handled by WINCTRL SimAppPro."
+      ],
+      "views": [
+        {
+          "id": "pedals",
+          "name": "Pedals and rudder linkage",
+          "image": "Hardware/Images/winctrl-cyber-taurus-combat-rudder-pedals-cutout.png",
+          "hotspots": [
+            {
+              "controlId": "left-brake",
+              "x": 0.166,
+              "y": 0.299,
+              "width": 0.196,
+              "height": 0.367
+            },
+            {
+              "controlId": "rudder",
+              "x": 0.449,
+              "y": 0.54,
+              "width": 0.233,
+              "height": 0.194
+            },
+            {
+              "controlId": "right-brake",
+              "x": 0.666,
+              "y": 0.667,
+              "width": 0.222,
+              "height": 0.386
+            }
+          ],
+          "source": "https://winctrl.com/static/ipfs/QmdfKQHchXEbwKPwiiE7RJec33rixWBa2PDSDKdxQvQ3HP"
+        }
+      ],
+      "controls": [
+        {
+          "id": "left-brake",
+          "name": "Left toe brake",
+          "kind": "Axis"
+        },
+        {
+          "id": "rudder",
+          "name": "Rudder axis",
+          "kind": "Axis"
+        },
+        {
+          "id": "right-brake",
+          "name": "Right toe brake",
+          "kind": "Axis"
+        }
+      ]
+    },
+    {
+      "id": "winctrl-cyber-taurus-airline-rudder",
+      "references": [
+        "https://uk.winctrl.com/mobileview/goods-details.html?id=2965",
+        "https://au.winctrl.com/static/download/QmNu2Koz6sDJ5YGgUVWx1fKTm4f85RW7kMBTQS9jdkFkwt?filename=WINCTRL+Cyber+Taurus+32+Rudder+Pedals+20260430.pdf"
+      ],
+      "referenceNotes": [
+        "The manufacturer documents USB HID and Windows game-controller calibration. Use Learn input to identify the Windows axes.",
+        "This layout covers the controls Windows reports. Force feedback configuration is handled by WINCTRL SimAppPro."
+      ],
+      "views": [
+        {
+          "id": "pedals",
+          "name": "Pedals and rudder linkage",
+          "image": "Hardware/Images/winctrl-cyber-taurus-airline-rudder-pedals-cutout.png",
+          "hotspots": [
+            {
+              "controlId": "left-brake",
+              "x": 0.204,
+              "y": 0.258,
+              "width": 0.234,
+              "height": 0.402
+            },
+            {
+              "controlId": "rudder",
+              "x": 0.461,
+              "y": 0.524,
+              "width": 0.192,
+              "height": 0.167
+            },
+            {
+              "controlId": "right-brake",
+              "x": 0.66,
+              "y": 0.658,
+              "width": 0.228,
+              "height": 0.382
+            }
+          ],
+          "source": "https://uk.winctrl.com/static/ipfs/QmaYwv3B2mueLqGov18AWYeydLX7sC89SQNX8UF98ve7qV"
+        }
+      ],
+      "controls": [
+        {
+          "id": "left-brake",
+          "name": "Left toe brake",
+          "kind": "Axis"
+        },
+        {
+          "id": "rudder",
+          "name": "Rudder axis",
+          "kind": "Axis"
+        },
+        {
+          "id": "right-brake",
+          "name": "Right toe brake",
+          "kind": "Axis"
+        }
+      ]
+    }
+  ]
+}

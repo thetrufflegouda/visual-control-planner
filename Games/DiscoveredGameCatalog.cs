@@ -5,7 +5,7 @@ using System.Xml.Linq;
 
 namespace VisualControlsBinder.Games;
 
-public static class DiscoveredGameCatalog
+public static partial class DiscoveredGameCatalog
 {
     private const int MaxBytes = 16 * 1024 * 1024;
     private const int MaxDepth = 64;
@@ -63,6 +63,12 @@ public static class DiscoveredGameCatalog
 
     private static void ReadXml(Stream stream, ActionIndex actions)
     {
+        if (ReadXmlDocument(stream).Root is { } element)
+            ReadXmlContainer(element, DefaultScope, actions);
+    }
+
+    internal static XDocument ReadXmlDocument(Stream stream)
+    {
         var settings = new XmlReaderSettings
         {
             DtdProcessing = DtdProcessing.Prohibit,
@@ -80,8 +86,21 @@ public static class DiscoveredGameCatalog
         }
         stream.Position = 0;
         using var reader = XmlReader.Create(stream, settings);
-        if (XDocument.Load(reader).Root is { } root)
-            ReadXmlContainer(root, DefaultScope, actions);
+        return XDocument.Load(reader);
+    }
+
+    internal static IReadOnlyList<GameAction> ReadActions(XElement root)
+    {
+        var actions = new ActionIndex();
+        ReadXmlContainer(root, DefaultScope, actions);
+        return actions.Items;
+    }
+
+    internal static IReadOnlyList<GameAction> ReadActions(JsonElement root)
+    {
+        var actions = new ActionIndex();
+        ReadJsonContainer(root, DefaultScope, actions);
+        return actions.Items;
     }
 
     private static void ReadXmlContainer(XElement element, Scope scope, ActionIndex actions)
@@ -145,6 +164,43 @@ public static class DiscoveredGameCatalog
         Scope context = Context(scope, JsonText(item, "id", "mapId") ?? key,
             JsonText(item, "name", "label") ?? key, JsonText(item, "category", "group"), JsonText(item, "section"));
         ReadJsonContainer(item, context, actions);
+        ReadUnityAxisParts(item, context, actions);
+    }
+
+    private static void ReadUnityAxisParts(JsonElement map, Scope scope, ActionIndex actions)
+    {
+        if (!map.TryGetProperty("actions", out var declared) || declared.ValueKind != JsonValueKind.Array ||
+            !map.TryGetProperty("bindings", out var bindings) || bindings.ValueKind != JsonValueKind.Array)
+            return;
+        var definitions = declared.EnumerateArray().Where(row => row.ValueKind == JsonValueKind.Object)
+            .Select(row => (Row: row, Id: JsonText(row, "id"), Name: JsonText(row, "name")))
+            .Where(action => action.Name is not null && Guid.TryParse(action.Id, out _)).ToArray();
+        var byName = definitions.ToLookup(action => action.Name!, StringComparer.OrdinalIgnoreCase);
+        var byId = definitions.ToLookup(action => action.Id!, StringComparer.OrdinalIgnoreCase);
+        string? axis = null;
+        foreach (var binding in bindings.EnumerateArray().Where(row => row.ValueKind == JsonValueKind.Object))
+        {
+            string? target = JsonText(binding, "action");
+            if (binding.TryGetProperty("isComposite", out var composite) && composite.ValueKind == JsonValueKind.True)
+            {
+                string? path = JsonText(binding, "path");
+                string? kind = path?.Split('(', 2)[0];
+                axis = kind is "1DAxis" or "Axis" ? target : null;
+                continue;
+            }
+            if (!binding.TryGetProperty("isPartOfComposite", out var part) || part.ValueKind != JsonValueKind.True)
+            {
+                axis = null;
+                continue;
+            }
+            string? direction = JsonText(binding, "name")?.ToLowerInvariant();
+            if (axis is null || !axis.Equals(target, StringComparison.OrdinalIgnoreCase) || direction is not ("positive" or "negative") ||
+                byName[axis].Concat(byId[axis]).Distinct().Take(2).ToArray() is not [var action])
+                continue;
+            string name = JsonText(action.Row, "displayName", "label", "uiLabel") ?? ProjectInputActions.FriendlyName(action.Name!);
+            actions.Add(scope, $"{action.Id}/{direction}", $"{name} {(direction == "positive" ? "+" : "−")}",
+                JsonText(action.Row, "category", "group"), JsonText(action.Row, "section"), false);
+        }
     }
 
     private static void ReadJsonActions(JsonElement table, Scope scope, ActionIndex actions)

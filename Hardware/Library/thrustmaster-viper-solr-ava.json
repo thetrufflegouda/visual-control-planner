@@ -1,0 +1,2058 @@
+{
+  "manufacturer": "Thrustmaster",
+  "devices": [
+    {
+      "id": "thrustmaster-viper-tqs",
+      "name": "THRUSTMASTER VIPER TQS",
+      "layout": "thrustmaster-viper-tqs"
+    },
+    {
+      "id": "thrustmaster-viper-panel",
+      "name": "THRUSTMASTER VIPER PANEL (USB)",
+      "layout": "thrustmaster-viper-panel"
+    },
+    {
+      "id": "thrustmaster-viper-tqs-mission-pack",
+      "name": "THRUSTMASTER VIPER TQS + VIPER PANEL (CASCADED)",
+      "layout": "thrustmaster-viper-tqs-mission-pack"
+    },
+    {
+      "id": "thrustmaster-ava-base",
+      "name": "THRUSTMASTER AVA BASE",
+      "layout": "thrustmaster-ava-base",
+      "isBase": true
+    },
+    {
+      "id": "thrustmaster-sol-r-5-base",
+      "name": "THRUSTMASTER SOL-R 5 BASE",
+      "layout": "thrustmaster-sol-r-5-base",
+      "isBase": true
+    },
+    {
+      "id": "thrustmaster-sol-r-3-right",
+      "name": "THRUSTMASTER SOL-R 3 AVA GRIP — RIGHT HAND",
+      "layout": "thrustmaster-sol-r-3",
+      "compatibleBaseIds": [
+        "thrustmaster-ava-base",
+        "thrustmaster-sol-r-5-base"
+      ]
+    },
+    {
+      "id": "thrustmaster-sol-r-3-left",
+      "name": "THRUSTMASTER SOL-R 3 AVA GRIP — LEFT HAND",
+      "layout": "thrustmaster-sol-r-3",
+      "compatibleBaseIds": [
+        "thrustmaster-ava-base",
+        "thrustmaster-sol-r-5-base"
+      ],
+      "mirrorGrip": true
+    }
+  ],
+  "layouts": [
+    {
+      "id": "thrustmaster-viper-tqs",
+      "references": [
+        "https://ts.thrustmaster.com/download/accessories/Manuals/Viper/VIPER_TQS_User_Manual.pdf"
+      ],
+      "referenceNotes": [
+        "The last two switch inputs are virtual positions in firmware mode B."
+      ],
+      "views": [
+        {
+          "id": "travel",
+          "name": "Throttle travel",
+          "image": "Hardware/Images/tm-viper-tqs-travel-photo.png",
+          "source": "https://aerosoft-shop.com/shop-rd/bilder/screenshots/hardware/thrustmaster-viper-tqs/tqs_03.jpg",
+          "hotspots": [
+            {
+              "controlId": "throttle-travel",
+              "x": 0.366755,
+              "y": 0.338983,
+              "width": 0.14248,
+              "height": 0.11138
+            },
+            {
+              "controlId": "finger-paddle",
+              "x": 0.609499,
+              "y": 0.40678,
+              "width": 0.081794,
+              "height": 0.065375
+            }
+          ]
+        },
+        {
+          "id": "thumb",
+          "name": "Thumb controls and chaff/flare",
+          "image": "Hardware/Images/tm-viper-tqs-thumb-photo.png",
+          "source": "https://aerosoft-shop.com/shop-rd/bilder/screenshots/hardware/thrustmaster-viper-tqs/tqs_01.jpg",
+          "hotspots": [
+            {
+              "controlId": "thumb-hat-left",
+              "x": 0.735577,
+              "y": 0.24359,
+              "width": 0.100962,
+              "height": 0.147436
+            },
+            {
+              "controlId": "upper-rotary-axis",
+              "x": 0.673077,
+              "y": 0.121795,
+              "width": 0.110577,
+              "height": 0.128205
+            },
+            {
+              "controlId": "end-rotary-axis",
+              "x": 0.860577,
+              "y": 0.538462,
+              "width": 0.115385,
+              "height": 0.153846
+            },
+            {
+              "controlId": "end-switch-position-1",
+              "x": 0.802885,
+              "y": 0.397436,
+              "width": 0.105769,
+              "height": 0.128205
+            },
+            {
+              "controlId": "lower-switch-position-1",
+              "x": 0.682692,
+              "y": 0.455128,
+              "width": 0.091346,
+              "height": 0.108974
+            },
+            {
+              "controlId": "lower-rocker-position-1",
+              "x": 0.730769,
+              "y": 0.698718,
+              "width": 0.120192,
+              "height": 0.141026
+            }
+          ]
+        },
+        {
+          "id": "fingers",
+          "name": "Slew and finger controls",
+          "image": "Hardware/Images/tm-viper-tqs-fingers-photo.png",
+          "source": "https://aerosoft-shop.com/shop-rd/bilder/screenshots/hardware/thrustmaster-viper-tqs/tqs_02.jpg",
+          "hotspots": [
+            {
+              "controlId": "chaff-flare-slap-switch",
+              "x": 0.304813,
+              "y": 0.220339,
+              "width": 0.240642,
+              "height": 0.231638
+            },
+            {
+              "controlId": "slew-x",
+              "x": 0.26738,
+              "y": 0.587571,
+              "width": 0.219251,
+              "height": 0.237288
+            },
+            {
+              "controlId": "lower-push",
+              "x": 0.566845,
+              "y": 0.700565,
+              "width": 0.229947,
+              "height": 0.20904
+            }
+          ]
+        }
+      ],
+      "controls": [
+        {
+          "id": "thumb-hat-left",
+          "name": "Thumb hat · Left",
+          "kind": "Button",
+          "suggestedInput": "button1",
+          "location": "thumb-hat-left"
+        },
+        {
+          "id": "thumb-hat-up",
+          "name": "Thumb hat · Up",
+          "kind": "Button",
+          "suggestedInput": "button2",
+          "location": "thumb-hat-left"
+        },
+        {
+          "id": "thumb-hat-right",
+          "name": "Thumb hat · Right",
+          "kind": "Button",
+          "suggestedInput": "button3",
+          "location": "thumb-hat-left"
+        },
+        {
+          "id": "thumb-hat-down",
+          "name": "Thumb hat · Down",
+          "kind": "Button",
+          "suggestedInput": "button4",
+          "location": "thumb-hat-left"
+        },
+        {
+          "id": "thumb-hat-press",
+          "name": "Thumb hat · Press",
+          "kind": "Button",
+          "suggestedInput": "button5",
+          "location": "thumb-hat-left"
+        },
+        {
+          "id": "upper-rotary-axis",
+          "name": "Upper rotary axis",
+          "kind": "Axis",
+          "suggestedInput": "rotx",
+          "location": "upper-rotary-axis"
+        },
+        {
+          "id": "upper-rotary-press",
+          "name": "Upper rotary press",
+          "kind": "Button",
+          "suggestedInput": "button6",
+          "location": "upper-rotary-axis"
+        },
+        {
+          "id": "end-rotary-axis",
+          "name": "End rotary axis",
+          "kind": "Axis",
+          "suggestedInput": "roty"
+        },
+        {
+          "id": "end-switch-position-1",
+          "name": "End switch · Position 1",
+          "kind": "Button",
+          "suggestedInput": "button9",
+          "location": "end-switch-position-1"
+        },
+        {
+          "id": "end-switch-position-2",
+          "name": "End switch · Position 2",
+          "kind": "Button",
+          "suggestedInput": "button10",
+          "location": "end-switch-position-1"
+        },
+        {
+          "id": "end-switch-virtual-position",
+          "name": "End switch · Virtual position",
+          "kind": "Button",
+          "suggestedInput": "button21",
+          "location": "end-switch-position-1"
+        },
+        {
+          "id": "lower-switch-position-1",
+          "name": "Lower switch · Position 1",
+          "kind": "Button",
+          "suggestedInput": "button13",
+          "location": "lower-switch-position-1"
+        },
+        {
+          "id": "lower-switch-position-2",
+          "name": "Lower switch · Position 2",
+          "kind": "Button",
+          "suggestedInput": "button14",
+          "location": "lower-switch-position-1"
+        },
+        {
+          "id": "lower-switch-position-3",
+          "name": "Lower switch · Position 3",
+          "kind": "Button",
+          "suggestedInput": "button15",
+          "location": "lower-switch-position-1"
+        },
+        {
+          "id": "lower-rocker-position-1",
+          "name": "Lower rocker · Position 1",
+          "kind": "Button",
+          "suggestedInput": "button7",
+          "location": "lower-rocker-position-1"
+        },
+        {
+          "id": "lower-rocker-position-2",
+          "name": "Lower rocker · Position 2",
+          "kind": "Button",
+          "suggestedInput": "button8",
+          "location": "lower-rocker-position-1"
+        },
+        {
+          "id": "lower-rocker-virtual-position",
+          "name": "Lower rocker · Virtual position",
+          "kind": "Button",
+          "suggestedInput": "button20",
+          "location": "lower-rocker-position-1"
+        },
+        {
+          "id": "finger-paddle",
+          "name": "Finger paddle",
+          "kind": "Button",
+          "suggestedInput": "button16"
+        },
+        {
+          "id": "slew-x",
+          "name": "Slew X",
+          "kind": "Axis",
+          "suggestedInput": "x",
+          "location": "slew-x"
+        },
+        {
+          "id": "slew-y",
+          "name": "Slew Y",
+          "kind": "Axis",
+          "suggestedInput": "y",
+          "location": "slew-x"
+        },
+        {
+          "id": "slew-press",
+          "name": "Slew press",
+          "kind": "Button",
+          "suggestedInput": "button12",
+          "location": "slew-x"
+        },
+        {
+          "id": "lower-push",
+          "name": "Lower push",
+          "kind": "Button",
+          "suggestedInput": "button11"
+        },
+        {
+          "id": "throttle-travel",
+          "name": "Throttle travel",
+          "kind": "Axis",
+          "location": "throttle-travel"
+        },
+        {
+          "id": "cutoff-detent",
+          "name": "Cutoff detent",
+          "kind": "Button",
+          "suggestedInput": "button18",
+          "location": "throttle-travel"
+        },
+        {
+          "id": "afterburner-detent",
+          "name": "Afterburner detent",
+          "kind": "Button",
+          "suggestedInput": "button19",
+          "location": "throttle-travel"
+        },
+        {
+          "id": "chaff-flare-slap-switch",
+          "name": "Chaff / flare slap switch",
+          "kind": "Button",
+          "suggestedInput": "button17"
+        }
+      ]
+    },
+    {
+      "id": "thrustmaster-viper-panel",
+      "references": [
+        "https://ts.thrustmaster.com/download/accessories/Manuals/Viper/VIPER_PANEL_User_Manual.pdf"
+      ],
+      "referenceNotes": [
+        "When connected by its own USB cable the panel is a Windows game controller. Mode B adds virtual positions."
+      ],
+      "views": [
+        {
+          "id": "front",
+          "name": "Panel face",
+          "image": "Hardware/Images/tm-viper-panel-front-photo.png",
+          "source": "https://media.ldlc.com/r1600/ld/products/00/06/06/34/LD0006063445.jpg",
+          "hotspots": [
+            {
+              "controlId": "emergency-jettison",
+              "x": 0.306358,
+              "y": 0.156504,
+              "width": 0.184971,
+              "height": 0.060976
+            },
+            {
+              "controlId": "landing-gear-position-1",
+              "x": 0.710983,
+              "y": 0.319106,
+              "width": 0.179191,
+              "height": 0.089431
+            },
+            {
+              "controlId": "cmds-switch-position-1",
+              "x": 0.260116,
+              "y": 0.481707,
+              "width": 0.132948,
+              "height": 0.052846
+            },
+            {
+              "controlId": "cmds-program-program-1",
+              "x": 0.514451,
+              "y": 0.489837,
+              "width": 0.150289,
+              "height": 0.056911
+            },
+            {
+              "controlId": "cmds-mode-position-1",
+              "x": 0.768786,
+              "y": 0.497967,
+              "width": 0.150289,
+              "height": 0.058943
+            },
+            {
+              "controlId": "twa-upper-left",
+              "x": 0.271676,
+              "y": 0.571138,
+              "width": 0.121387,
+              "height": 0.04878
+            },
+            {
+              "controlId": "twa-upper-right",
+              "x": 0.468208,
+              "y": 0.571138,
+              "width": 0.121387,
+              "height": 0.04878
+            },
+            {
+              "controlId": "twa-lower-left",
+              "x": 0.271676,
+              "y": 0.632114,
+              "width": 0.121387,
+              "height": 0.04878
+            },
+            {
+              "controlId": "twa-lower-right",
+              "x": 0.468208,
+              "y": 0.632114,
+              "width": 0.121387,
+              "height": 0.04878
+            },
+            {
+              "controlId": "trim-wheel",
+              "x": 0.780347,
+              "y": 0.634146,
+              "width": 0.156069,
+              "height": 0.109756
+            },
+            {
+              "controlId": "left-upper-switch-position-1",
+              "x": 0.271676,
+              "y": 0.715447,
+              "width": 0.127168,
+              "height": 0.052846
+            },
+            {
+              "controlId": "left-upper-switch-position-2",
+              "x": 0.468208,
+              "y": 0.715447,
+              "width": 0.127168,
+              "height": 0.052846
+            },
+            {
+              "controlId": "right-upper-switch-position-1",
+              "x": 0.271676,
+              "y": 0.827236,
+              "width": 0.127168,
+              "height": 0.052846
+            },
+            {
+              "controlId": "left-middle-switch-position-1",
+              "x": 0.468208,
+              "y": 0.827236,
+              "width": 0.127168,
+              "height": 0.052846
+            },
+            {
+              "controlId": "left-lower-switch-position-1",
+              "x": 0.265896,
+              "y": 0.934959,
+              "width": 0.127168,
+              "height": 0.050813
+            },
+            {
+              "controlId": "right-middle-switch-position-1",
+              "x": 0.468208,
+              "y": 0.934959,
+              "width": 0.127168,
+              "height": 0.050813
+            },
+            {
+              "controlId": "lower-selector-position-1",
+              "x": 0.739884,
+              "y": 0.804878,
+              "width": 0.208092,
+              "height": 0.079268
+            },
+            {
+              "controlId": "lower-encoder-left",
+              "x": 0.734104,
+              "y": 0.918699,
+              "width": 0.202312,
+              "height": 0.071138
+            }
+          ]
+        }
+      ],
+      "controls": [
+        {
+          "id": "emergency-jettison",
+          "name": "Emergency jettison",
+          "kind": "Button",
+          "suggestedInput": "button1"
+        },
+        {
+          "id": "landing-gear-position-1",
+          "name": "Landing gear · Position 1",
+          "kind": "Button",
+          "suggestedInput": "button17",
+          "location": "landing-gear-position-1",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "landing-gear-virtual-position",
+          "name": "Landing gear · Virtual position",
+          "kind": "Button",
+          "suggestedInput": "button36",
+          "location": "landing-gear-position-1"
+        },
+        {
+          "id": "cmds-switch-position-1",
+          "name": "CMDS switch · Position 1",
+          "kind": "Button",
+          "suggestedInput": "button2",
+          "location": "cmds-switch-position-1"
+        },
+        {
+          "id": "cmds-switch-position-2",
+          "name": "CMDS switch · Position 2",
+          "kind": "Button",
+          "suggestedInput": "button3",
+          "location": "cmds-switch-position-1"
+        },
+        {
+          "id": "cmds-switch-virtual-position",
+          "name": "CMDS switch · Virtual position",
+          "kind": "Button",
+          "suggestedInput": "button33",
+          "location": "cmds-switch-position-1"
+        },
+        {
+          "id": "cmds-program-program-1",
+          "name": "CMDS program · Program 1",
+          "kind": "Button",
+          "suggestedInput": "button9",
+          "location": "cmds-program-program-1",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "cmds-program-program-2",
+          "name": "CMDS program · Program 2",
+          "kind": "Button",
+          "suggestedInput": "button10",
+          "location": "cmds-program-program-1",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "cmds-program-program-3",
+          "name": "CMDS program · Program 3",
+          "kind": "Button",
+          "suggestedInput": "button11",
+          "location": "cmds-program-program-1",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "cmds-program-program-4",
+          "name": "CMDS program · Program 4",
+          "kind": "Button",
+          "suggestedInput": "button12",
+          "location": "cmds-program-program-1",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "cmds-program-virtual-position",
+          "name": "CMDS program · Virtual position",
+          "kind": "Button",
+          "suggestedInput": "button35",
+          "location": "cmds-program-program-1"
+        },
+        {
+          "id": "cmds-mode-position-1",
+          "name": "CMDS mode · Position 1",
+          "kind": "Button",
+          "suggestedInput": "button4",
+          "location": "cmds-mode-position-1",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "cmds-mode-position-2",
+          "name": "CMDS mode · Position 2",
+          "kind": "Button",
+          "suggestedInput": "button5",
+          "location": "cmds-mode-position-1",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "cmds-mode-position-3",
+          "name": "CMDS mode · Position 3",
+          "kind": "Button",
+          "suggestedInput": "button6",
+          "location": "cmds-mode-position-1",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "cmds-mode-position-4",
+          "name": "CMDS mode · Position 4",
+          "kind": "Button",
+          "suggestedInput": "button7",
+          "location": "cmds-mode-position-1",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "cmds-mode-position-5",
+          "name": "CMDS mode · Position 5",
+          "kind": "Button",
+          "suggestedInput": "button8",
+          "location": "cmds-mode-position-1",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "cmds-mode-virtual-position",
+          "name": "CMDS mode · Virtual position",
+          "kind": "Button",
+          "suggestedInput": "button34",
+          "location": "cmds-mode-position-1"
+        },
+        {
+          "id": "twa-upper-left",
+          "name": "TWA upper left",
+          "kind": "Button",
+          "suggestedInput": "button13"
+        },
+        {
+          "id": "twa-upper-right",
+          "name": "TWA upper right",
+          "kind": "Button",
+          "suggestedInput": "button14"
+        },
+        {
+          "id": "twa-lower-left",
+          "name": "TWA lower left",
+          "kind": "Button",
+          "suggestedInput": "button15"
+        },
+        {
+          "id": "twa-lower-right",
+          "name": "TWA lower right",
+          "kind": "Button",
+          "suggestedInput": "button16"
+        },
+        {
+          "id": "trim-wheel",
+          "name": "Trim wheel",
+          "kind": "Axis",
+          "suggestedInput": "slider1"
+        },
+        {
+          "id": "left-upper-switch-position-1",
+          "name": "Left upper switch · Position 1",
+          "kind": "Button",
+          "suggestedInput": "button24",
+          "location": "left-upper-switch-position-1"
+        },
+        {
+          "id": "left-upper-switch-position-2",
+          "name": "Right upper switch · Position 2",
+          "kind": "Button",
+          "suggestedInput": "button25",
+          "location": "left-upper-switch-position-2"
+        },
+        {
+          "id": "left-upper-switch-position-3",
+          "name": "Right upper switch · Position 3",
+          "kind": "Button",
+          "suggestedInput": "button26",
+          "location": "left-upper-switch-position-2"
+        },
+        {
+          "id": "left-upper-switch-virtual-position-1",
+          "name": "Left upper switch · Virtual position 1",
+          "kind": "Button",
+          "suggestedInput": "button38",
+          "location": "left-upper-switch-position-1"
+        },
+        {
+          "id": "left-upper-switch-virtual-position-2",
+          "name": "Right upper switch · Virtual position 2",
+          "kind": "Button",
+          "suggestedInput": "button39",
+          "location": "left-upper-switch-position-2"
+        },
+        {
+          "id": "right-upper-switch-position-1",
+          "name": "Left middle switch · Position 1",
+          "kind": "Button",
+          "suggestedInput": "button27",
+          "location": "right-upper-switch-position-1"
+        },
+        {
+          "id": "right-upper-switch-virtual-position",
+          "name": "Left middle switch · Virtual position",
+          "kind": "Button",
+          "suggestedInput": "button40",
+          "location": "right-upper-switch-position-1"
+        },
+        {
+          "id": "left-middle-switch-position-1",
+          "name": "Right middle switch · Position 1",
+          "kind": "Button",
+          "suggestedInput": "button28",
+          "location": "left-middle-switch-position-1"
+        },
+        {
+          "id": "left-middle-switch-virtual-position",
+          "name": "Right middle switch · Virtual position",
+          "kind": "Button",
+          "suggestedInput": "button41",
+          "location": "left-middle-switch-position-1"
+        },
+        {
+          "id": "right-middle-switch-position-1",
+          "name": "Right lower switch · Position 1",
+          "kind": "Button",
+          "suggestedInput": "button31",
+          "location": "right-middle-switch-position-1"
+        },
+        {
+          "id": "right-middle-switch-position-2",
+          "name": "Right lower switch · Position 2",
+          "kind": "Button",
+          "suggestedInput": "button32",
+          "location": "right-middle-switch-position-1"
+        },
+        {
+          "id": "right-middle-switch-virtual-position",
+          "name": "Right lower switch · Virtual position",
+          "kind": "Button",
+          "suggestedInput": "button43",
+          "location": "right-middle-switch-position-1"
+        },
+        {
+          "id": "lower-selector-position-1",
+          "name": "Lower selector · Position 1",
+          "kind": "Button",
+          "suggestedInput": "button18",
+          "location": "lower-selector-position-1",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "lower-selector-position-2",
+          "name": "Lower selector · Position 2",
+          "kind": "Button",
+          "suggestedInput": "button19",
+          "location": "lower-selector-position-1",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "lower-selector-position-3",
+          "name": "Lower selector · Position 3",
+          "kind": "Button",
+          "suggestedInput": "button20",
+          "location": "lower-selector-position-1",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "lower-selector-virtual-position",
+          "name": "Lower selector · Virtual position",
+          "kind": "Button",
+          "suggestedInput": "button37",
+          "location": "lower-selector-position-1"
+        },
+        {
+          "id": "left-lower-switch-position-1",
+          "name": "Left lower switch · Position 1",
+          "kind": "Button",
+          "suggestedInput": "button29",
+          "location": "left-lower-switch-position-1"
+        },
+        {
+          "id": "left-lower-switch-position-2",
+          "name": "Left lower switch · Position 2",
+          "kind": "Button",
+          "suggestedInput": "button30",
+          "location": "left-lower-switch-position-1"
+        },
+        {
+          "id": "left-lower-switch-virtual-position",
+          "name": "Left lower switch · Virtual position",
+          "kind": "Button",
+          "suggestedInput": "button42",
+          "location": "left-lower-switch-position-1"
+        },
+        {
+          "id": "lower-encoder-left",
+          "name": "Lower encoder · Left",
+          "kind": "Button",
+          "suggestedInput": "button22",
+          "location": "lower-encoder-left"
+        },
+        {
+          "id": "lower-encoder-right",
+          "name": "Lower encoder · Right",
+          "kind": "Button",
+          "suggestedInput": "button21",
+          "location": "lower-encoder-left"
+        },
+        {
+          "id": "lower-encoder-press",
+          "name": "Lower encoder · Press",
+          "kind": "Button",
+          "suggestedInput": "button23",
+          "location": "lower-encoder-left"
+        }
+      ]
+    },
+    {
+      "id": "thrustmaster-viper-tqs-mission-pack",
+      "references": [
+        "https://ts.thrustmaster.com/download/accessories/Manuals/Viper/VIPER_TQS_User_Manual.pdf",
+        "https://ts.thrustmaster.com/download/accessories/Manuals/Viper/VIPER_PANEL_User_Manual.pdf",
+        "https://ts.thrustmaster.com/download/accessories/Manuals/Viper/Viper_Mission_Pack_User_Manual.pdf"
+      ],
+      "referenceNotes": [
+        "Use for the panel cabled into the throttle. Separate USB connections use the individual entries. Learn the selected firmware mode."
+      ],
+      "views": [
+        {
+          "id": "tqs-travel",
+          "name": "TQS · Throttle travel",
+          "image": "Hardware/Images/tm-viper-tqs-travel-photo.png",
+          "source": "https://aerosoft-shop.com/shop-rd/bilder/screenshots/hardware/thrustmaster-viper-tqs/tqs_03.jpg",
+          "hotspots": [
+            {
+              "controlId": "tqs-throttle-travel",
+              "x": 0.366755,
+              "y": 0.338983,
+              "width": 0.14248,
+              "height": 0.11138
+            },
+            {
+              "controlId": "tqs-finger-paddle",
+              "x": 0.609499,
+              "y": 0.40678,
+              "width": 0.081794,
+              "height": 0.065375
+            }
+          ]
+        },
+        {
+          "id": "tqs-thumb",
+          "name": "TQS · Thumb controls and chaff/flare",
+          "image": "Hardware/Images/tm-viper-tqs-thumb-photo.png",
+          "source": "https://aerosoft-shop.com/shop-rd/bilder/screenshots/hardware/thrustmaster-viper-tqs/tqs_01.jpg",
+          "hotspots": [
+            {
+              "controlId": "tqs-thumb-hat-left",
+              "x": 0.735577,
+              "y": 0.24359,
+              "width": 0.100962,
+              "height": 0.147436
+            },
+            {
+              "controlId": "tqs-upper-rotary-axis",
+              "x": 0.673077,
+              "y": 0.121795,
+              "width": 0.110577,
+              "height": 0.128205
+            },
+            {
+              "controlId": "tqs-end-rotary-axis",
+              "x": 0.860577,
+              "y": 0.538462,
+              "width": 0.115385,
+              "height": 0.153846
+            },
+            {
+              "controlId": "tqs-end-switch-position-1",
+              "x": 0.802885,
+              "y": 0.397436,
+              "width": 0.105769,
+              "height": 0.128205
+            },
+            {
+              "controlId": "tqs-lower-switch-position-1",
+              "x": 0.682692,
+              "y": 0.455128,
+              "width": 0.091346,
+              "height": 0.108974
+            },
+            {
+              "controlId": "tqs-lower-rocker-position-1",
+              "x": 0.730769,
+              "y": 0.698718,
+              "width": 0.120192,
+              "height": 0.141026
+            }
+          ]
+        },
+        {
+          "id": "tqs-fingers",
+          "name": "TQS · Slew and finger controls",
+          "image": "Hardware/Images/tm-viper-tqs-fingers-photo.png",
+          "source": "https://aerosoft-shop.com/shop-rd/bilder/screenshots/hardware/thrustmaster-viper-tqs/tqs_02.jpg",
+          "hotspots": [
+            {
+              "controlId": "tqs-chaff-flare-slap-switch",
+              "x": 0.304813,
+              "y": 0.220339,
+              "width": 0.240642,
+              "height": 0.231638
+            },
+            {
+              "controlId": "tqs-slew-x",
+              "x": 0.26738,
+              "y": 0.587571,
+              "width": 0.219251,
+              "height": 0.237288
+            },
+            {
+              "controlId": "tqs-lower-push",
+              "x": 0.566845,
+              "y": 0.700565,
+              "width": 0.229947,
+              "height": 0.20904
+            }
+          ]
+        },
+        {
+          "id": "panel-front",
+          "name": "Viper Panel · Panel face",
+          "image": "Hardware/Images/tm-viper-panel-front-photo.png",
+          "source": "https://media.ldlc.com/r1600/ld/products/00/06/06/34/LD0006063445.jpg",
+          "hotspots": [
+            {
+              "controlId": "panel-emergency-jettison",
+              "x": 0.306358,
+              "y": 0.156504,
+              "width": 0.184971,
+              "height": 0.060976
+            },
+            {
+              "controlId": "panel-landing-gear-position-1",
+              "x": 0.710983,
+              "y": 0.319106,
+              "width": 0.179191,
+              "height": 0.089431
+            },
+            {
+              "controlId": "panel-cmds-switch-position-1",
+              "x": 0.260116,
+              "y": 0.481707,
+              "width": 0.132948,
+              "height": 0.052846
+            },
+            {
+              "controlId": "panel-cmds-program-program-1",
+              "x": 0.514451,
+              "y": 0.489837,
+              "width": 0.150289,
+              "height": 0.056911
+            },
+            {
+              "controlId": "panel-cmds-mode-position-1",
+              "x": 0.768786,
+              "y": 0.497967,
+              "width": 0.150289,
+              "height": 0.058943
+            },
+            {
+              "controlId": "panel-twa-upper-left",
+              "x": 0.271676,
+              "y": 0.571138,
+              "width": 0.121387,
+              "height": 0.04878
+            },
+            {
+              "controlId": "panel-twa-upper-right",
+              "x": 0.468208,
+              "y": 0.571138,
+              "width": 0.121387,
+              "height": 0.04878
+            },
+            {
+              "controlId": "panel-twa-lower-left",
+              "x": 0.271676,
+              "y": 0.632114,
+              "width": 0.121387,
+              "height": 0.04878
+            },
+            {
+              "controlId": "panel-twa-lower-right",
+              "x": 0.468208,
+              "y": 0.632114,
+              "width": 0.121387,
+              "height": 0.04878
+            },
+            {
+              "controlId": "panel-trim-wheel",
+              "x": 0.780347,
+              "y": 0.634146,
+              "width": 0.156069,
+              "height": 0.109756
+            },
+            {
+              "controlId": "panel-left-upper-switch-position-1",
+              "x": 0.271676,
+              "y": 0.715447,
+              "width": 0.127168,
+              "height": 0.052846
+            },
+            {
+              "controlId": "panel-left-upper-switch-position-2",
+              "x": 0.468208,
+              "y": 0.715447,
+              "width": 0.127168,
+              "height": 0.052846
+            },
+            {
+              "controlId": "panel-right-upper-switch-position-1",
+              "x": 0.271676,
+              "y": 0.827236,
+              "width": 0.127168,
+              "height": 0.052846
+            },
+            {
+              "controlId": "panel-left-middle-switch-position-1",
+              "x": 0.468208,
+              "y": 0.827236,
+              "width": 0.127168,
+              "height": 0.052846
+            },
+            {
+              "controlId": "panel-left-lower-switch-position-1",
+              "x": 0.265896,
+              "y": 0.934959,
+              "width": 0.127168,
+              "height": 0.050813
+            },
+            {
+              "controlId": "panel-right-middle-switch-position-1",
+              "x": 0.468208,
+              "y": 0.934959,
+              "width": 0.127168,
+              "height": 0.050813
+            },
+            {
+              "controlId": "panel-lower-selector-position-1",
+              "x": 0.739884,
+              "y": 0.804878,
+              "width": 0.208092,
+              "height": 0.079268
+            },
+            {
+              "controlId": "panel-lower-encoder-left",
+              "x": 0.734104,
+              "y": 0.918699,
+              "width": 0.202312,
+              "height": 0.071138
+            }
+          ]
+        }
+      ],
+      "controls": [
+        {
+          "id": "tqs-thumb-hat-left",
+          "name": "TQS · Thumb hat · Left",
+          "kind": "Button",
+          "location": "tqs-thumb-hat-left"
+        },
+        {
+          "id": "tqs-thumb-hat-up",
+          "name": "TQS · Thumb hat · Up",
+          "kind": "Button",
+          "location": "tqs-thumb-hat-left"
+        },
+        {
+          "id": "tqs-thumb-hat-right",
+          "name": "TQS · Thumb hat · Right",
+          "kind": "Button",
+          "location": "tqs-thumb-hat-left"
+        },
+        {
+          "id": "tqs-thumb-hat-down",
+          "name": "TQS · Thumb hat · Down",
+          "kind": "Button",
+          "location": "tqs-thumb-hat-left"
+        },
+        {
+          "id": "tqs-thumb-hat-press",
+          "name": "TQS · Thumb hat · Press",
+          "kind": "Button",
+          "location": "tqs-thumb-hat-left"
+        },
+        {
+          "id": "tqs-upper-rotary-axis",
+          "name": "TQS · Upper rotary axis",
+          "kind": "Axis",
+          "location": "tqs-upper-rotary-axis"
+        },
+        {
+          "id": "tqs-upper-rotary-press",
+          "name": "TQS · Upper rotary press",
+          "kind": "Button",
+          "location": "tqs-upper-rotary-axis"
+        },
+        {
+          "id": "tqs-end-rotary-axis",
+          "name": "TQS · End rotary axis",
+          "kind": "Axis"
+        },
+        {
+          "id": "tqs-end-switch-position-1",
+          "name": "TQS · End switch · Position 1",
+          "kind": "Button",
+          "location": "tqs-end-switch-position-1"
+        },
+        {
+          "id": "tqs-end-switch-position-2",
+          "name": "TQS · End switch · Position 2",
+          "kind": "Button",
+          "location": "tqs-end-switch-position-1"
+        },
+        {
+          "id": "tqs-end-switch-virtual-position",
+          "name": "TQS · End switch · Virtual position",
+          "kind": "Button",
+          "location": "tqs-end-switch-position-1"
+        },
+        {
+          "id": "tqs-lower-switch-position-1",
+          "name": "TQS · Lower switch · Position 1",
+          "kind": "Button",
+          "location": "tqs-lower-switch-position-1"
+        },
+        {
+          "id": "tqs-lower-switch-position-2",
+          "name": "TQS · Lower switch · Position 2",
+          "kind": "Button",
+          "location": "tqs-lower-switch-position-1"
+        },
+        {
+          "id": "tqs-lower-switch-position-3",
+          "name": "TQS · Lower switch · Position 3",
+          "kind": "Button",
+          "location": "tqs-lower-switch-position-1"
+        },
+        {
+          "id": "tqs-lower-rocker-position-1",
+          "name": "TQS · Lower rocker · Position 1",
+          "kind": "Button",
+          "location": "tqs-lower-rocker-position-1"
+        },
+        {
+          "id": "tqs-lower-rocker-position-2",
+          "name": "TQS · Lower rocker · Position 2",
+          "kind": "Button",
+          "location": "tqs-lower-rocker-position-1"
+        },
+        {
+          "id": "tqs-lower-rocker-virtual-position",
+          "name": "TQS · Lower rocker · Virtual position",
+          "kind": "Button",
+          "location": "tqs-lower-rocker-position-1"
+        },
+        {
+          "id": "tqs-finger-paddle",
+          "name": "TQS · Finger paddle",
+          "kind": "Button"
+        },
+        {
+          "id": "tqs-slew-x",
+          "name": "TQS · Slew X",
+          "kind": "Axis",
+          "location": "tqs-slew-x"
+        },
+        {
+          "id": "tqs-slew-y",
+          "name": "TQS · Slew Y",
+          "kind": "Axis",
+          "location": "tqs-slew-x"
+        },
+        {
+          "id": "tqs-slew-press",
+          "name": "TQS · Slew press",
+          "kind": "Button",
+          "location": "tqs-slew-x"
+        },
+        {
+          "id": "tqs-lower-push",
+          "name": "TQS · Lower push",
+          "kind": "Button"
+        },
+        {
+          "id": "tqs-throttle-travel",
+          "name": "TQS · Throttle travel",
+          "kind": "Axis",
+          "location": "tqs-throttle-travel"
+        },
+        {
+          "id": "tqs-cutoff-detent",
+          "name": "TQS · Cutoff detent",
+          "kind": "Button",
+          "location": "tqs-throttle-travel"
+        },
+        {
+          "id": "tqs-afterburner-detent",
+          "name": "TQS · Afterburner detent",
+          "kind": "Button",
+          "location": "tqs-throttle-travel"
+        },
+        {
+          "id": "tqs-chaff-flare-slap-switch",
+          "name": "TQS · Chaff / flare slap switch",
+          "kind": "Button"
+        },
+        {
+          "id": "panel-emergency-jettison",
+          "name": "Viper Panel · Emergency jettison",
+          "kind": "Button"
+        },
+        {
+          "id": "panel-landing-gear-position-1",
+          "name": "Viper Panel · Landing gear · Position 1",
+          "kind": "Button",
+          "location": "panel-landing-gear-position-1",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "panel-landing-gear-virtual-position",
+          "name": "Viper Panel · Landing gear · Virtual position",
+          "kind": "Button",
+          "location": "panel-landing-gear-position-1"
+        },
+        {
+          "id": "panel-cmds-switch-position-1",
+          "name": "Viper Panel · CMDS switch · Position 1",
+          "kind": "Button",
+          "location": "panel-cmds-switch-position-1"
+        },
+        {
+          "id": "panel-cmds-switch-position-2",
+          "name": "Viper Panel · CMDS switch · Position 2",
+          "kind": "Button",
+          "location": "panel-cmds-switch-position-1"
+        },
+        {
+          "id": "panel-cmds-switch-virtual-position",
+          "name": "Viper Panel · CMDS switch · Virtual position",
+          "kind": "Button",
+          "location": "panel-cmds-switch-position-1"
+        },
+        {
+          "id": "panel-cmds-program-program-1",
+          "name": "Viper Panel · CMDS program · Program 1",
+          "kind": "Button",
+          "location": "panel-cmds-program-program-1",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "panel-cmds-program-program-2",
+          "name": "Viper Panel · CMDS program · Program 2",
+          "kind": "Button",
+          "location": "panel-cmds-program-program-1",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "panel-cmds-program-program-3",
+          "name": "Viper Panel · CMDS program · Program 3",
+          "kind": "Button",
+          "location": "panel-cmds-program-program-1",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "panel-cmds-program-program-4",
+          "name": "Viper Panel · CMDS program · Program 4",
+          "kind": "Button",
+          "location": "panel-cmds-program-program-1",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "panel-cmds-program-virtual-position",
+          "name": "Viper Panel · CMDS program · Virtual position",
+          "kind": "Button",
+          "location": "panel-cmds-program-program-1"
+        },
+        {
+          "id": "panel-cmds-mode-position-1",
+          "name": "Viper Panel · CMDS mode · Position 1",
+          "kind": "Button",
+          "location": "panel-cmds-mode-position-1",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "panel-cmds-mode-position-2",
+          "name": "Viper Panel · CMDS mode · Position 2",
+          "kind": "Button",
+          "location": "panel-cmds-mode-position-1",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "panel-cmds-mode-position-3",
+          "name": "Viper Panel · CMDS mode · Position 3",
+          "kind": "Button",
+          "location": "panel-cmds-mode-position-1",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "panel-cmds-mode-position-4",
+          "name": "Viper Panel · CMDS mode · Position 4",
+          "kind": "Button",
+          "location": "panel-cmds-mode-position-1",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "panel-cmds-mode-position-5",
+          "name": "Viper Panel · CMDS mode · Position 5",
+          "kind": "Button",
+          "location": "panel-cmds-mode-position-1",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "panel-cmds-mode-virtual-position",
+          "name": "Viper Panel · CMDS mode · Virtual position",
+          "kind": "Button",
+          "location": "panel-cmds-mode-position-1"
+        },
+        {
+          "id": "panel-twa-upper-left",
+          "name": "Viper Panel · TWA upper left",
+          "kind": "Button"
+        },
+        {
+          "id": "panel-twa-upper-right",
+          "name": "Viper Panel · TWA upper right",
+          "kind": "Button"
+        },
+        {
+          "id": "panel-twa-lower-left",
+          "name": "Viper Panel · TWA lower left",
+          "kind": "Button"
+        },
+        {
+          "id": "panel-twa-lower-right",
+          "name": "Viper Panel · TWA lower right",
+          "kind": "Button"
+        },
+        {
+          "id": "panel-trim-wheel",
+          "name": "Viper Panel · Trim wheel",
+          "kind": "Axis"
+        },
+        {
+          "id": "panel-left-upper-switch-position-1",
+          "name": "Viper Panel · Left upper switch · Position 1",
+          "kind": "Button",
+          "location": "panel-left-upper-switch-position-1"
+        },
+        {
+          "id": "panel-left-upper-switch-position-2",
+          "name": "Viper Panel · Right upper switch · Position 2",
+          "kind": "Button",
+          "location": "panel-left-upper-switch-position-2"
+        },
+        {
+          "id": "panel-left-upper-switch-position-3",
+          "name": "Viper Panel · Right upper switch · Position 3",
+          "kind": "Button",
+          "location": "panel-left-upper-switch-position-2"
+        },
+        {
+          "id": "panel-left-upper-switch-virtual-position-1",
+          "name": "Viper Panel · Left upper switch · Virtual position 1",
+          "kind": "Button",
+          "location": "panel-left-upper-switch-position-1"
+        },
+        {
+          "id": "panel-left-upper-switch-virtual-position-2",
+          "name": "Viper Panel · Right upper switch · Virtual position 2",
+          "kind": "Button",
+          "location": "panel-left-upper-switch-position-2"
+        },
+        {
+          "id": "panel-right-upper-switch-position-1",
+          "name": "Viper Panel · Left middle switch · Position 1",
+          "kind": "Button",
+          "location": "panel-right-upper-switch-position-1"
+        },
+        {
+          "id": "panel-right-upper-switch-virtual-position",
+          "name": "Viper Panel · Left middle switch · Virtual position",
+          "kind": "Button",
+          "location": "panel-right-upper-switch-position-1"
+        },
+        {
+          "id": "panel-left-middle-switch-position-1",
+          "name": "Viper Panel · Right middle switch · Position 1",
+          "kind": "Button",
+          "location": "panel-left-middle-switch-position-1"
+        },
+        {
+          "id": "panel-left-middle-switch-virtual-position",
+          "name": "Viper Panel · Right middle switch · Virtual position",
+          "kind": "Button",
+          "location": "panel-left-middle-switch-position-1"
+        },
+        {
+          "id": "panel-right-middle-switch-position-1",
+          "name": "Viper Panel · Right lower switch · Position 1",
+          "kind": "Button",
+          "location": "panel-right-middle-switch-position-1"
+        },
+        {
+          "id": "panel-right-middle-switch-position-2",
+          "name": "Viper Panel · Right lower switch · Position 2",
+          "kind": "Button",
+          "location": "panel-right-middle-switch-position-1"
+        },
+        {
+          "id": "panel-right-middle-switch-virtual-position",
+          "name": "Viper Panel · Right lower switch · Virtual position",
+          "kind": "Button",
+          "location": "panel-right-middle-switch-position-1"
+        },
+        {
+          "id": "panel-lower-selector-position-1",
+          "name": "Viper Panel · Lower selector · Position 1",
+          "kind": "Button",
+          "location": "panel-lower-selector-position-1",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "panel-lower-selector-position-2",
+          "name": "Viper Panel · Lower selector · Position 2",
+          "kind": "Button",
+          "location": "panel-lower-selector-position-1",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "panel-lower-selector-position-3",
+          "name": "Viper Panel · Lower selector · Position 3",
+          "kind": "Button",
+          "location": "panel-lower-selector-position-1",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "panel-lower-selector-virtual-position",
+          "name": "Viper Panel · Lower selector · Virtual position",
+          "kind": "Button",
+          "location": "panel-lower-selector-position-1"
+        },
+        {
+          "id": "panel-left-lower-switch-position-1",
+          "name": "Viper Panel · Left lower switch · Position 1",
+          "kind": "Button",
+          "location": "panel-left-lower-switch-position-1"
+        },
+        {
+          "id": "panel-left-lower-switch-position-2",
+          "name": "Viper Panel · Left lower switch · Position 2",
+          "kind": "Button",
+          "location": "panel-left-lower-switch-position-1"
+        },
+        {
+          "id": "panel-left-lower-switch-virtual-position",
+          "name": "Viper Panel · Left lower switch · Virtual position",
+          "kind": "Button",
+          "location": "panel-left-lower-switch-position-1"
+        },
+        {
+          "id": "panel-lower-encoder-left",
+          "name": "Viper Panel · Lower encoder · Left",
+          "kind": "Button",
+          "location": "panel-lower-encoder-left"
+        },
+        {
+          "id": "panel-lower-encoder-right",
+          "name": "Viper Panel · Lower encoder · Right",
+          "kind": "Button",
+          "location": "panel-lower-encoder-left"
+        },
+        {
+          "id": "panel-lower-encoder-press",
+          "name": "Viper Panel · Lower encoder · Press",
+          "kind": "Button",
+          "location": "panel-lower-encoder-left"
+        }
+      ]
+    },
+    {
+      "id": "thrustmaster-ava-base",
+      "references": [
+        "https://ts.thrustmaster.com/download/accessories/manuals/AVA_Base/AVA_Base_User_Manual.pdf"
+      ],
+      "referenceNotes": [],
+      "views": [
+        {
+          "id": "gimbal",
+          "name": "Gimbal",
+          "image": "Hardware/Images/tm-ava-base-photo.png",
+          "source": "https://www.aerosoft.com/media/image/70/19/c3/Thrustmaster-Ava-Base.jpg",
+          "hotspots": [
+            {
+              "controlId": "stick-x",
+              "x": 0.501348,
+              "y": 0.225581,
+              "width": 0.318059,
+              "height": 0.262791
+            }
+          ]
+        }
+      ],
+      "controls": [
+        {
+          "id": "stick-x",
+          "name": "Roll axis",
+          "kind": "Axis",
+          "suggestedInput": "x",
+          "location": "stick"
+        },
+        {
+          "id": "stick-y",
+          "name": "Pitch axis",
+          "kind": "Axis",
+          "suggestedInput": "y",
+          "location": "stick"
+        }
+      ]
+    },
+    {
+      "id": "thrustmaster-sol-r-5-base",
+      "references": [
+        "https://ts.thrustmaster.com/download/accessories/Manuals/SOL-R/Sol-R_5_BASE_User_Manual.pdf"
+      ],
+      "referenceNotes": [],
+      "views": [
+        {
+          "id": "deck",
+          "name": "Gimbal and base controls",
+          "image": "Hardware/Images/tm-sol-r-5-base-photo.png",
+          "source": "https://simufy.com/cdn/shop/files/Sol-R5-Base-vuelo-Thrustmaster-simufy_2_1080x.jpg?v=1762115588",
+          "hotspots": [
+            {
+              "controlId": "stick-x",
+              "x": 0.498934,
+              "y": 0.487069,
+              "width": 0.257996,
+              "height": 0.252155
+            },
+            {
+              "controlId": "base-throttle",
+              "x": 0.498934,
+              "y": 0.788793,
+              "width": 0.170576,
+              "height": 0.094828
+            },
+            {
+              "controlId": "toggle-1",
+              "x": 0.115139,
+              "y": 0.293103,
+              "width": 0.081023,
+              "height": 0.064655
+            },
+            {
+              "controlId": "toggle-2",
+              "x": 0.228145,
+              "y": 0.293103,
+              "width": 0.081023,
+              "height": 0.064655
+            },
+            {
+              "controlId": "toggle-3",
+              "x": 0.773987,
+              "y": 0.295259,
+              "width": 0.081023,
+              "height": 0.064655
+            },
+            {
+              "controlId": "toggle-4",
+              "x": 0.886994,
+              "y": 0.295259,
+              "width": 0.081023,
+              "height": 0.064655
+            },
+            {
+              "controlId": "button-5",
+              "x": 0.115139,
+              "y": 0.420259,
+              "width": 0.081023,
+              "height": 0.094828
+            },
+            {
+              "controlId": "button-6",
+              "x": 0.226013,
+              "y": 0.420259,
+              "width": 0.081023,
+              "height": 0.094828
+            },
+            {
+              "controlId": "button-7",
+              "x": 0.115139,
+              "y": 0.532328,
+              "width": 0.081023,
+              "height": 0.094828
+            },
+            {
+              "controlId": "button-8",
+              "x": 0.226013,
+              "y": 0.532328,
+              "width": 0.081023,
+              "height": 0.094828
+            },
+            {
+              "controlId": "button-17",
+              "x": 0.773987,
+              "y": 0.420259,
+              "width": 0.081023,
+              "height": 0.094828
+            },
+            {
+              "controlId": "button-16",
+              "x": 0.889126,
+              "y": 0.420259,
+              "width": 0.081023,
+              "height": 0.094828
+            },
+            {
+              "controlId": "button-19",
+              "x": 0.773987,
+              "y": 0.532328,
+              "width": 0.081023,
+              "height": 0.094828
+            },
+            {
+              "controlId": "button-18",
+              "x": 0.889126,
+              "y": 0.532328,
+              "width": 0.081023,
+              "height": 0.094828
+            },
+            {
+              "controlId": "encoder",
+              "x": 0.168443,
+              "y": 0.665948,
+              "width": 0.102345,
+              "height": 0.094828
+            },
+            {
+              "controlId": "rotary",
+              "x": 0.831557,
+              "y": 0.668103,
+              "width": 0.102345,
+              "height": 0.094828
+            }
+          ]
+        }
+      ],
+      "controls": [
+        {
+          "id": "stick-x",
+          "name": "Roll axis",
+          "kind": "Axis",
+          "suggestedInput": "x",
+          "location": "stick"
+        },
+        {
+          "id": "stick-y",
+          "name": "Pitch axis",
+          "kind": "Axis",
+          "suggestedInput": "y",
+          "location": "stick"
+        },
+        {
+          "id": "base-throttle",
+          "name": "Base throttle",
+          "kind": "Axis",
+          "suggestedInput": "slider1"
+        },
+        {
+          "id": "toggle-1",
+          "name": "Toggle 1 · Position 1",
+          "kind": "Button",
+          "suggestedInput": "button1",
+          "location": "toggle-1",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "toggle-1-position-2",
+          "name": "Toggle 1 · Position 2",
+          "kind": "Button",
+          "suggestedInput": "button2",
+          "location": "toggle-1",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "toggle-2",
+          "name": "Toggle 2 · Position 1",
+          "kind": "Button",
+          "suggestedInput": "button3",
+          "location": "toggle-2",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "toggle-2-position-2",
+          "name": "Toggle 2 · Position 2",
+          "kind": "Button",
+          "suggestedInput": "button4",
+          "location": "toggle-2",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "toggle-3",
+          "name": "Toggle 3 · Position 1",
+          "kind": "Button",
+          "suggestedInput": "button14",
+          "location": "toggle-3",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "toggle-3-position-2",
+          "name": "Toggle 3 · Position 2",
+          "kind": "Button",
+          "suggestedInput": "button15",
+          "location": "toggle-3",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "toggle-4",
+          "name": "Toggle 4 · Position 1",
+          "kind": "Button",
+          "suggestedInput": "button12",
+          "location": "toggle-4",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "toggle-4-position-2",
+          "name": "Toggle 4 · Position 2",
+          "kind": "Button",
+          "suggestedInput": "button13",
+          "location": "toggle-4",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "button-5",
+          "name": "Button 5",
+          "kind": "Button",
+          "suggestedInput": "button5"
+        },
+        {
+          "id": "button-6",
+          "name": "Button 6",
+          "kind": "Button",
+          "suggestedInput": "button6"
+        },
+        {
+          "id": "button-7",
+          "name": "Button 7",
+          "kind": "Button",
+          "suggestedInput": "button7"
+        },
+        {
+          "id": "button-8",
+          "name": "Button 8",
+          "kind": "Button",
+          "suggestedInput": "button8"
+        },
+        {
+          "id": "button-17",
+          "name": "Button 17",
+          "kind": "Button",
+          "suggestedInput": "button17"
+        },
+        {
+          "id": "button-16",
+          "name": "Button 16",
+          "kind": "Button",
+          "suggestedInput": "button16"
+        },
+        {
+          "id": "button-19",
+          "name": "Button 19",
+          "kind": "Button",
+          "suggestedInput": "button19"
+        },
+        {
+          "id": "button-18",
+          "name": "Button 18",
+          "kind": "Button",
+          "suggestedInput": "button18"
+        },
+        {
+          "id": "encoder",
+          "name": "Encoder · Counterclockwise",
+          "kind": "Button",
+          "suggestedInput": "button9",
+          "location": "encoder"
+        },
+        {
+          "id": "encoder-position-2",
+          "name": "Encoder · Clockwise",
+          "kind": "Button",
+          "suggestedInput": "button10",
+          "location": "encoder"
+        },
+        {
+          "id": "encoder-position-3",
+          "name": "Encoder · Press",
+          "kind": "Button",
+          "suggestedInput": "button11",
+          "location": "encoder"
+        },
+        {
+          "id": "rotary",
+          "name": "Rotary · Position 1",
+          "kind": "Button",
+          "suggestedInput": "button20",
+          "location": "rotary",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "rotary-position-2",
+          "name": "Rotary · Position 2",
+          "kind": "Button",
+          "suggestedInput": "button21",
+          "location": "rotary",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "rotary-position-3",
+          "name": "Rotary · Position 3",
+          "kind": "Button",
+          "suggestedInput": "button22",
+          "location": "rotary",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "rotary-position-4",
+          "name": "Rotary · Position 4",
+          "kind": "Button",
+          "suggestedInput": "button23",
+          "location": "rotary",
+          "isLatchingSwitch": true
+        }
+      ]
+    },
+    {
+      "id": "thrustmaster-sol-r-3",
+      "references": [
+        "https://ts.thrustmaster.com/download/accessories/Manuals/SOL-R/Sol-R_3_AVA_Add-On_Grip_user_manual.pdf"
+      ],
+      "referenceNotes": [
+        "SOL-R 3 controls depend on base, handedness and POV mode. Use Learn Input.",
+        "The rear push has no clearly photographed position in this template."
+      ],
+      "views": [
+        {
+          "id": "face",
+          "name": "Grip face and twist",
+          "image": "Hardware/Images/tm-sol-r-3-face-photo.png",
+          "source": "https://cdn.shopify.com/s/files/1/0635/7709/6450/files/Sol-R3-AVA-Add-On-Grip-Thrustmaster-vuelo-simufy_9.jpg?v=1762111886",
+          "hotspots": [
+            {
+              "controlId": "left-hat-up",
+              "x": 0.222222,
+              "y": 0.132911,
+              "width": 0.168889,
+              "height": 0.078059
+            },
+            {
+              "controlId": "ministick-x",
+              "x": 0.453333,
+              "y": 0.113924,
+              "width": 0.186667,
+              "height": 0.097046
+            },
+            {
+              "controlId": "right-hat-up",
+              "x": 0.702222,
+              "y": 0.132911,
+              "width": 0.173333,
+              "height": 0.078059
+            },
+            {
+              "controlId": "left-button",
+              "x": 0.28,
+              "y": 0.219409,
+              "width": 0.102222,
+              "height": 0.048523
+            },
+            {
+              "controlId": "right-button",
+              "x": 0.635556,
+              "y": 0.221519,
+              "width": 0.106667,
+              "height": 0.050633
+            },
+            {
+              "controlId": "scroll-up",
+              "x": 0.462222,
+              "y": 0.2827,
+              "width": 0.106667,
+              "height": 0.065401
+            },
+            {
+              "controlId": "rudder-twist",
+              "x": 0.466667,
+              "y": 0.932489,
+              "width": 0.444444,
+              "height": 0.075949
+            }
+          ]
+        },
+        {
+          "id": "triggers",
+          "name": "Trigger side",
+          "image": "Hardware/Images/tm-sol-r-3-trigger-photo.png",
+          "source": "https://cdn.shopify.com/s/files/1/0635/7709/6450/files/Sol-R3-AVA-Add-On-Grip-Thrustmaster-vuelo-simufy_10.jpg?v=1762111886&width=900",
+          "hotspots": [
+            {
+              "controlId": "upper-trigger-first-stage",
+              "x": 0.678808,
+              "y": 0.698997,
+              "width": 0.096026,
+              "height": 0.140468
+            },
+            {
+              "controlId": "lower-trigger-first-stage",
+              "x": 0.543046,
+              "y": 0.795987,
+              "width": 0.082781,
+              "height": 0.19398
+            }
+          ]
+        }
+      ],
+      "controls": [
+        {
+          "id": "left-hat-up",
+          "name": "Left hat · Up",
+          "kind": "Hat",
+          "location": "left-hat-up"
+        },
+        {
+          "id": "left-hat-right",
+          "name": "Left hat · Right",
+          "kind": "Hat",
+          "location": "left-hat-up"
+        },
+        {
+          "id": "left-hat-down",
+          "name": "Left hat · Down",
+          "kind": "Hat",
+          "location": "left-hat-up"
+        },
+        {
+          "id": "left-hat-left",
+          "name": "Left hat · Left",
+          "kind": "Hat",
+          "location": "left-hat-up"
+        },
+        {
+          "id": "left-hat-press",
+          "name": "Left hat · Press",
+          "kind": "Button",
+          "location": "left-hat-up"
+        },
+        {
+          "id": "right-hat-up",
+          "name": "Right hat · Up",
+          "kind": "Hat",
+          "location": "right-hat-up"
+        },
+        {
+          "id": "right-hat-right",
+          "name": "Right hat · Right",
+          "kind": "Hat",
+          "location": "right-hat-up"
+        },
+        {
+          "id": "right-hat-down",
+          "name": "Right hat · Down",
+          "kind": "Hat",
+          "location": "right-hat-up"
+        },
+        {
+          "id": "right-hat-left",
+          "name": "Right hat · Left",
+          "kind": "Hat",
+          "location": "right-hat-up"
+        },
+        {
+          "id": "right-hat-press",
+          "name": "Right hat · Press",
+          "kind": "Button",
+          "location": "right-hat-up"
+        },
+        {
+          "id": "ministick-x",
+          "name": "Ministick X",
+          "kind": "Axis",
+          "location": "ministick-x"
+        },
+        {
+          "id": "ministick-y",
+          "name": "Ministick Y",
+          "kind": "Axis",
+          "location": "ministick-x"
+        },
+        {
+          "id": "ministick-press",
+          "name": "Ministick press",
+          "kind": "Button",
+          "location": "ministick-x"
+        },
+        {
+          "id": "left-button",
+          "name": "Left button",
+          "kind": "Button"
+        },
+        {
+          "id": "right-button",
+          "name": "Right button",
+          "kind": "Button"
+        },
+        {
+          "id": "scroll-up",
+          "name": "Scroll up",
+          "kind": "Button",
+          "location": "scroll-up"
+        },
+        {
+          "id": "scroll-down",
+          "name": "Scroll down",
+          "kind": "Button",
+          "location": "scroll-up"
+        },
+        {
+          "id": "scroll-press",
+          "name": "Scroll press",
+          "kind": "Button",
+          "location": "scroll-up"
+        },
+        {
+          "id": "rudder-twist",
+          "name": "Rudder twist",
+          "kind": "Axis",
+          "suggestedInput": "rotz"
+        },
+        {
+          "id": "upper-trigger-first-stage",
+          "name": "Upper trigger",
+          "kind": "Button",
+          "location": "upper-trigger-first-stage"
+        },
+        {
+          "id": "lower-trigger-first-stage",
+          "name": "Lower trigger · first stage",
+          "kind": "Button",
+          "location": "lower-trigger-first-stage"
+        },
+        {
+          "id": "lower-trigger-second-stage",
+          "name": "Lower trigger · second stage",
+          "kind": "Button",
+          "location": "lower-trigger-first-stage"
+        }
+      ]
+    }
+  ]
+}

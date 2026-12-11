@@ -31,7 +31,11 @@ public sealed record HardwareView(
 public sealed record HardwareHotspot(string ControlId, double X, double Y, double Width, double Height);
 
 public sealed record HardwareControl(
-    string Id, string Name, string Kind, string? SuggestedInput, string? Location);
+    string Id, string Name, string Kind, string? SuggestedInput, string? Location)
+{
+    public bool IsLatchingSwitch { get; init; }
+    public string? GestureLabel { get; init; }
+}
 
 public static class HardwareTemplates
 {

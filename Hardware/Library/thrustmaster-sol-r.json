@@ -1,0 +1,825 @@
+{
+  "manufacturer": "Thrustmaster",
+  "devices": [
+    {
+      "id": "thrustmaster-sol-r-1-right",
+      "name": "THRUSTMASTER SOL-R 1 FLIGHTSTICK — RIGHT HAND",
+      "vendorId": 1103,
+      "productId": 1058,
+      "layout": "thrustmaster-sol-r-1"
+    },
+    {
+      "id": "thrustmaster-sol-r-1-left",
+      "name": "THRUSTMASTER SOL-R 1 FLIGHTSTICK — LEFT HAND",
+      "vendorId": 1103,
+      "productId": 1066,
+      "layout": "thrustmaster-sol-r-1",
+      "mirrorGrip": true
+    },
+    {
+      "id": "thrustmaster-sol-r-6",
+      "name": "THRUSTMASTER SOL-R 6 THROTTLE",
+      "vendorId": 1103,
+      "productId": 1095,
+      "layout": "thrustmaster-sol-r-6"
+    }
+  ],
+  "layouts": [
+    {
+      "id": "thrustmaster-sol-r-1",
+      "references": [
+        "https://ts.thrustmaster.com/download/accessories/Manuals/SOL-R/Sol-R_FlightStick_user-manual_21L.pdf",
+        "https://www.thrustmaster.com/en-us/products/sol-r-1-flightstick/",
+        "https://ts.thrustmaster.com/download/pub/webupdate/TFlightHotas/2026_TFHT_3.exe"
+      ],
+      "referenceNotes": [
+        "The Windows USB product changes with the handedness selector.",
+        "Hats, scroll and encoder events can change with the OEM control-panel mode. Learn the connected hand and mode."
+      ],
+      "views": [
+        {
+          "id": "grip-face",
+          "name": "Grip face and twist",
+          "image": "Hardware/Images/tm-sol-r-1-grip-cutout.png",
+          "source": "https://cdn.shopify.com/s/files/1/0635/7709/6450/files/thrustmaster-sol-r1-flightstick-vuelo-simufy_8.jpg?v=1762111391",
+          "hotspots": [
+            {
+              "controlId": "left-hat-up",
+              "x": 0.286713,
+              "y": 0.128571,
+              "width": 0.181818,
+              "height": 0.110714
+            },
+            {
+              "controlId": "right-hat-up",
+              "x": 0.741259,
+              "y": 0.114286,
+              "width": 0.195804,
+              "height": 0.107143
+            },
+            {
+              "controlId": "mini-x",
+              "x": 0.51049,
+              "y": 0.103571,
+              "width": 0.20979,
+              "height": 0.110714
+            },
+            {
+              "controlId": "front-left",
+              "x": 0.34965,
+              "y": 0.207143,
+              "width": 0.104895,
+              "height": 0.05
+            },
+            {
+              "controlId": "front-right",
+              "x": 0.678322,
+              "y": 0.217857,
+              "width": 0.104895,
+              "height": 0.053571
+            },
+            {
+              "controlId": "wheel-up",
+              "x": 0.524476,
+              "y": 0.275,
+              "width": 0.132867,
+              "height": 0.082143
+            },
+            {
+              "controlId": "stick-twist",
+              "x": 0.496503,
+              "y": 0.807143,
+              "width": 0.475524,
+              "height": 0.1
+            }
+          ]
+        },
+        {
+          "id": "grip-rear",
+          "name": "Triggers and lower grip",
+          "image": "Hardware/Images/tm-sol-r-1-trigger-side-cutout.png",
+          "source": "https://cdn.shopify.com/s/files/1/0635/7709/6450/files/thrustmaster-sol-r1-flightstick-vuelo-simufy_9.jpg?v=1762111391",
+          "hotspots": [
+            {
+              "controlId": "dual-trigger-1",
+              "x": 0.394366,
+              "y": 0.582418,
+              "width": 0.059155,
+              "height": 0.118681
+            },
+            {
+              "controlId": "secondary-trigger",
+              "x": 0.284507,
+              "y": 0.503297,
+              "width": 0.087324,
+              "height": 0.065934
+            },
+            {
+              "controlId": "lower-grip-button",
+              "x": 0.523944,
+              "y": 0.925275,
+              "width": 0.056338,
+              "height": 0.085714
+            }
+          ]
+        },
+        {
+          "id": "base-top",
+          "name": "Base switches, encoder and throttle",
+          "image": "Hardware/Images/tm-sol-r-1-base-cutout.png",
+          "source": "https://cdn.shopify.com/s/files/1/0635/7709/6450/files/thrustmaster-sol-r1-flightstick-vuelo-simufy_10.jpg?v=1762111391",
+          "hotspots": [
+            {
+              "controlId": "stick-x",
+              "x": 0.504065,
+              "y": 0.355932,
+              "width": 0.205962,
+              "height": 0.223729
+            },
+            {
+              "controlId": "base-throttle",
+              "x": 0.506775,
+              "y": 0.60678,
+              "width": 0.159892,
+              "height": 0.101695
+            },
+            {
+              "controlId": "left-toggle-1-up",
+              "x": 0.135501,
+              "y": 0.247458,
+              "width": 0.081301,
+              "height": 0.081356
+            },
+            {
+              "controlId": "left-toggle-2-up",
+              "x": 0.243902,
+              "y": 0.244068,
+              "width": 0.081301,
+              "height": 0.081356
+            },
+            {
+              "controlId": "left-button-1",
+              "x": 0.132791,
+              "y": 0.352542,
+              "width": 0.078591,
+              "height": 0.084746
+            },
+            {
+              "controlId": "left-button-2",
+              "x": 0.238482,
+              "y": 0.352542,
+              "width": 0.078591,
+              "height": 0.084746
+            },
+            {
+              "controlId": "left-button-3",
+              "x": 0.132791,
+              "y": 0.444068,
+              "width": 0.078591,
+              "height": 0.084746
+            },
+            {
+              "controlId": "left-button-4",
+              "x": 0.238482,
+              "y": 0.444068,
+              "width": 0.078591,
+              "height": 0.084746
+            },
+            {
+              "controlId": "right-toggle-1-up",
+              "x": 0.761518,
+              "y": 0.244068,
+              "width": 0.081301,
+              "height": 0.074576
+            },
+            {
+              "controlId": "right-toggle-2-up",
+              "x": 0.869919,
+              "y": 0.240678,
+              "width": 0.081301,
+              "height": 0.074576
+            },
+            {
+              "controlId": "right-button-1",
+              "x": 0.764228,
+              "y": 0.352542,
+              "width": 0.078591,
+              "height": 0.084746
+            },
+            {
+              "controlId": "right-button-2",
+              "x": 0.867209,
+              "y": 0.349153,
+              "width": 0.078591,
+              "height": 0.084746
+            },
+            {
+              "controlId": "right-button-3",
+              "x": 0.764228,
+              "y": 0.440678,
+              "width": 0.078591,
+              "height": 0.084746
+            },
+            {
+              "controlId": "right-button-4",
+              "x": 0.867209,
+              "y": 0.444068,
+              "width": 0.078591,
+              "height": 0.084746
+            },
+            {
+              "controlId": "encoder-up",
+              "x": 0.181572,
+              "y": 0.559322,
+              "width": 0.108401,
+              "height": 0.128814
+            },
+            {
+              "controlId": "selector-1",
+              "x": 0.826558,
+              "y": 0.555932,
+              "width": 0.113821,
+              "height": 0.132203
+            }
+          ]
+        }
+      ],
+      "controls": [
+        {
+          "id": "stick-x",
+          "name": "Main stick X",
+          "kind": "Axis",
+          "suggestedInput": "x",
+          "location": "stick"
+        },
+        {
+          "id": "stick-y",
+          "name": "Main stick Y",
+          "kind": "Axis",
+          "suggestedInput": "y",
+          "location": "stick"
+        },
+        {
+          "id": "stick-twist",
+          "name": "Grip twist",
+          "kind": "Axis",
+          "suggestedInput": "rotz"
+        },
+        {
+          "id": "base-throttle",
+          "name": "Base throttle",
+          "kind": "Axis",
+          "suggestedInput": "z"
+        },
+        {
+          "id": "mini-x",
+          "name": "Mini-stick X",
+          "kind": "Axis",
+          "suggestedInput": "rotx",
+          "location": "mini"
+        },
+        {
+          "id": "mini-y",
+          "name": "Mini-stick Y",
+          "kind": "Axis",
+          "suggestedInput": "roty",
+          "location": "mini"
+        },
+        {
+          "id": "mini-push",
+          "name": "Mini-stick push",
+          "kind": "Button",
+          "location": "mini"
+        },
+        {
+          "id": "front-left",
+          "name": "Left face button",
+          "kind": "Button"
+        },
+        {
+          "id": "front-right",
+          "name": "Right face button",
+          "kind": "Button"
+        },
+        {
+          "id": "wheel-up",
+          "name": "Scroll wheel up",
+          "kind": "Button",
+          "location": "wheel"
+        },
+        {
+          "id": "wheel-down",
+          "name": "Scroll wheel down",
+          "kind": "Button",
+          "location": "wheel"
+        },
+        {
+          "id": "wheel-push",
+          "name": "Scroll wheel push",
+          "kind": "Button",
+          "location": "wheel"
+        },
+        {
+          "id": "wheel-axis",
+          "name": "Scroll wheel virtual axis",
+          "kind": "Axis",
+          "location": "wheel"
+        },
+        {
+          "id": "dual-trigger-1",
+          "name": "Dual-position trigger · position 1",
+          "kind": "Button",
+          "location": "dual-trigger"
+        },
+        {
+          "id": "dual-trigger-2",
+          "name": "Dual-position trigger · position 2",
+          "kind": "Button",
+          "location": "dual-trigger"
+        },
+        {
+          "id": "secondary-trigger",
+          "name": "Secondary trigger",
+          "kind": "Button"
+        },
+        {
+          "id": "lower-grip-button",
+          "name": "Removable lower grip button",
+          "kind": "Button"
+        },
+        {
+          "id": "left-hat-up",
+          "name": "Left hat up",
+          "kind": "Button",
+          "location": "left-hat"
+        },
+        {
+          "id": "left-hat-right",
+          "name": "Left hat right",
+          "kind": "Button",
+          "location": "left-hat"
+        },
+        {
+          "id": "left-hat-down",
+          "name": "Left hat down",
+          "kind": "Button",
+          "location": "left-hat"
+        },
+        {
+          "id": "left-hat-left",
+          "name": "Left hat left",
+          "kind": "Button",
+          "location": "left-hat"
+        },
+        {
+          "id": "left-hat-push",
+          "name": "Left hat push",
+          "kind": "Button",
+          "location": "left-hat"
+        },
+        {
+          "id": "right-hat-up",
+          "name": "Right hat up",
+          "kind": "Button",
+          "location": "right-hat"
+        },
+        {
+          "id": "right-hat-right",
+          "name": "Right hat right",
+          "kind": "Button",
+          "location": "right-hat"
+        },
+        {
+          "id": "right-hat-down",
+          "name": "Right hat down",
+          "kind": "Button",
+          "location": "right-hat"
+        },
+        {
+          "id": "right-hat-left",
+          "name": "Right hat left",
+          "kind": "Button",
+          "location": "right-hat"
+        },
+        {
+          "id": "right-hat-push",
+          "name": "Right hat push",
+          "kind": "Button",
+          "location": "right-hat"
+        },
+        {
+          "id": "left-toggle-1-up",
+          "name": "Left toggle 1 · up",
+          "kind": "Button",
+          "location": "left-toggle-1",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "left-toggle-1-down",
+          "name": "Left toggle 1 · down",
+          "kind": "Button",
+          "location": "left-toggle-1",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "left-toggle-2-up",
+          "name": "Left toggle 2 · up",
+          "kind": "Button",
+          "location": "left-toggle-2",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "left-toggle-2-down",
+          "name": "Left toggle 2 · down",
+          "kind": "Button",
+          "location": "left-toggle-2",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "left-button-1",
+          "name": "Left base button 1",
+          "kind": "Button"
+        },
+        {
+          "id": "left-button-2",
+          "name": "Left base button 2",
+          "kind": "Button"
+        },
+        {
+          "id": "left-button-3",
+          "name": "Left base button 3",
+          "kind": "Button"
+        },
+        {
+          "id": "left-button-4",
+          "name": "Left base button 4",
+          "kind": "Button"
+        },
+        {
+          "id": "right-toggle-1-up",
+          "name": "Right toggle 1 · up",
+          "kind": "Button",
+          "location": "right-toggle-1",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "right-toggle-1-down",
+          "name": "Right toggle 1 · down",
+          "kind": "Button",
+          "location": "right-toggle-1",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "right-toggle-2-up",
+          "name": "Right toggle 2 · up",
+          "kind": "Button",
+          "location": "right-toggle-2",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "right-toggle-2-down",
+          "name": "Right toggle 2 · down",
+          "kind": "Button",
+          "location": "right-toggle-2",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "right-button-1",
+          "name": "Right base button 1",
+          "kind": "Button"
+        },
+        {
+          "id": "right-button-2",
+          "name": "Right base button 2",
+          "kind": "Button"
+        },
+        {
+          "id": "right-button-3",
+          "name": "Right base button 3",
+          "kind": "Button"
+        },
+        {
+          "id": "right-button-4",
+          "name": "Right base button 4",
+          "kind": "Button"
+        },
+        {
+          "id": "encoder-up",
+          "name": "Base encoder · clockwise",
+          "kind": "Button",
+          "location": "encoder"
+        },
+        {
+          "id": "encoder-down",
+          "name": "Base encoder · counterclockwise",
+          "kind": "Button",
+          "location": "encoder"
+        },
+        {
+          "id": "encoder-push",
+          "name": "Base encoder · push",
+          "kind": "Button",
+          "location": "encoder"
+        },
+        {
+          "id": "encoder-axis",
+          "name": "Base encoder · virtual axis",
+          "kind": "Axis",
+          "location": "encoder"
+        },
+        {
+          "id": "selector-1",
+          "name": "Selector position 1",
+          "kind": "Button",
+          "location": "selector",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "selector-2",
+          "name": "Selector position 2",
+          "kind": "Button",
+          "location": "selector",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "selector-3",
+          "name": "Selector position 3",
+          "kind": "Button",
+          "location": "selector",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "selector-4",
+          "name": "Selector position 4",
+          "kind": "Button",
+          "location": "selector",
+          "isLatchingSwitch": true
+        }
+      ]
+    },
+    {
+      "id": "thrustmaster-sol-r-6",
+      "references": [
+        "https://ts.thrustmaster.com/download/accessories/Manuals/SOL-R/Sol-R_6_Throttle_user-manual.pdf",
+        "https://www.thrustmaster.com/en-us/products/sol-r-6-throttle/",
+        "https://ts.thrustmaster.com/download/pub/webupdate/TFlightHotas/2026_TFHT_3.exe"
+      ],
+      "referenceNotes": [
+        "The manual's standard PC map is used for standalone controls.",
+        "The throttle detent mechanism is mechanical. Hosted TFRP pedal axes depend on whether the pedals are connected."
+      ],
+      "views": [
+        {
+          "id": "thumb",
+          "name": "Throttle travel and thumb controls",
+          "image": "Hardware/Images/tm-sol-r-6-thumb-cutout.png",
+          "source": "https://media.ldlc.com/r1600/ld/products/00/06/29/80/LD0006298052.jpg",
+          "hotspots": [
+            {
+              "controlId": "throttle",
+              "x": 0.393873,
+              "y": 0.386431,
+              "width": 0.183807,
+              "height": 0.162242
+            },
+            {
+              "controlId": "pov-up",
+              "x": 0.691466,
+              "y": 0.144543,
+              "width": 0.070022,
+              "height": 0.106195
+            },
+            {
+              "controlId": "upper-hat-up",
+              "x": 0.658643,
+              "y": 0.268437,
+              "width": 0.087527,
+              "height": 0.112094
+            },
+            {
+              "controlId": "lower-hat-up",
+              "x": 0.656455,
+              "y": 0.415929,
+              "width": 0.087527,
+              "height": 0.106195
+            },
+            {
+              "controlId": "button-1",
+              "x": 0.606127,
+              "y": 0.525074,
+              "width": 0.063457,
+              "height": 0.085546
+            }
+          ]
+        },
+        {
+          "id": "rear",
+          "name": "Mini-stick, rudder and antenna dial",
+          "image": "Hardware/Images/tm-sol-r-6-rear-cutout.png",
+          "source": "https://cdn.shopify.com/s/files/1/0635/7709/6450/files/Sol-R6-Throttle-Thrustmaster-simufy_7.jpg?v=1762115933",
+          "hotspots": [
+            {
+              "controlId": "mini-x",
+              "x": 0.337634,
+              "y": 0.255376,
+              "width": 0.105376,
+              "height": 0.129032
+            },
+            {
+              "controlId": "toggle-up",
+              "x": 0.451613,
+              "y": 0.303763,
+              "width": 0.064516,
+              "height": 0.104839
+            },
+            {
+              "controlId": "button-2",
+              "x": 0.544086,
+              "y": 0.33871,
+              "width": 0.047312,
+              "height": 0.056452
+            },
+            {
+              "controlId": "button-3",
+              "x": 0.610753,
+              "y": 0.384409,
+              "width": 0.049462,
+              "height": 0.05914
+            },
+            {
+              "controlId": "antenna",
+              "x": 0.737634,
+              "y": 0.336022,
+              "width": 0.07957,
+              "height": 0.126344
+            },
+            {
+              "controlId": "rudder",
+              "x": 0.595699,
+              "y": 0.513441,
+              "width": 0.133333,
+              "height": 0.096774
+            }
+          ]
+        }
+      ],
+      "controls": [
+        {
+          "id": "throttle",
+          "name": "Throttle travel",
+          "kind": "Axis",
+          "suggestedInput": "z"
+        },
+        {
+          "id": "rudder",
+          "name": "Self-centering rudder rocker",
+          "kind": "Axis",
+          "suggestedInput": "rotz"
+        },
+        {
+          "id": "antenna",
+          "name": "Antenna rotary axis",
+          "kind": "Axis",
+          "suggestedInput": "slider1"
+        },
+        {
+          "id": "mini-x",
+          "name": "Mini-stick X",
+          "kind": "Axis",
+          "suggestedInput": "x",
+          "location": "mini"
+        },
+        {
+          "id": "mini-y",
+          "name": "Mini-stick Y",
+          "kind": "Axis",
+          "suggestedInput": "y",
+          "location": "mini"
+        },
+        {
+          "id": "mini-push",
+          "name": "Mini-stick push",
+          "kind": "Button",
+          "suggestedInput": "button6",
+          "location": "mini"
+        },
+        {
+          "id": "toggle-up",
+          "name": "Rear toggle up",
+          "kind": "Button",
+          "suggestedInput": "button4",
+          "location": "rear-toggle"
+        },
+        {
+          "id": "toggle-down",
+          "name": "Rear toggle down",
+          "kind": "Button",
+          "suggestedInput": "button5",
+          "location": "rear-toggle"
+        },
+        {
+          "id": "button-1",
+          "name": "Thumb action button",
+          "kind": "Button",
+          "suggestedInput": "button1"
+        },
+        {
+          "id": "button-2",
+          "name": "Outer rear button",
+          "kind": "Button",
+          "suggestedInput": "button2"
+        },
+        {
+          "id": "button-3",
+          "name": "Inner rear button",
+          "kind": "Button",
+          "suggestedInput": "button3"
+        },
+        {
+          "id": "pov-up",
+          "name": "POV up",
+          "kind": "Button",
+          "suggestedInput": "hat1_up",
+          "location": "pov"
+        },
+        {
+          "id": "pov-right",
+          "name": "POV right",
+          "kind": "Button",
+          "suggestedInput": "hat1_right",
+          "location": "pov"
+        },
+        {
+          "id": "pov-down",
+          "name": "POV down",
+          "kind": "Button",
+          "suggestedInput": "hat1_down",
+          "location": "pov"
+        },
+        {
+          "id": "pov-left",
+          "name": "POV left",
+          "kind": "Button",
+          "suggestedInput": "hat1_left",
+          "location": "pov"
+        },
+        {
+          "id": "upper-hat-up",
+          "name": "Upper four-way hat up",
+          "kind": "Button",
+          "suggestedInput": "button7",
+          "location": "upper-hat"
+        },
+        {
+          "id": "upper-hat-right",
+          "name": "Upper four-way hat right",
+          "kind": "Button",
+          "suggestedInput": "button8",
+          "location": "upper-hat"
+        },
+        {
+          "id": "upper-hat-down",
+          "name": "Upper four-way hat down",
+          "kind": "Button",
+          "suggestedInput": "button9",
+          "location": "upper-hat"
+        },
+        {
+          "id": "upper-hat-left",
+          "name": "Upper four-way hat left",
+          "kind": "Button",
+          "suggestedInput": "button10",
+          "location": "upper-hat"
+        },
+        {
+          "id": "lower-hat-up",
+          "name": "Lower four-way hat up",
+          "kind": "Button",
+          "suggestedInput": "button11",
+          "location": "lower-hat"
+        },
+        {
+          "id": "lower-hat-right",
+          "name": "Lower four-way hat right",
+          "kind": "Button",
+          "suggestedInput": "button12",
+          "location": "lower-hat"
+        },
+        {
+          "id": "lower-hat-down",
+          "name": "Lower four-way hat down",
+          "kind": "Button",
+          "suggestedInput": "button13",
+          "location": "lower-hat"
+        },
+        {
+          "id": "lower-hat-left",
+          "name": "Lower four-way hat left",
+          "kind": "Button",
+          "suggestedInput": "button14",
+          "location": "lower-hat"
+        }
+      ]
+    }
+  ]
+}

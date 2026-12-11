@@ -25,7 +25,7 @@
         {
           "id": "pedals",
           "name": "R1-Falcon pedals",
-          "image": "Hardware/Images/virpil-r1-falcon-pedals.jpg",
+          "image": "Hardware/Images/virpil-r1-falcon-pedals-cutout.png",
           "source": "https://us.virpil-controls.com/cdn/shop/files/VPC-305-001_04.jpg?v=1785800518&width=1000",
           "hotspots": [
             {
@@ -54,7 +54,7 @@
         {
           "id": "legend",
           "name": "R1-Legend pedals",
-          "image": "Hardware/Images/virpil-r1-legend-pedals.jpg",
+          "image": "Hardware/Images/virpil-r1-legend-pedals-cutout.png",
           "source": "https://us.virpil-controls.com/cdn/shop/files/VPC-305-002_01.jpg?v=1785801191&width=1200",
           "hotspots": [
             {

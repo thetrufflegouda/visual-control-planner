@@ -9,9 +9,12 @@ public sealed record GremlinOutput(int DeviceId, string Kind, int InputId)
 {
     private static readonly string[] AxisNames = ["X", "Y", "Z", "Rx", "Ry", "Rz", "Slider 1", "Slider 2"];
 
+    internal static string AxisLabel(int index) => index >= 1 && index <= AxisNames.Length
+        ? $"Axis {AxisNames[index - 1]}" : $"Axis {index}";
+
     public string Label => Kind switch
     {
-        "axis" when InputId >= 1 && InputId <= AxisNames.Length => $"Axis {AxisNames[InputId - 1]}",
+        "axis" => AxisLabel(InputId),
         "button" => $"Button {InputId}",
         "hat" => $"POV {InputId}",
         _ => $"{Kind} {InputId}"

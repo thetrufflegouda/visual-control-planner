@@ -1,0 +1,487 @@
+{
+  "manufacturer": "VKB",
+  "devices": [
+    {"id": "vkb-gladiator-nxt-button-base", "name": "VKB GLADIATOR NXT ORIGINAL TWO-ENCODER BASE", "vendorId": 0, "productId": 0, "layout": "vkb-gladiator-nxt-button-base", "isBase": true},
+    {"id": "vkb-gladiator-k-button-base", "name": "VKB GLADIATOR K BUTTON BASE", "vendorId": 0, "productId": 0, "layout": "vkb-gladiator-k-button-base", "isBase": true},
+    {"id": "vkb-gladiator-pro2-button-base", "name": "VKB GLADIATOR PRO MK.II BUTTON BASE", "vendorId": 0, "productId": 0, "layout": "vkb-gladiator-pro2-button-base", "isBase": true},
+    {"id": "vkb-gladiator-legacy-kg12", "name": "VKB GLADIATOR MK.I / MK.II — KG12 STICK", "vendorId": 0, "productId": 0, "layout": "vkb-gladiator-legacy-kg12"},
+    {"id": "vkb-gladiator-pro-legacy-kg12", "name": "VKB GLADIATOR PRO / PRO MK.II — KG12 STICK", "vendorId": 0, "productId": 0, "layout": "vkb-gladiator-pro-legacy-kg12"},
+    {"id": "vkb-gunfighter-mk1-base", "name": "VKB GUNFIGHTER MK.I GIMBAL", "vendorId": 0, "productId": 0, "layout": "vkb-gunfighter-mk1-gimbal", "isBase": true},
+    {"id": "vkb-gunfighter-mk2-mk3-base", "name": "VKB GUNFIGHTER MK.II / MK.III GIMBAL", "vendorId": 0, "productId": 0, "layout": "vkb-gunfighter-legacy-gimbal", "isBase": true},
+    {"id": "vkb-gunfighter-kg12-gen1", "name": "VKB GUNFIGHTER KG12 GEN.1 GRIP", "vendorId": 0, "productId": 0, "layout": "vkb-gunfighter-kg12-gen1", "compatibleBaseIds": ["vkb-gunfighter-mk1-base", "vkb-gunfighter-mk2-mk3-base"]},
+    {"id": "vkb-gunfighter-kg12-gen1-twist", "name": "VKB GUNFIGHTER KG12 GEN.1 GRIP — TWIST ADAPTER", "vendorId": 0, "productId": 0, "layout": "vkb-gunfighter-kg12-gen1-twist", "compatibleBaseIds": ["vkb-gunfighter-mk2-mk3-base"]},
+    {"id": "vkb-kg12-gen2-revb", "name": "VKB KG12 WWII COMBAT GRIP GEN.2 REV.B", "vendorId": 0, "productId": 0, "layout": "vkb-kg12-gen2-revc", "compatibleBaseIds": ["vkb-gunfighter-mk2-mk3-base"]},
+    {"id": "vkb-mcg-pro-legacy", "name": "VKB MCG PRO GRIP — LEGACY CONNECTOR / NO TWIST", "vendorId": 0, "productId": 0, "layout": "vkb-mcg-pro-mk4", "compatibleBaseIds": ["vkb-gunfighter-mk1-base", "vkb-gunfighter-mk2-mk3-base", "vkb-gladiator-pro2-button-base"]},
+    {"id": "vkb-mcg-pro-legacy-twist", "name": "VKB MCG PRO GRIP — LEGACY CONNECTOR / TWIST", "vendorId": 0, "productId": 0, "layout": "vkb-mcg-pro-mk4-twist", "compatibleBaseIds": ["vkb-gunfighter-mk2-mk3-base"]},
+    {"id": "vkb-mcg-ultimate-legacy", "name": "VKB MCG ULTIMATE GRIP — LEGACY CONNECTOR / NO TWIST", "vendorId": 0, "productId": 0, "layout": "vkb-mcg-ultimate-mk4", "compatibleBaseIds": ["vkb-gunfighter-mk1-base", "vkb-gunfighter-mk2-mk3-base", "vkb-gladiator-pro2-button-base"]},
+    {"id": "vkb-mcg-ultimate-legacy-twist", "name": "VKB MCG ULTIMATE GRIP — LEGACY CONNECTOR / TWIST", "vendorId": 0, "productId": 0, "layout": "vkb-mcg-ultimate-mk4-twist", "compatibleBaseIds": ["vkb-gunfighter-mk1-base", "vkb-gunfighter-mk2-mk3-base", "vkb-gladiator-pro2-button-base"]},
+    {"id": "vkb-t-rudder-legacy", "name": "VKB T-RUDDER MK.I / MK.II / MK.III PEDALS", "vendorId": 0, "productId": 0, "layout": "vkb-t-rudder-legacy"},
+    {"id": "vkb-gladiator-legacy-kg12-pedals", "name": "VKB GLADIATOR MK.I / MK.II — KG12 AND CONNECTED T-RUDDER", "vendorId": 0, "productId": 0, "layout": "vkb-gladiator-legacy-kg12-pedals"}
+  ],
+  "layouts": [
+    {
+      "id": "vkb-gladiator-nxt-button-base",
+      "references": ["https://flightsimcontrols.com/product/gladiator-nxt-premium-open-box/", "https://www.youtube.com/watch?v=c9-nfl5hL3s", "https://stormbirds.blog/2022/03/31/full-review-of-the-vkb-gladiator-nxt/"],
+      "views": [
+        {"id": "top", "name": "Original NXT base", "image": "Hardware/Images/vkb-gladiator-nxt-legacy-base.png", "source": "https://stormbirds.blog/wp-content/uploads/2022/03/gladiator-nxt-final-04.jpg",
+         "hotspots": [
+          {"controlId": "stick-x", "x": 0.852, "y": 0.154, "width": 0.155, "height": 0.11},
+          {"controlId": "nxt-f2", "x": 0.416, "y": 0.275, "width": 0.112, "height": 0.084},
+          {"controlId": "nxt-f1", "x": 0.539, "y": 0.373, "width": 0.115, "height": 0.079},
+          {"controlId": "nxt-f3", "x": 0.657, "y": 0.492, "width": 0.117, "height": 0.077},
+          {"controlId": "nxt-en2-cw", "x": 0.314, "y": 0.424, "width": 0.147, "height": 0.124},
+          {"controlId": "nxt-throttle", "x": 0.404, "y": 0.525, "width": 0.155, "height": 0.118},
+          {"controlId": "nxt-en1-cw", "x": 0.563, "y": 0.624, "width": 0.153, "height": 0.126}
+         ]}
+      ],
+      "controls": [
+        {"id": "stick-x", "name": "Stick X axis", "kind": "Axis", "location": "stick", "suggestedInput": "x"},
+        {"id": "stick-y", "name": "Stick Y axis", "kind": "Axis", "location": "stick", "suggestedInput": "y"},
+        {"id": "nxt-f2", "name": "F2 base button", "kind": "Button"},
+        {"id": "nxt-f1", "name": "F1 base button", "kind": "Button"},
+        {"id": "nxt-f3", "name": "F3 base button", "kind": "Button"},
+        {"id": "nxt-en2-cw", "name": "EN2 encoder clockwise", "kind": "Button", "location": "nxt-en2"},
+        {"id": "nxt-en2-ccw", "name": "EN2 encoder counterclockwise", "kind": "Button", "location": "nxt-en2"},
+        {"id": "nxt-throttle", "name": "Throttle wheel axis", "kind": "Axis"},
+        {"id": "nxt-en1-cw", "name": "EN1 encoder clockwise", "kind": "Button", "location": "nxt-en1"},
+        {"id": "nxt-en1-ccw", "name": "EN1 encoder counterclockwise", "kind": "Button", "location": "nxt-en1"}
+      ]
+    },
+    {
+      "id": "vkb-gladiator-k-button-base",
+      "references": ["https://forum.dcs.world/topic/236381-gladiator-k-is-fact-of-life-now/", "https://flightsimcontrols.com/product/vkb-sim-gladiator-mk-ii-joystick/", "https://ftp.vkb-sim.pro/Documentations/Gladiator_User_Manual.pdf", "https://flightsimcontrols.com/product/vkb-sim-gladiator-mk-ii-joystick/", "https://forum.il2sturmovik.ru/topic/8218-%D0%B0%D0%BF%D0%B3%D1%80%D0%B5%D0%B9%D0%B4-%D0%B7%D0%B0%D0%BC%D0%B5%D0%BD%D0%B0-%D0%BF%D0%BB%D0%B0%D1%81%D1%82%D0%B8%D0%BA%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE-%D1%88%D1%82%D0%BE%D0%BA%D0%B0-vkb-gladiator-mkii-%D0%BD%D0%B0-%D0%BC%D0%B5%D1%82%D0%B0%D0%BB%D0%BB%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9/page/2/", "https://www.anibis.ch/de/vi/genf/plainpalais/computer-zubehoer/komponenten-zubehoer/joystick-vkb-sim-gladiator-k-scg-r-edition-limitee/53055398"],
+      "referenceNotes": ["The buttons and modes can be reassigned with VKBDevCfg. Learn transmitted inputs on the assembled controller.", "The exterior base controls are shared with the Gladiator Mk.II. The K uses the Lite Upgrade assembly and SCG grip."],
+      "views": [
+        {"id": "k-mounted", "name": "Gladiator K mounted base", "image": "Hardware/Images/vkb-gladiator-k-base-mounted.png", "source": "https://c.anibis.ch/big/8701732122.jpg",
+         "hotspots": [
+          {"controlId": "stick-x", "x": 0.447, "y": 0.191, "width": 0.28, "height": 0.219}
+         ]},
+        {"id": "pilot", "name": "Gladiator base from the pilot side", "image": "Hardware/Images/vkb-gladiator-legacy-base.png", "source": "https://flightsimcontrols.com/wp-content/uploads/2017/09/GladMkIIBack.jpg",
+         "hotspots": [
+          {"controlId": "stick-x", "x": 0.424, "y": 0.127, "width": 0.18, "height": 0.2},
+          {"controlId": "throttle", "x": 0.221, "y": 0.362, "width": 0.12, "height": 0.175},
+          {"controlId": "flaps-up", "x": 0.328, "y": 0.506, "width": 0.045, "height": 0.09},
+          {"controlId": "flaps-down", "x": 0.378, "y": 0.54, "width": 0.047, "height": 0.092},
+          {"controlId": "mode", "x": 0.444, "y": 0.636, "width": 0.05, "height": 0.1},
+          {"controlId": "legacy-base-a1", "x": 0.581, "y": 0.494, "width": 0.041, "height": 0.079},
+          {"controlId": "legacy-base-a2", "x": 0.669, "y": 0.447, "width": 0.044, "height": 0.08},
+          {"controlId": "legacy-base-a3", "x": 0.756, "y": 0.397, "width": 0.044, "height": 0.081},
+          {"controlId": "legacy-base-b1", "x": 0.596, "y": 0.565, "width": 0.042, "height": 0.093},
+          {"controlId": "legacy-base-b2", "x": 0.684, "y": 0.51, "width": 0.042, "height": 0.093},
+          {"controlId": "legacy-base-b3", "x": 0.77, "y": 0.463, "width": 0.044, "height": 0.093},
+          {"controlId": "legacy-base-c1", "x": 0.628, "y": 0.697, "width": 0.047, "height": 0.113},
+          {"controlId": "legacy-base-c2", "x": 0.715, "y": 0.652, "width": 0.047, "height": 0.113},
+          {"controlId": "legacy-base-c3", "x": 0.799, "y": 0.6, "width": 0.047, "height": 0.113}
+         ]},
+        {"id": "above", "name": "Gladiator top and safety controls", "image": "Hardware/Images/vkb-gladiator-legacy-base-top.png", "source": "https://forum.il2sturmovik.ru/uploads/monthly_2019_09/IMG_20190919_091346_HDR.jpg.9624bb899fc28143549ec3365f7fb42c.jpg",
+         "hotspots": [
+          {"controlId": "stick-x", "x": 0.617, "y": 0.363, "width": 0.24, "height": 0.27},
+          {"controlId": "throttle", "x": 0.182, "y": 0.2, "width": 0.09, "height": 0.2},
+          {"controlId": "eject", "x": 0.902, "y": 0.251, "width": 0.047, "height": 0.188},
+          {"controlId": "start", "x": 0.926, "y": 0.684, "width": 0.086, "height": 0.105},
+          {"controlId": "flaps-up", "x": 0.149, "y": 0.554, "width": 0.087, "height": 0.102},
+          {"controlId": "flaps-down", "x": 0.139, "y": 0.713, "width": 0.087, "height": 0.102},
+          {"controlId": "mode", "x": 0.121, "y": 0.928, "width": 0.071, "height": 0.082}
+         ]}
+      ],
+      "controls": [
+        {"id": "stick-x", "name": "Stick X axis", "kind": "Axis", "location": "stick", "suggestedInput": "x"},
+        {"id": "stick-y", "name": "Stick Y axis", "kind": "Axis", "location": "stick", "suggestedInput": "y"},
+        {"id": "throttle", "name": "Throttle wheel axis", "kind": "Axis"},
+        {"id": "flaps-up", "name": "Flaps up button", "kind": "Button"},
+        {"id": "flaps-down", "name": "Flaps down button", "kind": "Button"},
+        {"id": "mode", "name": "Mode button", "kind": "Button"},
+        {"id": "start", "name": "Start button", "kind": "Button"},
+        {"id": "eject", "name": "Eject button", "kind": "Button"},
+        {"id": "legacy-base-a1", "name": "A1 base button", "kind": "Button"},
+        {"id": "legacy-base-a2", "name": "A2 base button", "kind": "Button"},
+        {"id": "legacy-base-a3", "name": "A3 base button", "kind": "Button"},
+        {"id": "legacy-base-b1", "name": "B1 base button", "kind": "Button"},
+        {"id": "legacy-base-b2", "name": "B2 base button", "kind": "Button"},
+        {"id": "legacy-base-b3", "name": "B3 base button", "kind": "Button"},
+        {"id": "legacy-base-c1", "name": "C1 base button", "kind": "Button"},
+        {"id": "legacy-base-c2", "name": "C2 base button", "kind": "Button"},
+        {"id": "legacy-base-c3", "name": "C3 base button", "kind": "Button"}
+      ]
+    },
+    {
+      "id": "vkb-gladiator-pro2-button-base",
+      "references": ["https://flightsimcontrols.com/2017/03/23/gladiator-pro-mk-ii-gunfighter-and-modern-combat-grip/", "https://ftp.vkb-sim.pro/Documentations/Gladiator_User_Manual.pdf", "https://flightsimcontrols.com/product/vkb-sim-gladiator-mk-ii-joystick/", "https://forum.il2sturmovik.ru/topic/8218-%D0%B0%D0%BF%D0%B3%D1%80%D0%B5%D0%B9%D0%B4-%D0%B7%D0%B0%D0%BC%D0%B5%D0%BD%D0%B0-%D0%BF%D0%BB%D0%B0%D1%81%D1%82%D0%B8%D0%BA%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE-%D1%88%D1%82%D0%BE%D0%BA%D0%B0-vkb-gladiator-mkii-%D0%BD%D0%B0-%D0%BC%D0%B5%D1%82%D0%B0%D0%BB%D0%BB%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9/page/2/"],
+      "views": [
+        {"id": "pilot", "name": "Gladiator base from the pilot side", "image": "Hardware/Images/vkb-gladiator-legacy-base.png", "source": "https://flightsimcontrols.com/wp-content/uploads/2017/09/GladMkIIBack.jpg",
+         "hotspots": [
+          {"controlId": "stick-x", "x": 0.424, "y": 0.127, "width": 0.18, "height": 0.2},
+          {"controlId": "throttle", "x": 0.221, "y": 0.362, "width": 0.12, "height": 0.175},
+          {"controlId": "flaps-up", "x": 0.328, "y": 0.506, "width": 0.045, "height": 0.09},
+          {"controlId": "flaps-down", "x": 0.378, "y": 0.54, "width": 0.047, "height": 0.092},
+          {"controlId": "mode", "x": 0.444, "y": 0.636, "width": 0.05, "height": 0.1},
+          {"controlId": "legacy-base-a1", "x": 0.581, "y": 0.494, "width": 0.041, "height": 0.079},
+          {"controlId": "legacy-base-a2", "x": 0.669, "y": 0.447, "width": 0.044, "height": 0.08},
+          {"controlId": "legacy-base-a3", "x": 0.756, "y": 0.397, "width": 0.044, "height": 0.081},
+          {"controlId": "legacy-base-b1", "x": 0.596, "y": 0.565, "width": 0.042, "height": 0.093},
+          {"controlId": "legacy-base-b2", "x": 0.684, "y": 0.51, "width": 0.042, "height": 0.093},
+          {"controlId": "legacy-base-b3", "x": 0.77, "y": 0.463, "width": 0.044, "height": 0.093},
+          {"controlId": "legacy-base-c1", "x": 0.628, "y": 0.697, "width": 0.047, "height": 0.113},
+          {"controlId": "legacy-base-c2", "x": 0.715, "y": 0.652, "width": 0.047, "height": 0.113},
+          {"controlId": "legacy-base-c3", "x": 0.799, "y": 0.6, "width": 0.047, "height": 0.113}
+         ]},
+        {"id": "above", "name": "Gladiator top and safety controls", "image": "Hardware/Images/vkb-gladiator-legacy-base-top.png", "source": "https://forum.il2sturmovik.ru/uploads/monthly_2019_09/IMG_20190919_091346_HDR.jpg.9624bb899fc28143549ec3365f7fb42c.jpg",
+         "hotspots": [
+          {"controlId": "stick-x", "x": 0.617, "y": 0.363, "width": 0.24, "height": 0.27},
+          {"controlId": "throttle", "x": 0.182, "y": 0.2, "width": 0.09, "height": 0.2},
+          {"controlId": "eject", "x": 0.902, "y": 0.251, "width": 0.047, "height": 0.188},
+          {"controlId": "start", "x": 0.926, "y": 0.684, "width": 0.086, "height": 0.105},
+          {"controlId": "flaps-up", "x": 0.149, "y": 0.554, "width": 0.087, "height": 0.102},
+          {"controlId": "flaps-down", "x": 0.139, "y": 0.713, "width": 0.087, "height": 0.102},
+          {"controlId": "mode", "x": 0.121, "y": 0.928, "width": 0.071, "height": 0.082}
+         ]}
+      ],
+      "controls": [
+        {"id": "stick-x", "name": "Stick X axis", "kind": "Axis", "location": "stick", "suggestedInput": "x"},
+        {"id": "stick-y", "name": "Stick Y axis", "kind": "Axis", "location": "stick", "suggestedInput": "y"},
+        {"id": "throttle", "name": "Throttle wheel axis", "kind": "Axis"},
+        {"id": "flaps-up", "name": "Flaps up button", "kind": "Button"},
+        {"id": "flaps-down", "name": "Flaps down button", "kind": "Button"},
+        {"id": "mode", "name": "Mode button", "kind": "Button"},
+        {"id": "start", "name": "Start button", "kind": "Button"},
+        {"id": "eject", "name": "Eject button", "kind": "Button"},
+        {"id": "legacy-base-a1", "name": "A1 base button", "kind": "Button"},
+        {"id": "legacy-base-a2", "name": "A2 base button", "kind": "Button"},
+        {"id": "legacy-base-a3", "name": "A3 base button", "kind": "Button"},
+        {"id": "legacy-base-b1", "name": "B1 base button", "kind": "Button"},
+        {"id": "legacy-base-b2", "name": "B2 base button", "kind": "Button"},
+        {"id": "legacy-base-b3", "name": "B3 base button", "kind": "Button"},
+        {"id": "legacy-base-c1", "name": "C1 base button", "kind": "Button"},
+        {"id": "legacy-base-c2", "name": "C2 base button", "kind": "Button"},
+        {"id": "legacy-base-c3", "name": "C3 base button", "kind": "Button"}
+      ]
+    },
+    {
+      "id": "vkb-gladiator-legacy-kg12",
+      "references": ["https://flightsimcontrols.com/product/vkb-sim-gladiator-mk-ii-joystick/", "https://ftp.vkb-sim.pro/Documentations/Gladiator_User_Manual.pdf", "https://flightsimcontrols.com/2017/09/28/gladiator-mk-ii-is-now-available-for-eu-gunfighter-and-mcg-news/"],
+      "referenceNotes": ["The listed trigger mapping is the stock unshifted Mode 1 value. Learn inputs for other modes or firmware profiles.", "Mode and pinky Shift can be firmware-only controls."],
+      "views": [
+        {"id": "face", "name": "Gladiator grip thumb side", "image": "Hardware/Images/vkb-gladiator-mkii-kg12-back.png", "source": "https://flightsimcontrols.com/wp-content/uploads/2017/09/GladMkIIBack.jpg",
+         "hotspots": [
+          {"controlId": "bomb-release", "x": 0.474, "y": 0.104, "width": 0.175, "height": 0.066},
+          {"controlId": "thumb-hat-up", "x": 0.307, "y": 0.255, "width": 0.218, "height": 0.129},
+          {"controlId": "twist", "x": 0.587, "y": 0.738, "width": 0.24, "height": 0.13}
+         ]},
+        {"id": "index", "name": "Gladiator grip index side", "image": "Hardware/Images/vkb-gladiator-mkii-kg12-front.png", "source": "https://flightsimcontrols.com/wp-content/uploads/2017/09/GladMkIIFront.jpg",
+         "hotspots": [
+          {"controlId": "trigger", "x": 0.241, "y": 0.319, "width": 0.12, "height": 0.3},
+          {"controlId": "pinky-shift", "x": 0.49, "y": 0.91, "width": 0.15, "height": 0.113},
+          {"controlId": "twist", "x": 0.536, "y": 0.708, "width": 0.22, "height": 0.12}
+         ]},
+        {"id": "pilot", "name": "Gladiator base from the pilot side", "image": "Hardware/Images/vkb-gladiator-legacy-base.png", "source": "https://flightsimcontrols.com/wp-content/uploads/2017/09/GladMkIIBack.jpg",
+         "hotspots": [
+          {"controlId": "stick-x", "x": 0.424, "y": 0.127, "width": 0.18, "height": 0.2},
+          {"controlId": "throttle", "x": 0.221, "y": 0.362, "width": 0.12, "height": 0.175},
+          {"controlId": "flaps-up", "x": 0.328, "y": 0.506, "width": 0.045, "height": 0.09},
+          {"controlId": "flaps-down", "x": 0.378, "y": 0.54, "width": 0.047, "height": 0.092},
+          {"controlId": "mode", "x": 0.444, "y": 0.636, "width": 0.05, "height": 0.1},
+          {"controlId": "legacy-base-a1", "x": 0.581, "y": 0.494, "width": 0.041, "height": 0.079},
+          {"controlId": "legacy-base-a2", "x": 0.669, "y": 0.447, "width": 0.044, "height": 0.08},
+          {"controlId": "legacy-base-a3", "x": 0.756, "y": 0.397, "width": 0.044, "height": 0.081},
+          {"controlId": "legacy-base-b1", "x": 0.596, "y": 0.565, "width": 0.042, "height": 0.093},
+          {"controlId": "legacy-base-b2", "x": 0.684, "y": 0.51, "width": 0.042, "height": 0.093},
+          {"controlId": "legacy-base-b3", "x": 0.77, "y": 0.463, "width": 0.044, "height": 0.093},
+          {"controlId": "legacy-base-c1", "x": 0.628, "y": 0.697, "width": 0.047, "height": 0.113},
+          {"controlId": "legacy-base-c2", "x": 0.715, "y": 0.652, "width": 0.047, "height": 0.113},
+          {"controlId": "legacy-base-c3", "x": 0.799, "y": 0.6, "width": 0.047, "height": 0.113}
+         ]},
+        {"id": "above", "name": "Gladiator top and safety controls", "image": "Hardware/Images/vkb-gladiator-legacy-base-top.png", "source": "https://forum.il2sturmovik.ru/uploads/monthly_2019_09/IMG_20190919_091346_HDR.jpg.9624bb899fc28143549ec3365f7fb42c.jpg",
+         "hotspots": [
+          {"controlId": "stick-x", "x": 0.617, "y": 0.363, "width": 0.24, "height": 0.27},
+          {"controlId": "throttle", "x": 0.182, "y": 0.2, "width": 0.09, "height": 0.2},
+          {"controlId": "eject", "x": 0.902, "y": 0.251, "width": 0.047, "height": 0.188},
+          {"controlId": "start", "x": 0.926, "y": 0.684, "width": 0.086, "height": 0.105},
+          {"controlId": "flaps-up", "x": 0.149, "y": 0.554, "width": 0.087, "height": 0.102},
+          {"controlId": "flaps-down", "x": 0.139, "y": 0.713, "width": 0.087, "height": 0.102},
+          {"controlId": "mode", "x": 0.121, "y": 0.928, "width": 0.071, "height": 0.082}
+         ]}
+      ],
+      "controls": [
+        {"id": "trigger", "name": "Folding trigger", "kind": "Button", "suggestedInput": "button14"},
+        {"id": "bomb-release", "name": "Top button", "kind": "Button"},
+        {"id": "thumb-hat-up", "name": "Thumb hat up", "kind": "Button", "location": "thumb-hat", "suggestedInput": "hat1_up"},
+        {"id": "thumb-hat-right", "name": "Thumb hat right", "kind": "Button", "location": "thumb-hat", "suggestedInput": "hat1_right"},
+        {"id": "thumb-hat-down", "name": "Thumb hat down", "kind": "Button", "location": "thumb-hat", "suggestedInput": "hat1_down"},
+        {"id": "thumb-hat-left", "name": "Thumb hat left", "kind": "Button", "location": "thumb-hat", "suggestedInput": "hat1_left"},
+        {"id": "pinky-shift", "name": "Pinky button / hardware Shift", "kind": "Button"},
+        {"id": "twist", "name": "Grip twist axis", "kind": "Axis", "suggestedInput": "rotx"},
+        {"id": "stick-x", "name": "Stick X axis", "kind": "Axis", "location": "stick", "suggestedInput": "x"},
+        {"id": "stick-y", "name": "Stick Y axis", "kind": "Axis", "location": "stick", "suggestedInput": "y"},
+        {"id": "throttle", "name": "Throttle wheel axis", "kind": "Axis", "suggestedInput": "z"},
+        {"id": "flaps-up", "name": "Flaps up button", "kind": "Button"},
+        {"id": "flaps-down", "name": "Flaps down button", "kind": "Button"},
+        {"id": "mode", "name": "Mode button", "kind": "Button"},
+        {"id": "start", "name": "Start button", "kind": "Button"},
+        {"id": "eject", "name": "Eject button", "kind": "Button"},
+        {"id": "legacy-base-a1", "name": "A1 base button", "kind": "Button"},
+        {"id": "legacy-base-a2", "name": "A2 base button", "kind": "Button"},
+        {"id": "legacy-base-a3", "name": "A3 base button", "kind": "Button"},
+        {"id": "legacy-base-b1", "name": "B1 base button", "kind": "Button"},
+        {"id": "legacy-base-b2", "name": "B2 base button", "kind": "Button"},
+        {"id": "legacy-base-b3", "name": "B3 base button", "kind": "Button"},
+        {"id": "legacy-base-c1", "name": "C1 base button", "kind": "Button"},
+        {"id": "legacy-base-c2", "name": "C2 base button", "kind": "Button"},
+        {"id": "legacy-base-c3", "name": "C3 base button", "kind": "Button"}
+      ]
+    },
+    {
+      "id": "vkb-gladiator-pro-legacy-kg12",
+      "references": ["https://flightsimcontrols.com/2016/08/31/gladiator-pro-and-t-rudder-mk-iv-pedals/", "https://flightsimcontrols.com/2017/03/23/gladiator-pro-mk-ii-gunfighter-and-modern-combat-grip/", "https://ftp.vkb-sim.pro/Documentations/Gladiator_User_Manual.pdf"],
+      "referenceNotes": ["The stock KG12 on the early Gladiator Pro has no twist axis. The later swappable Pro Mk.II can use other Rev.A grips.", "The Gen.1 gallery shows the equivalent KG12 grip controls above the base collar. The base photos show the shared Gladiator control layout."],
+      "views": [
+        {"id": "thumb", "name": "KG12 Gen.1 thumb side", "image": "Hardware/Images/vkb-kg12-legacy-grip.png", "source": "https://vkbsimcontrollers.com/cdn/shop/files/KG-12_Gen.1__For_GF_1200_04_ec90ca53-1894-4843-b676-306fef3fbdd4.webp?width=800",
+         "hotspots": [
+          {"controlId": "trigger", "x": 0.16, "y": 0.338, "width": 0.09, "height": 0.22},
+          {"controlId": "bomb-release", "x": 0.56, "y": 0.112, "width": 0.191, "height": 0.064},
+          {"controlId": "thumb-hat-up", "x": 0.556, "y": 0.28, "width": 0.26, "height": 0.234},
+          {"controlId": "pinky-shift", "x": 0.518, "y": 0.868, "width": 0.111, "height": 0.129}
+         ]},
+        {"id": "index", "name": "KG12 Gen.1 trigger side", "image": "Hardware/Images/vkb-kg12-legacy-grip-index.png", "source": "https://vkbsimcontrollers.com/cdn/shop/files/KG-12_Gen.1__For_GF_1200_03_d58b37b7-ccd0-46c9-80d0-69b8b4c94be4.webp?width=800",
+         "hotspots": [
+          {"controlId": "trigger", "x": 0.793, "y": 0.374, "width": 0.087, "height": 0.22},
+          {"controlId": "bomb-release", "x": 0.531, "y": 0.094, "width": 0.148, "height": 0.061},
+          {"controlId": "pinky-shift", "x": 0.516, "y": 0.862, "width": 0.101, "height": 0.112}
+         ]},
+        {"id": "pilot", "name": "Gladiator base from the pilot side", "image": "Hardware/Images/vkb-gladiator-legacy-base.png", "source": "https://flightsimcontrols.com/wp-content/uploads/2017/09/GladMkIIBack.jpg",
+         "hotspots": [
+          {"controlId": "stick-x", "x": 0.424, "y": 0.127, "width": 0.18, "height": 0.2},
+          {"controlId": "throttle", "x": 0.221, "y": 0.362, "width": 0.12, "height": 0.175},
+          {"controlId": "flaps-up", "x": 0.328, "y": 0.506, "width": 0.045, "height": 0.09},
+          {"controlId": "flaps-down", "x": 0.378, "y": 0.54, "width": 0.047, "height": 0.092},
+          {"controlId": "mode", "x": 0.444, "y": 0.636, "width": 0.05, "height": 0.1},
+          {"controlId": "legacy-base-a1", "x": 0.581, "y": 0.494, "width": 0.041, "height": 0.079},
+          {"controlId": "legacy-base-a2", "x": 0.669, "y": 0.447, "width": 0.044, "height": 0.08},
+          {"controlId": "legacy-base-a3", "x": 0.756, "y": 0.397, "width": 0.044, "height": 0.081},
+          {"controlId": "legacy-base-b1", "x": 0.596, "y": 0.565, "width": 0.042, "height": 0.093},
+          {"controlId": "legacy-base-b2", "x": 0.684, "y": 0.51, "width": 0.042, "height": 0.093},
+          {"controlId": "legacy-base-b3", "x": 0.77, "y": 0.463, "width": 0.044, "height": 0.093},
+          {"controlId": "legacy-base-c1", "x": 0.628, "y": 0.697, "width": 0.047, "height": 0.113},
+          {"controlId": "legacy-base-c2", "x": 0.715, "y": 0.652, "width": 0.047, "height": 0.113},
+          {"controlId": "legacy-base-c3", "x": 0.799, "y": 0.6, "width": 0.047, "height": 0.113}
+         ]},
+        {"id": "above", "name": "Gladiator top and safety controls", "image": "Hardware/Images/vkb-gladiator-legacy-base-top.png", "source": "https://forum.il2sturmovik.ru/uploads/monthly_2019_09/IMG_20190919_091346_HDR.jpg.9624bb899fc28143549ec3365f7fb42c.jpg",
+         "hotspots": [
+          {"controlId": "stick-x", "x": 0.617, "y": 0.363, "width": 0.24, "height": 0.27},
+          {"controlId": "throttle", "x": 0.182, "y": 0.2, "width": 0.09, "height": 0.2},
+          {"controlId": "eject", "x": 0.902, "y": 0.251, "width": 0.047, "height": 0.188},
+          {"controlId": "start", "x": 0.926, "y": 0.684, "width": 0.086, "height": 0.105},
+          {"controlId": "flaps-up", "x": 0.149, "y": 0.554, "width": 0.087, "height": 0.102},
+          {"controlId": "flaps-down", "x": 0.139, "y": 0.713, "width": 0.087, "height": 0.102},
+          {"controlId": "mode", "x": 0.121, "y": 0.928, "width": 0.071, "height": 0.082}
+         ]}
+      ],
+      "controls": [
+        {"id": "trigger", "name": "Folding trigger", "kind": "Button"},
+        {"id": "bomb-release", "name": "Top button", "kind": "Button"},
+        {"id": "thumb-hat-up", "name": "Thumb hat up", "kind": "Button", "location": "thumb-hat"},
+        {"id": "thumb-hat-right", "name": "Thumb hat right", "kind": "Button", "location": "thumb-hat"},
+        {"id": "thumb-hat-down", "name": "Thumb hat down", "kind": "Button", "location": "thumb-hat"},
+        {"id": "thumb-hat-left", "name": "Thumb hat left", "kind": "Button", "location": "thumb-hat"},
+        {"id": "pinky-shift", "name": "Pinky button / hardware Shift", "kind": "Button"},
+        {"id": "stick-x", "name": "Stick X axis", "kind": "Axis", "location": "stick", "suggestedInput": "x"},
+        {"id": "stick-y", "name": "Stick Y axis", "kind": "Axis", "location": "stick", "suggestedInput": "y"},
+        {"id": "throttle", "name": "Throttle wheel axis", "kind": "Axis"},
+        {"id": "flaps-up", "name": "Flaps up button", "kind": "Button"},
+        {"id": "flaps-down", "name": "Flaps down button", "kind": "Button"},
+        {"id": "mode", "name": "Mode button", "kind": "Button"},
+        {"id": "start", "name": "Start button", "kind": "Button"},
+        {"id": "eject", "name": "Eject button", "kind": "Button"},
+        {"id": "legacy-base-a1", "name": "A1 base button", "kind": "Button"},
+        {"id": "legacy-base-a2", "name": "A2 base button", "kind": "Button"},
+        {"id": "legacy-base-a3", "name": "A3 base button", "kind": "Button"},
+        {"id": "legacy-base-b1", "name": "B1 base button", "kind": "Button"},
+        {"id": "legacy-base-b2", "name": "B2 base button", "kind": "Button"},
+        {"id": "legacy-base-b3", "name": "B3 base button", "kind": "Button"},
+        {"id": "legacy-base-c1", "name": "C1 base button", "kind": "Button"},
+        {"id": "legacy-base-c2", "name": "C2 base button", "kind": "Button"},
+        {"id": "legacy-base-c3", "name": "C3 base button", "kind": "Button"}
+      ]
+    },
+    {
+      "id": "vkb-gunfighter-legacy-gimbal",
+      "references": ["https://forum.dcs.world/topic/151818-introducing-the-vkb-sim-gunfighter/", "https://flightsimcontrols.com/product/gunfighter-mk-iii-base-no-grip-ob/", "https://flightsimcontrols.com/product/full-mk-iii-upgrade-set-for-gunfighter/"],
+      "views": [
+        {"id": "gimbal", "name": "Gunfighter Mk.III Rev.B gimbal", "image": "Hardware/Images/vkb-gunfighter-legacy-gimbal.png", "source": "https://flightsimcontrols.com/wp-content/uploads/2021/05/GF_stand-alone-750.jpg",
+         "hotspots": [
+          {"controlId": "stick-x", "x": 0.419, "y": 0.266, "width": 0.66, "height": 0.43}
+         ]}
+      ],
+      "controls": [
+        {"id": "stick-x", "name": "Stick X axis", "kind": "Axis", "location": "stick", "suggestedInput": "x"},
+        {"id": "stick-y", "name": "Stick Y axis", "kind": "Axis", "location": "stick", "suggestedInput": "y"}
+      ]
+    },
+    {
+      "id": "vkb-gunfighter-kg12-gen1",
+      "references": ["https://forum.dcs.world/topic/151818-introducing-the-vkb-sim-gunfighter/", "https://vkbsimcontrollers.com/products/kg12-gf-gen-1-add-on-grip-for-gunfighter-mk-iii", "https://flightsimcontrols.com/2022/07/17/nxt-upgrade-and-kg12-gen2-are-now-available/"],
+      "views": [
+        {"id": "thumb", "name": "KG12 Gen.1 thumb side", "image": "Hardware/Images/vkb-kg12-legacy-grip.png", "source": "https://vkbsimcontrollers.com/cdn/shop/files/KG-12_Gen.1__For_GF_1200_04_ec90ca53-1894-4843-b676-306fef3fbdd4.webp?width=800",
+         "hotspots": [
+          {"controlId": "trigger", "x": 0.16, "y": 0.338, "width": 0.09, "height": 0.22},
+          {"controlId": "bomb-release", "x": 0.56, "y": 0.112, "width": 0.191, "height": 0.064},
+          {"controlId": "thumb-hat-up", "x": 0.556, "y": 0.28, "width": 0.26, "height": 0.234},
+          {"controlId": "pinky-shift", "x": 0.518, "y": 0.868, "width": 0.111, "height": 0.129}
+         ]},
+        {"id": "index", "name": "KG12 Gen.1 trigger side", "image": "Hardware/Images/vkb-kg12-legacy-grip-index.png", "source": "https://vkbsimcontrollers.com/cdn/shop/files/KG-12_Gen.1__For_GF_1200_03_d58b37b7-ccd0-46c9-80d0-69b8b4c94be4.webp?width=800",
+         "hotspots": [
+          {"controlId": "trigger", "x": 0.793, "y": 0.374, "width": 0.087, "height": 0.22},
+          {"controlId": "bomb-release", "x": 0.531, "y": 0.094, "width": 0.148, "height": 0.061},
+          {"controlId": "pinky-shift", "x": 0.516, "y": 0.862, "width": 0.101, "height": 0.112}
+         ]}
+      ],
+      "controls": [
+        {"id": "trigger", "name": "Folding trigger", "kind": "Button"},
+        {"id": "bomb-release", "name": "Top button", "kind": "Button"},
+        {"id": "thumb-hat-up", "name": "Thumb hat up", "kind": "Button", "location": "thumb-hat"},
+        {"id": "thumb-hat-right", "name": "Thumb hat right", "kind": "Button", "location": "thumb-hat"},
+        {"id": "thumb-hat-down", "name": "Thumb hat down", "kind": "Button", "location": "thumb-hat"},
+        {"id": "thumb-hat-left", "name": "Thumb hat left", "kind": "Button", "location": "thumb-hat"},
+        {"id": "pinky-shift", "name": "Pinky button / hardware Shift", "kind": "Button"}
+      ]
+    },
+    {
+      "id": "vkb-gunfighter-kg12-gen1-twist",
+      "references": ["https://vkbsimcontrollers.com/products/kg12-gf-gen-1-add-on-grip-for-gunfighter-mk-iii"],
+      "views": [
+        {"id": "thumb", "name": "KG12 Gen.1 thumb side", "image": "Hardware/Images/vkb-kg12-legacy-grip.png", "source": "https://vkbsimcontrollers.com/cdn/shop/files/KG-12_Gen.1__For_GF_1200_04_ec90ca53-1894-4843-b676-306fef3fbdd4.webp?width=800",
+         "hotspots": [
+          {"controlId": "trigger", "x": 0.16, "y": 0.338, "width": 0.09, "height": 0.22},
+          {"controlId": "bomb-release", "x": 0.56, "y": 0.112, "width": 0.191, "height": 0.064},
+          {"controlId": "thumb-hat-up", "x": 0.556, "y": 0.28, "width": 0.26, "height": 0.234},
+          {"controlId": "pinky-shift", "x": 0.518, "y": 0.868, "width": 0.111, "height": 0.129}
+         ]},
+        {"id": "index", "name": "KG12 Gen.1 trigger side", "image": "Hardware/Images/vkb-kg12-legacy-grip-index.png", "source": "https://vkbsimcontrollers.com/cdn/shop/files/KG-12_Gen.1__For_GF_1200_03_d58b37b7-ccd0-46c9-80d0-69b8b4c94be4.webp?width=800",
+         "hotspots": [
+          {"controlId": "trigger", "x": 0.793, "y": 0.374, "width": 0.087, "height": 0.22},
+          {"controlId": "bomb-release", "x": 0.531, "y": 0.094, "width": 0.148, "height": 0.061},
+          {"controlId": "pinky-shift", "x": 0.516, "y": 0.862, "width": 0.101, "height": 0.112}
+         ]},
+        {"id": "adapter", "name": "KG12 Gen.1 with twist adapter", "image": "Hardware/Images/vkb-kg12-legacy-twist-grip.png", "source": "https://vkbsimcontrollers.com/cdn/shop/files/KG-12_Gen.1__For_GF_1200_02_d3dcc932-d9cf-46d2-b58a-7878248cc8d7.webp?width=800",
+         "hotspots": [
+          {"controlId": "twist", "x": 0.609, "y": 0.858, "width": 0.3, "height": 0.228}
+         ]}
+      ],
+      "controls": [
+        {"id": "trigger", "name": "Folding trigger", "kind": "Button"},
+        {"id": "bomb-release", "name": "Top button", "kind": "Button"},
+        {"id": "thumb-hat-up", "name": "Thumb hat up", "kind": "Button", "location": "thumb-hat"},
+        {"id": "thumb-hat-right", "name": "Thumb hat right", "kind": "Button", "location": "thumb-hat"},
+        {"id": "thumb-hat-down", "name": "Thumb hat down", "kind": "Button", "location": "thumb-hat"},
+        {"id": "thumb-hat-left", "name": "Thumb hat left", "kind": "Button", "location": "thumb-hat"},
+        {"id": "pinky-shift", "name": "Pinky button / hardware Shift", "kind": "Button"},
+        {"id": "twist", "name": "Grip twist adapter axis", "kind": "Axis"}
+      ]
+    },
+    {
+      "id": "vkb-t-rudder-legacy",
+      "references": ["https://flightsimcontrols.com/2017/09/28/gladiator-mk-ii-is-now-available-for-eu-gunfighter-and-mcg-news/", "https://flightsimcontrols.com/2016/04/12/spring-update/", "https://flightsimcontrols.com/product/vkb-sim-gladiator-mk-ii-joystick/", "https://forums.mudspike.com/t/vkb-t-rudder-mk-iii/772", "https://forum.il2sturmovik.com/topic/11121-t-rudderfbm-by-vkb/", "https://flightsimcontrols.com/2015/03/27/t-rudder-mk-ii-and-black-mamba-mk-iii/"],
+      "referenceNotes": ["Use the matching VKB USB interface when connecting the pedals as a separate device. When plugged into a Gladiator base, the pedals are part of the joystick’s USB controller."],
+      "views": [
+        {"id": "mk2", "name": "T-Rudder Mk.I–III", "image": "Hardware/Images/vkb-t-rudder-legacy-mk2-cutout.png", "source": "https://forum.il2sturmovik.ru/uploads/monthly_01_2015/post-979-0-85819300-1422404728.jpg",
+         "hotspots": [
+          {"controlId": "rudder", "x": 0.494, "y": 0.521, "width": 0.258, "height": 0.542}
+         ]}
+      ],
+      "controls": [
+        {"id": "rudder", "name": "Rudder axis", "kind": "Axis"}
+      ]
+    },
+    {
+      "id": "vkb-gladiator-legacy-kg12-pedals",
+      "references": ["https://flightsimcontrols.com/product/vkb-sim-gladiator-mk-ii-joystick/", "https://ftp.vkb-sim.pro/Documentations/Gladiator_User_Manual.pdf"],
+      "referenceNotes": ["Use this version when the T-Rudder connects through the Gladiator base. Both share one Windows controller."],
+      "views": [
+        {"id": "face", "name": "Gladiator grip thumb side", "image": "Hardware/Images/vkb-gladiator-mkii-kg12-back.png", "source": "https://flightsimcontrols.com/wp-content/uploads/2017/09/GladMkIIBack.jpg",
+         "hotspots": [
+          {"controlId": "bomb-release", "x": 0.474, "y": 0.104, "width": 0.175, "height": 0.066},
+          {"controlId": "thumb-hat-up", "x": 0.307, "y": 0.255, "width": 0.218, "height": 0.129},
+          {"controlId": "twist", "x": 0.587, "y": 0.738, "width": 0.24, "height": 0.13}
+         ]},
+        {"id": "index", "name": "Gladiator grip index side", "image": "Hardware/Images/vkb-gladiator-mkii-kg12-front.png", "source": "https://flightsimcontrols.com/wp-content/uploads/2017/09/GladMkIIFront.jpg",
+         "hotspots": [
+          {"controlId": "trigger", "x": 0.241, "y": 0.319, "width": 0.12, "height": 0.3},
+          {"controlId": "pinky-shift", "x": 0.49, "y": 0.91, "width": 0.15, "height": 0.113},
+          {"controlId": "twist", "x": 0.536, "y": 0.708, "width": 0.22, "height": 0.12}
+         ]},
+        {"id": "pilot", "name": "Gladiator base from the pilot side", "image": "Hardware/Images/vkb-gladiator-legacy-base.png", "source": "https://flightsimcontrols.com/wp-content/uploads/2017/09/GladMkIIBack.jpg",
+         "hotspots": [
+          {"controlId": "stick-x", "x": 0.424, "y": 0.127, "width": 0.18, "height": 0.2},
+          {"controlId": "throttle", "x": 0.221, "y": 0.362, "width": 0.12, "height": 0.175},
+          {"controlId": "flaps-up", "x": 0.328, "y": 0.506, "width": 0.045, "height": 0.09},
+          {"controlId": "flaps-down", "x": 0.378, "y": 0.54, "width": 0.047, "height": 0.092},
+          {"controlId": "mode", "x": 0.444, "y": 0.636, "width": 0.05, "height": 0.1},
+          {"controlId": "legacy-base-a1", "x": 0.581, "y": 0.494, "width": 0.041, "height": 0.079},
+          {"controlId": "legacy-base-a2", "x": 0.669, "y": 0.447, "width": 0.044, "height": 0.08},
+          {"controlId": "legacy-base-a3", "x": 0.756, "y": 0.397, "width": 0.044, "height": 0.081},
+          {"controlId": "legacy-base-b1", "x": 0.596, "y": 0.565, "width": 0.042, "height": 0.093},
+          {"controlId": "legacy-base-b2", "x": 0.684, "y": 0.51, "width": 0.042, "height": 0.093},
+          {"controlId": "legacy-base-b3", "x": 0.77, "y": 0.463, "width": 0.044, "height": 0.093},
+          {"controlId": "legacy-base-c1", "x": 0.628, "y": 0.697, "width": 0.047, "height": 0.113},
+          {"controlId": "legacy-base-c2", "x": 0.715, "y": 0.652, "width": 0.047, "height": 0.113},
+          {"controlId": "legacy-base-c3", "x": 0.799, "y": 0.6, "width": 0.047, "height": 0.113}
+         ]},
+        {"id": "above", "name": "Gladiator top and safety controls", "image": "Hardware/Images/vkb-gladiator-legacy-base-top.png", "source": "https://forum.il2sturmovik.ru/uploads/monthly_2019_09/IMG_20190919_091346_HDR.jpg.9624bb899fc28143549ec3365f7fb42c.jpg",
+         "hotspots": [
+          {"controlId": "stick-x", "x": 0.617, "y": 0.363, "width": 0.24, "height": 0.27},
+          {"controlId": "throttle", "x": 0.182, "y": 0.2, "width": 0.09, "height": 0.2},
+          {"controlId": "eject", "x": 0.902, "y": 0.251, "width": 0.047, "height": 0.188},
+          {"controlId": "start", "x": 0.926, "y": 0.684, "width": 0.086, "height": 0.105},
+          {"controlId": "flaps-up", "x": 0.149, "y": 0.554, "width": 0.087, "height": 0.102},
+          {"controlId": "flaps-down", "x": 0.139, "y": 0.713, "width": 0.087, "height": 0.102},
+          {"controlId": "mode", "x": 0.121, "y": 0.928, "width": 0.071, "height": 0.082}
+         ]},
+        {"id": "mk2", "name": "T-Rudder Mk.I–III", "image": "Hardware/Images/vkb-t-rudder-legacy-mk2-cutout.png", "source": "https://forum.il2sturmovik.ru/uploads/monthly_01_2015/post-979-0-85819300-1422404728.jpg",
+         "hotspots": [
+          {"controlId": "rudder", "x": 0.494, "y": 0.521, "width": 0.258, "height": 0.542}
+         ]}
+      ],
+      "controls": [
+        {"id": "trigger", "name": "Folding trigger", "kind": "Button"},
+        {"id": "bomb-release", "name": "Top button", "kind": "Button"},
+        {"id": "thumb-hat-up", "name": "Thumb hat up", "kind": "Button", "location": "thumb-hat"},
+        {"id": "thumb-hat-right", "name": "Thumb hat right", "kind": "Button", "location": "thumb-hat"},
+        {"id": "thumb-hat-down", "name": "Thumb hat down", "kind": "Button", "location": "thumb-hat"},
+        {"id": "thumb-hat-left", "name": "Thumb hat left", "kind": "Button", "location": "thumb-hat"},
+        {"id": "pinky-shift", "name": "Pinky button / hardware Shift", "kind": "Button"},
+        {"id": "twist", "name": "Grip twist axis", "kind": "Axis"},
+        {"id": "stick-x", "name": "Stick X axis", "kind": "Axis", "location": "stick", "suggestedInput": "x"},
+        {"id": "stick-y", "name": "Stick Y axis", "kind": "Axis", "location": "stick", "suggestedInput": "y"},
+        {"id": "throttle", "name": "Throttle wheel axis", "kind": "Axis"},
+        {"id": "flaps-up", "name": "Flaps up button", "kind": "Button"},
+        {"id": "flaps-down", "name": "Flaps down button", "kind": "Button"},
+        {"id": "mode", "name": "Mode button", "kind": "Button"},
+        {"id": "start", "name": "Start button", "kind": "Button"},
+        {"id": "eject", "name": "Eject button", "kind": "Button"},
+        {"id": "legacy-base-a1", "name": "A1 base button", "kind": "Button"},
+        {"id": "legacy-base-a2", "name": "A2 base button", "kind": "Button"},
+        {"id": "legacy-base-a3", "name": "A3 base button", "kind": "Button"},
+        {"id": "legacy-base-b1", "name": "B1 base button", "kind": "Button"},
+        {"id": "legacy-base-b2", "name": "B2 base button", "kind": "Button"},
+        {"id": "legacy-base-b3", "name": "B3 base button", "kind": "Button"},
+        {"id": "legacy-base-c1", "name": "C1 base button", "kind": "Button"},
+        {"id": "legacy-base-c2", "name": "C2 base button", "kind": "Button"},
+        {"id": "legacy-base-c3", "name": "C3 base button", "kind": "Button"},
+        {"id": "rudder", "name": "Connected T-Rudder axis", "kind": "Axis"}
+      ]
+    },
+    {
+      "id": "vkb-gunfighter-mk1-gimbal",
+      "references": ["https://forum.dcs.world/topic/151818-introducing-the-vkb-sim-gunfighter/", "https://flightsimcontrols.com/product/gunfighter-mk-iii-base-no-grip-ob/", "https://flightsimcontrols.com/product/full-mk-iii-upgrade-set-for-gunfighter/"],
+      "views": [
+        {"id": "gimbal", "name": "Gunfighter Mk.I gimbal", "image": "Hardware/Images/vkb-gunfighter-mk1-gimbal.png", "source": "https://i.imgur.com/8NrYDb3.jpg",
+         "hotspots": [
+          {"controlId": "stick-x", "x": 0.46, "y": 0.27, "width": 0.24, "height": 0.19}
+         ]}
+      ],
+      "controls": [
+        {"id": "stick-x", "name": "Stick X axis", "kind": "Axis", "location": "stick", "suggestedInput": "x"},
+        {"id": "stick-y", "name": "Stick Y axis", "kind": "Axis", "location": "stick", "suggestedInput": "y"}
+      ]
+    }
+  ]
+}

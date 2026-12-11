@@ -23,6 +23,7 @@ public partial class MainWindow
                 return null;
             _plan = session.Plan;
             _planPath = session.FilePath;
+            UpdatePlanName();
             _savedPlanFingerprint = session.SavedFingerprint ?? _savedPlanFingerprint;
             _restoredPlanSelection = session;
             return session.GameId;
@@ -60,10 +61,10 @@ public partial class MainWindow
 
     private void SavePlanSession(object? sender, CancelEventArgs e)
     {
-        if (_exportInProgress)
+        if (_exportInProgress || _startingNative)
         {
             e.Cancel = true;
-            Notify("The binding export is still running.");
+            Notify("Wait for the plan operation to finish.");
             return;
         }
         if (e.Cancel || (_workingPlanUnreadable && _planPath is null && !HasUnsavedPlan))
@@ -82,10 +83,9 @@ public partial class MainWindow
 
     private async void NewPlan(object sender, RoutedEventArgs e)
     {
-        if (!ConfirmPlanReplacement("Start a new plan", "Start new plan"))
+        if (_startingNative || _exportInProgress || !ConfirmPlanReplacement("Start a new plan", "Start new plan"))
             return;
-        await ReplacePlan(new BindingPlan(), null);
-        Notify("Started a new plan.");
+        await ShowPlanSetup(firstLaunch: false);
     }
 
     private void SavePlan(object sender, RoutedEventArgs e)
@@ -96,6 +96,7 @@ public partial class MainWindow
         {
             _plan.Save(path);
             _planPath = path;
+            UpdatePlanName();
             _savedPlanFingerprint = _plan.Fingerprint();
             Notify($"Plan saved to {Path.GetFileName(_planPath)}.");
         }
@@ -119,19 +120,21 @@ public partial class MainWindow
         catch (Exception error) { Notify(error.Message); }
     }
 
-    private string? PickPlanSavePath(string title, string fileName)
+    private string? PickPlanSavePath(string title, string fileName, bool overwritePrompt = true)
     {
         var dialog = new SaveFileDialog
         {
             Title = title, Filter = "Visual Controls Binder plan (*.vbind.json)|*.vbind.json",
             DefaultExt = ".vbind.json", FileName = fileName,
-            InitialDirectory = _planPath is null ? "" : Path.GetDirectoryName(_planPath)
+            InitialDirectory = _planPath is null ? "" : Path.GetDirectoryName(_planPath), OverwritePrompt = overwritePrompt
         };
         return dialog.ShowDialog(this) == true && IsNamedPlanPath(dialog.FileName) ? dialog.FileName : null;
     }
 
     private async void OpenPlan(object sender, RoutedEventArgs e)
     {
+        if (_startingNative || _exportInProgress)
+            return;
         var dialog = new OpenFileDialog
         {
             Title = "Open binding plan", Filter = "Visual Controls Binder plan (*.vbind.json)|*.vbind.json",
@@ -163,6 +166,12 @@ public partial class MainWindow
         catch (Exception error) { Notify(error.Message); }
     }
 
+    private void UpdatePlanName()
+    {
+        CurrentPlanName.Text = _planPath is null ? "Untitled" : Path.GetFileName(_planPath);
+        CurrentPlanName.ToolTip = _planPath;
+    }
+
     private bool ConfirmPlanReplacement(string title, string action) => !HasUnsavedPlan ||
         ReviewWindow.Confirm(this, title, "This replaces the working plan and its unsaved changes. Save the working plan first to keep those changes.", action);
 
@@ -174,14 +183,27 @@ public partial class MainWindow
         return false;
     }
 
-    private async Task ReplacePlan(BindingPlan plan, string? path)
+    private async Task<bool> ReplacePlan(BindingPlan plan, string? path, GameTarget? game = null)
     {
+        if (_startingNative || !StopNativePlay())
+            return false;
+        StopInputMonitor();
+        _nativeOutputSelections.Clear();
         StopLearning();
         _plan = plan;
         _planPath = path;
-        _savedPlanFingerprint = plan.Fingerprint();
+        UpdatePlanName();
+        _savedPlanFingerprint = game is null ? plan.Fingerprint() : new BindingPlan().Fingerprint();
+        if (game is not null && SelectedGame != game)
+        {
+            GamePicker.SelectionChanged -= GameChanged;
+            GamePicker.SelectedItem = game;
+            GamePicker.SelectionChanged += GameChanged;
+        }
         DevicePicker.SelectedItem = null;
         ScanDevices();
         await LoadGame();
+        StartInputMonitor();
+        return true;
     }
 }

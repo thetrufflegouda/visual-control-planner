@@ -1,0 +1,709 @@
+{
+  "manufacturer": "WINWING / WINCTRL",
+  "devices": [
+    {
+      "id": "winctrl-ursa-minor-airline-l",
+      "name": "WINCTRL URSA MINOR AIRLINE JOYSTICK L",
+      "vendorId": 0,
+      "productId": 0,
+      "layout": "winctrl-ursa-minor-airline-l"
+    },
+    {
+      "id": "winctrl-ursa-minor-airline-r",
+      "name": "WINCTRL URSA MINOR AIRLINE JOYSTICK R",
+      "vendorId": 0,
+      "productId": 0,
+      "layout": "winctrl-ursa-minor-airline-r"
+    }
+  ],
+  "layouts": [
+    {
+      "id": "winctrl-ursa-minor-airline-l",
+      "references": [
+        "https://ea.winctrl.com/mobileview/goods-details.html?id=556",
+        "https://uk.winctrl.com/static/download/QmTNG9wYC7V5h4a5U4m2ZbYY55uag2c3wQc2MUw9m7KXHK?filename=URSA+MINOR-Airlines-Joystick+L-User+Manual-V1.3.pdf"
+      ],
+      "referenceNotes": [
+        "The five-way hat sits underneath the magnetic grip cover. Twist positions 23 through 25 depend on the selected controller configuration.",
+        "Use Learn input with your Windows controller to identify the reported buttons, hat, and axes."
+      ],
+      "views": [
+        {
+          "id": "right-bank",
+          "name": "Grip and right bank",
+          "image": "Hardware/Images/winctrl-ursa-minor-airline-l-right-bank-cutout.png",
+          "hotspots": [
+            {
+              "controlId": "disconnect",
+              "x": 0.74521,
+              "y": 0.17115,
+              "width": 0.08493,
+              "height": 0.05385
+            },
+            {
+              "controlId": "pov-up",
+              "x": 0.56986,
+              "y": 0.10962,
+              "width": 0.18356,
+              "height": 0.1
+            },
+            {
+              "controlId": "twist",
+              "x": 0.57534,
+              "y": 0.36538,
+              "width": 0.22192,
+              "height": 0.14615
+            },
+            {
+              "controlId": "stick-x",
+              "x": 0.52055,
+              "y": 0.61923,
+              "width": 0.2274,
+              "height": 0.09615
+            },
+            {
+              "controlId": "slider",
+              "x": 0.23288,
+              "y": 0.79038,
+              "width": 0.16986,
+              "height": 0.15577
+            },
+            {
+              "controlId": "base-9",
+              "x": 0.7863,
+              "y": 0.71731,
+              "width": 0.09041,
+              "height": 0.04615
+            },
+            {
+              "controlId": "base-11",
+              "x": 0.76164,
+              "y": 0.75,
+              "width": 0.08493,
+              "height": 0.03654
+            },
+            {
+              "controlId": "base-8",
+              "x": 0.83562,
+              "y": 0.75962,
+              "width": 0.07945,
+              "height": 0.04423
+            },
+            {
+              "controlId": "base-10",
+              "x": 0.8137,
+              "y": 0.79038,
+              "width": 0.09315,
+              "height": 0.03654
+            },
+            {
+              "controlId": "base-13",
+              "x": 0.6585,
+              "y": 0.7739,
+              "width": 0.0578,
+              "height": 0.0441
+            },
+            {
+              "controlId": "base-14",
+              "x": 0.6021,
+              "y": 0.8018,
+              "width": 0.0822,
+              "height": 0.0261
+            },
+            {
+              "controlId": "base-12",
+              "x": 0.71507,
+              "y": 0.82308,
+              "width": 0.06575,
+              "height": 0.03846
+            }
+          ],
+          "source": "https://ea.winctrl.com/static/ipfs/QmeQFa4TKJhuv9eVSRhyQNA4qwHjKafm4bj5U9rey2bQFM"
+        },
+        {
+          "id": "left-bank",
+          "name": "Grip and left bank",
+          "image": "Hardware/Images/winctrl-ursa-minor-airline-l-left-bank-cutout.png",
+          "hotspots": [
+            {
+              "controlId": "stick-x",
+              "x": 0.4075,
+              "y": 0.61923,
+              "width": 0.2275,
+              "height": 0.09423
+            },
+            {
+              "controlId": "slider",
+              "x": 0.71,
+              "y": 0.75,
+              "width": 0.1525,
+              "height": 0.15769
+            },
+            {
+              "controlId": "base-2",
+              "x": 0.15,
+              "y": 0.73654,
+              "width": 0.0775,
+              "height": 0.04615
+            },
+            {
+              "controlId": "base-4",
+              "x": 0.21,
+              "y": 0.73846,
+              "width": 0.065,
+              "height": 0.03846
+            },
+            {
+              "controlId": "base-1",
+              "x": 0.1325,
+              "y": 0.78846,
+              "width": 0.065,
+              "height": 0.05385
+            },
+            {
+              "controlId": "base-3",
+              "x": 0.195,
+              "y": 0.8,
+              "width": 0.065,
+              "height": 0.04423
+            },
+            {
+              "controlId": "base-6",
+              "x": 0.33,
+              "y": 0.79038,
+              "width": 0.0775,
+              "height": 0.05385
+            },
+            {
+              "controlId": "base-7",
+              "x": 0.4075,
+              "y": 0.80192,
+              "width": 0.095,
+              "height": 0.03846
+            },
+            {
+              "controlId": "base-5",
+              "x": 0.3,
+              "y": 0.83462,
+              "width": 0.06,
+              "height": 0.03654
+            }
+          ],
+          "source": "https://ea.winctrl.com/static/ipfs/QmWF8jLXCv7qonsJY7ENSwQjPhaddLohqeYmHTs7SRjQZk"
+        },
+        {
+          "id": "trigger",
+          "name": "Trigger side",
+          "image": "Hardware/Images/winctrl-ursa-minor-airline-l-trigger-cutout.png",
+          "hotspots": [
+            {
+              "controlId": "ptt",
+              "x": 0.86517,
+              "y": 0.27857,
+              "width": 0.10112,
+              "height": 0.18333
+            }
+          ],
+          "source": "https://ea.winctrl.com/static/ipfs/QmU2Rb6QZUM6FoytnVwU4mzz8xCKtAqJzGe8b8T3YpJVGk"
+        }
+      ],
+      "controls": [
+        {
+          "id": "base-1",
+          "name": "Base button 1",
+          "kind": "Button"
+        },
+        {
+          "id": "base-2",
+          "name": "Base button 2",
+          "kind": "Button"
+        },
+        {
+          "id": "base-3",
+          "name": "Base button 3",
+          "kind": "Button"
+        },
+        {
+          "id": "base-4",
+          "name": "Base button 4",
+          "kind": "Button"
+        },
+        {
+          "id": "base-5",
+          "name": "Base button 5",
+          "kind": "Button"
+        },
+        {
+          "id": "base-6",
+          "name": "Base button 6",
+          "kind": "Button"
+        },
+        {
+          "id": "base-7",
+          "name": "Base button 7",
+          "kind": "Button"
+        },
+        {
+          "id": "base-8",
+          "name": "Base button 8",
+          "kind": "Button"
+        },
+        {
+          "id": "base-9",
+          "name": "Base button 9",
+          "kind": "Button"
+        },
+        {
+          "id": "base-10",
+          "name": "Base button 10",
+          "kind": "Button"
+        },
+        {
+          "id": "base-11",
+          "name": "Base button 11",
+          "kind": "Button"
+        },
+        {
+          "id": "base-12",
+          "name": "Base button 12",
+          "kind": "Button"
+        },
+        {
+          "id": "base-13",
+          "name": "Base button 13",
+          "kind": "Button"
+        },
+        {
+          "id": "base-14",
+          "name": "Base button 14",
+          "kind": "Button"
+        },
+        {
+          "id": "pov-up",
+          "name": "Covered POV hat · Up",
+          "kind": "Hat",
+          "location": "pov"
+        },
+        {
+          "id": "pov-right",
+          "name": "Covered POV hat · Right",
+          "kind": "Hat",
+          "location": "pov"
+        },
+        {
+          "id": "pov-down",
+          "name": "Covered POV hat · Down",
+          "kind": "Hat",
+          "location": "pov"
+        },
+        {
+          "id": "pov-left",
+          "name": "Covered POV hat · Left",
+          "kind": "Hat",
+          "location": "pov"
+        },
+        {
+          "id": "pov-press",
+          "name": "Covered POV hat · Press",
+          "kind": "Button",
+          "location": "pov"
+        },
+        {
+          "id": "ptt",
+          "name": "Radio push-to-talk trigger",
+          "kind": "Button"
+        },
+        {
+          "id": "disconnect",
+          "name": "Autopilot disconnect",
+          "kind": "Button"
+        },
+        {
+          "id": "stick-x",
+          "name": "Roll (X)",
+          "kind": "Axis",
+          "location": "stick"
+        },
+        {
+          "id": "stick-y",
+          "name": "Pitch (Y)",
+          "kind": "Axis",
+          "location": "stick"
+        },
+        {
+          "id": "twist",
+          "name": "Twist (Z)",
+          "kind": "Axis",
+          "location": "twist"
+        },
+        {
+          "id": "slider",
+          "name": "Base throttle slider",
+          "kind": "Axis"
+        },
+        {
+          "id": "twist-23",
+          "name": "Configured twist position 23",
+          "kind": "Button",
+          "location": "twist"
+        },
+        {
+          "id": "twist-24",
+          "name": "Configured twist position 24",
+          "kind": "Button",
+          "location": "twist"
+        },
+        {
+          "id": "twist-25",
+          "name": "Configured twist position 25",
+          "kind": "Button",
+          "location": "twist"
+        }
+      ]
+    },
+    {
+      "id": "winctrl-ursa-minor-airline-r",
+      "references": [
+        "https://ea.winctrl.com/mobileview/goods-details.html?id=555",
+        "https://uk.winctrl.com/static/download/QmVqX3o9qkz6wM9S3PB5oPWNmXH9SpKZAKNRBxdHXLgA2w?filename=URSA+MINOR-Airlines-Joystick+R-User+Manual-V1.0.pdf"
+      ],
+      "referenceNotes": [
+        "The five-way hat sits underneath the magnetic grip cover. Twist positions 23 through 25 depend on the selected controller configuration.",
+        "Use Learn input with your Windows controller to identify the reported buttons, hat, and axes."
+      ],
+      "views": [
+        {
+          "id": "right-bank",
+          "name": "Grip and right bank",
+          "image": "Hardware/Images/winctrl-ursa-minor-airline-r-right-bank-cutout.png",
+          "hotspots": [
+            {
+              "controlId": "pov-up",
+              "x": 0.68022,
+              "y": 0.125,
+              "width": 0.18699,
+              "height": 0.10577
+            },
+            {
+              "controlId": "twist",
+              "x": 0.55827,
+              "y": 0.35962,
+              "width": 0.2168,
+              "height": 0.15
+            },
+            {
+              "controlId": "stick-x",
+              "x": 0.50949,
+              "y": 0.61923,
+              "width": 0.22764,
+              "height": 0.09615
+            },
+            {
+              "controlId": "slider",
+              "x": 0.23306,
+              "y": 0.79423,
+              "width": 0.16802,
+              "height": 0.15577
+            },
+            {
+              "controlId": "base-9",
+              "x": 0.78591,
+              "y": 0.71731,
+              "width": 0.0813,
+              "height": 0.04423
+            },
+            {
+              "controlId": "base-11",
+              "x": 0.75068,
+              "y": 0.74231,
+              "width": 0.08943,
+              "height": 0.04038
+            },
+            {
+              "controlId": "base-8",
+              "x": 0.83469,
+              "y": 0.76346,
+              "width": 0.0813,
+              "height": 0.04231
+            },
+            {
+              "controlId": "base-10",
+              "x": 0.81843,
+              "y": 0.79231,
+              "width": 0.08943,
+              "height": 0.03462
+            },
+            {
+              "controlId": "base-13",
+              "x": 0.6544,
+              "y": 0.7721,
+              "width": 0.0572,
+              "height": 0.0432
+            },
+            {
+              "controlId": "base-14",
+              "x": 0.5959,
+              "y": 0.8027,
+              "width": 0.0813,
+              "height": 0.0261
+            },
+            {
+              "controlId": "base-12",
+              "x": 0.71545,
+              "y": 0.82115,
+              "width": 0.06775,
+              "height": 0.04038
+            }
+          ],
+          "source": "https://ea.winctrl.com/static/ipfs/Qmc5VBeZ6mXuTQF4FzrxtHJUXExGrbXE2Q2veoD37hEt1T"
+        },
+        {
+          "id": "left-bank",
+          "name": "Grip and left bank",
+          "image": "Hardware/Images/winctrl-ursa-minor-airline-r-left-bank-cutout.png",
+          "hotspots": [
+            {
+              "controlId": "disconnect",
+              "x": 0.1883,
+              "y": 0.18269,
+              "width": 0.08651,
+              "height": 0.05769
+            },
+            {
+              "controlId": "stick-x",
+              "x": 0.40712,
+              "y": 0.62308,
+              "width": 0.23155,
+              "height": 0.1
+            },
+            {
+              "controlId": "slider",
+              "x": 0.71501,
+              "y": 0.75192,
+              "width": 0.16031,
+              "height": 0.15769
+            },
+            {
+              "controlId": "base-2",
+              "x": 0.14504,
+              "y": 0.73846,
+              "width": 0.07634,
+              "height": 0.04808
+            },
+            {
+              "controlId": "base-4",
+              "x": 0.21374,
+              "y": 0.74423,
+              "width": 0.07125,
+              "height": 0.03654
+            },
+            {
+              "controlId": "base-1",
+              "x": 0.13232,
+              "y": 0.79615,
+              "width": 0.06361,
+              "height": 0.05577
+            },
+            {
+              "controlId": "base-3",
+              "x": 0.20356,
+              "y": 0.80192,
+              "width": 0.07125,
+              "height": 0.04423
+            },
+            {
+              "controlId": "base-6",
+              "x": 0.34097,
+              "y": 0.79423,
+              "width": 0.08397,
+              "height": 0.05192
+            },
+            {
+              "controlId": "base-7",
+              "x": 0.40458,
+              "y": 0.80577,
+              "width": 0.09669,
+              "height": 0.04231
+            },
+            {
+              "controlId": "base-5",
+              "x": 0.3028,
+              "y": 0.83654,
+              "width": 0.06361,
+              "height": 0.03846
+            }
+          ],
+          "source": "https://ea.winctrl.com/static/ipfs/QmT3jEStxf2ci3gs134wKFLz1U7R6wCAB5Ns1UVNy4tiWk"
+        },
+        {
+          "id": "trigger",
+          "name": "Trigger side",
+          "image": "Hardware/Images/winctrl-ursa-minor-airline-r-trigger-cutout.png",
+          "hotspots": [
+            {
+              "controlId": "ptt",
+              "x": 0.8,
+              "y": 0.2619,
+              "width": 0.10541,
+              "height": 0.19524
+            }
+          ],
+          "source": "https://ea.winctrl.com/static/ipfs/QmNW96uVxgfNvcjxJCoeTd5bwPTRiTmEvR11wDS29K5oz2"
+        }
+      ],
+      "controls": [
+        {
+          "id": "base-1",
+          "name": "Base button 1",
+          "kind": "Button"
+        },
+        {
+          "id": "base-2",
+          "name": "Base button 2",
+          "kind": "Button"
+        },
+        {
+          "id": "base-3",
+          "name": "Base button 3",
+          "kind": "Button"
+        },
+        {
+          "id": "base-4",
+          "name": "Base button 4",
+          "kind": "Button"
+        },
+        {
+          "id": "base-5",
+          "name": "Base button 5",
+          "kind": "Button"
+        },
+        {
+          "id": "base-6",
+          "name": "Base button 6",
+          "kind": "Button"
+        },
+        {
+          "id": "base-7",
+          "name": "Base button 7",
+          "kind": "Button"
+        },
+        {
+          "id": "base-8",
+          "name": "Base button 8",
+          "kind": "Button"
+        },
+        {
+          "id": "base-9",
+          "name": "Base button 9",
+          "kind": "Button"
+        },
+        {
+          "id": "base-10",
+          "name": "Base button 10",
+          "kind": "Button"
+        },
+        {
+          "id": "base-11",
+          "name": "Base button 11",
+          "kind": "Button"
+        },
+        {
+          "id": "base-12",
+          "name": "Base button 12",
+          "kind": "Button"
+        },
+        {
+          "id": "base-13",
+          "name": "Base button 13",
+          "kind": "Button"
+        },
+        {
+          "id": "base-14",
+          "name": "Base button 14",
+          "kind": "Button"
+        },
+        {
+          "id": "pov-up",
+          "name": "Covered POV hat · Up",
+          "kind": "Hat",
+          "location": "pov"
+        },
+        {
+          "id": "pov-right",
+          "name": "Covered POV hat · Right",
+          "kind": "Hat",
+          "location": "pov"
+        },
+        {
+          "id": "pov-down",
+          "name": "Covered POV hat · Down",
+          "kind": "Hat",
+          "location": "pov"
+        },
+        {
+          "id": "pov-left",
+          "name": "Covered POV hat · Left",
+          "kind": "Hat",
+          "location": "pov"
+        },
+        {
+          "id": "pov-press",
+          "name": "Covered POV hat · Press",
+          "kind": "Button",
+          "location": "pov"
+        },
+        {
+          "id": "ptt",
+          "name": "Radio push-to-talk trigger",
+          "kind": "Button"
+        },
+        {
+          "id": "disconnect",
+          "name": "Autopilot disconnect",
+          "kind": "Button"
+        },
+        {
+          "id": "stick-x",
+          "name": "Roll (X)",
+          "kind": "Axis",
+          "location": "stick"
+        },
+        {
+          "id": "stick-y",
+          "name": "Pitch (Y)",
+          "kind": "Axis",
+          "location": "stick"
+        },
+        {
+          "id": "twist",
+          "name": "Twist (Z)",
+          "kind": "Axis",
+          "location": "twist"
+        },
+        {
+          "id": "slider",
+          "name": "Base throttle slider",
+          "kind": "Axis"
+        },
+        {
+          "id": "twist-23",
+          "name": "Configured twist position 23",
+          "kind": "Button",
+          "location": "twist"
+        },
+        {
+          "id": "twist-24",
+          "name": "Configured twist position 24",
+          "kind": "Button",
+          "location": "twist"
+        },
+        {
+          "id": "twist-25",
+          "name": "Configured twist position 25",
+          "kind": "Button",
+          "location": "twist"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "manufacturer": "WINWING / WINCTRL",
+  "devices": [
+    {
+      "id": "winctrl-orion32-metal-rudder",
+      "name": "WINCTRL ORION 32 METAL RUDDER PEDALS",
+      "vendorId": 0,
+      "productId": 0,
+      "layout": "winctrl-orion32-metal-rudder"
+    }
+  ],
+  "layouts": [
+    {
+      "id": "winctrl-orion32-metal-rudder",
+      "references": [
+        "https://ea.winctrl.com/view/goods-details.html?id=1845",
+        "https://winctrl.com/static/download/QmTY8EjMA7JwXrPhnkf6ksToihf49mrjEPx6Uz45DBeh2X?filename=WINCTRL+Orion+32+Rudder+Pedals+Metal+1.0+User+Manual+1229.pdf"
+      ],
+      "referenceNotes": [
+        "The same yaw and independent brake axes apply to the standard and damper configurations.",
+        "Use Input Learn to detect the current SimAppPro/Windows axis mappings."
+      ],
+      "views": [
+        {
+          "id": "pedals",
+          "name": "Pedal faces and yaw linkage",
+          "image": "Hardware/Images/winctrl-orion32-pedals.png",
+          "source": "https://ea.winctrl.com/static/ipfs/QmQRSgwYcGBdSEJN9Yqr4BqxsE6De9jJYSGnWaUk8rNa1D",
+          "hotspots": [
+            {
+              "controlId": "left-brake",
+              "x": 0.192698,
+              "y": 0.301762,
+              "width": 0.227181,
+              "height": 0.317181
+            },
+            {
+              "controlId": "right-brake",
+              "x": 0.701826,
+              "y": 0.599119,
+              "width": 0.239351,
+              "height": 0.359031
+            },
+            {
+              "controlId": "rudder-yaw",
+              "x": 0.472617,
+              "y": 0.515419,
+              "width": 0.1643,
+              "height": 0.143172
+            }
+          ]
+        },
+        {
+          "id": "damper",
+          "name": "Damper configuration",
+          "image": "Hardware/Images/winctrl-orion32-damper-photo.png",
+          "source": "https://ea.winctrl.com/static/ipfs/QmY4fb1Frb71WJvxFhFpTenjrymnnjmpXezX9UhazXBLSi",
+          "hotspots": [
+            {
+              "controlId": "left-brake",
+              "x": 0.271429,
+              "y": 0.614379,
+              "width": 0.214286,
+              "height": 0.333333
+            },
+            {
+              "controlId": "right-brake",
+              "x": 0.812245,
+              "y": 0.287582,
+              "width": 0.202041,
+              "height": 0.320261
+            },
+            {
+              "controlId": "rudder-yaw",
+              "x": 0.502041,
+              "y": 0.505447,
+              "width": 0.136735,
+              "height": 0.152505
+            }
+          ]
+        }
+      ],
+      "controls": [
+        {
+          "id": "left-brake",
+          "name": "Left brake axis",
+          "kind": "Axis"
+        },
+        {
+          "id": "right-brake",
+          "name": "Right brake axis",
+          "kind": "Axis"
+        },
+        {
+          "id": "rudder-yaw",
+          "name": "Rudder yaw axis",
+          "kind": "Axis"
+        }
+      ]
+    }
+  ]
+}

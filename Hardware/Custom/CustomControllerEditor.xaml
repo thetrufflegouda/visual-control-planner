@@ -63,7 +63,8 @@
           <ItemsControl.ItemTemplate>
             <DataTemplate>
               <Button Content="{Binding Label}" Tag="{Binding Kind}" Margin="0,0,0,5" Click="AddFromPalette"
-                      PreviewMouseLeftButtonDown="StartPaletteDrag" PreviewMouseMove="DragFromPalette"/>
+                      PreviewMouseLeftButtonDown="StartPaletteDrag" PreviewMouseMove="DragFromPalette"
+                      ToolTip="Click to add this control, or drag it onto the layout to position it." />
             </DataTemplate>
           </ItemsControl.ItemTemplate>
         </ItemsControl>
@@ -73,7 +74,8 @@
           <TextBlock Text="Selected control" Style="{StaticResource SectionTitle}" Margin="0,0,0,7"/>
           <Label Target="{Binding ElementName=SelectedPartName}" Foreground="{StaticResource TextPrimary}" Padding="0,0,0,5">Control name</Label>
           <TextBox x:Name="SelectedPartName" MaxLength="80" IsEnabled="False" LostKeyboardFocus="CommitPartName"/>
-          <Button x:Name="RotatePartButton" Content="Rotate 90°" Margin="0,7,0,0" Click="RotateSelectedPart" Visibility="Collapsed"/>
+          <Button x:Name="RotatePartButton" Content="Rotate 90°" Margin="0,7,0,0" Click="RotateSelectedPart" Visibility="Collapsed"
+                  ToolTip="Rotate the selected control on the visual layout." />
           <Button x:Name="RemoveButton" Content="Remove selected control" Margin="0,7,0,0" Click="RemovePart" IsEnabled="False"
                   ToolTip="Delete or Backspace removes the selected control."/>
         </StackPanel>
@@ -93,7 +95,8 @@
     </Border>
 
     <DockPanel Grid.Row="2" Grid.ColumnSpan="2" Margin="0,15,0,0" LastChildFill="True">
-      <Button DockPanel.Dock="Right" Content="Save controller" Click="SaveController" Style="{StaticResource PrimaryButton}"/>
+      <Button DockPanel.Dock="Right" Content="Save controller" Click="SaveController" Style="{StaticResource PrimaryButton}"
+              ToolTip="Save this layout to the custom controller library so it can be used in plans." />
       <Button DockPanel.Dock="Right" Content="Cancel" IsCancel="True" Margin="0,0,8,0"/>
       <TextBlock x:Name="Status" Style="{StaticResource SecondaryText}" VerticalAlignment="Center" Margin="0,0,10,0"/>
     </DockPanel>

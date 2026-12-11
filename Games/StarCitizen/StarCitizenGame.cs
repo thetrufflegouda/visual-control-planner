@@ -21,30 +21,14 @@ public static partial class StarCitizenGame
 
     public static string? FindProfile(string installDirectory)
     {
-        string mappings = MappingsDirectory(installDirectory);
-        if (!Directory.Exists(mappings))
+        if (!Path.IsPathFullyQualified(installDirectory))
             return null;
-        var candidates = Directory.EnumerateFiles(mappings, "layout_*_exported.xml").Take(2).ToArray();
-        return candidates.Length == 1 ? candidates[0] : null;
+        string active = Path.Combine(Path.GetFullPath(installDirectory), "USER", "client", "0", "Profiles", "default", "actionmaps.xml");
+        return File.Exists(active) || File.Exists(Path.Combine(installDirectory, "Data.p4k")) ? active : null;
     }
 
-    internal static string? FindVJoyOnlyProfile(string installDirectory)
-    {
-        string mappings = MappingsDirectory(installDirectory);
-        if (!Directory.Exists(mappings))
-            return null;
-        return Directory.EnumerateFiles(mappings, "layout_*_exported.xml").Where(IsVJoyOnly).Take(2).ToArray()
-            is [var only] ? only : null;
-
-        static bool IsVJoyOnly(string path)
-        {
-            try { return LoadProfile(path).IsVJoyOnly; }
-            catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException or System.Xml.XmlException)
-            {
-                return false;
-            }
-        }
-    }
+    internal static bool IsDefaultProfile(string installDirectory, string path) =>
+        Path.IsPathFullyQualified(path) && string.Equals(FindProfile(installDirectory), Path.GetFullPath(path), StringComparison.OrdinalIgnoreCase);
 
     public static IReadOnlyList<GameAction> LoadActions(string installDirectory)
     {
@@ -83,6 +67,9 @@ public static partial class StarCitizenGame
     }
 
     public static StarCitizenProfile LoadProfile(string path) => new(path);
+
+    internal static StarCitizenProfile OpenForWrite(string installDirectory, string path) =>
+        new(path, createActiveProfile: IsDefaultProfile(installDirectory, path));
 
     public static bool IsJoystickAxis(string input) => Axes.Contains(input);
 

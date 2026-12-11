@@ -20,7 +20,7 @@
         {
           "id": "desktop",
           "name": "Gear mounted below",
-          "image": "Hardware/Images/winctrl-32-agp-metal-desktop.jpg",
+          "image": "Hardware/Images/winctrl-32-agp-metal-desktop-cutout.png",
           "source": "https://winctrl.com/static/ipfs/QmTc2ZEC5qPNpS9dgJASkchQAy3ukft8PzG9WMg6yHg7WT",
           "hotspots": [
             {"controlId": "brake-fan-on","x": 0.56812,"y": 0.16062,"width": 0.045,"height": 0.0625},
@@ -40,7 +40,7 @@
         {
           "id": "cockpit",
           "name": "Gear mounted to the left",
-          "image": "Hardware/Images/winctrl-32-agp-metal-cockpit.jpg",
+          "image": "Hardware/Images/winctrl-32-agp-metal-cockpit-cutout.png",
           "source": "https://winctrl.com/static/ipfs/QmPRBnPYePe4iDGRB3AxWjfzHkAZPCS3fD4WqV3wvyhAat",
           "hotspots": [
             {"controlId": "brake-fan-on","x": 0.685,"y": 0.19,"width": 0.04688,"height": 0.06375},
@@ -59,13 +59,13 @@
         }
       ],
       "controls": [
-        {"id": "brake-fan-on","name": "BRK FAN ON","kind": "Button","suggestedInput": "button1","location": "brake-fan"},
-        {"id": "brake-fan-off","name": "BRK FAN OFF","kind": "Button","suggestedInput": "button2","location": "brake-fan"},
+        {"id": "brake-fan-on","name": "BRK FAN ON","kind": "Button","suggestedInput": "button1","location": "brake-fan", "isLatchingSwitch": true},
+        {"id": "brake-fan-off","name": "BRK FAN OFF","kind": "Button","suggestedInput": "button2","location": "brake-fan", "isLatchingSwitch": true},
         {"id": "autobrake-low","name": "AUTO BRK LO","kind": "Button","suggestedInput": "button3"},
         {"id": "autobrake-medium","name": "AUTO BRK MED","kind": "Button","suggestedInput": "button4"},
         {"id": "autobrake-maximum","name": "AUTO BRK MAX","kind": "Button","suggestedInput": "button5"},
-        {"id": "antiskid-on","name": "A/SKID & N/W STRG ON","kind": "Button","suggestedInput": "button6","location": "antiskid"},
-        {"id": "antiskid-off","name": "A/SKID & N/W STRG OFF","kind": "Button","suggestedInput": "button7","location": "antiskid"},
+        {"id": "antiskid-on","name": "A/SKID & N/W STRG ON","kind": "Button","suggestedInput": "button6","location": "antiskid", "isLatchingSwitch": true},
+        {"id": "antiskid-off","name": "A/SKID & N/W STRG OFF","kind": "Button","suggestedInput": "button7","location": "antiskid", "isLatchingSwitch": true},
         {"id": "clock-reset-ccw","name": "RST encoder counterclockwise","kind": "Button","suggestedInput": "button8","location": "clock-reset"},
         {"id": "clock-reset-press","name": "RST encoder press","kind": "Button","suggestedInput": "button9","location": "clock-reset"},
         {"id": "clock-reset-cw","name": "RST encoder clockwise","kind": "Button","suggestedInput": "button10","location": "clock-reset"},
@@ -75,15 +75,15 @@
         {"id": "date-set-ccw","name": "DATE / SET encoder counterclockwise","kind": "Button","suggestedInput": "button14","location": "date-set"},
         {"id": "date-set-press","name": "DATE / SET encoder press","kind": "Button","suggestedInput": "button15","location": "date-set"},
         {"id": "date-set-cw","name": "DATE / SET encoder clockwise","kind": "Button","suggestedInput": "button16","location": "date-set"},
-        {"id": "utc-gps","name": "UTC selector GPS","kind": "Button","suggestedInput": "button17","location": "utc"},
-        {"id": "utc-int","name": "UTC selector INT","kind": "Button","suggestedInput": "button18","location": "utc"},
+        {"id": "utc-gps","name": "UTC selector GPS","kind": "Button","suggestedInput": "button17","location": "utc", "isLatchingSwitch": true},
+        {"id": "utc-int","name": "UTC selector INT","kind": "Button","suggestedInput": "button18","location": "utc", "isLatchingSwitch": true},
         {"id": "utc-set","name": "UTC selector SET","kind": "Button","suggestedInput": "button19","location": "utc"},
-        {"id": "elapsed-time-run","name": "ET selector RUN","kind": "Button","suggestedInput": "button20","location": "elapsed-time"},
-        {"id": "elapsed-time-stop","name": "ET selector STP","kind": "Button","suggestedInput": "button21","location": "elapsed-time"},
+        {"id": "elapsed-time-run","name": "ET selector RUN","kind": "Button","suggestedInput": "button20","location": "elapsed-time", "isLatchingSwitch": true},
+        {"id": "elapsed-time-stop","name": "ET selector STP","kind": "Button","suggestedInput": "button21","location": "elapsed-time", "isLatchingSwitch": true},
         {"id": "elapsed-time-reset","name": "ET selector RST","kind": "Button","suggestedInput": "button22","location": "elapsed-time"},
         {"id": "terrain","name": "TERR ON ND","kind": "Button","suggestedInput": "button23"},
-        {"id": "landing-gear-up","name": "Landing gear lever UP","kind": "Button","suggestedInput": "button24","location": "landing-gear"},
-        {"id": "landing-gear-down","name": "Landing gear lever DOWN","kind": "Button","suggestedInput": "button25","location": "landing-gear"}
+        {"id": "landing-gear-up","name": "Landing gear lever UP","kind": "Button","suggestedInput": "button24","location": "landing-gear", "isLatchingSwitch": true},
+        {"id": "landing-gear-down","name": "Landing gear lever DOWN","kind": "Button","suggestedInput": "button25","location": "landing-gear", "isLatchingSwitch": true}
       ]
     }
   ]

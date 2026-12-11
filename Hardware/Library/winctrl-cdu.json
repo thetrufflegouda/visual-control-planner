@@ -24,7 +24,7 @@
         {
           "id": "face",
           "name": "Keypad",
-          "image": "Hardware/Images/winctrl-mcdu-oem-face.png",
+          "image": "Hardware/Images/winctrl-mcdu-oem-face-cutout.png",
           "source": "https://winctrl.com/static/ipfs/QmYGXuoG4R36yn2jYnN1THocPAXfkrfX3sPqT7pjJwJwzv",
           "hotspots": [
             {"controlId": "key-01","x": 0.39275,"y": 0.11345,"width": 0.03516,"height": 0.02312},
@@ -199,7 +199,7 @@
         {
           "id": "face",
           "name": "Keypad",
-          "image": "Hardware/Images/winctrl-pfp-3n-oem-face.png",
+          "image": "Hardware/Images/winctrl-pfp-3n-oem-face-cutout.png",
           "source": "https://winctrl.com/static/ipfs/QmaDjxSD91a5FxstVwcf957svzhZuAWR1NbdMPoHGkz8K8",
           "hotspots": [
             {"controlId": "key-01","x": 0.39816,"y": 0.10128,"width": 0.03516,"height": 0.02312},
@@ -368,7 +368,7 @@
         {
           "id": "face",
           "name": "Keypad",
-          "image": "Hardware/Images/winctrl-pfp-4-oem-face.png",
+          "image": "Hardware/Images/winctrl-pfp-4-oem-face-cutout.png",
           "source": "https://winctrl.com/static/ipfs/QmexSmDChjR75ZKYB7F3rJnrPCGbGHDNvD5whDiHcVwmDG",
           "hotspots": [
             {"controlId": "key-01","x": 0.39816,"y": 0.10128,"width": 0.03516,"height": 0.02312},
@@ -536,7 +536,7 @@
         {
           "id": "face",
           "name": "Keypad",
-          "image": "Hardware/Images/winctrl-pfp-7-oem-face.png",
+          "image": "Hardware/Images/winctrl-pfp-7-oem-face-cutout.png",
           "source": "https://winctrl.com/static/ipfs/QmaHQWiUgKoPRErB8X76D9E5PQtW4ZAGrHfTBvQeXoEFz2",
           "hotspots": [
             {"controlId": "key-01","x": 0.39816,"y": 0.10128,"width": 0.03516,"height": 0.02312},

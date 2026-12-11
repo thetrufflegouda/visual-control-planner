@@ -1,4 +1,5 @@
 using System.Buffers.Binary;
+using System.Diagnostics;
 using System.Globalization;
 using SharpGen.Runtime;
 using Vortice.DirectInput;
@@ -17,13 +18,26 @@ internal sealed record JoystickDevice(Guid Id, Guid Product, string Name)
     }
 }
 
+internal sealed record RewiredPhysicalInput(Guid Instance, string Kind, int Index, string Hardware = "");
+
 internal sealed record InputSignal(string Token, string Kind, int Index, string? Direction = null)
 {
     private static readonly string[] AxisTokens = ["x", "y", "z", "rotx", "roty", "rotz", "slider1", "slider2"];
 
     public static InputSignal Axis(int index) => new(AxisTokens[index - 1], "axis", index);
     public static InputSignal Button(int index) => new($"button{index}", "button", index);
+    public static InputSignal ButtonRelease(int index) => new($"release_button{index}", "button-release", index);
+    public static InputSignal ButtonOffPosition(int pairedButton) => new($"off_button{pairedButton}", "button-off", pairedButton);
     public static InputSignal Hat(int index, string direction) => new($"hat{index}_{direction}", "hat", index, direction);
+    public bool IsButtonOffPosition => Kind is "button-release" or "button-off";
+
+    internal static int KindOrder(string? kind) => kind?.ToLowerInvariant() switch
+    {
+        "axis" => 0,
+        "button" or "button-release" or "button-off" => 1,
+        "hat" => 2,
+        _ => 3
+    };
 
     public static InputSignal? Parse(string? token)
     {
@@ -38,6 +52,14 @@ internal sealed record InputSignal(string Token, string Kind, int Index, string?
             int.TryParse(token.AsSpan(6), NumberStyles.None, CultureInfo.InvariantCulture, out var button) &&
             button is >= 1 and <= 128)
             return Button(button);
+        if (token.StartsWith("release_button", StringComparison.Ordinal) &&
+            int.TryParse(token.AsSpan(14), NumberStyles.None, CultureInfo.InvariantCulture, out int released) &&
+            released is >= 1 and <= 128)
+            return ButtonRelease(released);
+        if (token.StartsWith("off_button", StringComparison.Ordinal) &&
+            int.TryParse(token.AsSpan(10), NumberStyles.None, CultureInfo.InvariantCulture, out int paired) &&
+            paired is >= 1 and <= 128)
+            return ButtonOffPosition(paired);
         var parts = token.Split('_');
         if (parts.Length == 2 && parts[0].StartsWith("hat", StringComparison.Ordinal) &&
             int.TryParse(parts[0].AsSpan(3), NumberStyles.None, CultureInfo.InvariantCulture, out var hat) &&
@@ -51,6 +73,8 @@ internal sealed record InputSignal(string Token, string Kind, int Index, string?
     {
         "axis" => $"Axis {Token.ToUpperInvariant()}",
         "hat" => $"POV {Index} {Direction}",
+        "button-release" => $"Releases Button {Index}",
+        "button-off" => "No Windows button",
         _ => $"Button {Index}"
     };
 }
@@ -64,6 +88,37 @@ internal sealed class DirectInputReader : IDisposable
         .GetDevices(DeviceClass.GameControl, DeviceEnumerationFlags.AttachedOnly)
         .Select(device => new JoystickDevice(device.InstanceGuid, device.ProductGuid, device.ProductName.Trim()) { NativeName = device.ProductName })
         .ToArray();
+
+    public Guid RawInputInstance(JoystickDevice device)
+    {
+        using var controller = _input.CreateDevice(device.Id);
+        return RewiredVJoyDevices.InstanceGuid(controller.Properties.InterfacePath);
+    }
+
+    public IReadOnlyDictionary<string, RewiredPhysicalInput> RewiredInputs(JoystickDevice device)
+    {
+        using var controller = _input.CreateDevice(device.Id);
+        controller.SetDataFormat<RawJoystickState>().CheckError();
+        Guid instance = RewiredVJoyDevices.InstanceGuid(controller.Properties.InterfacePath);
+        var controls = new Dictionary<string, RewiredPhysicalInput>(StringComparer.Ordinal);
+        if (instance == Guid.Empty)
+            return controls;
+        string name = string.Concat(controller.Properties.ProductName.Where(character => !char.IsWhiteSpace(character) && character != '\x1a'));
+        string hardware = FormattableString.Invariant($"WindowsRawInput{name}{controller.Properties.ProductId:X4}{controller.Properties.VendorId:X4}");
+        foreach (var item in controller.GetObjects())
+        {
+            if (item.UsagePage == 9 && item.Usage is >= 1 and <= 128 &&
+                item.Offset == DigitalInputTracker.ButtonOffset + item.Usage - 1)
+                controls.TryAdd(InputSignal.Button(item.Usage).Token, new RewiredPhysicalInput(instance, "button", item.Usage, hardware));
+            else if (item.UsagePage == 1 && item.Usage is >= 0x30 and <= 0x35 &&
+                item.Offset == (item.Usage - 0x30) * sizeof(int))
+            {
+                int axis = item.Usage - 0x30 + 1;
+                controls.TryAdd(InputSignal.Axis(axis).Token, new RewiredPhysicalInput(instance, "axis", axis, hardware));
+            }
+        }
+        return controls;
+    }
 
     public JoystickCapture Open(JoystickDevice device, IntPtr window, bool axes)
     {
@@ -109,7 +164,7 @@ internal sealed class JoystickCapture : IDisposable
     private readonly bool _axes;
     private readonly BufferedInputEvent[] _events;
     private readonly DigitalInputTracker _digital;
-    private readonly AxisInputTracker _analog = new();
+    private AxisInputTracker? _analog;
 
     public JoystickCapture(IDirectInputDevice8 device, bool axes, int bufferSize)
     {
@@ -125,6 +180,11 @@ internal sealed class JoystickCapture : IDisposable
 
     public bool TryReadChanges(out IReadOnlyList<InputSignal> changes) => TryReadChanges(_axes, out changes);
 
+    public bool TryReadControlChanges(out IReadOnlyList<InputSignal> changes, Predicate<int>? includeRelease = null) =>
+        TryReadChanges(readAxes: true, readDigital: true, out changes, ignoreAxis: null, includeRelease);
+
+    public bool IsHeld(InputSignal signal) => _digital.IsHeld(signal);
+
     public bool TryResetBaseline(IReadOnlyList<InputSignal> waitForRelease)
     {
         if (!TryRead(out var current, out _) || waitForRelease.Any(signal => _digital.IsActive(current, signal)))
@@ -133,18 +193,11 @@ internal sealed class JoystickCapture : IDisposable
         return true;
     }
 
-    public bool TryResetAxisBaseline()
-    {
-        if (!TryRead(out var current, out bool reacquired))
-            return false;
-        if (reacquired)
-            Reset(current);
-        else
-            _analog.Reset(current);
-        return true;
-    }
+    public bool TryReadChanges(bool axesOnly, out IReadOnlyList<InputSignal> changes, Predicate<InputSignal>? ignoreAxis = null) =>
+        TryReadChanges(readAxes: axesOnly, readDigital: !axesOnly, out changes, ignoreAxis);
 
-    public bool TryReadChanges(bool axesOnly, out IReadOnlyList<InputSignal> changes)
+    private bool TryReadChanges(bool readAxes, bool readDigital, out IReadOnlyList<InputSignal> changes,
+        Predicate<InputSignal>? ignoreAxis, Predicate<int>? includeRelease = null)
     {
         changes = [];
         if (!TryRead(out var current, out bool reacquired))
@@ -156,11 +209,22 @@ internal sealed class JoystickCapture : IDisposable
         }
 
         // Follow button state even during an axis step, so old button pulses do not spill into the next step.
-        changes = _digital.Read(current, ReadBuffered(), report: !axesOnly);
-        if (axesOnly)
-            changes = _analog.Read(current);
+        changes = _digital.Read(current, ReadBuffered(), report: readDigital, includeRelease);
+        // A button press takes priority over any axis movement during the same selection gesture.
+        if (readAxes && changes.Count == 0)
+        {
+            long now = Stopwatch.GetTimestamp();
+            if (_analog is null)
+            {
+                _analog = new AxisInputTracker(DirectInputAxes.ReadRanges(_device));
+                _analog.Arm(current, now);
+            }
+            changes = _analog.Read(current, now, ignoreAxis);
+            if (changes.Count > 0)
+                _analog.Reset(current);
+        }
         else
-            _analog.Reset(current);
+            _analog?.Reset(current);
         return true;
     }
 
@@ -172,7 +236,7 @@ internal sealed class JoystickCapture : IDisposable
             GetDeviceData(null, &discardAll);
         }
         _digital.Reset(current);
-        _analog.Reset(current);
+        _analog?.Arm(current, Stopwatch.GetTimestamp());
     }
 
     private unsafe ReadOnlySpan<BufferedInputEvent> ReadBuffered()
@@ -239,7 +303,7 @@ internal sealed class DigitalInputTracker(int buttonCount, int povCount)
 {
     // Offsets in the DIJOYSTATE2 data format used for both the native snapshot and buffered updates.
     private const int PovOffset = 32;
-    private const int ButtonOffset = 48;
+    internal const int ButtonOffset = 48;
     private const int MaxButtons = 128;
     private const int MaxPovs = 4;
     private static readonly string[] HatDirections = ["up", "right", "down", "left"];
@@ -249,7 +313,10 @@ internal sealed class DigitalInputTracker(int buttonCount, int povCount)
 
     public void Reset(RawJoystickState state) => _previous = state;
 
-    public unsafe IReadOnlyList<InputSignal> Read(RawJoystickState current, ReadOnlySpan<BufferedInputEvent> events, bool report = true)
+    public bool IsHeld(InputSignal signal) => IsActive(_previous, signal);
+
+    public unsafe IReadOnlyList<InputSignal> Read(RawJoystickState current, ReadOnlySpan<BufferedInputEvent> events,
+        bool report = true, Predicate<int>? includeRelease = null)
     {
         List<InputSignal>? changes = report ? [] : null;
         var next = _previous;
@@ -266,7 +333,7 @@ internal sealed class DigitalInputTracker(int buttonCount, int povCount)
             {
                 int button = offset - ButtonOffset;
                 byte value = (byte)update.Data;
-                AddButton(changes, button, next.Buttons[button], value);
+                AddButton(changes, button, next.Buttons[button], value, includeRelease);
                 next.Buttons[button] = value;
                 buttonEvents[button] = true;
             }
@@ -283,7 +350,7 @@ internal sealed class DigitalInputTracker(int buttonCount, int povCount)
         for (int i = 0; i < _buttonCount; i++)
         {
             if (buttonEvents[i]) continue;
-            AddButton(changes, i, next.Buttons[i], current.Buttons[i]);
+            AddButton(changes, i, next.Buttons[i], current.Buttons[i], includeRelease);
             next.Buttons[i] = current.Buttons[i];
         }
         for (int i = 0; i < _povCount; i++)
@@ -305,10 +372,14 @@ internal sealed class DigitalInputTracker(int buttonCount, int povCount)
         _ => false
     };
 
-    private static void AddButton(List<InputSignal>? changes, int index, byte previous, byte current)
+    private static void AddButton(List<InputSignal>? changes, int index, byte previous, byte current, Predicate<int>? includeRelease)
     {
-        if (changes is not null && (previous & 0x80) == 0 && (current & 0x80) != 0)
+        if (changes is null || ((previous ^ current) & 0x80) == 0)
+            return;
+        if ((current & 0x80) != 0)
             AddUnique(changes, InputSignal.Button(index + 1));
+        else if (includeRelease?.Invoke(index + 1) == true)
+            AddUnique(changes, InputSignal.ButtonRelease(index + 1));
     }
 
     private static void AddPov(List<InputSignal>? changes, int index, int previous, int current)
@@ -340,49 +411,117 @@ internal sealed class DigitalInputTracker(int buttonCount, int povCount)
     };
 }
 
-internal sealed class AxisInputTracker
+internal static class DirectInputAxes
 {
-    private const int AxisMovementThreshold = 6000;
-    private const int AxisReleaseThreshold = AxisMovementThreshold / 2;
+    public const int Count = 8;
+    private const int ObjectNotFound = unchecked((int)0x80070002);
+    private static readonly string[] PositionFields =
+    [
+        nameof(RawJoystickState.X), nameof(RawJoystickState.Y), nameof(RawJoystickState.Z),
+        nameof(RawJoystickState.RotationX), nameof(RawJoystickState.RotationY), nameof(RawJoystickState.RotationZ),
+        "Sliders0", "Sliders1"
+    ];
+
+    public static InputRange?[] ReadRanges(IDirectInputDevice8 device)
+    {
+        var ranges = new InputRange?[Count];
+        for (int index = 0; index < ranges.Length; index++)
+        {
+            try
+            {
+                // EnumObjects exposes native report offsets. Read the property at the position field's configured offset.
+                var range = device.GetObjectPropertiesByName(PositionFields[index]).Range;
+                ranges[index] = range.Minimum < range.Maximum ? range : new InputRange(0, 65535);
+            }
+            catch (SharpGenException error) when (error.HResult == ObjectNotFound) { }
+        }
+        return ranges;
+    }
+}
+
+internal sealed class AxisInputTracker(IReadOnlyList<InputRange?> ranges)
+{
+    private const double MinTravel = 0.38;
+    private const double MinLead = 0.15;
+    private static readonly TimeSpan BaselineInterval = TimeSpan.FromMilliseconds(220);
+    private static readonly TimeSpan HoldInterval = TimeSpan.FromMilliseconds(180);
     private RawJoystickState _baseline;
-    private int _latched;
+    private long? _armingStarted;
+    private InputSignal? _candidate;
+    private int _candidateDirection;
+    private long _candidateStarted;
+
+    public void Arm(RawJoystickState state, long timestamp)
+    {
+        Reset(state);
+        _armingStarted = timestamp;
+    }
 
     public void Reset(RawJoystickState state)
     {
         _baseline = state;
-        _latched = 0;
+        _candidate = null;
     }
 
-    public unsafe IReadOnlyList<InputSignal> Read(RawJoystickState current)
+    public unsafe IReadOnlyList<InputSignal> Read(RawJoystickState current, long timestamp,
+        Predicate<InputSignal>? ignoreAxis = null)
     {
+        if (_armingStarted is { } armedAt)
+        {
+            // The initial snapshots can contain synthetic centered values before the device reports.
+            Reset(current);
+            if (Stopwatch.GetElapsedTime(armedAt, timestamp) >= BaselineInterval)
+                _armingStarted = null;
+            return [];
+        }
+
         var baseline = _baseline;
         Span<int> currentAxes = [current.X, current.Y, current.Z, current.RotationX, current.RotationY,
             current.RotationZ, current.Sliders[0], current.Sliders[1]];
         Span<int> baselineAxes = [baseline.X, baseline.Y, baseline.Z, baseline.RotationX, baseline.RotationY,
             baseline.RotationZ, baseline.Sliders[0], baseline.Sliders[1]];
-        var axes = new List<(int Index, long Movement)>();
+        InputSignal? leader = null;
+        int direction = 0;
+        double strongest = 0;
+        double second = 0;
         for (var index = 0; index < currentAxes.Length; index++)
         {
-            long movement = Math.Abs((long)currentAxes[index] - baselineAxes[index]);
-            int bit = 1 << index;
-            if ((_latched & bit) != 0)
-            {
-                if (movement <= AxisReleaseThreshold) _latched &= ~bit;
+            if (ranges[index] is not { } range)
                 continue;
+            double span = (long)range.Maximum - range.Minimum;
+            int value = currentAxes[index];
+            int start = baselineAxes[index];
+            if (span <= 0 || value < range.Minimum || value > range.Maximum || start < range.Minimum || start > range.Maximum)
+                continue;
+            long movement = (long)value - start;
+            double travel = Math.Abs(movement) / span;
+            if (travel < MinTravel - MinLead)
+                continue;
+            var signal = InputSignal.Axis(index + 1);
+            if (ignoreAxis?.Invoke(signal) == true)
+                continue;
+            if (travel > strongest)
+            {
+                second = strongest;
+                strongest = travel;
+                leader = signal;
+                direction = Math.Sign(movement);
             }
-            if (movement >= AxisMovementThreshold)
-                axes.Add((index, movement));
+            else
+                second = Math.Max(second, travel);
         }
-        if (axes.Count == 0)
-            return [];
-
-        var peak = axes.Max(axis => axis.Movement);
-        var changes = new List<InputSignal>();
-        foreach (var axis in axes.Where(axis => axis.Movement * 2 >= peak).OrderByDescending(axis => axis.Movement))
+        if (strongest < MinTravel || strongest - second < MinLead || leader is null)
         {
-            _latched |= 1 << axis.Index;
-            changes.Add(InputSignal.Axis(axis.Index + 1));
+            _candidate = null;
+            return [];
         }
-        return changes;
+        if (_candidate != leader || _candidateDirection != direction)
+        {
+            _candidate = leader;
+            _candidateDirection = direction;
+            _candidateStarted = timestamp;
+            return [];
+        }
+        return Stopwatch.GetElapsedTime(_candidateStarted, timestamp) < HoldInterval ? [] : [leader];
     }
 }

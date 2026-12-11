@@ -32,6 +32,16 @@ internal sealed partial class DcsNativeCommands
         return new DcsNativeCommands(module, report, diffs);
     }
 
+    internal static IReadOnlyList<GameAction> ReadPlanningActions(DcsModule module)
+    {
+        string reportFolder = Path.Combine(module.SavedGamesDirectory, "InputLayoutsTxt", module.Id);
+        return Files(reportFolder, "*.html").SelectMany(ReadReport)
+            .Concat(DcsGame.SavedJoystickProfiles(module).SelectMany(ReadDiff))
+            .Select(command => new GameAction(module.Id, $"{(command.IsAxis ? "axis" : "button")}:{command.Name}",
+                command.Category ?? (command.IsAxis ? "Axis Commands" : "Saved controls"), "", command.Name, command.IsAxis))
+            .DistinctBy(action => action.Id).ToArray();
+    }
+
     public string Resolve(GameAction action)
     {
         if (!string.Equals(action.Map, _module.Id, StringComparison.OrdinalIgnoreCase))
@@ -112,14 +122,14 @@ internal sealed partial class DcsNativeCommands
                 continue;
             string name = WebUtility.HtmlDecode(row.Groups["name"].Value).Trim();
             if (name.Length > 0)
-                commands.Add(new Command(axis, name, id));
+                commands.Add(new Command(axis, name, id, WebUtility.HtmlDecode(row.Groups["category"].Value).Trim()));
         }
         return commands.ToArray();
     }
 
     private static bool IsNativeHash(string id, bool axis) => (axis ? AxisHash() : KeyHash()).IsMatch(id);
 
-    private sealed record Command(bool IsAxis, string Name, string Id);
+    private sealed record Command(bool IsAxis, string Name, string Id, string? Category = null);
 
     // The field prefixes and order are defined by DCS's Scripts/Input/Utils.lua.
     private const string Numeric = @"(?:nil|[-+]?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?)";
@@ -131,7 +141,7 @@ internal sealed partial class DcsNativeCommands
         + "vp" + Numeric + "vu" + Numeric + @"\z", RegexOptions.CultureInvariant)]
     private static partial Regex KeyHash();
 
-    [GeneratedRegex(@"<tr>\s*<td>[^\r\n]*?</td>\s*<td>(?<name>[^\r\n]*?)</td>\s*<td>[^\r\n]*?</td>\s*<td>(?<hash>[^\r\n]*?)</td>\s*</tr>",
+    [GeneratedRegex(@"<tr>\s*<td>[^\r\n]*?</td>\s*<td>(?<name>[^\r\n]*?)</td>\s*<td>(?<category>[^\r\n]*?)</td>\s*<td>(?<hash>[^\r\n]*?)</td>\s*</tr>",
         RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
     private static partial Regex ReportRow();
 }

@@ -6,7 +6,7 @@
       "name": "VKB GNX SCG STANDARD — LEFT HAND",
       "vendorId": 0, "productId": 0,
       "layout": "vkb-gnx-scg-standard",
-      "compatibleBaseIds": ["vkb-gladiator-evo-button-base"],
+      "compatibleBaseIds": ["vkb-gladiator-evo-button-base", "vkb-gladiator-nxt-button-base", "vkb-gladiator-k-button-base"],
       "mirrorGrip": true
     },
     {
@@ -14,14 +14,14 @@
       "name": "VKB GNX SCG STANDARD — RIGHT HAND",
       "vendorId": 0, "productId": 0,
       "layout": "vkb-gnx-scg-standard",
-      "compatibleBaseIds": ["vkb-gladiator-evo-button-base"]
+      "compatibleBaseIds": ["vkb-gladiator-evo-button-base", "vkb-gladiator-nxt-button-base", "vkb-gladiator-k-button-base"]
     },
     {
       "id": "vkb-gnx-kg12",
       "name": "VKB GNX KG12 WWII COMBAT GRIP",
       "vendorId": 0, "productId": 0,
       "layout": "vkb-gnx-kg12",
-      "compatibleBaseIds": ["vkb-gladiator-evo-button-base"]
+      "compatibleBaseIds": ["vkb-gladiator-evo-button-base", "vkb-gladiator-nxt-button-base"]
     },
     {
       "id": "vkb-gladiator-evo-button-base",
@@ -158,7 +158,7 @@
         {
           "id": "isometric",
           "name": "EVO button base",
-          "image": "Hardware/Images/vkb-gladiator-evo-base-isometric.jpg",
+          "image": "Hardware/Images/vkb-gladiator-evo-base-isometric.png",
           "hotspots": [
             {"controlId": "stick-x", "x": 0.550, "y": 0.355, "width": 0.146, "height": 0.056},
             {"controlId": "evo-f2", "x": 0.237, "y": 0.413, "width": 0.060, "height": 0.027},
@@ -172,7 +172,7 @@
         {
           "id": "front",
           "name": "EVO switches and wheel",
-          "image": "Hardware/Images/vkb-gladiator-evo-base-front.jpg",
+          "image": "Hardware/Images/vkb-gladiator-evo-base-front.png",
           "hotspots": [
             {"controlId": "evo-f2", "x": 0.343, "y": 0.411, "width": 0.066, "height": 0.016},
             {"controlId": "evo-f1", "x": 0.497, "y": 0.403, "width": 0.066, "height": 0.016},

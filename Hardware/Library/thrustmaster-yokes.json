@@ -75,7 +75,7 @@
         {"id": "share","name": "SHARE button","kind": "Button","suggestedInput": "button15"},
         {"id": "view","name": "VIEW button","kind": "Button","suggestedInput": "button16"},
         {"id": "guide","name": "Xbox guide button","kind": "Button","suggestedInput": "button17"},
-        {"id": "gear","name": "Gear lever","kind": "Button","suggestedInput": "button18"},
+        {"id": "gear","name": "Gear lever","kind": "Button","suggestedInput": "button18", "isLatchingSwitch": true},
         {"id": "base-lever-left","name": "Left base lever","kind": "Axis","suggestedInput": "rotz"},
         {"id": "base-lever-right","name": "Right base lever","kind": "Axis","suggestedInput": "z"}
       ]
@@ -148,9 +148,9 @@
         {"id": "panel-button-9","name": "Upper right panel button","kind": "Button","suggestedInput": "button9"},
         {"id": "panel-button-10","name": "Lower left panel button","kind": "Button","suggestedInput": "button10"},
         {"id": "panel-button-11","name": "Lower right panel button","kind": "Button","suggestedInput": "button11"},
-        {"id": "autopilot-selector-ias-mach","name": "Autopilot selector IAS/MACH","kind": "Button","suggestedInput": "button12","location": "autopilot-selector"},
-        {"id": "autopilot-selector-hdg-trk","name": "Autopilot selector HDG/TRK","kind": "Button","suggestedInput": "button13","location": "autopilot-selector"},
-        {"id": "autopilot-selector-altitude","name": "Autopilot selector ALTITUDE","kind": "Button","suggestedInput": "button14","location": "autopilot-selector"},
+        {"id": "autopilot-selector-ias-mach","name": "Autopilot selector IAS/MACH","kind": "Button","suggestedInput": "button12","location": "autopilot-selector", "isLatchingSwitch": true},
+        {"id": "autopilot-selector-hdg-trk","name": "Autopilot selector HDG/TRK","kind": "Button","suggestedInput": "button13","location": "autopilot-selector", "isLatchingSwitch": true},
+        {"id": "autopilot-selector-altitude","name": "Autopilot selector ALTITUDE","kind": "Button","suggestedInput": "button14","location": "autopilot-selector", "isLatchingSwitch": true},
         {"id": "autopilot-dial-ccw","name": "Autopilot dial counterclockwise","kind": "Button","suggestedInput": "button15","location": "autopilot-dial"},
         {"id": "autopilot-dial-cw","name": "Autopilot dial clockwise","kind": "Button","suggestedInput": "button16","location": "autopilot-dial"},
         {"id": "autopilot-dial-press","name": "Autopilot dial press","kind": "Button","suggestedInput": "button17","location": "autopilot-dial"}
@@ -176,7 +176,7 @@
         {
           "id": "front",
           "name": "Face (Xbox/PC)",
-          "image": "Hardware/Images/tm-tca-sky-yoke-face.jpg",
+          "image": "Hardware/Images/tm-tca-sky-yoke-face.png",
           "source": "https://support.thrustmaster.com/wp-content/uploads/TCA_Sky_Yoke_Xbox.jpg",
           "hotspots": [
             {"controlId": "left-outer-rocker-up","x": 0.164,"y": 0.114,"width": 0.029,"height": 0.045},
@@ -198,7 +198,7 @@
         {
           "id": "side",
           "name": "Throttle and trim (PS/PC)",
-          "image": "Hardware/Images/tm-tca-sky-yoke-side.jpg",
+          "image": "Hardware/Images/tm-tca-sky-yoke-side.png",
           "source": "https://support.thrustmaster.com/wp-content/uploads/TCA_Sky_Yoke_PS.jpg",
           "hotspots": [
             {"controlId": "base-throttle","x": 0.831,"y": 0.447,"width": 0.125,"height": 0.175},
@@ -238,10 +238,10 @@
         {"id": "right-upper-rocker-down","name": "Right upper rocker down","kind": "Button","suggestedInput": "button12","location": "right-upper-rocker"},
         {"id": "right-lower-rocker-up","name": "Right lower rocker up","kind": "Button","suggestedInput": "button13","location": "right-lower-rocker"},
         {"id": "right-lower-rocker-down","name": "Right lower rocker down","kind": "Button","suggestedInput": "button14","location": "right-lower-rocker"},
-        {"id": "selector-off","name": "Five-position selector OFF","kind": "Button","suggestedInput": "button15","location": "selector"},
-        {"id": "selector-right","name": "Five-position selector R","kind": "Button","suggestedInput": "button16","location": "selector"},
-        {"id": "selector-left","name": "Five-position selector L","kind": "Button","suggestedInput": "button17","location": "selector"},
-        {"id": "selector-both","name": "Five-position selector BOTH","kind": "Button","suggestedInput": "button18","location": "selector"},
+        {"id": "selector-off","name": "Five-position selector OFF","kind": "Button","suggestedInput": "button15","location": "selector", "isLatchingSwitch": true},
+        {"id": "selector-right","name": "Five-position selector R","kind": "Button","suggestedInput": "button16","location": "selector", "isLatchingSwitch": true},
+        {"id": "selector-left","name": "Five-position selector L","kind": "Button","suggestedInput": "button17","location": "selector", "isLatchingSwitch": true},
+        {"id": "selector-both","name": "Five-position selector BOTH","kind": "Button","suggestedInput": "button18","location": "selector", "isLatchingSwitch": true},
         {"id": "selector-start","name": "Five-position selector START","kind": "Button","suggestedInput": "button19","location": "selector"},
         {"id": "trim-wheel-up","name": "Trim wheel up","kind": "Button","suggestedInput": "button20","location": "trim-wheel"},
         {"id": "trim-wheel-down","name": "Trim wheel down","kind": "Button","suggestedInput": "button21","location": "trim-wheel"},

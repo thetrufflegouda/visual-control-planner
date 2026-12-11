@@ -72,16 +72,69 @@ public static partial class WarThunderGame
                     AddMenuActions(path, script, labels, actions);
         }
 
-        if (profile is not null)
-        {
-            var saved = WarThunderProfile.Load(profile);
-            foreach (var (map, id) in saved.ActionIds)
-                actions.TryAdd((map, id), new GameAction(map, id, "Saved controls", "", ActionName(id, map == "axes", labels), map == "axes"));
-        }
-
+        IReadOnlyList<(string Map, string Id)> savedActions = profile is not null ? WarThunderProfile.Load(profile).ActionIds : [];
+        AddSavedActions(actions, labels, savedActions);
         if (actions.Count == 0)
             throw new InvalidDataException("Choose the War Thunder installation or an exported Controls .blk profile.");
         return actions.Values.ToArray();
+    }
+
+    internal static IReadOnlyList<GameAction> ReadSavedActions(WarThunderProfile profile)
+    {
+        var actions = new Dictionary<(string Map, string Id), GameAction>();
+        AddSavedActions(actions, ReadLabels(DefaultFolder), profile.ActionIds);
+        return actions.Values.ToArray();
+    }
+
+    private static void AddSavedActions(Dictionary<(string Map, string Id), GameAction> actions,
+        Dictionary<string, string> labels, IReadOnlyList<(string Map, string Id)> savedActions)
+    {
+        foreach (var (map, id) in savedActions)
+            if (map != WarThunderAxisButtons.Map)
+                actions.TryAdd((map, id), new GameAction(map, id, "Saved controls", "", ActionName(id, map == "axes", labels), map == "axes"));
+        AddAxisButtonActions(actions, labels, savedActions);
+    }
+
+    private static void AddAxisButtonActions(Dictionary<(string Map, string Id), GameAction> actions,
+        Dictionary<string, string> labels, IReadOnlyList<(string Map, string Id)> savedActions)
+    {
+        var axes = actions.Values.Where(action => action.IsAxis).ToDictionary(action => action.Id, StringComparer.Ordinal);
+        foreach (var roleBinding in savedActions)
+            if (roleBinding.Map == WarThunderAxisButtons.Map &&
+                WarThunderAxisButtons.TryParse(roleBinding.Id, out string savedAxisId, out _))
+                axes.TryAdd(savedAxisId, SavedAxis(savedAxisId));
+
+        var hotkeys = actions.Values.Where(action => action.Map == "hotkeys").ToArray();
+        foreach (var action in hotkeys)
+        {
+            if (!WarThunderAxisButtons.TryParseNativeId(action.Id, out string axisId, out _))
+                continue;
+            axes.TryAdd(axisId, SavedAxis(axisId));
+            actions.Remove((action.Map, action.Id));
+        }
+        foreach (var action in hotkeys.Where(action => axes.ContainsKey(action.Id)))
+            actions.Remove((action.Map, action.Id));
+
+        foreach (var axis in axes.Values)
+        {
+            foreach (var role in Enum.GetValues<WarThunderAxisButtonRole>())
+            {
+                string id = WarThunderAxisButtons.Id(axis.Id, role);
+                string label = role switch
+                {
+                    WarThunderAxisButtonRole.Maximum => $"{RoleLabel("rangeMax", "Maximum value")} / {RoleLabel("rangeInc", "Increase value")}",
+                    WarThunderAxisButtonRole.Minimum => $"{RoleLabel("rangeMin", "Minimum value")} / {RoleLabel("rangeDec", "Decrease value")}",
+                    WarThunderAxisButtonRole.Reset => RoleLabel("rangeSet", "Reset axis value"),
+                    WarThunderAxisButtonRole.Enable => RoleLabel("enable", "Enable axis"),
+                    _ => throw new ArgumentOutOfRangeException(nameof(role))
+                };
+                var action = new GameAction(WarThunderAxisButtons.Map, id, axis.Category, axis.Section, $"{axis.Name} · {label}");
+                actions.TryAdd((action.Map, action.Id), action);
+            }
+        }
+
+        GameAction SavedAxis(string axisId) => new("axes", axisId, "Saved controls", "", ActionName(axisId, true, labels), IsAxis: true);
+        string RoleLabel(string key, string fallback) => labels.GetValueOrDefault("hotkeys/" + key, fallback);
     }
 
     private static Dictionary<string, string> ReadLabels(string folder)

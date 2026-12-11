@@ -2,9 +2,9 @@
   "manufacturer": "Thrustmaster",
   "devices": [
     {"id": "thrustmaster-airbus-grip-a3xx", "name": "THRUSTMASTER AIRBUS ADD-ON GRIP — A3XX",
-     "vendorId": 0, "productId": 0, "layout": "thrustmaster-airbus-grip-a3xx"},
+     "vendorId": 0, "productId": 0, "layout": "thrustmaster-airbus-grip-a3xx", "compatibleBaseIds": ["thrustmaster-ava-base"]},
     {"id": "thrustmaster-airbus-grip-a400m", "name": "THRUSTMASTER AIRBUS ADD-ON GRIP — A400M",
-     "vendorId": 0, "productId": 0, "layout": "thrustmaster-airbus-grip-a400m"}
+     "vendorId": 0, "productId": 0, "layout": "thrustmaster-airbus-grip-a400m", "compatibleBaseIds": ["thrustmaster-ava-base"]}
   ],
   "layouts": [
     {
@@ -21,7 +21,7 @@
       ],
       "views": [
         {
-          "id": "face", "name": "A3XX controls", "image": "Hardware/Images/thrustmaster-airbus-a3xx-grip.jpg",
+          "id": "face", "name": "A3XX controls", "image": "Hardware/Images/thrustmaster-airbus-a3xx-grip-cutout.png",
           "hotspots": [
             {"controlId": "ministick-press", "x": 0.439, "y": 0.182, "width": 0.082, "height": 0.074},
             {"controlId": "disconnect", "x": 0.616, "y": 0.241, "width": 0.055, "height": 0.058},
@@ -30,7 +30,7 @@
           ]
         },
         {
-          "id": "side", "name": "Right side controls", "image": "Hardware/Images/thrustmaster-airbus-grip-right-side.jpg",
+          "id": "side", "name": "Right side controls", "image": "Hardware/Images/thrustmaster-airbus-grip-right-side-cutout.png",
           "hotspots": [
             {"controlId": "ministick-press", "x": 0.537, "y": 0.194, "width": 0.081, "height": 0.052},
             {"controlId": "disconnect", "x": 0.606, "y": 0.278, "width": 0.048, "height": 0.052},
@@ -68,7 +68,7 @@
       ],
       "views": [
         {
-          "id": "face", "name": "A400M controls", "image": "Hardware/Images/thrustmaster-airbus-a400m-grip.jpg",
+          "id": "face", "name": "A400M controls", "image": "Hardware/Images/thrustmaster-airbus-a400m-grip-cutout.png",
           "hotspots": [
             {"controlId": "a400m-button", "x": 0.328, "y": 0.189, "width": 0.069, "height": 0.073},
             {"controlId": "ministick-press", "x": 0.454, "y": 0.172, "width": 0.079, "height": 0.070},
@@ -78,7 +78,7 @@
           ]
         },
         {
-          "id": "side", "name": "Shared right side controls", "image": "Hardware/Images/thrustmaster-airbus-grip-right-side.jpg",
+          "id": "side", "name": "Shared right side controls", "image": "Hardware/Images/thrustmaster-airbus-grip-right-side-cutout.png",
           "hotspots": [
             {"controlId": "trigger-button", "x": 0.682, "y": 0.313, "width": 0.037, "height": 0.132},
             {"controlId": "side-grey", "x": 0.536, "y": 0.415, "width": 0.030, "height": 0.037},

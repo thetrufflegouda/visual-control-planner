@@ -1,0 +1,1917 @@
+{
+  "manufacturer": "WINWING / WINCTRL",
+  "devices": [
+    {
+      "id": "winctrl-ursa-minor-combat-throttle-metal",
+      "name": "WINCTRL URSA MINOR COMBAT THROTTLE METAL",
+      "layout": "winctrl-ursa-minor-combat-throttle-metal"
+    },
+    {
+      "id": "winctrl-ursa-minor-combat-throttle-metal-ex",
+      "name": "WINCTRL URSA MINOR COMBAT THROTTLE METAL + EX",
+      "layout": "winctrl-ursa-minor-combat-throttle-metal-ex"
+    },
+    {
+      "id": "winctrl-ursa-minor-32-throttle-metal",
+      "name": "WINCTRL URSA MINOR 32 THROTTLE METAL",
+      "layout": "winctrl-ursa-minor-32-throttle-metal"
+    },
+    {
+      "id": "winctrl-ursa-minor-32-throttle-metal-pac",
+      "name": "WINCTRL URSA MINOR 32 THROTTLE METAL + 32 PAC",
+      "layout": "winctrl-ursa-minor-32-throttle-metal-pac"
+    }
+  ],
+  "layouts": [
+    {
+      "id": "winctrl-ursa-minor-combat-throttle-metal",
+      "references": [
+        "https://ea.winctrl.com/view/goods-details.html?id=1965",
+        "https://winctrl.com/static/download/QmVLFu6k2SkWsQfRgw9o6iryfTg9WQYgD1GHKRRm9Sjvkk?filename=WINCTRL+URSA+MINOR+Combat+Throttle+Metal+1.0.pdf"
+      ],
+      "referenceNotes": [
+        "The manual documents direct USB HID and Windows game-controller data. The base mode and firmware change which threshold events are reported. Learn them on the connected device."
+      ],
+      "controls": [
+        {
+          "id": "deck-b1",
+          "name": "Deck B1",
+          "kind": "Button"
+        },
+        {
+          "id": "deck-b2",
+          "name": "Deck B2",
+          "kind": "Button"
+        },
+        {
+          "id": "deck-b3",
+          "name": "Deck B3",
+          "kind": "Button"
+        },
+        {
+          "id": "deck-b4",
+          "name": "Deck B4",
+          "kind": "Button"
+        },
+        {
+          "id": "deck-b5",
+          "name": "Deck B5",
+          "kind": "Button"
+        },
+        {
+          "id": "deck-b6",
+          "name": "Deck B6",
+          "kind": "Button"
+        },
+        {
+          "id": "deck-b7",
+          "name": "Deck B7",
+          "kind": "Button"
+        },
+        {
+          "id": "deck-b8",
+          "name": "Deck B8",
+          "kind": "Button"
+        },
+        {
+          "id": "encoder-1",
+          "name": "Deck encoder 1 · Counterclockwise",
+          "kind": "Button",
+          "location": "encoder-1"
+        },
+        {
+          "id": "encoder-1-clockwise",
+          "name": "Deck encoder 1 · Clockwise",
+          "kind": "Button",
+          "location": "encoder-1"
+        },
+        {
+          "id": "encoder-2",
+          "name": "Deck encoder 2 · Counterclockwise",
+          "kind": "Button",
+          "location": "encoder-2"
+        },
+        {
+          "id": "encoder-2-clockwise",
+          "name": "Deck encoder 2 · Clockwise",
+          "kind": "Button",
+          "location": "encoder-2"
+        },
+        {
+          "id": "left-throttle",
+          "name": "Left throttle axis",
+          "kind": "Axis",
+          "location": "left-throttle"
+        },
+        {
+          "id": "left-cutoff",
+          "name": "Left cutoff",
+          "kind": "Button",
+          "location": "left-throttle"
+        },
+        {
+          "id": "left-afterburner",
+          "name": "Left afterburner position",
+          "kind": "Button",
+          "location": "left-throttle"
+        },
+        {
+          "id": "right-throttle",
+          "name": "Right throttle axis",
+          "kind": "Axis",
+          "location": "right-throttle"
+        },
+        {
+          "id": "right-cutoff",
+          "name": "Right cutoff",
+          "kind": "Button",
+          "location": "right-throttle"
+        },
+        {
+          "id": "right-afterburner",
+          "name": "Right afterburner position",
+          "kind": "Button",
+          "location": "right-throttle"
+        },
+        {
+          "id": "pot-wheel",
+          "name": "Analog thumbwheel",
+          "kind": "Axis"
+        },
+        {
+          "id": "spring-wheel",
+          "name": "Self-centering thumbwheel axis",
+          "kind": "Axis"
+        },
+        {
+          "id": "right-face-push",
+          "name": "Right grip push button",
+          "kind": "Button"
+        },
+        {
+          "id": "rear-left-push",
+          "name": "Rear grip oblong button",
+          "kind": "Button"
+        },
+        {
+          "id": "rear-right-push",
+          "name": "Rear grip round button",
+          "kind": "Button"
+        },
+        {
+          "id": "slew",
+          "name": "Slew ministick X",
+          "kind": "Axis",
+          "location": "slew"
+        },
+        {
+          "id": "slew-y",
+          "name": "Slew ministick Y",
+          "kind": "Axis",
+          "location": "slew"
+        },
+        {
+          "id": "slew-press",
+          "name": "Slew ministick press",
+          "kind": "Button",
+          "location": "slew"
+        },
+        {
+          "id": "grip-slide",
+          "name": "Grip slide switch · Position 1",
+          "kind": "Button",
+          "location": "grip-slide",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "grip-slide-center",
+          "name": "Grip slide switch · Center",
+          "kind": "Button",
+          "location": "grip-slide",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "grip-slide-position-2",
+          "name": "Grip slide switch · Position 2",
+          "kind": "Button",
+          "location": "grip-slide",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "grip-toggle",
+          "name": "Spring-return grip toggle · Up",
+          "kind": "Button",
+          "location": "grip-toggle"
+        },
+        {
+          "id": "grip-toggle-down",
+          "name": "Spring-return grip toggle · Down",
+          "kind": "Button",
+          "location": "grip-toggle"
+        },
+        {
+          "id": "hat-upper",
+          "name": "Upper grip switch · Up",
+          "kind": "Button",
+          "location": "hat-upper"
+        },
+        {
+          "id": "hat-upper-right",
+          "name": "Upper grip switch · Right",
+          "kind": "Button",
+          "location": "hat-upper"
+        },
+        {
+          "id": "hat-upper-down",
+          "name": "Upper grip switch · Down",
+          "kind": "Button",
+          "location": "hat-upper"
+        },
+        {
+          "id": "hat-upper-left",
+          "name": "Upper grip switch · Left",
+          "kind": "Button",
+          "location": "hat-upper"
+        },
+        {
+          "id": "hat-upper-press",
+          "name": "Upper grip switch · Press",
+          "kind": "Button",
+          "location": "hat-upper"
+        },
+        {
+          "id": "hat-center",
+          "name": "Middle grip switch · Up",
+          "kind": "Button",
+          "location": "hat-center"
+        },
+        {
+          "id": "hat-center-right",
+          "name": "Middle grip switch · Right",
+          "kind": "Button",
+          "location": "hat-center"
+        },
+        {
+          "id": "hat-center-down",
+          "name": "Middle grip switch · Down",
+          "kind": "Button",
+          "location": "hat-center"
+        },
+        {
+          "id": "hat-center-left",
+          "name": "Middle grip switch · Left",
+          "kind": "Button",
+          "location": "hat-center"
+        },
+        {
+          "id": "hat-center-press",
+          "name": "Middle grip switch · Press",
+          "kind": "Button",
+          "location": "hat-center"
+        },
+        {
+          "id": "hat-lower",
+          "name": "Lower grip switch · Up",
+          "kind": "Button",
+          "location": "hat-lower"
+        },
+        {
+          "id": "hat-lower-right",
+          "name": "Lower grip switch · Right",
+          "kind": "Button",
+          "location": "hat-lower"
+        },
+        {
+          "id": "hat-lower-down",
+          "name": "Lower grip switch · Down",
+          "kind": "Button",
+          "location": "hat-lower"
+        },
+        {
+          "id": "hat-lower-left",
+          "name": "Lower grip switch · Left",
+          "kind": "Button",
+          "location": "hat-lower"
+        },
+        {
+          "id": "hat-lower-press",
+          "name": "Lower grip switch · Press",
+          "kind": "Button",
+          "location": "hat-lower"
+        }
+      ],
+      "views": [
+        {
+          "id": "deck",
+          "name": "Throttle travel and switch deck",
+          "image": "Hardware/Images/winctrl-combat-throttle-deck-photo.png",
+          "source": "https://ea.winctrl.com/static/ipfs/QmXs8APeYw91UWCFrX3kZuqGuYRypY3tnbaGdxfWUhdta3",
+          "hotspots": [
+            {
+              "controlId": "left-throttle",
+              "x": 0.4375,
+              "y": 0.488889,
+              "width": 0.082661,
+              "height": 0.084848
+            },
+            {
+              "controlId": "right-throttle",
+              "x": 0.570565,
+              "y": 0.519192,
+              "width": 0.084677,
+              "height": 0.086869
+            },
+            {
+              "controlId": "encoder-1",
+              "x": 0.221774,
+              "y": 0.705051,
+              "width": 0.050403,
+              "height": 0.074747
+            },
+            {
+              "controlId": "encoder-2",
+              "x": 0.294355,
+              "y": 0.743434,
+              "width": 0.050403,
+              "height": 0.072727
+            },
+            {
+              "controlId": "deck-b1",
+              "x": 0.300403,
+              "y": 0.547475,
+              "width": 0.046371,
+              "height": 0.034343
+            },
+            {
+              "controlId": "deck-b2",
+              "x": 0.342742,
+              "y": 0.581818,
+              "width": 0.046371,
+              "height": 0.034343
+            },
+            {
+              "controlId": "deck-b3",
+              "x": 0.403226,
+              "y": 0.620202,
+              "width": 0.046371,
+              "height": 0.034343
+            },
+            {
+              "controlId": "deck-b4",
+              "x": 0.461694,
+              "y": 0.650505,
+              "width": 0.046371,
+              "height": 0.034343
+            },
+            {
+              "controlId": "deck-b5",
+              "x": 0.193548,
+              "y": 0.59596,
+              "width": 0.046371,
+              "height": 0.034343
+            },
+            {
+              "controlId": "deck-b6",
+              "x": 0.264113,
+              "y": 0.632323,
+              "width": 0.046371,
+              "height": 0.034343
+            },
+            {
+              "controlId": "deck-b7",
+              "x": 0.332661,
+              "y": 0.656566,
+              "width": 0.046371,
+              "height": 0.034343
+            },
+            {
+              "controlId": "deck-b8",
+              "x": 0.397177,
+              "y": 0.688889,
+              "width": 0.046371,
+              "height": 0.034343
+            }
+          ]
+        },
+        {
+          "id": "thumb",
+          "name": "Outer grip controls",
+          "image": "Hardware/Images/winctrl-combat-throttle-thumb-photo.png",
+          "source": "https://ea.winctrl.com/static/ipfs/QmXs8APeYw91UWCFrX3kZuqGuYRypY3tnbaGdxfWUhdta3",
+          "hotspots": [
+            {
+              "controlId": "pot-wheel",
+              "x": 0.916667,
+              "y": 0.293578,
+              "width": 0.135802,
+              "height": 0.183486
+            },
+            {
+              "controlId": "hat-upper",
+              "x": 0.709877,
+              "y": 0.481651,
+              "width": 0.101852,
+              "height": 0.142202
+            },
+            {
+              "controlId": "hat-center",
+              "x": 0.62037,
+              "y": 0.62844,
+              "width": 0.080247,
+              "height": 0.133028
+            },
+            {
+              "controlId": "hat-lower",
+              "x": 0.734568,
+              "y": 0.729358,
+              "width": 0.101852,
+              "height": 0.133028
+            },
+            {
+              "controlId": "grip-slide",
+              "x": 0.842593,
+              "y": 0.610092,
+              "width": 0.089506,
+              "height": 0.16055
+            },
+            {
+              "controlId": "right-face-push",
+              "x": 0.561728,
+              "y": 0.784404,
+              "width": 0.08642,
+              "height": 0.137615
+            }
+          ]
+        },
+        {
+          "id": "rear",
+          "name": "Slew and rear grip controls",
+          "image": "Hardware/Images/winctrl-combat-throttle-rear-photo.png",
+          "source": "https://ea.winctrl.com/static/ipfs/QmNbuoDeKC4TJTXmSWxwhjRoXtBvYMHpCVKSnokiz74Zm4",
+          "hotspots": [
+            {
+              "controlId": "slew",
+              "x": 0.178886,
+              "y": 0.597701,
+              "width": 0.120235,
+              "height": 0.235632
+            },
+            {
+              "controlId": "spring-wheel",
+              "x": 0.31085,
+              "y": 0.586207,
+              "width": 0.073314,
+              "height": 0.206897
+            },
+            {
+              "controlId": "rear-left-push",
+              "x": 0.589443,
+              "y": 0.752874,
+              "width": 0.067449,
+              "height": 0.126437
+            },
+            {
+              "controlId": "rear-right-push",
+              "x": 0.668622,
+              "y": 0.793103,
+              "width": 0.076246,
+              "height": 0.149425
+            },
+            {
+              "controlId": "grip-toggle",
+              "x": 0.8739,
+              "y": 0.689655,
+              "width": 0.117302,
+              "height": 0.183908
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "winctrl-ursa-minor-combat-throttle-metal-ex",
+      "references": [
+        "https://ea.winctrl.com/view/goods-details.html?id=1965",
+        "https://eu.winctrl.com/mobileview/goods-details.html?id=2005",
+        "https://winctrl.com/static/download/QmVLFu6k2SkWsQfRgw9o6iryfTg9WQYgD1GHKRRm9Sjvkk?filename=WINCTRL+URSA+MINOR+Combat+Throttle+Metal+1.0.pdf",
+        "https://wa.winctrl.com/static/download/QmTJyiSsaZi1KUzCu5PhtTK1uebwuCeCCLX8HwXDWZTW6X?filename=WINCTRL+URSA+MINOR+32+Throttle+Metal+Extension+1.0+User+Manual.pdf"
+      ],
+      "referenceNotes": [
+        "The EX module reports through the attached throttle. The manual documents distinct thumbwheel axis and button modes. Learn the actual firmware configuration."
+      ],
+      "controls": [
+        {
+          "id": "deck-b1",
+          "name": "Deck B1",
+          "kind": "Button"
+        },
+        {
+          "id": "deck-b2",
+          "name": "Deck B2",
+          "kind": "Button"
+        },
+        {
+          "id": "deck-b3",
+          "name": "Deck B3",
+          "kind": "Button"
+        },
+        {
+          "id": "deck-b4",
+          "name": "Deck B4",
+          "kind": "Button"
+        },
+        {
+          "id": "deck-b5",
+          "name": "Deck B5",
+          "kind": "Button"
+        },
+        {
+          "id": "deck-b6",
+          "name": "Deck B6",
+          "kind": "Button"
+        },
+        {
+          "id": "deck-b7",
+          "name": "Deck B7",
+          "kind": "Button"
+        },
+        {
+          "id": "deck-b8",
+          "name": "Deck B8",
+          "kind": "Button"
+        },
+        {
+          "id": "encoder-1",
+          "name": "Deck encoder 1 · Counterclockwise",
+          "kind": "Button",
+          "location": "encoder-1"
+        },
+        {
+          "id": "encoder-1-clockwise",
+          "name": "Deck encoder 1 · Clockwise",
+          "kind": "Button",
+          "location": "encoder-1"
+        },
+        {
+          "id": "encoder-2",
+          "name": "Deck encoder 2 · Counterclockwise",
+          "kind": "Button",
+          "location": "encoder-2"
+        },
+        {
+          "id": "encoder-2-clockwise",
+          "name": "Deck encoder 2 · Clockwise",
+          "kind": "Button",
+          "location": "encoder-2"
+        },
+        {
+          "id": "left-throttle",
+          "name": "Left throttle axis",
+          "kind": "Axis",
+          "location": "left-throttle"
+        },
+        {
+          "id": "left-cutoff",
+          "name": "Left cutoff",
+          "kind": "Button",
+          "location": "left-throttle"
+        },
+        {
+          "id": "left-afterburner",
+          "name": "Left afterburner position",
+          "kind": "Button",
+          "location": "left-throttle"
+        },
+        {
+          "id": "right-throttle",
+          "name": "Right throttle axis",
+          "kind": "Axis",
+          "location": "right-throttle"
+        },
+        {
+          "id": "right-cutoff",
+          "name": "Right cutoff",
+          "kind": "Button",
+          "location": "right-throttle"
+        },
+        {
+          "id": "right-afterburner",
+          "name": "Right afterburner position",
+          "kind": "Button",
+          "location": "right-throttle"
+        },
+        {
+          "id": "pot-wheel",
+          "name": "Analog thumbwheel",
+          "kind": "Axis"
+        },
+        {
+          "id": "spring-wheel",
+          "name": "Self-centering thumbwheel axis",
+          "kind": "Axis"
+        },
+        {
+          "id": "right-face-push",
+          "name": "Right grip push button",
+          "kind": "Button"
+        },
+        {
+          "id": "rear-left-push",
+          "name": "Rear grip oblong button",
+          "kind": "Button"
+        },
+        {
+          "id": "rear-right-push",
+          "name": "Rear grip round button",
+          "kind": "Button"
+        },
+        {
+          "id": "slew",
+          "name": "Slew ministick X",
+          "kind": "Axis",
+          "location": "slew"
+        },
+        {
+          "id": "slew-y",
+          "name": "Slew ministick Y",
+          "kind": "Axis",
+          "location": "slew"
+        },
+        {
+          "id": "slew-press",
+          "name": "Slew ministick press",
+          "kind": "Button",
+          "location": "slew"
+        },
+        {
+          "id": "grip-slide",
+          "name": "Grip slide switch · Position 1",
+          "kind": "Button",
+          "location": "grip-slide",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "grip-slide-center",
+          "name": "Grip slide switch · Center",
+          "kind": "Button",
+          "location": "grip-slide",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "grip-slide-position-2",
+          "name": "Grip slide switch · Position 2",
+          "kind": "Button",
+          "location": "grip-slide",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "grip-toggle",
+          "name": "Spring-return grip toggle · Up",
+          "kind": "Button",
+          "location": "grip-toggle"
+        },
+        {
+          "id": "grip-toggle-down",
+          "name": "Spring-return grip toggle · Down",
+          "kind": "Button",
+          "location": "grip-toggle"
+        },
+        {
+          "id": "hat-upper",
+          "name": "Upper grip switch · Up",
+          "kind": "Button",
+          "location": "hat-upper"
+        },
+        {
+          "id": "hat-upper-right",
+          "name": "Upper grip switch · Right",
+          "kind": "Button",
+          "location": "hat-upper"
+        },
+        {
+          "id": "hat-upper-down",
+          "name": "Upper grip switch · Down",
+          "kind": "Button",
+          "location": "hat-upper"
+        },
+        {
+          "id": "hat-upper-left",
+          "name": "Upper grip switch · Left",
+          "kind": "Button",
+          "location": "hat-upper"
+        },
+        {
+          "id": "hat-upper-press",
+          "name": "Upper grip switch · Press",
+          "kind": "Button",
+          "location": "hat-upper"
+        },
+        {
+          "id": "hat-center",
+          "name": "Middle grip switch · Up",
+          "kind": "Button",
+          "location": "hat-center"
+        },
+        {
+          "id": "hat-center-right",
+          "name": "Middle grip switch · Right",
+          "kind": "Button",
+          "location": "hat-center"
+        },
+        {
+          "id": "hat-center-down",
+          "name": "Middle grip switch · Down",
+          "kind": "Button",
+          "location": "hat-center"
+        },
+        {
+          "id": "hat-center-left",
+          "name": "Middle grip switch · Left",
+          "kind": "Button",
+          "location": "hat-center"
+        },
+        {
+          "id": "hat-center-press",
+          "name": "Middle grip switch · Press",
+          "kind": "Button",
+          "location": "hat-center"
+        },
+        {
+          "id": "hat-lower",
+          "name": "Lower grip switch · Up",
+          "kind": "Button",
+          "location": "hat-lower"
+        },
+        {
+          "id": "hat-lower-right",
+          "name": "Lower grip switch · Right",
+          "kind": "Button",
+          "location": "hat-lower"
+        },
+        {
+          "id": "hat-lower-down",
+          "name": "Lower grip switch · Down",
+          "kind": "Button",
+          "location": "hat-lower"
+        },
+        {
+          "id": "hat-lower-left",
+          "name": "Lower grip switch · Left",
+          "kind": "Button",
+          "location": "hat-lower"
+        },
+        {
+          "id": "hat-lower-press",
+          "name": "Lower grip switch · Press",
+          "kind": "Button",
+          "location": "hat-lower"
+        },
+        {
+          "id": "ex-toggle-front",
+          "name": "EX forward toggle · SW1",
+          "kind": "Button",
+          "location": "ex-toggle-front",
+          "suggestedInput": "button63",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "ex-toggle-front-sw2",
+          "name": "EX forward toggle · SW2",
+          "kind": "Button",
+          "location": "ex-toggle-front",
+          "suggestedInput": "button64",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "ex-toggle-front-sw3",
+          "name": "EX forward toggle · SW3",
+          "kind": "Button",
+          "location": "ex-toggle-front",
+          "suggestedInput": "button65",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "ex-toggle-rear",
+          "name": "EX rear toggle · SW4",
+          "kind": "Button",
+          "location": "ex-toggle-rear",
+          "suggestedInput": "button66",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "ex-toggle-rear-sw5",
+          "name": "EX rear toggle · SW5",
+          "kind": "Button",
+          "location": "ex-toggle-rear",
+          "suggestedInput": "button67",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "ex-toggle-rear-sw6",
+          "name": "EX rear toggle · SW6",
+          "kind": "Button",
+          "location": "ex-toggle-rear",
+          "suggestedInput": "button68",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "ex-start",
+          "name": "EX start button",
+          "kind": "Button",
+          "suggestedInput": "button62"
+        },
+        {
+          "id": "ex-rocker-upper",
+          "name": "EX upper rocker · SW7",
+          "kind": "Button",
+          "location": "ex-rocker-upper",
+          "suggestedInput": "button69"
+        },
+        {
+          "id": "ex-rocker-upper-sw8",
+          "name": "EX upper rocker · SW8",
+          "kind": "Button",
+          "location": "ex-rocker-upper",
+          "suggestedInput": "button70"
+        },
+        {
+          "id": "ex-rocker-upper-sw9",
+          "name": "EX upper rocker · SW9",
+          "kind": "Button",
+          "location": "ex-rocker-upper",
+          "suggestedInput": "button71"
+        },
+        {
+          "id": "ex-rocker-lower",
+          "name": "EX lower rocker · SW10",
+          "kind": "Button",
+          "location": "ex-rocker-lower",
+          "suggestedInput": "button72"
+        },
+        {
+          "id": "ex-rocker-lower-sw11",
+          "name": "EX lower rocker · SW11",
+          "kind": "Button",
+          "location": "ex-rocker-lower",
+          "suggestedInput": "button73"
+        },
+        {
+          "id": "ex-rocker-lower-sw12",
+          "name": "EX lower rocker · SW12",
+          "kind": "Button",
+          "location": "ex-rocker-lower",
+          "suggestedInput": "button74"
+        },
+        {
+          "id": "ex-trim",
+          "name": "EX rudder trim · Left",
+          "kind": "Button",
+          "location": "ex-trim",
+          "suggestedInput": "button75"
+        },
+        {
+          "id": "ex-trim-right",
+          "name": "EX rudder trim · Right",
+          "kind": "Button",
+          "location": "ex-trim",
+          "suggestedInput": "button77"
+        },
+        {
+          "id": "ex-wheel-forward",
+          "name": "EX forward thumbwheel axis",
+          "kind": "Axis",
+          "location": "ex-wheel-forward"
+        },
+        {
+          "id": "ex-wheel-forward-cw",
+          "name": "EX front thumbwheel forward",
+          "kind": "Button",
+          "location": "ex-wheel-forward",
+          "gestureLabel": "Forward"
+        },
+        {
+          "id": "ex-wheel-forward-ccw",
+          "name": "EX front thumbwheel backward",
+          "kind": "Button",
+          "location": "ex-wheel-forward",
+          "gestureLabel": "Backward"
+        },
+        {
+          "id": "ex-wheel-rear",
+          "name": "EX rear thumbwheel axis",
+          "kind": "Axis",
+          "location": "ex-wheel-rear"
+        },
+        {
+          "id": "ex-wheel-rear-cw",
+          "name": "EX rear thumbwheel forward",
+          "kind": "Button",
+          "location": "ex-wheel-rear",
+          "gestureLabel": "Forward"
+        },
+        {
+          "id": "ex-wheel-rear-ccw",
+          "name": "EX rear thumbwheel backward",
+          "kind": "Button",
+          "location": "ex-wheel-rear",
+          "gestureLabel": "Backward"
+        },
+        {
+          "id": "ex-trim-center",
+          "name": "EX rudder trim · Center",
+          "kind": "Button",
+          "suggestedInput": "button76",
+          "location": "ex-trim"
+        }
+      ],
+      "views": [
+        {
+          "id": "extension",
+          "name": "EX switch bank and wheels",
+          "image": "Hardware/Images/winctrl-combat-throttle-ex-photo.png",
+          "source": "https://ea.winctrl.com/static/ipfs/QmXD638qFakjncKZNxZgqPsJRQCWrCQfkzn8WhQ4LfZqqZ",
+          "hotspots": [
+            {
+              "controlId": "ex-start",
+              "x": 0.857988,
+              "y": 0.108787,
+              "width": 0.08284,
+              "height": 0.09205
+            },
+            {
+              "controlId": "ex-toggle-front",
+              "x": 0.730769,
+              "y": 0.158996,
+              "width": 0.094675,
+              "height": 0.142259
+            },
+            {
+              "controlId": "ex-toggle-rear",
+              "x": 0.594675,
+              "y": 0.242678,
+              "width": 0.094675,
+              "height": 0.142259
+            },
+            {
+              "controlId": "ex-wheel-forward",
+              "x": 0.866864,
+              "y": 0.313808,
+              "width": 0.118343,
+              "height": 0.221757
+            },
+            {
+              "controlId": "ex-wheel-rear",
+              "x": 0.718935,
+              "y": 0.456067,
+              "width": 0.127219,
+              "height": 0.209205
+            },
+            {
+              "controlId": "ex-rocker-upper",
+              "x": 0.428994,
+              "y": 0.543933,
+              "width": 0.142012,
+              "height": 0.125523
+            },
+            {
+              "controlId": "ex-rocker-lower",
+              "x": 0.316568,
+              "y": 0.60251,
+              "width": 0.12426,
+              "height": 0.125523
+            },
+            {
+              "controlId": "ex-trim",
+              "x": 0.127219,
+              "y": 0.76569,
+              "width": 0.195266,
+              "height": 0.242678
+            }
+          ]
+        },
+        {
+          "id": "deck",
+          "name": "Throttle travel and switch deck",
+          "image": "Hardware/Images/winctrl-combat-throttle-deck-photo.png",
+          "source": "https://ea.winctrl.com/static/ipfs/QmXs8APeYw91UWCFrX3kZuqGuYRypY3tnbaGdxfWUhdta3",
+          "hotspots": [
+            {
+              "controlId": "left-throttle",
+              "x": 0.4375,
+              "y": 0.488889,
+              "width": 0.082661,
+              "height": 0.084848
+            },
+            {
+              "controlId": "right-throttle",
+              "x": 0.570565,
+              "y": 0.519192,
+              "width": 0.084677,
+              "height": 0.086869
+            },
+            {
+              "controlId": "encoder-1",
+              "x": 0.221774,
+              "y": 0.705051,
+              "width": 0.050403,
+              "height": 0.074747
+            },
+            {
+              "controlId": "encoder-2",
+              "x": 0.294355,
+              "y": 0.743434,
+              "width": 0.050403,
+              "height": 0.072727
+            },
+            {
+              "controlId": "deck-b1",
+              "x": 0.300403,
+              "y": 0.547475,
+              "width": 0.046371,
+              "height": 0.034343
+            },
+            {
+              "controlId": "deck-b2",
+              "x": 0.342742,
+              "y": 0.581818,
+              "width": 0.046371,
+              "height": 0.034343
+            },
+            {
+              "controlId": "deck-b3",
+              "x": 0.403226,
+              "y": 0.620202,
+              "width": 0.046371,
+              "height": 0.034343
+            },
+            {
+              "controlId": "deck-b4",
+              "x": 0.461694,
+              "y": 0.650505,
+              "width": 0.046371,
+              "height": 0.034343
+            },
+            {
+              "controlId": "deck-b5",
+              "x": 0.193548,
+              "y": 0.59596,
+              "width": 0.046371,
+              "height": 0.034343
+            },
+            {
+              "controlId": "deck-b6",
+              "x": 0.264113,
+              "y": 0.632323,
+              "width": 0.046371,
+              "height": 0.034343
+            },
+            {
+              "controlId": "deck-b7",
+              "x": 0.332661,
+              "y": 0.656566,
+              "width": 0.046371,
+              "height": 0.034343
+            },
+            {
+              "controlId": "deck-b8",
+              "x": 0.397177,
+              "y": 0.688889,
+              "width": 0.046371,
+              "height": 0.034343
+            }
+          ]
+        },
+        {
+          "id": "thumb",
+          "name": "Outer grip controls",
+          "image": "Hardware/Images/winctrl-combat-throttle-thumb-photo.png",
+          "source": "https://ea.winctrl.com/static/ipfs/QmXs8APeYw91UWCFrX3kZuqGuYRypY3tnbaGdxfWUhdta3",
+          "hotspots": [
+            {
+              "controlId": "pot-wheel",
+              "x": 0.916667,
+              "y": 0.293578,
+              "width": 0.135802,
+              "height": 0.183486
+            },
+            {
+              "controlId": "hat-upper",
+              "x": 0.709877,
+              "y": 0.481651,
+              "width": 0.101852,
+              "height": 0.142202
+            },
+            {
+              "controlId": "hat-center",
+              "x": 0.62037,
+              "y": 0.62844,
+              "width": 0.080247,
+              "height": 0.133028
+            },
+            {
+              "controlId": "hat-lower",
+              "x": 0.734568,
+              "y": 0.729358,
+              "width": 0.101852,
+              "height": 0.133028
+            },
+            {
+              "controlId": "grip-slide",
+              "x": 0.842593,
+              "y": 0.610092,
+              "width": 0.089506,
+              "height": 0.16055
+            },
+            {
+              "controlId": "right-face-push",
+              "x": 0.561728,
+              "y": 0.784404,
+              "width": 0.08642,
+              "height": 0.137615
+            }
+          ]
+        },
+        {
+          "id": "rear",
+          "name": "Slew and rear grip controls",
+          "image": "Hardware/Images/winctrl-combat-throttle-rear-photo.png",
+          "source": "https://ea.winctrl.com/static/ipfs/QmNbuoDeKC4TJTXmSWxwhjRoXtBvYMHpCVKSnokiz74Zm4",
+          "hotspots": [
+            {
+              "controlId": "slew",
+              "x": 0.178886,
+              "y": 0.597701,
+              "width": 0.120235,
+              "height": 0.235632
+            },
+            {
+              "controlId": "spring-wheel",
+              "x": 0.31085,
+              "y": 0.586207,
+              "width": 0.073314,
+              "height": 0.206897
+            },
+            {
+              "controlId": "rear-left-push",
+              "x": 0.589443,
+              "y": 0.752874,
+              "width": 0.067449,
+              "height": 0.126437
+            },
+            {
+              "controlId": "rear-right-push",
+              "x": 0.668622,
+              "y": 0.793103,
+              "width": 0.076246,
+              "height": 0.149425
+            },
+            {
+              "controlId": "grip-toggle",
+              "x": 0.8739,
+              "y": 0.689655,
+              "width": 0.117302,
+              "height": 0.183908
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "winctrl-ursa-minor-32-throttle-metal",
+      "references": [
+        "https://jp.winctrl.com/mobileview/goods-details.html?id=1385",
+        "https://eu.winctrl.com/static/download/QmQewYduBVWvwYSvVxzH9GAseJyDfFVeUspknKwbzpeuZo?filename=WINCTRL+URSA+MINOR+32+Throttle+Metal+1.0+User+manual+20260310.pdf"
+      ],
+      "referenceNotes": [
+        "The throttle reports directly over USB HID. Learn the firmware mode for configured detent buttons."
+      ],
+      "controls": [
+        {
+          "id": "left-throttle",
+          "name": "Left throttle axis",
+          "kind": "Axis",
+          "suggestedInput": "rotx",
+          "location": "left-throttle"
+        },
+        {
+          "id": "left-travel-12",
+          "name": "Left lever position · 12",
+          "kind": "Button",
+          "suggestedInput": "button12",
+          "location": "left-throttle"
+        },
+        {
+          "id": "left-travel-13",
+          "name": "Left lever position · 13",
+          "kind": "Button",
+          "suggestedInput": "button13",
+          "location": "left-throttle"
+        },
+        {
+          "id": "left-travel-14",
+          "name": "Left lever position · 14",
+          "kind": "Button",
+          "suggestedInput": "button14",
+          "location": "left-throttle"
+        },
+        {
+          "id": "left-travel-15",
+          "name": "Left lever position · 15",
+          "kind": "Button",
+          "suggestedInput": "button15",
+          "location": "left-throttle"
+        },
+        {
+          "id": "left-travel-16",
+          "name": "Left lever position · 16",
+          "kind": "Button",
+          "suggestedInput": "button16",
+          "location": "left-throttle"
+        },
+        {
+          "id": "left-travel-17",
+          "name": "Left lever position · 17",
+          "kind": "Button",
+          "suggestedInput": "button17",
+          "location": "left-throttle"
+        },
+        {
+          "id": "right-throttle",
+          "name": "Right throttle axis",
+          "kind": "Axis",
+          "suggestedInput": "roty",
+          "location": "right-throttle"
+        },
+        {
+          "id": "right-travel-18",
+          "name": "Right lever position · 18",
+          "kind": "Button",
+          "suggestedInput": "button18",
+          "location": "right-throttle"
+        },
+        {
+          "id": "right-travel-19",
+          "name": "Right lever position · 19",
+          "kind": "Button",
+          "suggestedInput": "button19",
+          "location": "right-throttle"
+        },
+        {
+          "id": "right-travel-20",
+          "name": "Right lever position · 20",
+          "kind": "Button",
+          "suggestedInput": "button20",
+          "location": "right-throttle"
+        },
+        {
+          "id": "right-travel-21",
+          "name": "Right lever position · 21",
+          "kind": "Button",
+          "suggestedInput": "button21",
+          "location": "right-throttle"
+        },
+        {
+          "id": "right-travel-22",
+          "name": "Right lever position · 22",
+          "kind": "Button",
+          "suggestedInput": "button22",
+          "location": "right-throttle"
+        },
+        {
+          "id": "right-travel-23",
+          "name": "Right lever position · 23",
+          "kind": "Button",
+          "suggestedInput": "button23",
+          "location": "right-throttle"
+        },
+        {
+          "id": "left-at-disconnect",
+          "name": "Left autothrottle disconnect",
+          "kind": "Button",
+          "suggestedInput": "button10"
+        },
+        {
+          "id": "right-at-disconnect",
+          "name": "Right autothrottle disconnect",
+          "kind": "Button",
+          "suggestedInput": "button11"
+        },
+        {
+          "id": "engine-1-on",
+          "name": "Engine 1 ON",
+          "kind": "Button",
+          "suggestedInput": "button1",
+          "location": "engine-1-on",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "engine-1-off",
+          "name": "Engine 1 OFF",
+          "kind": "Button",
+          "suggestedInput": "button2",
+          "location": "engine-1-on",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "engine-2-on",
+          "name": "Engine 2 ON",
+          "kind": "Button",
+          "suggestedInput": "button3",
+          "location": "engine-2-on",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "engine-2-off",
+          "name": "Engine 2 OFF",
+          "kind": "Button",
+          "suggestedInput": "button4",
+          "location": "engine-2-on",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "fire-fault-1",
+          "name": "Engine 1 fire/fault button",
+          "kind": "Button",
+          "suggestedInput": "button5"
+        },
+        {
+          "id": "fire-fault-2",
+          "name": "Engine 2 fire/fault button",
+          "kind": "Button",
+          "suggestedInput": "button6"
+        },
+        {
+          "id": "engine-mode-crank",
+          "name": "Engine selector · CRANK",
+          "kind": "Button",
+          "suggestedInput": "button7",
+          "location": "engine-mode-crank",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "engine-mode-norm",
+          "name": "Engine selector · NORM",
+          "kind": "Button",
+          "suggestedInput": "button8",
+          "location": "engine-mode-crank",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "engine-mode-ign-start",
+          "name": "Engine selector · IGN START",
+          "kind": "Button",
+          "suggestedInput": "button9",
+          "location": "engine-mode-crank",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "engine-mode-auxiliary-position",
+          "name": "Engine selector · Auxiliary position",
+          "kind": "Button",
+          "suggestedInput": "button24",
+          "location": "engine-mode-crank",
+          "isLatchingSwitch": true
+        }
+      ],
+      "views": [
+        {
+          "id": "deck",
+          "name": "Throttle and engine controls",
+          "image": "Hardware/Images/winctrl-32-throttle-deck-photo.png",
+          "source": "https://ea.winctrl.com/static/ipfs/QmcAs1HRGd5i5a9YsrMgrjowYK1Ggmyss16WMy93bwx5Tc",
+          "hotspots": [
+            {
+              "controlId": "left-throttle",
+              "x": 0.485507,
+              "y": 0.420043,
+              "width": 0.13285,
+              "height": 0.1258
+            },
+            {
+              "controlId": "right-throttle",
+              "x": 0.628019,
+              "y": 0.428571,
+              "width": 0.13285,
+              "height": 0.1258
+            },
+            {
+              "controlId": "right-at-disconnect",
+              "x": 0.951691,
+              "y": 0.147122,
+              "width": 0.062802,
+              "height": 0.057569
+            },
+            {
+              "controlId": "engine-1-on",
+              "x": 0.285024,
+              "y": 0.626866,
+              "width": 0.089372,
+              "height": 0.110874
+            },
+            {
+              "controlId": "engine-2-on",
+              "x": 0.413043,
+              "y": 0.697228,
+              "width": 0.089372,
+              "height": 0.110874
+            },
+            {
+              "controlId": "fire-fault-1",
+              "x": 0.149758,
+              "y": 0.739872,
+              "width": 0.07971,
+              "height": 0.061834
+            },
+            {
+              "controlId": "fire-fault-2",
+              "x": 0.345411,
+              "y": 0.814499,
+              "width": 0.082126,
+              "height": 0.063966
+            },
+            {
+              "controlId": "engine-mode-crank",
+              "x": 0.256039,
+              "y": 0.761194,
+              "width": 0.10628,
+              "height": 0.085288
+            }
+          ]
+        },
+        {
+          "id": "left",
+          "name": "Left lever handle",
+          "image": "Hardware/Images/winctrl-32-throttle-left-photo.png",
+          "source": "https://ea.winctrl.com/static/ipfs/QmdEVWrPyv18Lt7YYuJdP8jEmGNgVAVUUx1JQ6m29M7n7x",
+          "hotspots": [
+            {
+              "controlId": "left-at-disconnect",
+              "x": 0.067686,
+              "y": 0.179601,
+              "width": 0.052402,
+              "height": 0.068736
+            },
+            {
+              "controlId": "left-throttle",
+              "x": 0.371179,
+              "y": 0.494457,
+              "width": 0.131004,
+              "height": 0.141907
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "winctrl-ursa-minor-32-throttle-metal-pac",
+      "references": [
+        "https://jp.winctrl.com/mobileview/goods-details.html?id=1385",
+        "https://eu.winctrl.com/static/download/QmQewYduBVWvwYSvVxzH9GAseJyDfFVeUspknKwbzpeuZo?filename=WINCTRL+URSA+MINOR+32+Throttle+Metal+1.0+User+manual+20260310.pdf",
+        "https://ea.winctrl.com/view/goods-details.html?id=1405",
+        "https://wa.winctrl.com/static/download/QmVrk3UKELySkVn4UjK9XrzVBn32Mtih2LCtKMocgVnFAt?filename=WINCTRL+32+PAC+Metal+1.0+User+Manual+20250904.pdf"
+      ],
+      "referenceNotes": [
+        "The PAC expands a 32 throttle over its cascade interface and uses the throttle USB connection. Learn reports from the assembled controller."
+      ],
+      "controls": [
+        {
+          "id": "left-throttle",
+          "name": "Left throttle axis",
+          "kind": "Axis",
+          "suggestedInput": "rotx",
+          "location": "left-throttle"
+        },
+        {
+          "id": "left-travel-12",
+          "name": "Left lever position · 12",
+          "kind": "Button",
+          "suggestedInput": "button12",
+          "location": "left-throttle"
+        },
+        {
+          "id": "left-travel-13",
+          "name": "Left lever position · 13",
+          "kind": "Button",
+          "suggestedInput": "button13",
+          "location": "left-throttle"
+        },
+        {
+          "id": "left-travel-14",
+          "name": "Left lever position · 14",
+          "kind": "Button",
+          "suggestedInput": "button14",
+          "location": "left-throttle"
+        },
+        {
+          "id": "left-travel-15",
+          "name": "Left lever position · 15",
+          "kind": "Button",
+          "suggestedInput": "button15",
+          "location": "left-throttle"
+        },
+        {
+          "id": "left-travel-16",
+          "name": "Left lever position · 16",
+          "kind": "Button",
+          "suggestedInput": "button16",
+          "location": "left-throttle"
+        },
+        {
+          "id": "left-travel-17",
+          "name": "Left lever position · 17",
+          "kind": "Button",
+          "suggestedInput": "button17",
+          "location": "left-throttle"
+        },
+        {
+          "id": "right-throttle",
+          "name": "Right throttle axis",
+          "kind": "Axis",
+          "suggestedInput": "roty",
+          "location": "right-throttle"
+        },
+        {
+          "id": "right-travel-18",
+          "name": "Right lever position · 18",
+          "kind": "Button",
+          "suggestedInput": "button18",
+          "location": "right-throttle"
+        },
+        {
+          "id": "right-travel-19",
+          "name": "Right lever position · 19",
+          "kind": "Button",
+          "suggestedInput": "button19",
+          "location": "right-throttle"
+        },
+        {
+          "id": "right-travel-20",
+          "name": "Right lever position · 20",
+          "kind": "Button",
+          "suggestedInput": "button20",
+          "location": "right-throttle"
+        },
+        {
+          "id": "right-travel-21",
+          "name": "Right lever position · 21",
+          "kind": "Button",
+          "suggestedInput": "button21",
+          "location": "right-throttle"
+        },
+        {
+          "id": "right-travel-22",
+          "name": "Right lever position · 22",
+          "kind": "Button",
+          "suggestedInput": "button22",
+          "location": "right-throttle"
+        },
+        {
+          "id": "right-travel-23",
+          "name": "Right lever position · 23",
+          "kind": "Button",
+          "suggestedInput": "button23",
+          "location": "right-throttle"
+        },
+        {
+          "id": "left-at-disconnect",
+          "name": "Left autothrottle disconnect",
+          "kind": "Button",
+          "suggestedInput": "button10"
+        },
+        {
+          "id": "right-at-disconnect",
+          "name": "Right autothrottle disconnect",
+          "kind": "Button",
+          "suggestedInput": "button11"
+        },
+        {
+          "id": "engine-1-on",
+          "name": "Engine 1 ON",
+          "kind": "Button",
+          "suggestedInput": "button1",
+          "location": "engine-1-on",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "engine-1-off",
+          "name": "Engine 1 OFF",
+          "kind": "Button",
+          "suggestedInput": "button2",
+          "location": "engine-1-on",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "engine-2-on",
+          "name": "Engine 2 ON",
+          "kind": "Button",
+          "suggestedInput": "button3",
+          "location": "engine-2-on",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "engine-2-off",
+          "name": "Engine 2 OFF",
+          "kind": "Button",
+          "suggestedInput": "button4",
+          "location": "engine-2-on",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "fire-fault-1",
+          "name": "Engine 1 fire/fault button",
+          "kind": "Button",
+          "suggestedInput": "button5"
+        },
+        {
+          "id": "fire-fault-2",
+          "name": "Engine 2 fire/fault button",
+          "kind": "Button",
+          "suggestedInput": "button6"
+        },
+        {
+          "id": "engine-mode-crank",
+          "name": "Engine selector · CRANK",
+          "kind": "Button",
+          "suggestedInput": "button7",
+          "location": "engine-mode-crank",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "engine-mode-norm",
+          "name": "Engine selector · NORM",
+          "kind": "Button",
+          "suggestedInput": "button8",
+          "location": "engine-mode-crank",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "engine-mode-ign-start",
+          "name": "Engine selector · IGN START",
+          "kind": "Button",
+          "suggestedInput": "button9",
+          "location": "engine-mode-crank",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "engine-mode-auxiliary-position",
+          "name": "Engine selector · Auxiliary position",
+          "kind": "Button",
+          "suggestedInput": "button24",
+          "location": "engine-mode-crank",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "pac-speed-brake",
+          "name": "PAC speed brake lever axis",
+          "kind": "Axis",
+          "suggestedInput": "slider1",
+          "location": "pac-speed-brake"
+        },
+        {
+          "id": "pac-flaps",
+          "name": "PAC flaps lever axis",
+          "kind": "Axis",
+          "suggestedInput": "slider2",
+          "location": "pac-flaps"
+        },
+        {
+          "id": "pac-park",
+          "name": "PAC parking brake · On",
+          "kind": "Button",
+          "location": "pac-park",
+          "suggestedInput": "button30",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "pac-park-off",
+          "name": "PAC parking brake · Off",
+          "kind": "Button",
+          "location": "pac-park",
+          "suggestedInput": "button29",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "pac-trim",
+          "name": "PAC rudder trim · Left",
+          "kind": "Button",
+          "location": "pac-trim",
+          "suggestedInput": "button26"
+        },
+        {
+          "id": "pac-trim-right",
+          "name": "PAC rudder trim · Right",
+          "kind": "Button",
+          "location": "pac-trim",
+          "suggestedInput": "button28"
+        },
+        {
+          "id": "pac-reset",
+          "name": "PAC rudder trim reset",
+          "kind": "Button",
+          "suggestedInput": "button25"
+        },
+        {
+          "id": "pac-trim-center",
+          "name": "PAC rudder trim · Center",
+          "kind": "Button",
+          "suggestedInput": "button27",
+          "location": "pac-trim"
+        },
+        {
+          "id": "pac-flaps-full",
+          "name": "PAC flaps · Full",
+          "kind": "Button",
+          "suggestedInput": "button31",
+          "location": "pac-flaps"
+        },
+        {
+          "id": "pac-flaps-3",
+          "name": "PAC flaps · 3",
+          "kind": "Button",
+          "suggestedInput": "button32",
+          "location": "pac-flaps"
+        },
+        {
+          "id": "pac-flaps-2",
+          "name": "PAC flaps · 2",
+          "kind": "Button",
+          "suggestedInput": "button33",
+          "location": "pac-flaps"
+        },
+        {
+          "id": "pac-flaps-1",
+          "name": "PAC flaps · 1",
+          "kind": "Button",
+          "suggestedInput": "button34",
+          "location": "pac-flaps"
+        },
+        {
+          "id": "pac-flaps-0",
+          "name": "PAC flaps · 0",
+          "kind": "Button",
+          "suggestedInput": "button35",
+          "location": "pac-flaps"
+        },
+        {
+          "id": "pac-speed-brake-full",
+          "name": "PAC speed brake · Full",
+          "kind": "Button",
+          "suggestedInput": "button36",
+          "location": "pac-speed-brake"
+        },
+        {
+          "id": "pac-speed-brake-half",
+          "name": "PAC speed brake · Half",
+          "kind": "Button",
+          "suggestedInput": "button37",
+          "location": "pac-speed-brake"
+        },
+        {
+          "id": "pac-speed-brake-retracted",
+          "name": "PAC speed brake · Retracted",
+          "kind": "Button",
+          "suggestedInput": "button38",
+          "location": "pac-speed-brake"
+        },
+        {
+          "id": "pac-speed-brake-armed",
+          "name": "PAC speed brake · Armed",
+          "kind": "Button",
+          "suggestedInput": "button39",
+          "location": "pac-speed-brake"
+        }
+      ],
+      "views": [
+        {
+          "id": "pac",
+          "name": "Cascaded PAC pedestal",
+          "image": "Hardware/Images/winctrl-32-pac-photo.png",
+          "source": "https://ea.winctrl.com/static/ipfs/QmNQMfknuA76aq4LxJnzmSP4kaZrrsKRvs9ruJfyf4PTgn",
+          "hotspots": [
+            {
+              "controlId": "pac-speed-brake",
+              "x": 0.139303,
+              "y": 0.39782,
+              "width": 0.161692,
+              "height": 0.152589
+            },
+            {
+              "controlId": "pac-flaps",
+              "x": 0.778607,
+              "y": 0.119891,
+              "width": 0.241294,
+              "height": 0.196185
+            },
+            {
+              "controlId": "pac-park",
+              "x": 0.699005,
+              "y": 0.47139,
+              "width": 0.176617,
+              "height": 0.125341
+            },
+            {
+              "controlId": "pac-trim",
+              "x": 0.572139,
+              "y": 0.365123,
+              "width": 0.146766,
+              "height": 0.13624
+            },
+            {
+              "controlId": "pac-reset",
+              "x": 0.447761,
+              "y": 0.564033,
+              "width": 0.069652,
+              "height": 0.06267
+            }
+          ]
+        },
+        {
+          "id": "deck",
+          "name": "Throttle and engine controls",
+          "image": "Hardware/Images/winctrl-32-throttle-deck-photo.png",
+          "source": "https://ea.winctrl.com/static/ipfs/QmcAs1HRGd5i5a9YsrMgrjowYK1Ggmyss16WMy93bwx5Tc",
+          "hotspots": [
+            {
+              "controlId": "left-throttle",
+              "x": 0.485507,
+              "y": 0.420043,
+              "width": 0.13285,
+              "height": 0.1258
+            },
+            {
+              "controlId": "right-throttle",
+              "x": 0.628019,
+              "y": 0.428571,
+              "width": 0.13285,
+              "height": 0.1258
+            },
+            {
+              "controlId": "right-at-disconnect",
+              "x": 0.951691,
+              "y": 0.147122,
+              "width": 0.062802,
+              "height": 0.057569
+            },
+            {
+              "controlId": "engine-1-on",
+              "x": 0.285024,
+              "y": 0.626866,
+              "width": 0.089372,
+              "height": 0.110874
+            },
+            {
+              "controlId": "engine-2-on",
+              "x": 0.413043,
+              "y": 0.697228,
+              "width": 0.089372,
+              "height": 0.110874
+            },
+            {
+              "controlId": "fire-fault-1",
+              "x": 0.149758,
+              "y": 0.739872,
+              "width": 0.07971,
+              "height": 0.061834
+            },
+            {
+              "controlId": "fire-fault-2",
+              "x": 0.345411,
+              "y": 0.814499,
+              "width": 0.082126,
+              "height": 0.063966
+            },
+            {
+              "controlId": "engine-mode-crank",
+              "x": 0.256039,
+              "y": 0.761194,
+              "width": 0.10628,
+              "height": 0.085288
+            }
+          ]
+        },
+        {
+          "id": "left",
+          "name": "Left lever handle",
+          "image": "Hardware/Images/winctrl-32-throttle-left-photo.png",
+          "source": "https://ea.winctrl.com/static/ipfs/QmdEVWrPyv18Lt7YYuJdP8jEmGNgVAVUUx1JQ6m29M7n7x",
+          "hotspots": [
+            {
+              "controlId": "left-at-disconnect",
+              "x": 0.067686,
+              "y": 0.179601,
+              "width": 0.052402,
+              "height": 0.068736
+            },
+            {
+              "controlId": "left-throttle",
+              "x": 0.371179,
+              "y": 0.494457,
+              "width": 0.131004,
+              "height": 0.141907
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "manufacturer": "VKB",
+  "devices": [
+    {"id": "vkb-fat-king-cobra-mk4", "name": "VKB FAT KING COBRA MK.IV", "vendorId": 0, "productId": 0, "layout": "vkb-fat-king-cobra-mk4"}
+  ],
+  "layouts": [
+    {
+      "id": "vkb-fat-king-cobra-mk4",
+      "references": [
+        "https://flightsimcontrols.com/2015/11/10/autumn-update/",
+        "https://forum.il2sturmovik.ru/topic/5441-fat-king-cobra-mk-iv/",
+        "https://forum.il2sturmovik.ru/topic/6441-%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%BC-%D1%80%D1%83%D1%81-fat-king-cobra-mk-iv-%D0%BF%D0%B5%D0%B4%D0%B0%D0%BB%D0%B8-%D0%B2%D0%BA%D0%B1-%D0%BC%D0%BA-1-%D1%80%D1%83%D0%B4-gametrix-%D0%B2-%D0%BF%D0%BE%D0%B4%D0%B0%D1%80%D0%BE%D0%BA/",
+        "http://ftp.vkb-sim.pro/Documentations/panels.pdf",
+        "https://flightsimcontrols.com/wp-content/uploads/2021/05/controller_2_15_En.pdf",
+        "https://www.manualslib.com/manual/2178314/Defender-Cobra-M5.html"
+      ],
+      "referenceNotes": [
+        "Archived owners photographed the exact Fat King Cobra Mk.IV. VKB’s King Cobra panel manual documents the photographed control groups.",
+        "Firmware profiles can change which positions report a Windows input. Use Input Learn for the installed firmware and controls."
+      ],
+      "views": [
+        {
+          "id": "assembly",
+          "name": "Stick and gimbal",
+          "image": "Hardware/Images/vkb-fat-king-cobra-mk4-assembly.png",
+          "source": "https://forum.il2sturmovik.ru/uploads/monthly_04_2017/post-4295-0-52664000-1492116088.jpg",
+          "hotspots": [
+            {"controlId": "button-hat-up", "x": 0.3492, "y": 0.104, "width": 0.1217, "height": 0.0671},
+            {"controlId": "pov-up", "x": 0.4762, "y": 0.052, "width": 0.119, "height": 0.0772},
+            {"controlId": "left-button", "x": 0.2354, "y": 0.1577, "width": 0.0714, "height": 0.0453},
+            {"controlId": "right-button", "x": 0.582, "y": 0.1141, "width": 0.0688, "height": 0.0436},
+            {"controlId": "mode-1", "x": 0.5106, "y": 0.1409, "width": 0.0661, "height": 0.0638},
+            {"controlId": "stick-x", "x": 0.463, "y": 0.6124, "width": 0.2698, "height": 0.1527},
+            {"controlId": "throttle-wheel", "x": 0.2884, "y": 0.6527, "width": 0.0741, "height": 0.0621}
+          ]
+        },
+        {
+          "id": "grip",
+          "name": "Cobra grip controls",
+          "image": "Hardware/Images/vkb-fat-king-cobra-mk4-grip.png",
+          "source": "https://forum.il2sturmovik.ru/uploads/monthly_11_2017/post-12217-0-88828500-1509713411.jpg",
+          "hotspots": [
+            {"controlId": "button-hat-up", "x": 0.3691, "y": 0.146, "width": 0.2918, "height": 0.1372},
+            {"controlId": "pov-up", "x": 0.7167, "y": 0.1062, "width": 0.2876, "height": 0.1327},
+            {"controlId": "left-button", "x": 0.1202, "y": 0.25, "width": 0.1588, "height": 0.073},
+            {"controlId": "right-button", "x": 0.867, "y": 0.2434, "width": 0.1588, "height": 0.0752},
+            {"controlId": "mode-1", "x": 0.6524, "y": 0.2611, "width": 0.1116, "height": 0.073}
+          ]
+        },
+        {
+          "id": "triggers",
+          "name": "Finger triggers and throttle wheel",
+          "image": "Hardware/Images/vkb-fat-king-cobra-mk4-side.png",
+          "source": "https://forum.il2sturmovik.ru/uploads/monthly_04_2017/post-4295-0-86509400-1492116079.jpg",
+          "hotspots": [
+            {"controlId": "top-trigger-folding", "x": 0.24, "y": 0.262, "width": 0.075, "height": 0.102},
+            {"controlId": "lower-trigger", "x": 0.4124, "y": 0.4585, "width": 0.0737, "height": 0.0646},
+            {"controlId": "throttle-wheel", "x": 0.5323, "y": 0.72, "width": 0.1636, "height": 0.0431}
+          ]
+        },
+        {
+          "id": "base-detail",
+          "name": "Side dials, buttons and rear toggles",
+          "image": "Hardware/Images/vkb-fat-king-cobra-mk4-base-detail.png",
+          "source": "https://forum.il2sturmovik.ru/uploads/monthly_11_2017/post-12217-0-86809100-1509713429.jpg",
+          "hotspots": [
+            {"controlId": "aux-x1", "x": 0.2482, "y": 0.4862, "width": 0.1709, "height": 0.3122},
+            {"controlId": "aux-x2", "x": 0.0935, "y": 0.4033, "width": 0.0935, "height": 0.1575},
+            {"controlId": "aux-x3", "x": 0.061, "y": 0.17, "width": 0.068, "height": 0.079},
+            {"controlId": "aux-x4", "x": 0.143, "y": 0.224, "width": 0.075, "height": 0.117},
+            {"controlId": "encoder-1-cw", "x": 0.471, "y": 0.561, "width": 0.097, "height": 0.151},
+            {"controlId": "encoder-2-cw", "x": 0.4946, "y": 0.7901, "width": 0.1133, "height": 0.1796},
+            {"controlId": "panel-b1", "x": 0.3903, "y": 0.4365, "width": 0.0629, "height": 0.105},
+            {"controlId": "panel-b2", "x": 0.406, "y": 0.515, "width": 0.026, "height": 0.065},
+            {"controlId": "panel-b3", "x": 0.7446, "y": 0.6685, "width": 0.0683, "height": 0.0552},
+            {"controlId": "panel-b4", "x": 0.7824, "y": 0.5856, "width": 0.0683, "height": 0.0552},
+            {"controlId": "panel-b5", "x": 0.8417, "y": 0.4751, "width": 0.0612, "height": 0.0552},
+            {"controlId": "toggle-t1-up", "x": 0.7644, "y": 0.5028, "width": 0.0827, "height": 0.0552},
+            {"controlId": "toggle-t2-on", "x": 0.8237, "y": 0.4061, "width": 0.0827, "height": 0.0552},
+            {"controlId": "toggle-t3-on", "x": 0.8705, "y": 0.3287, "width": 0.0845, "height": 0.0552},
+            {"controlId": "toggle-t4-on", "x": 0.946, "y": 0.3674, "width": 0.0881, "height": 0.2376}
+          ]
+        }
+      ],
+      "controls": [
+        {"id": "button-hat-up", "name": "Four-way button hat up", "kind": "Button", "location": "button-hat"},
+        {"id": "button-hat-right", "name": "Four-way button hat right", "kind": "Button", "location": "button-hat"},
+        {"id": "button-hat-down", "name": "Four-way button hat down", "kind": "Button", "location": "button-hat"},
+        {"id": "button-hat-left", "name": "Four-way button hat left", "kind": "Button", "location": "button-hat"},
+        {"id": "pov-up", "name": "Eight-way POV hat up", "kind": "Button", "location": "pov"},
+        {"id": "pov-up-right", "name": "Eight-way POV hat up right", "kind": "Button", "location": "pov"},
+        {"id": "pov-right", "name": "Eight-way POV hat right", "kind": "Button", "location": "pov"},
+        {"id": "pov-down-right", "name": "Eight-way POV hat down right", "kind": "Button", "location": "pov"},
+        {"id": "pov-down", "name": "Eight-way POV hat down", "kind": "Button", "location": "pov"},
+        {"id": "pov-down-left", "name": "Eight-way POV hat down left", "kind": "Button", "location": "pov"},
+        {"id": "pov-left", "name": "Eight-way POV hat left", "kind": "Button", "location": "pov"},
+        {"id": "pov-up-left", "name": "Eight-way POV hat up left", "kind": "Button", "location": "pov"},
+        {"id": "left-button", "name": "Left face button", "kind": "Button"},
+        {"id": "right-button", "name": "Right face button", "kind": "Button"},
+        {"id": "mode-1", "name": "Grip mode selector position 1", "kind": "Button", "location": "mode", "isLatchingSwitch": true},
+        {"id": "mode-2", "name": "Grip mode selector position 2", "kind": "Button", "location": "mode", "isLatchingSwitch": true},
+        {"id": "mode-3", "name": "Grip mode selector position 3", "kind": "Button", "location": "mode", "isLatchingSwitch": true},
+        {"id": "top-trigger-folding", "name": "Upper trigger assembly folding trigger", "kind": "Button", "location": "top-trigger"},
+        {"id": "top-trigger-underneath", "name": "Upper trigger assembly button underneath", "kind": "Button", "location": "top-trigger"},
+        {"id": "lower-trigger", "name": "Lower trigger", "kind": "Button"},
+        {"id": "stick-x", "name": "Stick X axis", "kind": "Axis", "location": "gimbal", "suggestedInput": "x"},
+        {"id": "stick-y", "name": "Stick Y axis", "kind": "Axis", "location": "gimbal", "suggestedInput": "y"},
+        {"id": "throttle-wheel", "name": "Base throttle wheel", "kind": "Axis"},
+        {"id": "aux-x1", "name": "Side dial X1", "kind": "Axis"},
+        {"id": "aux-x2", "name": "Side dial X2", "kind": "Axis"},
+        {"id": "aux-x3", "name": "Side dial X3", "kind": "Axis"},
+        {"id": "aux-x4", "name": "Side dial X4", "kind": "Axis"},
+        {"id": "encoder-1-cw", "name": "Encoder En1 clockwise", "kind": "Button", "location": "encoder-1"},
+        {"id": "encoder-1-ccw", "name": "Encoder En1 counterclockwise", "kind": "Button", "location": "encoder-1"},
+        {"id": "encoder-1-press", "name": "Encoder En1 press", "kind": "Button", "location": "encoder-1"},
+        {"id": "encoder-2-cw", "name": "Encoder En2 clockwise", "kind": "Button", "location": "encoder-2"},
+        {"id": "encoder-2-ccw", "name": "Encoder En2 counterclockwise", "kind": "Button", "location": "encoder-2"},
+        {"id": "encoder-2-press", "name": "Encoder En2 press", "kind": "Button", "location": "encoder-2"},
+        {"id": "panel-b1", "name": "Side input B1", "kind": "Button"},
+        {"id": "panel-b2", "name": "Side input B2", "kind": "Button"},
+        {"id": "panel-b3", "name": "Rear input B3", "kind": "Button"},
+        {"id": "panel-b4", "name": "Rear input B4", "kind": "Button"},
+        {"id": "panel-b5", "name": "Rear input B5", "kind": "Button"},
+        {"id": "toggle-t1-up", "name": "Three-position toggle T1 up", "kind": "Button", "location": "toggle-t1", "isLatchingSwitch": true},
+        {"id": "toggle-t1-down", "name": "Three-position toggle T1 down", "kind": "Button", "location": "toggle-t1", "isLatchingSwitch": true},
+        {"id": "toggle-t2-on", "name": "Toggle T2 on", "kind": "Button", "location": "toggle-t2", "isLatchingSwitch": true},
+        {"id": "toggle-t2-off", "name": "Toggle T2 off", "kind": "Button", "location": "toggle-t2", "isLatchingSwitch": true},
+        {"id": "toggle-t3-on", "name": "Toggle T3 on", "kind": "Button", "location": "toggle-t3", "isLatchingSwitch": true},
+        {"id": "toggle-t3-off", "name": "Toggle T3 off", "kind": "Button", "location": "toggle-t3", "isLatchingSwitch": true},
+        {"id": "toggle-t4-on", "name": "Guarded toggle T4 on", "kind": "Button", "location": "toggle-t4", "isLatchingSwitch": true},
+        {"id": "toggle-t4-off", "name": "Guarded toggle T4 off", "kind": "Button", "location": "toggle-t4", "isLatchingSwitch": true}
+      ]
+    }
+  ]
+}

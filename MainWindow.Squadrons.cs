@@ -1,5 +1,4 @@
 using System.IO;
-using System.Text;
 using VisualControlsBinder.Games;
 using VisualControlsBinder.Inputs;
 using VisualControlsBinder.Planner;
@@ -15,7 +14,6 @@ public partial class MainWindow
         if (!Path.GetFileName(path).Equals(SquadronsGame.ProfileName, StringComparison.OrdinalIgnoreCase))
             throw new InvalidOperationException($"Choose the game's {SquadronsGame.ProfileName} settings file to write native bindings.");
         var profile = Games.SquadronsProfile.Load(path);
-        var preview = new StringBuilder();
         var slots = new HashSet<int>();
         var usedDevices = new Dictionary<string, Guid>();
         foreach (var group in edits.GroupBy(edit => edit.Address.Device))
@@ -27,23 +25,17 @@ public partial class MainWindow
             if (!slots.Add(slot))
                 throw new InvalidOperationException("Two controllers selected the same Squadrons joystick slot.");
             usedDevices.Add(group.Key, device.Id);
-            preview.AppendLine($"{hardware.Name} · Squadrons joystick {slot + 1}");
             foreach (var edit in group)
             {
                 var signal = edit.RemoveInput is { } token
                     ? InputSignal.Parse(token) ?? throw new InvalidDataException("The Squadrons binding to remove has an invalid input.")
                     : RequireInput(hardware, edit.Address).Signal;
-                bool applied = profile.Apply(edit.Action, slot, signal.Token, edit.RemoveInput is not null);
-                preview.AppendLine($"  {(edit.RemoveInput is null ? "Assign" : "Remove")} · {edit.Action.Name} · {signal}{(applied ? "" : " · already matches")}");
+                profile.Apply(edit.Action, slot, signal.Token, edit.RemoveInput is not null);
             }
-            preview.AppendLine();
         }
-        preview.AppendLine(path).AppendLine("VCP writes the selected settings file and saves a backup beside it.");
-        if (!ReviewWindow.Confirm(this, "Squadrons binding preview", preview.ToString(), "Update settings"))
-            return null;
         RequireLivePlanDevices(edits, game);
         if (usedDevices.Any(entry => ConnectedDevice(GetLayout(entry.Key))?.Id != entry.Value))
-            throw new InvalidOperationException("A controller changed during preview. Preview the Squadrons bindings again.");
+            throw new InvalidOperationException("A controller changed. Check its Squadrons joystick slot and write the bindings again.");
         profile.SaveChanges();
         return "Updated the Squadrons control settings.";
     }
@@ -57,7 +49,7 @@ public partial class MainWindow
         var matches = profile.Devices.Where(slot => Games.SquadronsProfile.DeviceNameMatches(slot.Value, device.Name))
             .Select(slot => new SquadronsDeviceChoice(slot.Key, slot.Value)).ToArray();
         if (matches.Length == 0)
-            throw new InvalidOperationException($"Register {device.Name} in Squadrons’ Controls first so it has a native joystick slot.");
+            return profile.RegisterDevice(device.Name);
         return ReviewWindow.Pick(this, $"Choose the in-game joystick slot for {device.Name}", matches)?.Slot;
     }
 

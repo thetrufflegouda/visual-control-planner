@@ -6,7 +6,7 @@
       "name": "VKB GNX SCG PREMIUM SIDE HAT — LEFT HAND",
       "vendorId": 0, "productId": 0,
       "layout": "vkb-gnx-scg-premium",
-      "compatibleBaseIds": ["vkb-gladiator-evo-button-base"],
+      "compatibleBaseIds": ["vkb-gladiator-evo-button-base", "vkb-gladiator-nxt-button-base", "vkb-gladiator-k-button-base"],
       "mirrorGrip": true
     },
     {
@@ -14,7 +14,7 @@
       "name": "VKB GNX SCG PREMIUM SIDE HAT — RIGHT HAND",
       "vendorId": 0, "productId": 0,
       "layout": "vkb-gnx-scg-premium",
-      "compatibleBaseIds": ["vkb-gladiator-evo-button-base"]
+      "compatibleBaseIds": ["vkb-gladiator-evo-button-base", "vkb-gladiator-nxt-button-base", "vkb-gladiator-k-button-base"]
     }
   ],
   "layouts": [

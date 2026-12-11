@@ -12,9 +12,9 @@ public partial class MainWindow
     private VJoyPatchBayWindow? _patchBay;
     private DispatcherOperation? _patchBayRefresh;
 
-    private void OpenPatchBay(object sender, RoutedEventArgs e)
+    internal void OpenPatchBay(object sender, RoutedEventArgs e)
     {
-        if (SelectedGame is not { } game || OutputFor(game) != OutputMode.JoystickGremlin)
+        if (SelectedGame is not { } game || !UsesVirtualRoutes(game))
             return;
         if (_patchBay is { } open)
         {
@@ -24,7 +24,7 @@ public partial class MainWindow
             return;
         }
 
-        var window = new VJoyPatchBayWindow(ApplyPatchBayRoutes) { Owner = this };
+        var window = new VJoyPatchBayWindow(ApplyPatchBayRoutes) { Owner = _nativePlay ?? (Window)this };
         _patchBay = window;
         window.Closed += (_, _) =>
         {
@@ -50,9 +50,9 @@ public partial class MainWindow
 
     private void RefreshPatchBay(VJoyPatchBayWindow window)
     {
-        if (SelectedGame is not { } game || OutputFor(game) != OutputMode.JoystickGremlin)
+        if (SelectedGame is not { } game || !UsesVirtualRoutes(game))
         {
-            window.UpdatePlan(null, "Select Joystick Gremlin as the output to edit routes.", [], [], []);
+            window.UpdatePlan(null, "Select a remapper as the output to edit routes.", [], [], []);
             return;
         }
 
@@ -88,6 +88,8 @@ public partial class MainWindow
                     var learned = _plan.GetSignal(PhysicalAddress(address, device));
                     var signal = learned ?? ReferenceSignal(address, device);
                     string kind = signal?.Kind ?? (control.Kind.Equals("axis", StringComparison.OrdinalIgnoreCase) ? "axis" : "button");
+                    if (OutputFor(game) == OutputMode.VcpNative && kind == "hat")
+                        kind = "button";
                     if (kind is not ("button" or "axis"))
                         continue;
 
@@ -103,7 +105,7 @@ public partial class MainWindow
                     else if (!reserved && routes.GetValueOrDefault(address) is { Output: null } placeholder)
                         route = placeholder;
                     ports.Add(new VJoyPatchPort(address, control.Name, kind, signal, learned is null && signal is not null,
-                        route, inherited, otherTargets, modifier));
+                        route, inherited, otherTargets, modifier, projected.Select(row => row.PendingReason).FirstOrDefault(reason => reason is not null)));
                 }
             }
         }
@@ -119,14 +121,14 @@ public partial class MainWindow
         ReadGremlinRoutesForView(game, hardware).Where(row => row.Address is not null)
             .DistinctBy(row => (row.Address, row.Target)).ToLookup(row => row.Address);
 
-    private GremlinOutput[] PatchBayOutputs(GameTarget game) => (VJoyOutputs.Read() ?? _profiles.Gremlin?.ReferencedOutputs ?? [])
+    private GremlinOutput[] PatchBayOutputs(GameTarget game) => (OutputFor(game) == OutputMode.VcpNative ? VisibleVJoyOutputs(game) : VJoyOutputs.Read() ?? _profiles.Gremlin?.ReferencedOutputs ?? [])
         .Where(output => output.DeviceId is >= 1 and <= 16 && output.InputId > 0 &&
             (output.Kind == "axis" && output.InputId <= 8 || output.Kind == "button" && output.InputId <= GremlinButtonLimit(game)))
         .ToArray();
 
     private string? ApplyPatchBayRoutes(string scope, IReadOnlyList<ControlAddress> addresses, GremlinOutput? output)
     {
-        if (SelectedGame is not { } game || OutputFor(game) != OutputMode.JoystickGremlin || ScopeOf(game) != scope)
+        if (SelectedGame is not { } game || !UsesVirtualRoutes(game) || ScopeOf(game) != scope)
             return "The active game changed. Select a physical input in the current game.";
         var hardware = PlannedLayouts();
         var layouts = hardware.ToDictionary(layout => layout.Id);
@@ -144,11 +146,17 @@ public partial class MainWindow
                 return "Choose one physical input to connect.";
             var address = addresses[0];
             var signal = KnownSignal(address, layouts[address.Device]);
-            if (signal?.Kind != output.Kind || !PatchBayOutputs(game).Contains(output))
-                return "Choose an available vJoy output of the same kind.";
+            bool native = OutputFor(game) == OutputMode.VcpNative;
+            var settings = native ? NativeSettings(game) : null;
+            bool isReservation = settings?.ReservedOutputs.Any(item => item.Address == address) == true;
+            bool compatible = signal?.Kind == output.Kind || native && output.Kind == "button" && signal?.Kind == "hat";
+            if (!(isReservation || compatible) || !PatchBayOutputs(game).Contains(output))
+                return "Choose an available vJoy output compatible with this input.";
+            if (isReservation && !CanReserveOutput(settings!, address, output))
+                return "Choose a free vJoy output of the reserved type.";
             var current = projected[address].Where(row => !row.Inherited).ToArray();
             if (current.Length > 1 || current.Any(row => row.Target.Keyboard is not null))
-                return "Edit this input's saved routes in Joystick Gremlin.";
+                return "Edit this input in vJoy Settings.";
             SetVirtualRouteForPhysicalInput(game, address, output.DeviceId, output);
         }
         else
@@ -158,6 +166,12 @@ public partial class MainWindow
                 if (projected[address].ToArray() is not [{ Inherited: false, Target.Output: { } target } route])
                     continue;
                 var signal = route.Signal;
+                if (OutputFor(game) == OutputMode.VcpNative)
+                {
+                    if (!RemoveNativeVisualRoute(game, address, target))
+                        return "Edit this transform in vJoy Settings.";
+                    continue;
+                }
                 bool removedPlanRoute = false;
                 foreach (var alias in VJoyRouteAliases(address, signal))
                     if (_plan.GetVirtualRoute(scope, alias)?.Output == target)

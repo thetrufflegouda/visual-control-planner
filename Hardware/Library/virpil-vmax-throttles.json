@@ -45,7 +45,7 @@
             {"controlId": "top-dial-press", "x": 0.574, "y": 0.045, "width": 0.058, "height": 0.035},
             {"controlId": "left-throttle", "x": 0.349, "y": 0.374, "width": 0.082, "height": 0.112},
             {"controlId": "right-throttle", "x": 0.483, "y": 0.368, "width": 0.087, "height": 0.122},
-            {"controlId": "auxiliary-axis", "x": 0.682, "y": 0.299, "width": 0.076, "height": 0.066}
+            {"controlId": "auxiliary-axis", "x": 0.6854167, "y": 0.2958333, "width": 0.0641667, "height": 0.055}
           ]
         },
         {
@@ -127,11 +127,11 @@
         {"id": "encoder-2-clockwise", "name": "Encoder E2 clockwise", "kind": "Button", "suggestedInput": "button36", "location": "encoder-2"},
         {"id": "encoder-2-counterclockwise", "name": "Encoder E2 counterclockwise", "kind": "Button", "suggestedInput": "button37", "location": "encoder-2"},
         {"id": "apu", "name": "APU push button", "kind": "Button", "suggestedInput": "button38"},
-        {"id": "mode-1", "name": "Mode dial position 1", "kind": "Button", "suggestedInput": "button39", "location": "mode"},
-        {"id": "mode-2", "name": "Mode dial position 2", "kind": "Button", "suggestedInput": "button40", "location": "mode"},
-        {"id": "mode-3", "name": "Mode dial position 3", "kind": "Button", "suggestedInput": "button41", "location": "mode"},
-        {"id": "mode-4", "name": "Mode dial position 4", "kind": "Button", "suggestedInput": "button42", "location": "mode"},
-        {"id": "mode-5", "name": "Mode dial position 5", "kind": "Button", "suggestedInput": "button43", "location": "mode"},
+        {"id": "mode-1", "name": "Mode dial position 1", "kind": "Button", "suggestedInput": "button39", "location": "mode", "isLatchingSwitch": true},
+        {"id": "mode-2", "name": "Mode dial position 2", "kind": "Button", "suggestedInput": "button40", "location": "mode", "isLatchingSwitch": true},
+        {"id": "mode-3", "name": "Mode dial position 3", "kind": "Button", "suggestedInput": "button41", "location": "mode", "isLatchingSwitch": true},
+        {"id": "mode-4", "name": "Mode dial position 4", "kind": "Button", "suggestedInput": "button42", "location": "mode", "isLatchingSwitch": true},
+        {"id": "mode-5", "name": "Mode dial position 5", "kind": "Button", "suggestedInput": "button43", "location": "mode", "isLatchingSwitch": true},
         {"id": "t3-up", "name": "Toggle T3 up", "kind": "Button", "suggestedInput": "button44", "location": "t3"},
         {"id": "t3-down", "name": "Toggle T3 down", "kind": "Button", "suggestedInput": "button45", "location": "t3"},
         {"id": "t4-up", "name": "Toggle T4 up", "kind": "Button", "suggestedInput": "button46", "location": "t4"},
@@ -155,7 +155,7 @@
         {
           "id": "main",
           "name": "Thumb controls, throttles and auxiliary lever",
-          "image": "Hardware/Images/virpil-vmax-cdt-main.jpg",
+          "image": "Hardware/Images/virpil-vmax-cdt-main.png",
           "source": "https://cdn.shopify.com/s/files/1/0950/8264/3722/files/virpil-controls-cdt-vmax-throttle.1047.jpg?v=1784073722&width=1500",
           "hotspots": [
             {"controlId": "top-dial-press", "x": 0.746, "y": 0.127, "width": 0.097, "height": 0.059},
@@ -172,7 +172,7 @@
         {
           "id": "index",
           "name": "Index controls and side slider",
-          "image": "Hardware/Images/virpil-vmax-cdt-index.jpg",
+          "image": "Hardware/Images/virpil-vmax-cdt-index.png",
           "source": "https://cdn.shopify.com/s/files/1/0950/8264/3722/files/virpil-controls-cdt-vmax-throttle.1049.jpg?v=1784073722&width=1500",
           "hotspots": [
             {"controlId": "top-dial-press", "x": 0.262, "y": 0.144, "width": 0.089, "height": 0.077},

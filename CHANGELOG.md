@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.1](https://github.com/thetrufflegouda/visual-control-planner/releases/tag/v1.1) — 2026-12-11
+
+- Live vJoy remapping with virtual-device setup, HidHide controls, a patch bay, and input and output monitoring.
+- Reorderable mapping steps, interactive response curves, axis splits and merges, thresholds, relative axes, and keyboard outputs.
+- Auto-map sizes virtual devices and includes shifted inputs read from supported VKB controllers. Plans can reserve outputs before hardware is connected.
+- New-plan setup, an expanded device library, controller readback for supported VKB and VIRPIL layouts, and physical input selection.
+- Custom game action discovery and binding-file comparison, plus bundled planning catalogs for offline use.
+- Binding support for Kerbal Space Program and supported Steam editions of X-Wing, TIE Fighter, X-Wing vs. TIE Fighter, and X-Wing Alliance.
+- A single binding location control, manual **Apply to game**, and automatic updates for supported bindings during **Activate**.
+
 ## [1.0](https://github.com/thetrufflegouda/visual-control-planner/releases/tag/v1.0) — 2026-11-26
 
 - Visual binding plans with a hardware library, input capture, live diagrams, and custom controller layouts.

@@ -191,7 +191,7 @@
         {
           "id": "thumb",
           "name": "Thumb controls",
-          "image": "Hardware/Images/tm-twcs-thumb.jpg",
+          "image": "Hardware/Images/tm-twcs-thumb-cutout.png",
           "source": "https://eshop.thrustmaster.com/media/catalog/product/t/w/twcs-1b_1.jpg",
           "hotspots": [
             {"controlId": "throttle-axis", "x": 0.435, "y": 0.362, "width": 0.207, "height": 0.133},
@@ -204,7 +204,7 @@
         {
           "id": "fingers",
           "name": "Finger controls and rocker",
-          "image": "Hardware/Images/tm-twcs-fingers.jpg",
+          "image": "Hardware/Images/tm-twcs-fingers-cutout.png",
           "source": "https://eshop.thrustmaster.com/media/catalog/product/t/w/twcs-3b_1.jpg",
           "hotspots": [
             {"controlId": "throttle-axis", "x": 0.503, "y": 0.320, "width": 0.192, "height": 0.092},

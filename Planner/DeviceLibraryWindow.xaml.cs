@@ -29,13 +29,16 @@ internal partial class DeviceLibraryWindow : Window
     private readonly IReadOnlyList<DeviceLibraryTile> _tiles;
     private readonly OwnedDeviceStore _ownedDevices;
     private readonly Func<HardwareDefinition, FrameworkElement> _createPreview;
+    private readonly List<DeviceLibraryTile> _selectedTiles = [];
     private HashSet<string> _owned = new(StringComparer.Ordinal);
+    private DeviceLibraryTile? _focusedTile;
     private bool _refreshingManufacturers;
+    private bool _refreshingTiles;
     private bool _previewRefreshPending;
 
     private bool ShowingOwned => ReferenceEquals(LibraryTabs.SelectedItem, MyDevicesTab);
 
-    public HardwareDefinition? SelectedLayout => (DeviceGrid.SelectedItem as DeviceLibraryTile)?.Layout;
+    public IReadOnlyList<HardwareDefinition> SelectedLayouts => _selectedTiles.Select(tile => tile.Layout).ToArray();
 
     public DeviceLibraryWindow(IReadOnlyList<DeviceLibraryTile> tiles, OwnedDeviceStore ownedDevices,
         Func<HardwareDefinition, FrameworkElement> createPreview)
@@ -86,13 +89,20 @@ internal partial class DeviceLibraryWindow : Window
 
     private void RefreshTiles()
     {
-        var selected = DeviceGrid.SelectedItem as DeviceLibraryTile;
         var visible = TabTiles().Where(tile => Manufacturers.SelectedIndex <= 0 ||
             string.Equals(tile.Manufacturer, Manufacturers.SelectedItem as string, StringComparison.OrdinalIgnoreCase)).ToArray();
-        DeviceGrid.ItemsSource = visible;
-        DeviceGrid.SelectedItem = selected is not null && visible.Contains(selected) ? selected : null;
+        _refreshingTiles = true;
+        try
+        {
+            DeviceGrid.ItemsSource = visible;
+            foreach (var tile in visible.Where(_selectedTiles.Contains))
+                DeviceGrid.SelectedItems.Add(tile);
+        }
+        finally { _refreshingTiles = false; }
+        if (_focusedTile is not null && !visible.Contains(_focusedTile))
+            _focusedTile = null;
         EmptyMyDevices.Visibility = ShowingOwned && visible.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
-        if ((DeviceGrid.SelectedItem ?? visible.FirstOrDefault()) is { } first)
+        if ((_focusedTile ?? visible.FirstOrDefault()) is { } first)
             DeviceGrid.ScrollIntoView(first);
         RefreshActions();
         QueuePreviews();
@@ -127,21 +137,57 @@ internal partial class DeviceLibraryWindow : Window
         }
     }
 
-    private void SelectDevice(object sender, SelectionChangedEventArgs e) => RefreshActions();
+    private void SelectDevices(object sender, SelectionChangedEventArgs e)
+    {
+        if (_refreshingTiles || !ReferenceEquals(e.Source, DeviceGrid))
+            return;
+        foreach (var tile in e.RemovedItems.OfType<DeviceLibraryTile>())
+            _selectedTiles.Remove(tile);
+        _selectedTiles.AddRange(e.AddedItems.OfType<DeviceLibraryTile>());
+        RefreshActions();
+    }
+
+    private void FocusClickedTile(object sender, MouseButtonEventArgs e)
+    {
+        if (e.OriginalSource is not DependencyObject source ||
+            ItemsControl.ContainerFromElement(DeviceGrid, source) is not ListBoxItem { DataContext: DeviceLibraryTile tile })
+            return;
+        FocusTile(tile);
+    }
+
+    private void FocusKeyboardTile(object sender, KeyboardFocusChangedEventArgs e)
+    {
+        if (e.NewFocus is DependencyObject source &&
+            ItemsControl.ContainerFromElement(DeviceGrid, source) is ListBoxItem { DataContext: DeviceLibraryTile tile })
+            FocusTile(tile);
+    }
+
+    private void FocusTile(DeviceLibraryTile tile)
+    {
+        _focusedTile = tile;
+        RefreshActions();
+    }
 
     private void RefreshActions()
     {
         if (AddButton is null || OwnedDeviceButton is null)
             return;
-        var layout = SelectedLayout;
-        AddButton.IsEnabled = OwnedDeviceButton.IsEnabled = layout is not null;
-        OwnedDeviceButton.Content = layout is not null && _owned.Contains(layout.Id)
-            ? "Remove from My Devices" : "Add to My Devices";
+        var layout = _focusedTile?.Layout;
+        AddButton.IsEnabled = _selectedTiles.Count > 0;
+        OwnedDeviceButton.IsEnabled = layout is not null;
+        bool owned = layout is not null && _owned.Contains(layout.Id);
+        OwnedDeviceButton.Content = owned ? "Remove from My Devices" : "Add to My Devices";
+        OwnedDeviceButton.ToolTip = owned ? "Remove this controller from your saved My Devices list. It stays in the plan."
+            : "Save this controller to My Devices for quick access in future plans.";
+        int hidden = _selectedTiles.Count - DeviceGrid.SelectedItems.Count;
+        SelectionStatus.Text = _selectedTiles.Count == 0 ? "Select devices to add to the plan."
+            : hidden > 0 ? $"{_selectedTiles.Count} selected ({hidden} outside this view)."
+            : $"{_selectedTiles.Count} selected.";
     }
 
     private void ToggleOwnedDevice(object sender, RoutedEventArgs e)
     {
-        if (SelectedLayout is not { } layout)
+        if (_focusedTile?.Layout is not { } layout)
             return;
 
         bool add = !_owned.Contains(layout.Id);
@@ -159,19 +205,9 @@ internal partial class DeviceLibraryWindow : Window
             RefreshActions();
     }
 
-    private void AddDevice(object sender, RoutedEventArgs e)
+    private void AddSelectedDevices(object sender, RoutedEventArgs e)
     {
-        if (SelectedLayout is not null)
+        if (_selectedTiles.Count > 0)
             DialogResult = true;
-    }
-
-    private void OpenTile(object sender, MouseButtonEventArgs e)
-    {
-        if (e.ChangedButton == MouseButton.Left && e.OriginalSource is DependencyObject source &&
-            ItemsControl.ContainerFromElement(DeviceGrid, source) is ListBoxItem { IsSelected: true })
-        {
-            e.Handled = true;
-            DialogResult = true;
-        }
     }
 }

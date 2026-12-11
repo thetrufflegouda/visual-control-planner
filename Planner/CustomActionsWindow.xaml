@@ -24,7 +24,8 @@
         </StackPanel>
         <StackPanel Orientation="Horizontal">
           <Button Content="Add action" Click="AddAction" Margin="0,0,7,0" />
-          <Button Content="Import list…" Click="ImportActions" />
+          <Button Content="Import binding file…" Click="ImportActions"
+                  ToolTip="Read actions from a game binding file so you can assign them in VCP." />
         </StackPanel>
       </DockPanel>
     </StackPanel>

@@ -52,10 +52,10 @@
         {
           "id": "front",
           "name": "Front Controls",
-          "image": "Hardware/Images/sony-dualshock-3-face.jpg",
+          "image": "Hardware/Images/sony-dualshock-3-face-cutout.png",
           "source": "https://dream-consoles.myshopify.com/cdn/shop/files/13757.jpg?v=1732465305",
           "hotspots": [
-            {"controlId": "dpad-up", "x": 0.206, "y": 0.41, "width": 0.117, "height": 0.162},
+            {"controlId": "dpad-up", "x": 0.2064083, "y": 0.3998756, "width": 0.1654247, "height": 0.2674129},
             {"controlId": "left-stick-press", "x": 0.352, "y": 0.654, "width": 0.126, "height": 0.216},
             {"controlId": "right-stick-press", "x": 0.652, "y": 0.651, "width": 0.127, "height": 0.217},
             {"controlId": "select", "x": 0.412, "y": 0.409, "width": 0.046, "height": 0.067},
@@ -72,7 +72,7 @@
         {
           "id": "shoulders",
           "name": "Shoulders and Triggers",
-          "image": "Hardware/Images/sony-dualshock-3-shoulders.png",
+          "image": "Hardware/Images/sony-dualshock-3-shoulders-cutout.png",
           "source": "https://i.ebayimg.com/images/g/dFQAAOSwT19k9rER/s-l1600.png",
           "hotspots": [
             {"controlId": "right-trigger", "x": 0.228, "y": 0.15, "width": 0.13, "height": 0.109},
@@ -212,7 +212,7 @@
         {
           "id": "front",
           "name": "Front Controls",
-          "image": "Hardware/Images/sony-dualshock-4-face.jpg",
+          "image": "Hardware/Images/sony-dualshock-4-face-cutout.png",
           "source": "https://gmedia.playstation.com/is/image/SIEPDC/ps4-accessories-ds4-jet-black-screen-01-en-28oct20",
           "hotspots": [
             {"controlId": "dpad-up", "x": 0.317, "y": 0.344, "width": 0.091, "height": 0.195},
@@ -231,7 +231,7 @@
         {
           "id": "shoulders",
           "name": "Shoulders and Triggers",
-          "image": "Hardware/Images/sony-dualshock-4-shoulders.jpg",
+          "image": "Hardware/Images/sony-dualshock-4-shoulders-cutout.png",
           "source": "https://gmedia.playstation.com/is/image/SIEPDC/ps4-accessories-ds4-jet-black-screen-04-en-28oct20",
           "hotspots": [
             {"controlId": "right-bumper", "x": 0.273, "y": 0.51, "width": 0.078, "height": 0.081},
@@ -379,7 +379,7 @@
         {
           "id": "front",
           "name": "Front Controls",
-          "image": "Hardware/Images/microsoft-xbox-360-face.png",
+          "image": "Hardware/Images/microsoft-xbox-360-face-cutout.png",
           "source": "https://pocketshop.com.au/cdn/shop/files/57_147cf654-adc1-4f46-b398-c051046bcf94.png?v=1776174641&width=1445",
           "hotspots": [
             {"controlId": "dpad-up", "x": 0.381, "y": 0.498, "width": 0.146, "height": 0.175},
@@ -399,7 +399,7 @@
         {
           "id": "shoulders",
           "name": "Shoulders and Triggers",
-          "image": "Hardware/Images/microsoft-xbox-360-shoulders.jpg",
+          "image": "Hardware/Images/microsoft-xbox-360-shoulders-cutout.png",
           "source": "https://i.ebayimg.com/images/g/c9IAAOSwzdZkzqYV/s-l1600.jpg",
           "hotspots": [
             {"controlId": "right-trigger", "x": 0.279, "y": 0.222, "width": 0.087, "height": 0.066},
@@ -561,7 +561,7 @@
         {
           "id": "front",
           "name": "Front Controls",
-          "image": "Hardware/Images/microsoft-xbox-one-face.jpg",
+          "image": "Hardware/Images/microsoft-xbox-one-face-cutout.png",
           "source": "https://upload.wikimedia.org/wikipedia/commons/6/67/Microsoft-Xbox-One-controller.jpg",
           "hotspots": [
             {"controlId": "dpad-up", "x": 0.41, "y": 0.468, "width": 0.117, "height": 0.122},
@@ -579,7 +579,7 @@
         {
           "id": "shoulders",
           "name": "Shoulders and Triggers",
-          "image": "Hardware/Images/microsoft-xbox-one-shoulders.jpg",
+          "image": "Hardware/Images/microsoft-xbox-one-shoulders-cutout.png",
           "source": "https://i5.walmartimages.com/asr/4e972ea7-50e9-4d37-b8b8-e603a6b8134a.c9c3e4aa757c4fcf41c1e73a029d5c48.jpeg?odnBg=FFFFFF&odnHeight=768&odnWidth=768",
           "hotspots": [
             {"controlId": "right-bumper", "x": 0.221, "y": 0.21, "width": 0.134, "height": 0.052},

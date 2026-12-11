@@ -21,6 +21,8 @@ internal static class NativeBindingWrites
         var mutexes = new List<Mutex>();
         var locked = new List<FileStream>();
         var committed = new List<(NativeBindingWrite Write, string Stage)>();
+        var temporary = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        Exception? failure = null;
         try
         {
             // Acquire every destination in the same order even when two exports list their profiles differently.
@@ -39,7 +41,7 @@ internal static class NativeBindingWrites
                 VerifyContents(file, write.Original);
             }
 
-            var staged = writes.Select(write => (Write: write, Stage: Stage(write.Path, write.Content))).ToArray();
+            var staged = writes.Select(write => (Write: write, Stage: Stage(write.Path, write.Content, temporary))).ToArray();
             ensureGameClosed?.Invoke();
             foreach (var (write, stage) in staged)
             {
@@ -52,11 +54,13 @@ internal static class NativeBindingWrites
                     VerifyContents(current, write.Original);
                     File.Replace(stage, write.Path, createBackups ? $"{write.Path}.{Guid.NewGuid():N}.bak" : null);
                 }
+                temporary.Remove(stage);
                 committed.Add((write, stage));
             }
         }
         catch (Exception error) when (error is IOException or UnauthorizedAccessException)
         {
+            failure = error;
             var recoveryErrors = new List<Exception>();
             foreach (var (write, stage) in committed.AsEnumerable().Reverse())
             {
@@ -65,9 +69,16 @@ internal static class NativeBindingWrites
                     using var current = File.Open(write.Path, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete);
                     VerifyContents(current, write.Content);
                     if (write.Original is null)
+                    {
                         File.Move(write.Path, stage);
+                        temporary.Add(stage);
+                    }
                     else
-                        File.Replace(Stage(write.Path, write.Original), write.Path, null);
+                    {
+                        string restored = Stage(write.Path, write.Original, temporary);
+                        File.Replace(restored, write.Path, null);
+                        temporary.Remove(restored);
+                    }
                 }
                 catch (Exception recovery) when (recovery is IOException or UnauthorizedAccessException)
                 {
@@ -79,9 +90,15 @@ internal static class NativeBindingWrites
                 string guidance = createBackups && committed.Any(item => item.Write.Original is not null)
                     ? " Check the .bak files beside the updated profiles for the originals."
                     : $" Check the affected profiles: {string.Join(", ", committed.Select(item => item.Write.Path))}.";
-                throw new IOException("Export failed and the changes could not be rolled back." + guidance,
+                failure = new IOException("Export failed and the changes could not be rolled back." + guidance,
                     new AggregateException([error, .. recoveryErrors]));
+                throw failure;
             }
+            throw;
+        }
+        catch (Exception error)
+        {
+            failure = error;
             throw;
         }
         finally
@@ -92,6 +109,20 @@ internal static class NativeBindingWrites
             {
                 mutex.ReleaseMutex();
                 mutex.Dispose();
+            }
+            var cleanup = new List<Exception>();
+            foreach (string path in temporary)
+            {
+                try { File.Delete(path); }
+                catch (Exception error) when (error is IOException or UnauthorizedAccessException)
+                { cleanup.Add(new IOException($"Could not remove the temporary export {path}.", error)); }
+            }
+            if (cleanup.Count > 0)
+            {
+                if (failure is not null)
+                    cleanup.Insert(0, failure);
+                throw new IOException(failure is null ? "The files were saved, but temporary export cleanup failed."
+                    : $"{failure.Message} Temporary export cleanup also failed.", new AggregateException(cleanup));
             }
         }
     }
@@ -133,12 +164,13 @@ internal static class NativeBindingWrites
         throw new IOException($"The binding file changed on disk: {file.Name}. Reload before exporting.");
     }
 
-    private static string Stage(string target, byte[] content)
+    private static string Stage(string target, byte[] content, ICollection<string> temporary)
     {
         string folder = Path.GetDirectoryName(target) ?? throw new ArgumentException("The binding file needs a destination directory.");
         Directory.CreateDirectory(folder);
         string stage = Path.Combine(folder, $".vcp-{Guid.NewGuid():N}.tmp");
         using var file = new FileStream(stage, FileMode.CreateNew, FileAccess.Write, FileShare.None);
+        temporary.Add(stage);
         file.Write(content);
         file.Flush(flushToDisk: true);
         return stage;

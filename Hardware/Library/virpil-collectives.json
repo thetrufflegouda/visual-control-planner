@@ -1,0 +1,397 @@
+{
+  "manufacturer": "VIRPIL",
+  "devices": [
+    {"id": "virpil-rotor-tcs", "name": "VIRPIL Rotor TCS Base", "vendorId": 0, "productId": 0, "layout": "virpil-rotor-tcs", "isBase": true},
+    {"id": "virpil-rotor-tcs-upgraded", "name": "VIRPIL Rotor TCS Base Upgraded", "vendorId": 0, "productId": 0, "layout": "virpil-rotor-tcs-upgraded", "isBase": true},
+    {"id": "virpil-rotor-tcs-plus", "name": "VIRPIL Rotor TCS Plus Base", "vendorId": 0, "productId": 0, "layout": "virpil-rotor-tcs-plus", "isBase": true},
+    {"id": "virpil-rotor-tcs-plus-upgraded", "name": "VIRPIL Rotor TCS Plus Base Upgraded", "vendorId": 0, "productId": 0, "layout": "virpil-rotor-tcs-plus-upgraded", "isBase": true},
+    {
+      "id": "virpil-sharka-50-collective-grip",
+      "name": "VIRPIL SharKa-50 Collective Grip",
+      "vendorId": 0,
+      "productId": 0,
+      "layout": "virpil-sharka-50-collective-grip",
+      "compatibleBaseIds": ["virpil-rotor-tcs", "virpil-rotor-tcs-upgraded", "virpil-rotor-tcs-plus", "virpil-rotor-tcs-plus-upgraded"]
+    },
+    {
+      "id": "virpil-hawk-60-collective-grip",
+      "name": "VIRPIL Hawk-60 Collective Grip",
+      "vendorId": 0,
+      "productId": 0,
+      "layout": "virpil-hawk-60-collective-grip",
+      "compatibleBaseIds": ["virpil-rotor-tcs", "virpil-rotor-tcs-upgraded", "virpil-rotor-tcs-plus", "virpil-rotor-tcs-plus-upgraded"]
+    },
+    {
+      "id": "virpil-dual-sf-collective-grip",
+      "name": "VIRPIL Dual-SF Collective Grip",
+      "vendorId": 0,
+      "productId": 0,
+      "layout": "virpil-dual-sf-collective-grip",
+      "compatibleBaseIds": ["virpil-rotor-tcs", "virpil-rotor-tcs-upgraded", "virpil-rotor-tcs-plus", "virpil-rotor-tcs-plus-upgraded"]
+    }
+  ],
+  "layouts": [
+    {
+      "id": "virpil-rotor-tcs",
+      "references": ["https://support.virpil.com/en/support/solutions/articles/47001181950-rotor-tcs-base-user-manual", "https://www.helisimmer.com/previews/upcoming-virpil-collective", "https://www.helisimmer.com/media/19449/virpil-vpc-collective-07.jpg"],
+      "referenceNotes": ["Use the configured VIRPIL profile for logical input numbers."],
+      "views": [
+        {
+          "id": "lever",
+          "name": "Collective lever and pivot",
+          "image": "Hardware/Images/virpil-rotor-tcs-lever-photo.png",
+          "source": "https://www.helisimmer.com/media/19449/virpil-vpc-collective-07.jpg",
+          "hotspots": [
+            {"controlId": "collective-pitch", "x": 0.8717, "y": 0.3811, "width": 0.1749, "height": 0.4406}
+          ]
+        }
+      ],
+      "controls": [
+        {"id": "collective-pitch", "name": "Collective lever pitch axis", "kind": "Axis"}
+      ]
+    },
+    {
+      "id": "virpil-rotor-tcs-upgraded",
+      "references": ["https://support.virpil.com/en/support/solutions/articles/47001258804-rotor-tcs-base-upgraded-user-manual", "https://us.virpil-controls.com/products/rotor-tcs-base-upgraded", "https://cdn.shopify.com/s/files/1/0950/8264/3722/files/VPC-111-200_01.jpg?v=1785817726&width=900"],
+      "referenceNotes": ["Use the configured VIRPIL profile for logical input numbers."],
+      "views": [
+        {
+          "id": "lever",
+          "name": "Collective lever and pivot",
+          "image": "Hardware/Images/virpil-rotor-tcs-upgraded-lever-photo.png",
+          "source": "https://cdn.shopify.com/s/files/1/0950/8264/3722/files/VPC-111-200_01.jpg?v=1785817726&width=900",
+          "hotspots": [
+            {"controlId": "collective-pitch", "x": 0.5655, "y": 0.7445, "width": 0.156, "height": 0.2173}
+          ]
+        }
+      ],
+      "controls": [
+        {"id": "collective-pitch", "name": "Collective lever pitch axis", "kind": "Axis"}
+      ]
+    },
+    {
+      "id": "virpil-rotor-tcs-plus",
+      "references": ["https://support.virpil.com/en/support/solutions/articles/47001181949-rotor-plus-tcs-base-user-manual", "https://www.helisimmer.com/reviews/virpil-vpc-rotor-tcs-plus-base", "https://www.helisimmer.com/media/19872/virpil-vpc-rotor-plus-02.jpg", "https://www.helisimmer.com/media/19880/virpil-vpc-rotor-plus-10.jpg"],
+      "referenceNotes": ["Use the configured VIRPIL profile for logical input numbers."],
+      "views": [
+        {
+          "id": "lever",
+          "name": "Collective lever and pivot",
+          "image": "Hardware/Images/virpil-rotor-tcs-plus-lever-photo.png",
+          "source": "https://www.helisimmer.com/media/19872/virpil-vpc-rotor-plus-02.jpg",
+          "hotspots": [
+            {"controlId": "collective-pitch", "x": 0.4083, "y": 0.2264, "width": 0.177, "height": 0.2935},
+            {"controlId": "twist-throttle", "x": 0.6826, "y": 0.6095, "width": 0.1738, "height": 0.1791}
+          ]
+        },
+        {
+          "id": "throttle",
+          "name": "Twist throttle, idle button and limit switch",
+          "image": "Hardware/Images/virpil-rotor-tcs-plus-throttle-photo.png",
+          "source": "https://www.helisimmer.com/media/19880/virpil-vpc-rotor-plus-10.jpg",
+          "hotspots": [
+            {"controlId": "twist-throttle", "x": 0.6202, "y": 0.7661, "width": 0.3031, "height": 0.3041},
+            {"controlId": "engine-idle", "x": 0.3049, "y": 0.1374, "width": 0.0993, "height": 0.1491},
+            {"controlId": "throttle-limit-up", "x": 0.1533, "y": 0.5965, "width": 0.0749, "height": 0.1462}
+          ]
+        }
+      ],
+      "controls": [
+        {"id": "collective-pitch", "name": "Collective lever pitch axis", "kind": "Axis"},
+        {"id": "twist-throttle", "name": "Twist throttle axis", "kind": "Axis"},
+        {"id": "engine-idle", "name": "Engine idle release button", "kind": "Button"},
+        {"id": "throttle-limit-up", "name": "Throttle limit switch up", "kind": "Button", "location": "throttle-limit"},
+        {"id": "throttle-limit-down", "name": "Throttle limit switch down", "kind": "Button", "location": "throttle-limit"}
+      ]
+    },
+    {
+      "id": "virpil-rotor-tcs-plus-upgraded",
+      "references": ["https://support.virpil.com/en/support/solutions/articles/47001258794-rotor-plus-tcs-base-upgraded-user-manual", "https://us.virpil-controls.com/products/vpc-rotor-tcs-plus-base-upgraded", "https://www.helisimmer.com/reviews/virpil-vpc-rotor-tcs-plus-base", "https://cdn.shopify.com/s/files/1/0950/8264/3722/files/virpil-controls-rotor-tcs-plus-base-upgraded.1038.jpg?v=1784073721&width=900", "https://www.helisimmer.com/media/19880/virpil-vpc-rotor-plus-10.jpg"],
+      "referenceNotes": ["Use the configured VIRPIL profile for logical input numbers.", "The legacy Plus throttle close-up shows the same handle controls documented for the Upgraded base."],
+      "views": [
+        {
+          "id": "lever",
+          "name": "Collective lever and pivot",
+          "image": "Hardware/Images/virpil-rotor-tcs-plus-upgraded-lever-photo.png",
+          "source": "https://cdn.shopify.com/s/files/1/0950/8264/3722/files/virpil-controls-rotor-tcs-plus-base-upgraded.1038.jpg?v=1784073721&width=900",
+          "hotspots": [
+            {"controlId": "collective-pitch", "x": 0.5608, "y": 0.7565, "width": 0.1538, "height": 0.2116},
+            {"controlId": "twist-throttle", "x": 0.2042, "y": 0.2715, "width": 0.1678, "height": 0.1377}
+          ]
+        },
+        {
+          "id": "throttle",
+          "name": "Twist throttle, idle button and limit switch",
+          "image": "Hardware/Images/virpil-rotor-tcs-plus-throttle-photo.png",
+          "source": "https://www.helisimmer.com/media/19880/virpil-vpc-rotor-plus-10.jpg",
+          "hotspots": [
+            {"controlId": "twist-throttle", "x": 0.6202, "y": 0.7661, "width": 0.3031, "height": 0.3041},
+            {"controlId": "engine-idle", "x": 0.3049, "y": 0.1374, "width": 0.0993, "height": 0.1491},
+            {"controlId": "throttle-limit-up", "x": 0.1533, "y": 0.5965, "width": 0.0749, "height": 0.1462}
+          ]
+        }
+      ],
+      "controls": [
+        {"id": "collective-pitch", "name": "Collective lever pitch axis", "kind": "Axis"},
+        {"id": "twist-throttle", "name": "Twist throttle axis", "kind": "Axis"},
+        {"id": "engine-idle", "name": "Engine idle release button", "kind": "Button"},
+        {"id": "throttle-limit-up", "name": "Throttle limit switch up", "kind": "Button", "location": "throttle-limit"},
+        {"id": "throttle-limit-down", "name": "Throttle limit switch down", "kind": "Button", "location": "throttle-limit"}
+      ]
+    },
+    {
+      "id": "virpil-sharka-50-collective-grip",
+      "references": ["https://us.virpil-controls.com/products/sharka-50-collective-grip", "https://support.virpil.com/en/support/solutions/articles/47001179891-sharka-50-collective-grip-user-manual", "https://support.virpil.com/en/support/solutions/articles/47001250819-vpc-sharka-50-collective-grip", "https://cdn.shopify.com/s/files/1/0950/8264/3722/files/VPC-011_01-e.jpg?v=1785818375&width=900", "https://cdn.shopify.com/s/files/1/0950/8264/3722/files/VPC-011_03.jpg?v=1785818375&width=900"],
+      "referenceNotes": ["Learn or enter signals from the configured grip and base."],
+      "views": [
+        {
+          "id": "face",
+          "name": "Full grip",
+          "image": "Hardware/Images/virpil-sharka-50-collective-grip-face-photo.png",
+          "source": "https://cdn.shopify.com/s/files/1/0950/8264/3722/files/VPC-011_01-e.jpg?v=1785818375&width=900",
+          "hotspots": [
+            {"controlId": "cargo-release", "x": 0.2222, "y": 0.3295, "width": 0.0791, "height": 0.0701},
+            {"controlId": "left-switch-up", "x": 0.1544, "y": 0.2311, "width": 0.0471, "height": 0.0682},
+            {"controlId": "upper-hat-press", "x": 0.2448, "y": 0.1572, "width": 0.1149, "height": 0.1117},
+            {"controlId": "middle-hat-press", "x": 0.322, "y": 0.2689, "width": 0.1036, "height": 0.0909},
+            {"controlId": "center-switch-up", "x": 0.3371, "y": 0.1383, "width": 0.0603, "height": 0.072},
+            {"controlId": "right-switch-up", "x": 0.452, "y": 0.1098, "width": 0.0584, "height": 0.072},
+            {"controlId": "upper-right-button", "x": 0.5179, "y": 0.1951, "width": 0.0923, "height": 0.0739},
+            {"controlId": "lower-right-button", "x": 0.597, "y": 0.286, "width": 0.0904, "height": 0.0814},
+            {"controlId": "rocker-press", "x": 0.4275, "y": 0.2424, "width": 0.0998, "height": 0.0814}
+          ]
+        },
+        {
+          "id": "panel",
+          "name": "Faceplate detail",
+          "image": "Hardware/Images/virpil-sharka-50-collective-grip-panel-photo.png",
+          "source": "https://cdn.shopify.com/s/files/1/0950/8264/3722/files/VPC-011_03.jpg?v=1785818375&width=900",
+          "hotspots": [
+            {"controlId": "cargo-release", "x": 0.2058, "y": 0.3188, "width": 0.1255, "height": 0.1007},
+            {"controlId": "left-switch-up", "x": 0.3189, "y": 0.1711, "width": 0.0761, "height": 0.0822},
+            {"controlId": "upper-hat-press", "x": 0.4815, "y": 0.1862, "width": 0.1914, "height": 0.1292},
+            {"controlId": "middle-hat-press", "x": 0.3663, "y": 0.3272, "width": 0.144, "height": 0.1023},
+            {"controlId": "center-switch-up", "x": 0.6811, "y": 0.2668, "width": 0.07, "height": 0.094},
+            {"controlId": "right-switch-up", "x": 0.8066, "y": 0.3238, "width": 0.0679, "height": 0.0906},
+            {"controlId": "upper-right-button", "x": 0.6914, "y": 0.4916, "width": 0.1502, "height": 0.099},
+            {"controlId": "lower-right-button", "x": 0.5844, "y": 0.6628, "width": 0.1646, "height": 0.1208},
+            {"controlId": "rocker-press", "x": 0.537, "y": 0.4497, "width": 0.1605, "height": 0.1141}
+          ]
+        }
+      ],
+      "controls": [
+        {"id": "cargo-release", "name": "Left silver push button", "kind": "Button"},
+        {"id": "left-switch-up", "name": "Left toggle up", "kind": "Button", "location": "left-switch", "isLatchingSwitch": true},
+        {"id": "left-switch-down", "name": "Left toggle down", "kind": "Button", "location": "left-switch", "isLatchingSwitch": true},
+        {"id": "middle-hat-press", "name": "Center hat press", "kind": "Button", "location": "middle-hat"},
+        {"id": "middle-hat-up", "name": "Center hat up", "kind": "Button", "location": "middle-hat"},
+        {"id": "middle-hat-right", "name": "Center hat right", "kind": "Button", "location": "middle-hat"},
+        {"id": "middle-hat-down", "name": "Center hat down", "kind": "Button", "location": "middle-hat"},
+        {"id": "middle-hat-left", "name": "Center hat left", "kind": "Button", "location": "middle-hat"},
+        {"id": "upper-hat-press", "name": "Upper hat press", "kind": "Button", "location": "upper-hat"},
+        {"id": "upper-hat-up", "name": "Upper hat up", "kind": "Button", "location": "upper-hat"},
+        {"id": "upper-hat-right", "name": "Upper hat right", "kind": "Button", "location": "upper-hat"},
+        {"id": "upper-hat-down", "name": "Upper hat down", "kind": "Button", "location": "upper-hat"},
+        {"id": "upper-hat-left", "name": "Upper hat left", "kind": "Button", "location": "upper-hat"},
+        {"id": "rocker-press", "name": "Face rocker press", "kind": "Button", "location": "rocker"},
+        {"id": "rocker-up", "name": "Face rocker up", "kind": "Button", "location": "rocker"},
+        {"id": "rocker-down", "name": "Face rocker down", "kind": "Button", "location": "rocker"},
+        {"id": "center-switch-up", "name": "Center toggle up", "kind": "Button", "location": "center-switch", "isLatchingSwitch": true},
+        {"id": "center-switch-down", "name": "Center toggle down", "kind": "Button", "location": "center-switch", "isLatchingSwitch": true},
+        {"id": "lower-right-button", "name": "Right red push button", "kind": "Button"},
+        {"id": "upper-right-button", "name": "Right silver push button", "kind": "Button"},
+        {"id": "right-switch-up", "name": "Right toggle up", "kind": "Button", "location": "right-switch", "isLatchingSwitch": true},
+        {"id": "right-switch-down", "name": "Right toggle down", "kind": "Button", "location": "right-switch", "isLatchingSwitch": true}
+      ]
+    },
+    {
+      "id": "virpil-hawk-60-collective-grip",
+      "references": ["https://us.virpil-controls.com/products/vpc-hawk-60-collective-grip", "https://support.virpil.com/en/support/solutions/articles/47001193239-hawk-60-collective-grip-user-manual", "https://support.virpil.com/en/support/solutions/articles/47001250818-vpc-hawk-60-collective-grip", "https://cdn.shopify.com/s/files/1/0950/8264/3722/files/virpil-controls-hawk-60-collective-grip.774.jpg?v=1784073721&width=900", "https://cdn.shopify.com/s/files/1/0950/8264/3722/files/virpil-controls-hawk-60-collective-grip.776.jpg?v=1784073721&width=900"],
+      "referenceNotes": ["Learn or enter signals from the configured grip and base."],
+      "views": [
+        {
+          "id": "face",
+          "name": "Face, thumb and trigger locations",
+          "image": "Hardware/Images/virpil-hawk-60-collective-grip-face-photo.png",
+          "source": "https://cdn.shopify.com/s/files/1/0950/8264/3722/files/virpil-controls-hawk-60-collective-grip.774.jpg?v=1784073721&width=900",
+          "hotspots": [
+            {"controlId": "trigger", "x": 0.4096, "y": 0.499, "width": 0.0442, "height": 0.0631},
+            {"controlId": "grip-hat-press", "x": 0.6807, "y": 0.4379, "width": 0.0743, "height": 0.0513},
+            {"controlId": "lower-hat-press", "x": 0.4418, "y": 0.2564, "width": 0.1406, "height": 0.1321},
+            {"controlId": "rocker-press", "x": 0.3233, "y": 0.3018, "width": 0.0803, "height": 0.0907},
+            {"controlId": "release-button", "x": 0.259, "y": 0.1736, "width": 0.0863, "height": 0.0947},
+            {"controlId": "upper-hat-press", "x": 0.3675, "y": 0.1124, "width": 0.1024, "height": 0.0966},
+            {"controlId": "right-toggle-up", "x": 0.496, "y": 0.14, "width": 0.0582, "height": 0.071},
+            {"controlId": "right-hat-press", "x": 0.6044, "y": 0.2544, "width": 0.1044, "height": 0.0907}
+          ]
+        },
+        {
+          "id": "panel",
+          "name": "Faceplate and thumb hat",
+          "image": "Hardware/Images/virpil-hawk-60-collective-grip-panel-photo.png",
+          "source": "https://cdn.shopify.com/s/files/1/0950/8264/3722/files/virpil-controls-hawk-60-collective-grip.776.jpg?v=1784073721&width=900",
+          "hotspots": [
+            {"controlId": "grip-hat-press", "x": 0.5584, "y": 0.7682, "width": 0.1104, "height": 0.1159},
+            {"controlId": "lower-hat-press", "x": 0.5341, "y": 0.3063, "width": 0.1705, "height": 0.1424},
+            {"controlId": "rocker-press", "x": 0.3604, "y": 0.2715, "width": 0.112, "height": 0.1093},
+            {"controlId": "release-button", "x": 0.461, "y": 0.1225, "width": 0.1315, "height": 0.1209},
+            {"controlId": "upper-hat-press", "x": 0.6396, "y": 0.1325, "width": 0.1234, "height": 0.1192},
+            {"controlId": "right-toggle-up", "x": 0.7549, "y": 0.2483, "width": 0.0779, "height": 0.1026},
+            {"controlId": "right-hat-press", "x": 0.75, "y": 0.4636, "width": 0.1315, "height": 0.1275}
+          ]
+        }
+      ],
+      "controls": [
+        {"id": "trigger", "name": "Under-grip trigger", "kind": "Button"},
+        {"id": "grip-hat-press", "name": "Thumb hat on grip press", "kind": "Button", "location": "grip-hat"},
+        {"id": "grip-hat-up", "name": "Thumb hat on grip up", "kind": "Button", "location": "grip-hat"},
+        {"id": "grip-hat-right", "name": "Thumb hat on grip right", "kind": "Button", "location": "grip-hat"},
+        {"id": "grip-hat-down", "name": "Thumb hat on grip down", "kind": "Button", "location": "grip-hat"},
+        {"id": "grip-hat-left", "name": "Thumb hat on grip left", "kind": "Button", "location": "grip-hat"},
+        {"id": "lower-hat-press", "name": "Center hat press", "kind": "Button", "location": "lower-hat"},
+        {"id": "lower-hat-up", "name": "Center hat up", "kind": "Button", "location": "lower-hat"},
+        {"id": "lower-hat-right", "name": "Center hat right", "kind": "Button", "location": "lower-hat"},
+        {"id": "lower-hat-down", "name": "Center hat down", "kind": "Button", "location": "lower-hat"},
+        {"id": "lower-hat-left", "name": "Center hat left", "kind": "Button", "location": "lower-hat"},
+        {"id": "rocker-press", "name": "Engine RPM rocker press", "kind": "Button", "location": "rocker"},
+        {"id": "rocker-increase", "name": "Engine RPM rocker increase", "kind": "Button", "location": "rocker"},
+        {"id": "rocker-decrease", "name": "Engine RPM rocker decrease", "kind": "Button", "location": "rocker"},
+        {"id": "release-button", "name": "Emergency release push button", "kind": "Button"},
+        {"id": "upper-hat-press", "name": "Upper searchlight hat press", "kind": "Button", "location": "upper-hat"},
+        {"id": "upper-hat-up", "name": "Upper searchlight hat up", "kind": "Button", "location": "upper-hat"},
+        {"id": "upper-hat-right", "name": "Upper searchlight hat right", "kind": "Button", "location": "upper-hat"},
+        {"id": "upper-hat-down", "name": "Upper searchlight hat down", "kind": "Button", "location": "upper-hat"},
+        {"id": "upper-hat-left", "name": "Upper searchlight hat left", "kind": "Button", "location": "upper-hat"},
+        {"id": "right-toggle-up", "name": "Upper-right toggle up", "kind": "Button", "location": "right-toggle", "isLatchingSwitch": true},
+        {"id": "right-toggle-down", "name": "Upper-right toggle down", "kind": "Button", "location": "right-toggle", "isLatchingSwitch": true},
+        {"id": "right-hat-press", "name": "Landing light hat press", "kind": "Button", "location": "right-hat"},
+        {"id": "right-hat-up", "name": "Landing light hat up", "kind": "Button", "location": "right-hat"},
+        {"id": "right-hat-right", "name": "Landing light hat right", "kind": "Button", "location": "right-hat"},
+        {"id": "right-hat-down", "name": "Landing light hat down", "kind": "Button", "location": "right-hat"},
+        {"id": "right-hat-left", "name": "Landing light hat left", "kind": "Button", "location": "right-hat"}
+      ]
+    },
+    {
+      "id": "virpil-dual-sf-collective-grip",
+      "references": ["https://us.virpil-controls.com/products/dual-sf-collective-grip", "https://www.aquatuning.com/en/detail/index/sArticle/25118", "https://support.virpil.com/en/support/solutions/articles/47001251614-dual-sf-collective-grip-user-manuals", "https://support.virpil.com/en/support/solutions/articles/47001270490-vpc-dual-sf-collective-grip", "https://support.virpil.com/en/support/solutions/articles/47001257030-vpc-dual-sf-collective-grip-with-engine-idle-button", "https://aquatuning.shop-cdn.com/media/image/8f/f8/1d/1029828_3_600x600..jpg", "https://cdn.shopify.com/s/files/1/0950/8264/3722/files/VPC-014_04.jpg?v=1785818867&width=900", "https://aquatuning.shop-cdn.com/media/image/8a/19/5a/1029828_4_600x600..jpg", "https://aquatuning.shop-cdn.com/media/image/06/2c/47/1029828_5_600x600..jpg"],
+      "referenceNotes": ["Choose a Rotor TCS Plus base to include the engine idle release indicated in the alternate VIRPIL map.", "The engine-idle map numbers every grip input one higher. Learn or enter the signals in your configured profile."],
+      "views": [
+        {
+          "id": "front",
+          "name": "Both grip faces",
+          "image": "Hardware/Images/virpil-dual-sf-collective-grip-front-photo.png",
+          "source": "https://aquatuning.shop-cdn.com/media/image/8f/f8/1d/1029828_3_600x600..jpg",
+          "hotspots": [
+            {"controlId": "upper-left-hat-press", "x": 0.3111, "y": 0.0889, "width": 0.1422, "height": 0.054},
+            {"controlId": "lower-left-hat-press", "x": 0.2889, "y": 0.1585, "width": 0.12, "height": 0.0488},
+            {"controlId": "mini-press", "x": 0.4489, "y": 0.1411, "width": 0.1467, "height": 0.0662},
+            {"controlId": "upper-right-hat-press", "x": 0.6533, "y": 0.1516, "width": 0.1511, "height": 0.0557},
+            {"controlId": "upper-face-button", "x": 0.3511, "y": 0.2282, "width": 0.1022, "height": 0.0383},
+            {"controlId": "upper-neck-hat-press", "x": 0.56, "y": 0.2718, "width": 0.1556, "height": 0.0453},
+            {"controlId": "upper-neck-button", "x": 0.4311, "y": 0.3153, "width": 0.1067, "height": 0.0348},
+            {"controlId": "panel-top-hat-press", "x": 0.4444, "y": 0.4826, "width": 0.1422, "height": 0.0383},
+            {"controlId": "panel-toggle-up", "x": 0.6533, "y": 0.4983, "width": 0.12, "height": 0.0505},
+            {"controlId": "jettison-first", "x": 0.2444, "y": 0.5261, "width": 0.1689, "height": 0.0767},
+            {"controlId": "panel-left-hat-press", "x": 0.3956, "y": 0.5523, "width": 0.12, "height": 0.047},
+            {"controlId": "panel-right-hat-press", "x": 0.5511, "y": 0.5592, "width": 0.1378, "height": 0.0523},
+            {"controlId": "lower-right-hat-press", "x": 0.68, "y": 0.5732, "width": 0.1067, "height": 0.0488},
+            {"controlId": "stop-first", "x": 0.4933, "y": 0.6463, "width": 0.2, "height": 0.0714}
+          ]
+        },
+        {
+          "id": "face-detail",
+          "name": "Faceplate detail",
+          "image": "Hardware/Images/virpil-dual-sf-collective-grip-face-detail-photo.png",
+          "source": "https://cdn.shopify.com/s/files/1/0950/8264/3722/files/VPC-014_04.jpg?v=1785818867&width=900",
+          "hotspots": [
+            {"controlId": "mini-press", "x": 0.6657848, "y": 0.1054628, "width": 0.1287478, "height": 0.0925645},
+            {"controlId": "upper-left-hat-press", "x": 0.6058201, "y": 0.0447648, "width": 0.0899471, "height": 0.0591806},
+            {"controlId": "lower-left-hat-press", "x": 0.5291, "y": 0.1866, "width": 0.0864, "height": 0.0759},
+            {"controlId": "upper-right-hat-press", "x": 0.8131, "y": 0.1821, "width": 0.0917, "height": 0.0789},
+            {"controlId": "upper-neck-hat-press", "x": 0.6473, "y": 0.3156, "width": 0.1005, "height": 0.0698},
+            {"controlId": "upper-neck-button", "x": 0.545, "y": 0.3141, "width": 0.0494, "height": 0.0379},
+            {"controlId": "panel-top-hat-press", "x": 0.358, "y": 0.61, "width": 0.1393, "height": 0.0865},
+            {"controlId": "panel-toggle-up", "x": 0.5256, "y": 0.6358, "width": 0.1005, "height": 0.1002},
+            {"controlId": "jettison-first", "x": 0.1464, "y": 0.654, "width": 0.2011, "height": 0.1214},
+            {"controlId": "panel-left-hat-press", "x": 0.2346, "y": 0.7056, "width": 0.097, "height": 0.0895},
+            {"controlId": "panel-right-hat-press", "x": 0.3757, "y": 0.78, "width": 0.1023, "height": 0.1002},
+            {"controlId": "lower-right-hat-press", "x": 0.4709, "y": 0.7724, "width": 0.0847, "height": 0.0819},
+            {"controlId": "stop-first", "x": 0.1852, "y": 0.8847, "width": 0.2063, "height": 0.088}
+          ]
+        },
+        {
+          "id": "rear",
+          "name": "Rear trigger and pushbuttons",
+          "image": "Hardware/Images/virpil-dual-sf-collective-grip-rear-photo.png",
+          "source": "https://aquatuning.shop-cdn.com/media/image/8a/19/5a/1029828_4_600x600..jpg",
+          "hotspots": [
+            {"controlId": "upper-rear-button", "x": 0.492, "y": 0.44, "width": 0.1, "height": 0.0487},
+            {"controlId": "lower-trigger", "x": 0.552, "y": 0.6626, "width": 0.176, "height": 0.0991},
+            {"controlId": "stop-first", "x": 0.332, "y": 0.6626, "width": 0.156, "height": 0.0643},
+            {"controlId": "lower-rear-button", "x": 0.376, "y": 0.847, "width": 0.112, "height": 0.0643}
+          ]
+        },
+        {
+          "id": "side",
+          "name": "Upper trigger and side",
+          "image": "Hardware/Images/virpil-dual-sf-collective-grip-side-photo.png",
+          "source": "https://aquatuning.shop-cdn.com/media/image/06/2c/47/1029828_5_600x600..jpg",
+          "hotspots": [
+            {"controlId": "upper-trigger", "x": 0.3333, "y": 0.2443, "width": 0.1096, "height": 0.0703},
+            {"controlId": "lower-trigger", "x": 0.3991, "y": 0.6626, "width": 0.1623, "height": 0.0738}
+          ]
+        }
+      ],
+      "controls": [
+        {"id": "upper-left-hat-press", "name": "Upper face top-left hat press", "kind": "Button", "location": "upper-left-hat"},
+        {"id": "upper-left-hat-up", "name": "Upper face top-left hat up", "kind": "Button", "location": "upper-left-hat"},
+        {"id": "upper-left-hat-right", "name": "Upper face top-left hat right", "kind": "Button", "location": "upper-left-hat"},
+        {"id": "upper-left-hat-down", "name": "Upper face top-left hat down", "kind": "Button", "location": "upper-left-hat"},
+        {"id": "upper-left-hat-left", "name": "Upper face top-left hat left", "kind": "Button", "location": "upper-left-hat"},
+        {"id": "lower-left-hat-press", "name": "Upper face lower-left hat press", "kind": "Button", "location": "lower-left-hat"},
+        {"id": "lower-left-hat-up", "name": "Upper face lower-left hat up", "kind": "Button", "location": "lower-left-hat"},
+        {"id": "lower-left-hat-right", "name": "Upper face lower-left hat right", "kind": "Button", "location": "lower-left-hat"},
+        {"id": "lower-left-hat-down", "name": "Upper face lower-left hat down", "kind": "Button", "location": "lower-left-hat"},
+        {"id": "lower-left-hat-left", "name": "Upper face lower-left hat left", "kind": "Button", "location": "lower-left-hat"},
+        {"id": "mini-press", "name": "Upper analog mini-stick press", "kind": "Button", "location": "mini"},
+        {"id": "mini-x", "name": "Upper analog mini-stick left / right axis", "kind": "Axis", "location": "mini"},
+        {"id": "mini-y", "name": "Upper analog mini-stick up / down axis", "kind": "Axis", "location": "mini"},
+        {"id": "upper-right-hat-press", "name": "Upper face right hat press", "kind": "Button", "location": "upper-right-hat"},
+        {"id": "upper-right-hat-up", "name": "Upper face right hat up", "kind": "Button", "location": "upper-right-hat"},
+        {"id": "upper-right-hat-right", "name": "Upper face right hat right", "kind": "Button", "location": "upper-right-hat"},
+        {"id": "upper-right-hat-down", "name": "Upper face right hat down", "kind": "Button", "location": "upper-right-hat"},
+        {"id": "upper-right-hat-left", "name": "Upper face right hat left", "kind": "Button", "location": "upper-right-hat"},
+        {"id": "upper-face-button", "name": "Button under upper faceplate", "kind": "Button"},
+        {"id": "upper-trigger", "name": "Upper trigger", "kind": "Button"},
+        {"id": "upper-neck-button", "name": "Upper neck button", "kind": "Button"},
+        {"id": "upper-neck-hat-press", "name": "Upper neck rocker press", "kind": "Button", "location": "upper-neck-hat"},
+        {"id": "upper-neck-hat-up", "name": "Upper neck rocker up", "kind": "Button", "location": "upper-neck-hat"},
+        {"id": "upper-neck-hat-down", "name": "Upper neck rocker down", "kind": "Button", "location": "upper-neck-hat"},
+        {"id": "upper-rear-button", "name": "Upper grip rear button", "kind": "Button"},
+        {"id": "panel-top-hat-press", "name": "Lower panel upper rocker press", "kind": "Button", "location": "panel-top-hat"},
+        {"id": "panel-top-hat-left", "name": "Lower panel upper rocker left", "kind": "Button", "location": "panel-top-hat"},
+        {"id": "panel-top-hat-right", "name": "Lower panel upper rocker right", "kind": "Button", "location": "panel-top-hat"},
+        {"id": "panel-toggle-up", "name": "Lower panel toggle up", "kind": "Button", "location": "panel-toggle"},
+        {"id": "panel-toggle-down", "name": "Lower panel toggle down", "kind": "Button", "location": "panel-toggle"},
+        {"id": "panel-toggle-hold", "name": "Lower panel toggle hold", "kind": "Button", "location": "panel-toggle"},
+        {"id": "lower-right-hat-press", "name": "Lower face right hat press", "kind": "Button", "location": "lower-right-hat"},
+        {"id": "lower-right-hat-up", "name": "Lower face right hat up", "kind": "Button", "location": "lower-right-hat"},
+        {"id": "lower-right-hat-right", "name": "Lower face right hat right", "kind": "Button", "location": "lower-right-hat"},
+        {"id": "lower-right-hat-down", "name": "Lower face right hat down", "kind": "Button", "location": "lower-right-hat"},
+        {"id": "lower-right-hat-left", "name": "Lower face right hat left", "kind": "Button", "location": "lower-right-hat"},
+        {"id": "jettison-first", "name": "Guarded jettison button first", "kind": "Button", "location": "jettison"},
+        {"id": "jettison-second", "name": "Guarded jettison button second", "kind": "Button", "location": "jettison"},
+        {"id": "panel-left-hat-press", "name": "Lower panel left rocker press", "kind": "Button", "location": "panel-left-hat"},
+        {"id": "panel-left-hat-up", "name": "Lower panel left rocker up", "kind": "Button", "location": "panel-left-hat"},
+        {"id": "panel-left-hat-down", "name": "Lower panel left rocker down", "kind": "Button", "location": "panel-left-hat"},
+        {"id": "panel-right-hat-press", "name": "Lower panel right rocker press", "kind": "Button", "location": "panel-right-hat"},
+        {"id": "panel-right-hat-up", "name": "Lower panel right rocker up", "kind": "Button", "location": "panel-right-hat"},
+        {"id": "panel-right-hat-down", "name": "Lower panel right rocker down", "kind": "Button", "location": "panel-right-hat"},
+        {"id": "lower-trigger", "name": "Lower trigger", "kind": "Button"},
+        {"id": "stop-first", "name": "Guarded STOP button first", "kind": "Button", "location": "stop"},
+        {"id": "stop-second", "name": "Guarded STOP button second", "kind": "Button", "location": "stop"},
+        {"id": "lower-rear-button", "name": "Lower grip rear button", "kind": "Button"}
+      ]
+    }
+  ]
+}

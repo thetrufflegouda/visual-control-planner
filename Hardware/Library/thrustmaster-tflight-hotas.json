@@ -1,0 +1,1555 @@
+{
+  "manufacturer": "Thrustmaster",
+  "devices": [
+    {
+      "id": "thrustmaster-tflight-hotas-one",
+      "name": "THRUSTMASTER T.FLIGHT HOTAS ONE / MSFS EDITION",
+      "vendorId": 1103,
+      "productId": 46733,
+      "layout": "thrustmaster-tflight-hotas-one"
+    },
+    {
+      "id": "thrustmaster-tflight-hotas-4",
+      "name": "THRUSTMASTER T.FLIGHT HOTAS 4",
+      "vendorId": 1103,
+      "productId": 46716,
+      "layout": "thrustmaster-tflight-hotas-4"
+    },
+    {
+      "id": "thrustmaster-tflight-hotas-x",
+      "name": "THRUSTMASTER T.FLIGHT HOTAS X",
+      "vendorId": 1103,
+      "productId": 45320,
+      "layout": "thrustmaster-tflight-hotas-x"
+    },
+    {
+      "id": "thrustmaster-tflight-hotas-5",
+      "name": "THRUSTMASTER T.FLIGHT HOTAS 5 MSFS EDITION",
+      "vendorId": 1103,
+      "productId": 10244,
+      "layout": "thrustmaster-tflight-hotas-5"
+    },
+    {
+      "id": "thrustmaster-tflight-hotas-neo",
+      "name": "THRUSTMASTER T.FLIGHT HOTAS NEO — PS / XBOX",
+      "vendorId": 1103,
+      "productId": 10240,
+      "layout": "thrustmaster-tflight-hotas-neo"
+    }
+  ],
+  "layouts": [
+    {
+      "id": "thrustmaster-tflight-hotas-one",
+      "references": [
+        "https://ts.thrustmaster.com/download/accessories/Manuals/TFHOne/T-Flight_HO_Manual.pdf",
+        "https://www.thrustmaster.com/en-us/products/t-flight-hotas-one/",
+        "https://www.thrustmaster.com/en-us/products/t-flight-hotas-one-microsoft-flight-simulator-edition/",
+        "https://ts.thrustmaster.com/download/pub/webupdate/TFlightHotas/2026_TFHT_3.exe"
+      ],
+      "referenceNotes": [
+        "Grip and detachable throttle are wired to one Windows controller.",
+        "Physical controls without a verified PC token require Learn input.",
+        "Select the manufacturer's PC mode. Pedals connected through RJ12 use the host controller.",
+        "Photo hotspots follow the physical controls shown. Console and PC button numbering can differ, so use Input Learn for your device.",
+        "The deck photo shows the black T.Flight Hotas One. The rear photo shows the same controls on the white MSFS Edition."
+      ],
+      "views": [
+        {
+          "id": "deck",
+          "name": "Grip face, throttle and base",
+          "image": "Hardware/Images/tm-tflight-hotas-one-deck-cutout.png",
+          "source": "https://nosco.fra1.cdn.digitaloceanspaces.com/listings/2024/07/22/13/60021%2022072024%20697811%20%5Bl0Xu%5D.jpeg",
+          "hotspots": [
+            {
+              "controlId": "throttle",
+              "x": 0.294,
+              "y": 0.538,
+              "width": 0.106,
+              "height": 0.086
+            },
+            {
+              "controlId": "pov-up",
+              "x": 0.658,
+              "y": 0.136,
+              "width": 0.046,
+              "height": 0.046
+            },
+            {
+              "controlId": "grip-center",
+              "x": 0.714,
+              "y": 0.14,
+              "width": 0.048,
+              "height": 0.072
+            },
+            {
+              "controlId": "grip-right",
+              "x": 0.764,
+              "y": 0.158,
+              "width": 0.044,
+              "height": 0.094
+            },
+            {
+              "controlId": "stick-twist",
+              "x": 0.704,
+              "y": 0.484,
+              "width": 0.094,
+              "height": 0.062
+            },
+            {
+              "controlId": "stick-x",
+              "x": 0.694,
+              "y": 0.596,
+              "width": 0.104,
+              "height": 0.07
+            },
+            {
+              "controlId": "stick-base-1",
+              "x": 0.636,
+              "y": 0.69,
+              "width": 0.04,
+              "height": 0.03
+            },
+            {
+              "controlId": "stick-base-2",
+              "x": 0.746,
+              "y": 0.69,
+              "width": 0.04,
+              "height": 0.03
+            },
+            {
+              "controlId": "throttle-face-1",
+              "x": 0.36,
+              "y": 0.306,
+              "width": 0.044,
+              "height": 0.028
+            },
+            {
+              "controlId": "throttle-face-2",
+              "x": 0.366,
+              "y": 0.33,
+              "width": 0.048,
+              "height": 0.028
+            },
+            {
+              "controlId": "throttle-face-3",
+              "x": 0.362,
+              "y": 0.364,
+              "width": 0.046,
+              "height": 0.03
+            },
+            {
+              "controlId": "throttle-face-4",
+              "x": 0.304,
+              "y": 0.42,
+              "width": 0.048,
+              "height": 0.036
+            }
+          ]
+        },
+        {
+          "id": "rear",
+          "name": "Stick trigger and throttle finger controls",
+          "image": "Hardware/Images/tm-tflight-hotas-one-rear-cutout.png",
+          "source": "https://cdn.shopify.com/s/files/1/0635/7709/6450/files/Flight-HOTAS-ONE-MSFS-Special-Edition-thrustmaster-simufy_00.jpg?v=1745412604",
+          "hotspots": [
+            {
+              "controlId": "throttle-rear-upper",
+              "x": 0.674,
+              "y": 0.374,
+              "width": 0.046,
+              "height": 0.054
+            },
+            {
+              "controlId": "throttle-rear-lower",
+              "x": 0.662,
+              "y": 0.418,
+              "width": 0.038,
+              "height": 0.036
+            },
+            {
+              "controlId": "throttle-rocker",
+              "x": 0.796,
+              "y": 0.436,
+              "width": 0.18,
+              "height": 0.056
+            },
+            {
+              "controlId": "grip-upper-rear",
+              "x": 0.286,
+              "y": 0.226,
+              "width": 0.048,
+              "height": 0.044
+            },
+            {
+              "controlId": "trigger",
+              "x": 0.342,
+              "y": 0.286,
+              "width": 0.046,
+              "height": 0.064
+            }
+          ]
+        }
+      ],
+      "controls": [
+        {
+          "id": "stick-x",
+          "name": "Stick X",
+          "kind": "Axis",
+          "suggestedInput": "x",
+          "location": "stick"
+        },
+        {
+          "id": "stick-y",
+          "name": "Stick Y",
+          "kind": "Axis",
+          "suggestedInput": "y",
+          "location": "stick"
+        },
+        {
+          "id": "stick-twist",
+          "name": "Grip twist",
+          "kind": "Axis",
+          "suggestedInput": "rotz"
+        },
+        {
+          "id": "throttle",
+          "name": "Throttle travel",
+          "kind": "Axis",
+          "suggestedInput": "z"
+        },
+        {
+          "id": "throttle-rocker",
+          "name": "Throttle rudder rocker",
+          "kind": "Axis",
+          "suggestedInput": "slider1"
+        },
+        {
+          "id": "pov-up",
+          "name": "POV up",
+          "kind": "Button",
+          "suggestedInput": "hat1_up",
+          "location": "pov"
+        },
+        {
+          "id": "pov-right",
+          "name": "POV right",
+          "kind": "Button",
+          "suggestedInput": "hat1_right",
+          "location": "pov"
+        },
+        {
+          "id": "pov-down",
+          "name": "POV down",
+          "kind": "Button",
+          "suggestedInput": "hat1_down",
+          "location": "pov"
+        },
+        {
+          "id": "pov-left",
+          "name": "POV left",
+          "kind": "Button",
+          "suggestedInput": "hat1_left",
+          "location": "pov"
+        },
+        {
+          "id": "trigger",
+          "name": "Grip trigger",
+          "kind": "Button"
+        },
+        {
+          "id": "grip-center",
+          "name": "Grip top button",
+          "kind": "Button"
+        },
+        {
+          "id": "grip-upper-rear",
+          "name": "Grip upper rear button",
+          "kind": "Button"
+        },
+        {
+          "id": "grip-right",
+          "name": "Grip right button",
+          "kind": "Button"
+        },
+        {
+          "id": "throttle-face-1",
+          "name": "Throttle thumb X",
+          "kind": "Button"
+        },
+        {
+          "id": "throttle-face-2",
+          "name": "Throttle thumb A",
+          "kind": "Button"
+        },
+        {
+          "id": "throttle-face-3",
+          "name": "Throttle thumb B",
+          "kind": "Button"
+        },
+        {
+          "id": "throttle-face-4",
+          "name": "Throttle thumb Y",
+          "kind": "Button"
+        },
+        {
+          "id": "throttle-rear-upper",
+          "name": "Throttle rear upper button",
+          "kind": "Button"
+        },
+        {
+          "id": "throttle-rear-lower",
+          "name": "Throttle rear lower button",
+          "kind": "Button"
+        },
+        {
+          "id": "stick-base-1",
+          "name": "Stick base View",
+          "kind": "Button"
+        },
+        {
+          "id": "stick-base-2",
+          "name": "Stick base Menu",
+          "kind": "Button"
+        }
+      ]
+    },
+    {
+      "id": "thrustmaster-tflight-hotas-4",
+      "references": [
+        "https://ts.thrustmaster.com/download/accessories/Manuals/TFH4/T-Flight_Hotas_4_Manual.pdf",
+        "https://support.thrustmaster.com/en/product/tflighthotas4-en/",
+        "https://ts.thrustmaster.com/download/pub/webupdate/TFlightHotas/2026_TFHT_3.exe"
+      ],
+      "referenceNotes": [
+        "Grip and detachable throttle are wired to one Windows controller.",
+        "Physical controls without a verified PC token require Learn input.",
+        "Photo hotspots follow the physical controls shown. Console and PC button numbering can differ, so use Input Learn for your device."
+      ],
+      "views": [
+        {
+          "id": "deck",
+          "name": "Grip face, throttle and base",
+          "image": "Hardware/Images/tm-tflight-hotas-4-deck-cutout.png",
+          "source": "https://scale.coolshop-cdn.com/product-media.coolshop-cdn.com/AB8X43/0b2b96e4b648476cab4b1aa99980ccb1.png/f/thrustmaster-t-flight-hotas-4.png?width=500",
+          "hotspots": [
+            {
+              "controlId": "throttle",
+              "x": 0.256,
+              "y": 0.458,
+              "width": 0.102,
+              "height": 0.106
+            },
+            {
+              "controlId": "pov-up",
+              "x": 0.538,
+              "y": 0.152,
+              "width": 0.04,
+              "height": 0.046
+            },
+            {
+              "controlId": "grip-center",
+              "x": 0.584,
+              "y": 0.156,
+              "width": 0.04,
+              "height": 0.066
+            },
+            {
+              "controlId": "grip-right",
+              "x": 0.632,
+              "y": 0.164,
+              "width": 0.038,
+              "height": 0.074
+            },
+            {
+              "controlId": "stick-twist",
+              "x": 0.59,
+              "y": 0.486,
+              "width": 0.098,
+              "height": 0.062
+            },
+            {
+              "controlId": "stick-x",
+              "x": 0.594,
+              "y": 0.56,
+              "width": 0.108,
+              "height": 0.074
+            },
+            {
+              "controlId": "stick-base-1",
+              "x": 0.28,
+              "y": 0.634,
+              "width": 0.042,
+              "height": 0.03
+            },
+            {
+              "controlId": "stick-base-2",
+              "x": 0.34,
+              "y": 0.642,
+              "width": 0.044,
+              "height": 0.03
+            },
+            {
+              "controlId": "throttle-face-1",
+              "x": 0.348,
+              "y": 0.232,
+              "width": 0.042,
+              "height": 0.034
+            },
+            {
+              "controlId": "throttle-face-2",
+              "x": 0.358,
+              "y": 0.26,
+              "width": 0.042,
+              "height": 0.03
+            },
+            {
+              "controlId": "throttle-face-3",
+              "x": 0.362,
+              "y": 0.288,
+              "width": 0.044,
+              "height": 0.03
+            },
+            {
+              "controlId": "throttle-face-4",
+              "x": 0.28,
+              "y": 0.336,
+              "width": 0.048,
+              "height": 0.03
+            }
+          ]
+        },
+        {
+          "id": "rear",
+          "name": "Stick trigger and throttle finger controls",
+          "image": "Hardware/Images/tm-tflight-hotas-4-rear-cutout.png",
+          "source": "https://aerosoft-shop.com/shop-rd/bilder/screenshots/hardware/thrustmaster-tflight-hotas4/03.jpg",
+          "hotspots": [
+            {
+              "controlId": "throttle-rear-upper",
+              "x": 0.62,
+              "y": 0.422,
+              "width": 0.036,
+              "height": 0.042
+            },
+            {
+              "controlId": "throttle-rear-lower",
+              "x": 0.618,
+              "y": 0.456,
+              "width": 0.038,
+              "height": 0.03
+            },
+            {
+              "controlId": "throttle-rocker",
+              "x": 0.7,
+              "y": 0.488,
+              "width": 0.118,
+              "height": 0.044
+            },
+            {
+              "controlId": "grip-upper-rear",
+              "x": 0.342,
+              "y": 0.288,
+              "width": 0.03,
+              "height": 0.052
+            },
+            {
+              "controlId": "trigger",
+              "x": 0.386,
+              "y": 0.326,
+              "width": 0.038,
+              "height": 0.04
+            }
+          ]
+        }
+      ],
+      "controls": [
+        {
+          "id": "stick-x",
+          "name": "Stick X",
+          "kind": "Axis",
+          "suggestedInput": "x",
+          "location": "stick"
+        },
+        {
+          "id": "stick-y",
+          "name": "Stick Y",
+          "kind": "Axis",
+          "suggestedInput": "y",
+          "location": "stick"
+        },
+        {
+          "id": "stick-twist",
+          "name": "Grip twist",
+          "kind": "Axis"
+        },
+        {
+          "id": "throttle",
+          "name": "Throttle travel",
+          "kind": "Axis"
+        },
+        {
+          "id": "throttle-rocker",
+          "name": "Throttle rudder rocker",
+          "kind": "Axis"
+        },
+        {
+          "id": "pov-up",
+          "name": "POV up",
+          "kind": "Button",
+          "suggestedInput": "hat1_up",
+          "location": "pov"
+        },
+        {
+          "id": "pov-right",
+          "name": "POV right",
+          "kind": "Button",
+          "suggestedInput": "hat1_right",
+          "location": "pov"
+        },
+        {
+          "id": "pov-down",
+          "name": "POV down",
+          "kind": "Button",
+          "suggestedInput": "hat1_down",
+          "location": "pov"
+        },
+        {
+          "id": "pov-left",
+          "name": "POV left",
+          "kind": "Button",
+          "suggestedInput": "hat1_left",
+          "location": "pov"
+        },
+        {
+          "id": "trigger",
+          "name": "Grip trigger",
+          "kind": "Button"
+        },
+        {
+          "id": "grip-center",
+          "name": "Grip top button",
+          "kind": "Button"
+        },
+        {
+          "id": "grip-upper-rear",
+          "name": "Grip upper rear button",
+          "kind": "Button"
+        },
+        {
+          "id": "grip-right",
+          "name": "Grip right button",
+          "kind": "Button"
+        },
+        {
+          "id": "throttle-face-1",
+          "name": "Throttle Square",
+          "kind": "Button"
+        },
+        {
+          "id": "throttle-face-2",
+          "name": "Throttle Cross",
+          "kind": "Button"
+        },
+        {
+          "id": "throttle-face-3",
+          "name": "Throttle Circle",
+          "kind": "Button"
+        },
+        {
+          "id": "throttle-face-4",
+          "name": "Throttle Triangle",
+          "kind": "Button"
+        },
+        {
+          "id": "throttle-rear-upper",
+          "name": "Throttle rear upper button",
+          "kind": "Button"
+        },
+        {
+          "id": "throttle-rear-lower",
+          "name": "Throttle rear lower button",
+          "kind": "Button"
+        },
+        {
+          "id": "stick-base-1",
+          "name": "Stick base Share / Create",
+          "kind": "Button"
+        },
+        {
+          "id": "stick-base-2",
+          "name": "Stick base Options",
+          "kind": "Button"
+        }
+      ]
+    },
+    {
+      "id": "thrustmaster-tflight-hotas-x",
+      "references": [
+        "https://ts.thrustmaster.com/download/accessories/Manuals/TFHX/T-Flight_Hotas_X_Manual.pdf",
+        "https://www.thrustmaster.com/en-us/products/t-flight-hotas-x/",
+        "https://github.com/ValveSoftware/Proton/issues/5126"
+      ],
+      "referenceNotes": [
+        "Grip and detachable throttle are wired to one Windows controller.",
+        "Physical controls without a verified PC token require Learn input.",
+        "The hardware rocker can share the rudder axis or report a separate axis.",
+        "Photo hotspots follow the physical controls shown. Console and PC button numbering can differ, so use Input Learn for your device."
+      ],
+      "views": [
+        {
+          "id": "deck",
+          "name": "Grip face, throttle and base",
+          "image": "Hardware/Images/tm-tflight-hotas-x-deck-cutout.png",
+          "source": "https://d3m9l0v76dty0.cloudfront.net/system/photos/20582175/large/4ad94684e9f63fd286725750c3677dd0.png",
+          "hotspots": [
+            {
+              "controlId": "throttle",
+              "x": 0.356,
+              "y": 0.558,
+              "width": 0.1,
+              "height": 0.076
+            },
+            {
+              "controlId": "pov-up",
+              "x": 0.566,
+              "y": 0.064,
+              "width": 0.044,
+              "height": 0.04
+            },
+            {
+              "controlId": "grip-center",
+              "x": 0.61,
+              "y": 0.052,
+              "width": 0.034,
+              "height": 0.042
+            },
+            {
+              "controlId": "grip-right",
+              "x": 0.652,
+              "y": 0.06,
+              "width": 0.034,
+              "height": 0.046
+            },
+            {
+              "controlId": "stick-twist",
+              "x": 0.66,
+              "y": 0.386,
+              "width": 0.11,
+              "height": 0.052
+            },
+            {
+              "controlId": "stick-x",
+              "x": 0.648,
+              "y": 0.478,
+              "width": 0.112,
+              "height": 0.078
+            },
+            {
+              "controlId": "stick-base-1",
+              "x": 0.506,
+              "y": 0.64,
+              "width": 0.032,
+              "height": 0.024
+            },
+            {
+              "controlId": "stick-base-2",
+              "x": 0.564,
+              "y": 0.624,
+              "width": 0.036,
+              "height": 0.024
+            }
+          ]
+        },
+        {
+          "id": "rear",
+          "name": "Stick trigger and throttle finger controls",
+          "image": "Hardware/Images/tm-tflight-hotas-x-rear-cutout.png",
+          "source": "https://b.scdn.gr/images/sku_images/016781/16781181/20170127170958_5f8a8a60.jpeg",
+          "hotspots": [
+            {
+              "controlId": "throttle-rear-upper",
+              "x": 0.652,
+              "y": 0.368,
+              "width": 0.052,
+              "height": 0.064
+            },
+            {
+              "controlId": "throttle-rear-lower",
+              "x": 0.636,
+              "y": 0.418,
+              "width": 0.044,
+              "height": 0.036
+            },
+            {
+              "controlId": "throttle-rocker",
+              "x": 0.782,
+              "y": 0.472,
+              "width": 0.184,
+              "height": 0.064
+            },
+            {
+              "controlId": "grip-upper-rear",
+              "x": 0.216,
+              "y": 0.166,
+              "width": 0.042,
+              "height": 0.062
+            },
+            {
+              "controlId": "trigger",
+              "x": 0.288,
+              "y": 0.234,
+              "width": 0.044,
+              "height": 0.052
+            }
+          ]
+        },
+        {
+          "id": "throttle-face",
+          "name": "Throttle thumb buttons",
+          "image": "Hardware/Images/tm-tflight-hotas-x-throttle-face-cutout.png",
+          "source": "https://media.arvutitark.ee/YC2hXXJwXkM-g4Inq3ToPgCVzlM%3D/trim/fit-in/800x800/https%3A%2F%2Fcms.arvutitark.ee%2Fstorage%2Fmedia-hub-olev%2F2024%2F09%2F697340%2FProductImage_GAJO-214_04_84ea7270ad12c6fc4d10f0411503f7a7.jpg",
+          "hotspots": [
+            {
+              "controlId": "throttle-face-1",
+              "x": 0.179856,
+              "y": 0.236287,
+              "width": 0.064748,
+              "height": 0.109705
+            },
+            {
+              "controlId": "throttle-face-2",
+              "x": 0.251799,
+              "y": 0.331224,
+              "width": 0.067146,
+              "height": 0.099156
+            },
+            {
+              "controlId": "throttle-face-3",
+              "x": 0.280576,
+              "y": 0.453586,
+              "width": 0.079137,
+              "height": 0.097046
+            },
+            {
+              "controlId": "throttle-face-4",
+              "x": 0.172662,
+              "y": 0.578059,
+              "width": 0.043165,
+              "height": 0.075949
+            }
+          ]
+        }
+      ],
+      "controls": [
+        {
+          "id": "stick-x",
+          "name": "Stick X",
+          "kind": "Axis",
+          "suggestedInput": "x",
+          "location": "stick"
+        },
+        {
+          "id": "stick-y",
+          "name": "Stick Y",
+          "kind": "Axis",
+          "suggestedInput": "y",
+          "location": "stick"
+        },
+        {
+          "id": "stick-twist",
+          "name": "Grip twist",
+          "kind": "Axis"
+        },
+        {
+          "id": "throttle",
+          "name": "Throttle travel",
+          "kind": "Axis"
+        },
+        {
+          "id": "throttle-rocker",
+          "name": "Throttle rudder rocker",
+          "kind": "Axis"
+        },
+        {
+          "id": "pov-up",
+          "name": "POV up",
+          "kind": "Button",
+          "suggestedInput": "hat1_up",
+          "location": "pov"
+        },
+        {
+          "id": "pov-right",
+          "name": "POV right",
+          "kind": "Button",
+          "suggestedInput": "hat1_right",
+          "location": "pov"
+        },
+        {
+          "id": "pov-down",
+          "name": "POV down",
+          "kind": "Button",
+          "suggestedInput": "hat1_down",
+          "location": "pov"
+        },
+        {
+          "id": "pov-left",
+          "name": "POV left",
+          "kind": "Button",
+          "suggestedInput": "hat1_left",
+          "location": "pov"
+        },
+        {
+          "id": "trigger",
+          "name": "Grip trigger",
+          "kind": "Button"
+        },
+        {
+          "id": "grip-center",
+          "name": "Grip top button",
+          "kind": "Button"
+        },
+        {
+          "id": "grip-upper-rear",
+          "name": "Grip upper rear button",
+          "kind": "Button"
+        },
+        {
+          "id": "grip-right",
+          "name": "Grip right button",
+          "kind": "Button"
+        },
+        {
+          "id": "throttle-face-1",
+          "name": "Throttle thumb button 5",
+          "kind": "Button"
+        },
+        {
+          "id": "throttle-face-2",
+          "name": "Throttle thumb button 6",
+          "kind": "Button"
+        },
+        {
+          "id": "throttle-face-3",
+          "name": "Throttle thumb button 7",
+          "kind": "Button"
+        },
+        {
+          "id": "throttle-face-4",
+          "name": "Throttle thumb button 8",
+          "kind": "Button"
+        },
+        {
+          "id": "throttle-rear-upper",
+          "name": "Throttle rear upper button",
+          "kind": "Button"
+        },
+        {
+          "id": "throttle-rear-lower",
+          "name": "Throttle rear lower button",
+          "kind": "Button"
+        },
+        {
+          "id": "stick-base-1",
+          "name": "Stick base button 1",
+          "kind": "Button"
+        },
+        {
+          "id": "stick-base-2",
+          "name": "Stick base button 2",
+          "kind": "Button"
+        }
+      ]
+    },
+    {
+      "id": "thrustmaster-tflight-hotas-5",
+      "references": [
+        "https://ts.thrustmaster.com/download/accessories/Manuals/TFH5/T.Flight_Hotas_5_user_manual.pdf",
+        "https://www.thrustmaster.com/en-us/products/t-flight-hotas-5-microsoft-flight-simulator-edition/",
+        "https://ts.thrustmaster.com/download/pub/webupdate/TFlightHotas/2026_TFHT_3.exe"
+      ],
+      "referenceNotes": [
+        "Grip and detachable throttle are wired to one Windows controller.",
+        "Physical controls without a verified PC token require Learn input.",
+        "Select the manufacturer's PC mode. Pedals connected through RJ12 use the host controller.",
+        "Photo hotspots follow the physical controls shown. Console and PC button numbering can differ, so use Input Learn for your device."
+      ],
+      "views": [
+        {
+          "id": "deck",
+          "name": "Grip face, throttle and base",
+          "image": "Hardware/Images/tm-tflight-hotas-5-deck-cutout.png",
+          "source": "https://www.purepc.pl/image/news/2026/06/15_t_flight_hotas_5_microsoft_flight_simulator_edition_thrustmaster_przenosi_znana_konstrukcje_na_ps5_i_doklada_wyzsza_precyzje_1_b.png",
+          "hotspots": [
+            {
+              "controlId": "throttle",
+              "x": 0.252,
+              "y": 0.562,
+              "width": 0.088,
+              "height": 0.086
+            },
+            {
+              "controlId": "pov-up",
+              "x": 0.578,
+              "y": 0.16,
+              "width": 0.048,
+              "height": 0.046
+            },
+            {
+              "controlId": "grip-center",
+              "x": 0.62,
+              "y": 0.164,
+              "width": 0.046,
+              "height": 0.054
+            },
+            {
+              "controlId": "grip-right",
+              "x": 0.666,
+              "y": 0.172,
+              "width": 0.044,
+              "height": 0.064
+            },
+            {
+              "controlId": "stick-twist",
+              "x": 0.62,
+              "y": 0.52,
+              "width": 0.1,
+              "height": 0.058
+            },
+            {
+              "controlId": "stick-x",
+              "x": 0.62,
+              "y": 0.592,
+              "width": 0.102,
+              "height": 0.062
+            },
+            {
+              "controlId": "throttle-face-1",
+              "x": 0.334,
+              "y": 0.372,
+              "width": 0.042,
+              "height": 0.03
+            },
+            {
+              "controlId": "throttle-face-2",
+              "x": 0.344,
+              "y": 0.396,
+              "width": 0.042,
+              "height": 0.028
+            },
+            {
+              "controlId": "throttle-face-3",
+              "x": 0.338,
+              "y": 0.424,
+              "width": 0.042,
+              "height": 0.028
+            },
+            {
+              "controlId": "throttle-face-4",
+              "x": 0.282,
+              "y": 0.482,
+              "width": 0.046,
+              "height": 0.034
+            },
+            {
+              "controlId": "stick-base-1",
+              "x": 0.57,
+              "y": 0.666,
+              "width": 0.042,
+              "height": 0.03
+            },
+            {
+              "controlId": "stick-base-2",
+              "x": 0.626,
+              "y": 0.678,
+              "width": 0.042,
+              "height": 0.03
+            },
+            {
+              "controlId": "stick-base-3",
+              "x": 0.676,
+              "y": 0.666,
+              "width": 0.042,
+              "height": 0.03
+            },
+            {
+              "controlId": "throttle-base-1",
+              "x": 0.352,
+              "y": 0.696,
+              "width": 0.038,
+              "height": 0.026
+            },
+            {
+              "controlId": "throttle-base-2",
+              "x": 0.414,
+              "y": 0.696,
+              "width": 0.038,
+              "height": 0.026
+            }
+          ]
+        },
+        {
+          "id": "rear",
+          "name": "Stick trigger and throttle finger controls",
+          "image": "Hardware/Images/tm-tflight-hotas-5-rear-cutout.png",
+          "source": "https://external.webstorage.gr/mmimages/image/87/48/84/95/2124027-THRUSTMASTER-4160949-03-560x560.jpg",
+          "hotspots": [
+            {
+              "controlId": "throttle-rear-upper",
+              "x": 0.556,
+              "y": 0.444,
+              "width": 0.05,
+              "height": 0.058
+            },
+            {
+              "controlId": "throttle-rear-lower",
+              "x": 0.558,
+              "y": 0.492,
+              "width": 0.04,
+              "height": 0.032
+            },
+            {
+              "controlId": "throttle-rocker",
+              "x": 0.686,
+              "y": 0.498,
+              "width": 0.142,
+              "height": 0.06
+            },
+            {
+              "controlId": "grip-upper-rear",
+              "x": 0.308,
+              "y": 0.248,
+              "width": 0.034,
+              "height": 0.042
+            },
+            {
+              "controlId": "trigger",
+              "x": 0.366,
+              "y": 0.302,
+              "width": 0.038,
+              "height": 0.058
+            }
+          ]
+        }
+      ],
+      "controls": [
+        {
+          "id": "stick-x",
+          "name": "Stick X",
+          "kind": "Axis",
+          "suggestedInput": "x",
+          "location": "stick"
+        },
+        {
+          "id": "stick-y",
+          "name": "Stick Y",
+          "kind": "Axis",
+          "suggestedInput": "y",
+          "location": "stick"
+        },
+        {
+          "id": "stick-twist",
+          "name": "Grip twist",
+          "kind": "Axis",
+          "suggestedInput": "rotz"
+        },
+        {
+          "id": "throttle",
+          "name": "Throttle travel",
+          "kind": "Axis",
+          "suggestedInput": "z"
+        },
+        {
+          "id": "throttle-rocker",
+          "name": "Throttle rudder rocker",
+          "kind": "Axis",
+          "suggestedInput": "slider1"
+        },
+        {
+          "id": "pov-up",
+          "name": "POV up",
+          "kind": "Button",
+          "suggestedInput": "hat1_up",
+          "location": "pov"
+        },
+        {
+          "id": "pov-right",
+          "name": "POV right",
+          "kind": "Button",
+          "suggestedInput": "hat1_right",
+          "location": "pov"
+        },
+        {
+          "id": "pov-down",
+          "name": "POV down",
+          "kind": "Button",
+          "suggestedInput": "hat1_down",
+          "location": "pov"
+        },
+        {
+          "id": "pov-left",
+          "name": "POV left",
+          "kind": "Button",
+          "suggestedInput": "hat1_left",
+          "location": "pov"
+        },
+        {
+          "id": "trigger",
+          "name": "Grip trigger (R1)",
+          "kind": "Button",
+          "suggestedInput": "button1"
+        },
+        {
+          "id": "grip-center",
+          "name": "Grip top button (L1)",
+          "kind": "Button",
+          "suggestedInput": "button2"
+        },
+        {
+          "id": "grip-upper-rear",
+          "name": "Grip upper rear button (R3)",
+          "kind": "Button",
+          "suggestedInput": "button3"
+        },
+        {
+          "id": "grip-right",
+          "name": "Grip right button (L3)",
+          "kind": "Button",
+          "suggestedInput": "button4"
+        },
+        {
+          "id": "throttle-face-1",
+          "name": "Throttle Square",
+          "kind": "Button",
+          "suggestedInput": "button5"
+        },
+        {
+          "id": "throttle-face-2",
+          "name": "Throttle Cross",
+          "kind": "Button",
+          "suggestedInput": "button6"
+        },
+        {
+          "id": "throttle-face-3",
+          "name": "Throttle Circle",
+          "kind": "Button",
+          "suggestedInput": "button7"
+        },
+        {
+          "id": "throttle-face-4",
+          "name": "Throttle Triangle",
+          "kind": "Button",
+          "suggestedInput": "button8"
+        },
+        {
+          "id": "throttle-rear-upper",
+          "name": "Throttle rear upper button",
+          "kind": "Button",
+          "suggestedInput": "button9"
+        },
+        {
+          "id": "throttle-rear-lower",
+          "name": "Throttle rear lower button",
+          "kind": "Button",
+          "suggestedInput": "button10"
+        },
+        {
+          "id": "stick-base-1",
+          "name": "Stick base Share / Create",
+          "kind": "Button",
+          "suggestedInput": "button11"
+        },
+        {
+          "id": "stick-base-2",
+          "name": "Stick base Options",
+          "kind": "Button",
+          "suggestedInput": "button12"
+        },
+        {
+          "id": "stick-base-3",
+          "name": "Stick base platform button",
+          "kind": "Button",
+          "suggestedInput": "button16"
+        },
+        {
+          "id": "throttle-base-1",
+          "name": "Throttle base button 1",
+          "kind": "Button",
+          "suggestedInput": "button13"
+        },
+        {
+          "id": "throttle-base-2",
+          "name": "Throttle base button 2",
+          "kind": "Button",
+          "suggestedInput": "button14"
+        }
+      ]
+    },
+    {
+      "id": "thrustmaster-tflight-hotas-neo",
+      "references": [
+        "https://ts.thrustmaster.com/download/accessories/Manuals/TFHNEO/T-Flight_Hotas_NEO_PS_user_manual.pdf",
+        "https://ts.thrustmaster.com/download/accessories/Manuals/TFHNEO/T-Flight_Hotas_NEO_XBOX_user_manual.pdf",
+        "https://ts.thrustmaster.com/download/pub/webupdate/TFlightHotas/2026_TFHT_3.exe"
+      ],
+      "referenceNotes": [
+        "Grip and detachable throttle are wired to one Windows controller.",
+        "Physical controls without a verified PC token require Learn input.",
+        "Select the manufacturer's PC mode. Pedals connected through RJ12 use the host controller.",
+        "The Xbox and PlayStation labels differ. The two manuals show the same switch locations in PC mode.",
+        "Photo hotspots follow the physical controls shown. Console and PC button numbering can differ, so use Input Learn for your device."
+      ],
+      "views": [
+        {
+          "id": "deck",
+          "name": "Grip face, throttle and base",
+          "image": "Hardware/Images/tm-tflight-hotas-neo-deck-cutout.png",
+          "source": "https://s3.fr-par.scw.cloud/edition-collector-production/uploads/image/file/91534/Joystick-Thrustmaster-T.Flight-Hotas-Neo-%C3%A9dition-AceCombat-8-Wings-of-Theve.jpg",
+          "hotspots": [
+            {
+              "controlId": "throttle",
+              "x": 0.256,
+              "y": 0.574,
+              "width": 0.106,
+              "height": 0.098
+            },
+            {
+              "controlId": "mini-x",
+              "x": 0.674,
+              "y": 0.118,
+              "width": 0.042,
+              "height": 0.042
+            },
+            {
+              "controlId": "pov-up",
+              "x": 0.62,
+              "y": 0.136,
+              "width": 0.04,
+              "height": 0.042
+            },
+            {
+              "controlId": "grip-center",
+              "x": 0.672,
+              "y": 0.166,
+              "width": 0.036,
+              "height": 0.048
+            },
+            {
+              "controlId": "grip-right",
+              "x": 0.722,
+              "y": 0.148,
+              "width": 0.044,
+              "height": 0.072
+            },
+            {
+              "controlId": "stick-twist",
+              "x": 0.67,
+              "y": 0.54,
+              "width": 0.108,
+              "height": 0.056
+            },
+            {
+              "controlId": "stick-x",
+              "x": 0.67,
+              "y": 0.59,
+              "width": 0.106,
+              "height": 0.064
+            },
+            {
+              "controlId": "throttle-face-1",
+              "x": 0.358,
+              "y": 0.346,
+              "width": 0.042,
+              "height": 0.026
+            },
+            {
+              "controlId": "throttle-face-2",
+              "x": 0.364,
+              "y": 0.376,
+              "width": 0.044,
+              "height": 0.028
+            },
+            {
+              "controlId": "throttle-face-3",
+              "x": 0.36,
+              "y": 0.406,
+              "width": 0.048,
+              "height": 0.028
+            },
+            {
+              "controlId": "throttle-face-4",
+              "x": 0.302,
+              "y": 0.468,
+              "width": 0.054,
+              "height": 0.034
+            },
+            {
+              "controlId": "stick-base-1",
+              "x": 0.614,
+              "y": 0.67,
+              "width": 0.042,
+              "height": 0.032
+            },
+            {
+              "controlId": "stick-base-2",
+              "x": 0.666,
+              "y": 0.682,
+              "width": 0.046,
+              "height": 0.032
+            },
+            {
+              "controlId": "stick-base-3",
+              "x": 0.72,
+              "y": 0.67,
+              "width": 0.044,
+              "height": 0.032
+            }
+          ]
+        },
+        {
+          "id": "rear",
+          "name": "Stick trigger and throttle finger controls",
+          "image": "Hardware/Images/tm-tflight-hotas-neo-rear-cutout.png",
+          "source": "https://gameline.ph/cdn/shop/files/10_55ae6d90-4d55-458a-97f8-b7d241bb7352_700x700.png?v=1787896383",
+          "hotspots": [
+            {
+              "controlId": "throttle-rear-upper",
+              "x": 0.522,
+              "y": 0.448,
+              "width": 0.042,
+              "height": 0.05
+            },
+            {
+              "controlId": "throttle-rear-lower",
+              "x": 0.52,
+              "y": 0.49,
+              "width": 0.038,
+              "height": 0.03
+            },
+            {
+              "controlId": "throttle-rocker",
+              "x": 0.636,
+              "y": 0.508,
+              "width": 0.112,
+              "height": 0.046
+            },
+            {
+              "controlId": "grip-upper-rear",
+              "x": 0.262,
+              "y": 0.22,
+              "width": 0.038,
+              "height": 0.042
+            },
+            {
+              "controlId": "trigger",
+              "x": 0.328,
+              "y": 0.288,
+              "width": 0.046,
+              "height": 0.066
+            }
+          ]
+        },
+        {
+          "id": "throttle-base",
+          "name": "Throttle base buttons",
+          "image": "Hardware/Images/tm-tflight-hotas-neo-throttle-base-cutout.png",
+          "source": "https://aerosoft-shop.com/shop-rd/bilder/screenshots/hardware/thrustmaster-tflight-hotas-neo-x/04.jpg",
+          "hotspots": [
+            {
+              "controlId": "throttle-base-1",
+              "x": 0.352159,
+              "y": 0.400447,
+              "width": 0.053156,
+              "height": 0.038031
+            },
+            {
+              "controlId": "throttle-base-2",
+              "x": 0.38206,
+              "y": 0.438479,
+              "width": 0.049834,
+              "height": 0.035794
+            },
+            {
+              "controlId": "throttle-base-3",
+              "x": 0.322259,
+              "y": 0.449664,
+              "width": 0.049834,
+              "height": 0.035794
+            }
+          ]
+        }
+      ],
+      "controls": [
+        {
+          "id": "stick-x",
+          "name": "Stick X",
+          "kind": "Axis",
+          "suggestedInput": "x",
+          "location": "stick"
+        },
+        {
+          "id": "stick-y",
+          "name": "Stick Y",
+          "kind": "Axis",
+          "suggestedInput": "y",
+          "location": "stick"
+        },
+        {
+          "id": "stick-twist",
+          "name": "Grip twist",
+          "kind": "Axis",
+          "suggestedInput": "rotz"
+        },
+        {
+          "id": "throttle",
+          "name": "Throttle travel",
+          "kind": "Axis",
+          "suggestedInput": "z"
+        },
+        {
+          "id": "throttle-rocker",
+          "name": "Throttle rudder rocker",
+          "kind": "Axis",
+          "suggestedInput": "slider1"
+        },
+        {
+          "id": "pov-up",
+          "name": "POV up",
+          "kind": "Button",
+          "suggestedInput": "hat1_up",
+          "location": "pov"
+        },
+        {
+          "id": "pov-right",
+          "name": "POV right",
+          "kind": "Button",
+          "suggestedInput": "hat1_right",
+          "location": "pov"
+        },
+        {
+          "id": "pov-down",
+          "name": "POV down",
+          "kind": "Button",
+          "suggestedInput": "hat1_down",
+          "location": "pov"
+        },
+        {
+          "id": "pov-left",
+          "name": "POV left",
+          "kind": "Button",
+          "suggestedInput": "hat1_left",
+          "location": "pov"
+        },
+        {
+          "id": "trigger",
+          "name": "Grip trigger",
+          "kind": "Button",
+          "suggestedInput": "button1"
+        },
+        {
+          "id": "grip-center",
+          "name": "Grip top button",
+          "kind": "Button",
+          "suggestedInput": "button2"
+        },
+        {
+          "id": "grip-upper-rear",
+          "name": "Grip upper rear button",
+          "kind": "Button",
+          "suggestedInput": "button3"
+        },
+        {
+          "id": "grip-right",
+          "name": "Grip right button",
+          "kind": "Button",
+          "suggestedInput": "button4"
+        },
+        {
+          "id": "throttle-face-1",
+          "name": "Throttle thumb button 5",
+          "kind": "Button",
+          "suggestedInput": "button5"
+        },
+        {
+          "id": "throttle-face-2",
+          "name": "Throttle thumb button 6",
+          "kind": "Button",
+          "suggestedInput": "button6"
+        },
+        {
+          "id": "throttle-face-3",
+          "name": "Throttle thumb button 7",
+          "kind": "Button",
+          "suggestedInput": "button7"
+        },
+        {
+          "id": "throttle-face-4",
+          "name": "Throttle thumb button 8",
+          "kind": "Button",
+          "suggestedInput": "button8"
+        },
+        {
+          "id": "throttle-rear-upper",
+          "name": "Throttle rear upper button",
+          "kind": "Button",
+          "suggestedInput": "button9"
+        },
+        {
+          "id": "throttle-rear-lower",
+          "name": "Throttle rear lower button",
+          "kind": "Button",
+          "suggestedInput": "button10"
+        },
+        {
+          "id": "stick-base-1",
+          "name": "Stick base Share / Create",
+          "kind": "Button",
+          "suggestedInput": "button11"
+        },
+        {
+          "id": "stick-base-2",
+          "name": "Stick base Options",
+          "kind": "Button",
+          "suggestedInput": "button12"
+        },
+        {
+          "id": "stick-base-3",
+          "name": "Stick base platform button",
+          "kind": "Button",
+          "suggestedInput": "button16"
+        },
+        {
+          "id": "throttle-base-1",
+          "name": "Throttle base button 1",
+          "kind": "Button",
+          "suggestedInput": "button13"
+        },
+        {
+          "id": "throttle-base-2",
+          "name": "Throttle base button 2",
+          "kind": "Button",
+          "suggestedInput": "button14"
+        },
+        {
+          "id": "throttle-base-3",
+          "name": "Throttle base Mode / PC button",
+          "kind": "Button",
+          "suggestedInput": "button15"
+        },
+        {
+          "id": "mini-x",
+          "name": "Mini-stick X",
+          "kind": "Axis",
+          "suggestedInput": "rotx",
+          "location": "mini"
+        },
+        {
+          "id": "mini-y",
+          "name": "Mini-stick Y",
+          "kind": "Axis",
+          "suggestedInput": "roty",
+          "location": "mini"
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,5 @@
 using Microsoft.Win32;
 using System.IO;
-using System.Text;
 using VisualControlsBinder.Games;
 using VisualControlsBinder.Inputs;
 using VisualControlsBinder.Planner;
@@ -55,7 +54,6 @@ public partial class MainWindow
         var pending = new List<NativeBindingWrite>();
         var cloud = new List<NativeBindingWrite>();
         var devices = new Dictionary<string, Guid>();
-        var preview = new StringBuilder();
         foreach (var group in edits.GroupBy(edit => edit.Address.Device))
         {
             var hardware = GetLayout(group.Key);
@@ -75,39 +73,31 @@ public partial class MainWindow
             }
             var profile = MsfsBindingProfile.Load(target.Path);
             if (!profile.Matches(device))
-                throw new InvalidOperationException($"The profile for {device.Name} changed. Reload it before exporting.");
+                throw new InvalidOperationException($"The profile for {device.Name} changed. Reload it before writing bindings.");
             devices.Add(group.Key, device.Id);
-            preview.AppendLine($"{hardware.Name}").AppendLine(profile.Path);
             bool changed = false;
             foreach (var edit in group)
             {
                 var signal = edit.RemoveInput is { } token
                     ? InputSignal.Parse(token) ?? throw new InvalidDataException("The Flight Simulator binding to remove has an invalid input.")
                     : RequireInput(hardware, edit.Address).Signal;
-                bool applied = profile.Apply(edit.Action, signal, edit.RemoveInput is not null);
-                changed |= applied;
-                preview.AppendLine($"  {(edit.RemoveInput is null ? "Assign" : "Remove")} · {edit.Action.Name} · {signal}{(applied ? "" : " · already matches")}");
+                changed |= profile.Apply(edit.Action, signal, edit.RemoveInput is not null);
             }
             if (changed && profile.IsCloudSave)
                 cloud.Add(profile.ToCloudWrite());
             else if (changed)
                 pending.Add(profile.ToWrite());
-            preview.AppendLine();
         }
         if (pending.Count == 0 && cloud.Count == 0)
             return "The Flight Simulator device profiles already match the plan.";
         if (pending.Count > 0 && cloud.Count > 0)
-            throw new InvalidOperationException("Export local profiles and Xbox cloud profiles in separate previews.");
+            throw new InvalidOperationException("Write local profiles and Xbox cloud profiles separately.");
         bool is2024 = game.Kind == GameKind.Msfs2024;
         if (cloud.Count > 0 && MsfsCloudBindingWrites.TryGetUnavailableReason(is2024) is { } reason)
             throw new InvalidOperationException(reason);
-        preview.AppendLine(cloud.Count > 0 ? "VCP backs up the local Xbox save before updating the selected controls."
-            : "Each changed file gets a backup in the same folder.");
-        if (!ReviewWindow.Confirm(this, "Microsoft Flight Simulator binding preview", preview.ToString(), "Update profiles"))
-            return null;
         RequireLivePlanDevices(edits, game);
         if (devices.Any(entry => ConnectedDevice(GetLayout(entry.Key))?.Id != entry.Value))
-            throw new InvalidOperationException("A controller changed during preview. Preview the MSFS bindings again.");
+            throw new InvalidOperationException("A controller changed. Check the MSFS device profile and write the bindings again.");
         if (cloud.Count > 0)
         {
             Notify("Updating the selected Microsoft Flight Simulator controls…");

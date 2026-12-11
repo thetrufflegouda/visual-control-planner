@@ -22,7 +22,7 @@
         {
           "id": "front",
           "name": "Pedal face and sliding linkage",
-          "image": "Hardware/Images/tm-tfrp-front.jpg",
+          "image": "Hardware/Images/tm-tfrp-front-cutout.png",
           "source": "https://eshop.thrustmaster.com/media/catalog/product/t/f/tfrp-rudder_4_1.jpg",
           "hotspots": [
             {"controlId": "left-brake", "x": 0.25, "y": 0.3842, "width": 0.2633, "height": 0.0542},
@@ -33,7 +33,7 @@
         {
           "id": "angled",
           "name": "Toe brakes and rails",
-          "image": "Hardware/Images/tm-tfrp-angled.jpg",
+          "image": "Hardware/Images/tm-tfrp-angled-cutout.png",
           "source": "https://eshop.thrustmaster.com/media/catalog/product/t/f/tfrp-rudder_1_1.jpg",
           "hotspots": [
             {"controlId": "left-brake", "x": 0.31, "y": 0.36, "width": 0.233, "height": 0.055},

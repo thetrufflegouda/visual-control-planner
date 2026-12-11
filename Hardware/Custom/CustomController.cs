@@ -91,7 +91,7 @@ internal sealed record CustomPart(
                 Input("left", "left"), Input("press", "press")],
             CustomPartKind.FivePositionSelector => Enumerable.Range(1, 5).Select(position => Input($"position-{position}", $"position {position}")),
             _ when Contacts(Kind)?.Center is not null => [Input("up", "up"), Input("center", "center"), Input("down", "down")],
-            _ => [new HardwareControl(Id, Name, "Button", null, null)]
+            _ => [new HardwareControl(Id, Name, "Button", null, null) { IsLatchingSwitch = Kind == CustomPartKind.LatchingButton }]
         };
     }
 
@@ -101,8 +101,15 @@ internal sealed record CustomPart(
         Y = Math.Clamp(y, Height / 2, 1 - Height / 2)
     };
 
-    private HardwareControl Input(string suffix, string label, string kind = "Button") =>
-        new($"{Id}-{suffix}", $"{Name} {label}", kind, null, Id);
+    private HardwareControl Input(string suffix, string label, string kind = "Button")
+    {
+        var contacts = Contacts(Kind);
+        string? state = suffix switch { "up" => contacts?.Up, "down" => contacts?.Down, "center" => contacts?.Center, _ => null };
+        return new($"{Id}-{suffix}", $"{Name} {label}", kind, null, Id)
+        {
+            IsLatchingSwitch = Kind is CustomPartKind.Rocker or CustomPartKind.FivePositionSelector || state is "ON" or "OFF"
+        };
+    }
 
     internal sealed record SwitchContacts(string Up, string? Center, string Down);
 }

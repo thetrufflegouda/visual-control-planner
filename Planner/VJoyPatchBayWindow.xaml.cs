@@ -12,7 +12,8 @@ namespace VisualControlsBinder.Planner;
 
 internal sealed record VJoyPatchDevice(string Id, string Name, string Layers);
 internal sealed record VJoyPatchPort(ControlAddress Address, string Label, string Kind, InputSignal? Signal,
-    bool Reference, VirtualRoute? Route, bool Inherited = false, string? OtherTargets = null, string? Modifier = null)
+    bool Reference, VirtualRoute? Route, bool Inherited = false, string? OtherTargets = null, string? Modifier = null,
+    string? PendingReason = null)
 {
     public bool HasSocket => Modifier is null && (OtherTargets is null || Inherited);
     public bool CanRemove => Route?.Output is not null && !Inherited;
@@ -21,7 +22,6 @@ internal sealed record VJoyPatchPort(ControlAddress Address, string Label, strin
 public partial class VJoyPatchBayWindow : Window
 {
     private readonly Func<string, IReadOnlyList<ControlAddress>, GremlinOutput?, string?> _apply;
-    private static readonly string[] Kinds = ["Buttons", "Axes"];
     private VJoyPatchDevice[] _devices = [];
     private VJoyPatchPort[] _ports = [];
     private GremlinOutput[] _capacity = [];
@@ -38,8 +38,6 @@ public partial class VJoyPatchBayWindow : Window
     {
         _apply = apply;
         InitializeComponent();
-        KindPicker.ItemsSource = Kinds;
-        KindPicker.SelectedIndex = 0;
         _refreshing = false;
     }
 
@@ -75,8 +73,6 @@ public partial class VJoyPatchBayWindow : Window
             PhysicalDevicePicker.SelectedItem = _devices.FirstOrDefault(item => item.Id == device) ?? _devices.FirstOrDefault();
             SetLayers(layer);
             var selected = _ports.FirstOrDefault(port => port.Address == _selectionAnchor);
-            if (changedScope)
-                KindPicker.SelectedIndex = selected?.Kind == "axis" ? 1 : 0;
             var outputDevices = capacity.Select(output => output.DeviceId).Distinct()
                 .Concat(ports.Select(port => port.Route?.DeviceId).OfType<int>())
                 .Distinct().Order().Select(id => new OutputDevice(id, $"vJoy {id}")).ToArray();
@@ -128,16 +124,15 @@ public partial class VJoyPatchBayWindow : Window
     private void RepaintPorts()
     {
         EndWireDrag();
-        string kind = KindPicker.SelectedIndex == 1 ? "axis" : "button";
         var device = PhysicalDevicePicker.SelectedItem as VJoyPatchDevice;
         string? layer = SelectedLayer;
         var ports = _visiblePorts = _ports
-            .Where(port => port.Address.Device == device?.Id && port.Address.Layer == layer && port.Kind == kind)
-            .OrderBy(port => port.Signal?.Index ?? int.MaxValue).ToArray();
+            .Where(port => port.Address.Device == device?.Id && port.Address.Layer == layer)
+            .OrderBy(port => InputSignal.KindOrder(port.Kind)).ThenBy(port => port.Signal?.Index ?? int.MaxValue).ToArray();
         int? outputDevice = (OutputDevicePicker.SelectedItem as OutputDevice)?.Id;
         var outputRows = _capacity.Concat(ports.Select(port => port.Route?.Output).OfType<GremlinOutput>())
-            .Where(output => output.DeviceId == outputDevice && output.Kind == kind)
-            .Distinct().OrderBy(output => output.InputId).ToArray();
+            .Where(output => output.DeviceId == outputDevice)
+            .Distinct().OrderBy(output => InputSignal.KindOrder(output.Kind)).ThenBy(output => output.InputId).ToArray();
         var available = _capacity.ToHashSet();
         var outputsInUse = _ports.Where(port => SameGremlinMode(port.Address.Layer, layer))
             .Select(port => port.Route?.Output).OfType<GremlinOutput>().ToHashSet();
@@ -148,7 +143,8 @@ public partial class VJoyPatchBayWindow : Window
         _outputRows.Clear();
         foreach (var port in ports)
         {
-            string detail = port.Signal is null ? "Input needs learning"
+            string detail = port.PendingReason is { } pending ? $"Reserved · {pending}"
+                : port.Signal is null ? "Input needs learning"
                 : port.Reference ? $"{port.Signal} · Reference input" : port.Signal.ToString();
             if (port.Inherited)
                 detail += port.Address.Layer == GremlinShiftSetting.Layer ? " · Inherited from base" : " · Inherited from parent mode";
@@ -173,12 +169,12 @@ public partial class VJoyPatchBayWindow : Window
             _outputRows.Add(output, row);
         }
         if (ports.Length == 0)
-            Inputs.Children.Add(Empty(_scope is null ? "Select a game using Joystick Gremlin."
-                : device is null ? "Add a controller to the plan." : $"This device has no {kind} inputs on this layer."));
+            Inputs.Children.Add(Empty(_scope is null ? "Select vJoy output for the game."
+                : device is null ? "Add a controller to the plan." : "This device has no inputs on this layer."));
         if (outputRows.Length == 0)
-            Outputs.Children.Add(Empty(_scope is null ? "vJoy outputs appear in Gremlin mode."
-                : _capacity.Length == 0 ? "Configure a vJoy device or select a Gremlin profile with vJoy outputs."
-                : $"No {kind} outputs for this vJoy device."));
+            Outputs.Children.Add(Empty(_scope is null ? "vJoy outputs appear when vJoy is selected."
+                : _capacity.Length == 0 ? "Configure a virtual device in vJoy Settings."
+                : "No outputs for this vJoy device."));
         UpdateSelection();
     }
 
@@ -284,7 +280,8 @@ public partial class VJoyPatchBayWindow : Window
             : port.Modifier is { } modifier ? $"{port.Label} · {modifier} · Reserved for changing modes"
             : port.Inherited ? $"{port.Label} → {port.Route?.Output?.ToString() ?? port.OtherTargets} · {InheritedEditHint(port)}"
             : port.OtherTargets is not null ? $"{port.Label} · Edit saved routes in Joystick Gremlin"
-            : port.Route?.Output is { } outputPort ? $"{port.Label} → {outputPort} · Delete removes the selected route"
+            : port.Route?.Output is { } outputPort ? $"{port.Label} → {outputPort}" +
+                (port.PendingReason is { } pending ? $" · Reserved · {pending}" : " · Delete removes the selected route")
             : port.Signal is null ? $"{port.Label} · Learn the physical input in the main window."
             : $"{port.Label} · Drag to a vJoy {port.Kind}.";
         QueueWires();
@@ -320,7 +317,7 @@ public partial class VJoyPatchBayWindow : Window
             return;
         if (!port.HasSocket)
             return;
-        if (port.Signal is null)
+        if (port.Signal is null && port.PendingReason is null)
         {
             RouteDetails.Text = $"{port.Label} · Learn the physical input in the main window.";
             return;

@@ -1,0 +1,461 @@
+{
+  "manufacturer": "CH Products",
+  "devices": [
+    {"id": "ch-fighterstick", "name": "CH Products Fighterstick USB", "vendorId": 1678, "productId": 243, "layout": "ch-fighterstick"},
+    {"id": "ch-combatstick", "name": "CH Products Combatstick USB", "vendorId": 1678, "productId": 244, "layout": "ch-combatstick"},
+    {"id": "ch-flightstick-pro", "name": "CH Products Flightstick Pro USB", "vendorId": 1678, "productId": 0, "layout": "ch-flightstick-pro"},
+    {"id": "ch-pro-throttle", "name": "CH Products Pro Throttle USB", "vendorId": 1678, "productId": 241, "layout": "ch-pro-throttle"},
+    {"id": "ch-throttle-quadrant", "name": "CH Products Throttle Quadrant USB", "vendorId": 1678, "productId": 250, "layout": "ch-throttle-quadrant"},
+    {"id": "ch-flight-sim-yoke", "name": "CH Products Flight Sim Yoke USB", "vendorId": 1678, "productId": 255, "layout": "ch-flight-sim-yoke"},
+    {"id": "ch-eclipse-yoke", "name": "CH Products Eclipse Yoke USB", "vendorId": 1678, "productId": 81, "layout": "ch-eclipse-yoke"},
+    {"id": "ch-pro-pedals", "name": "CH Products Pro Pedals USB", "vendorId": 1678, "productId": 242, "layout": "ch-pro-pedals"}
+  ],
+  "layouts": [
+    {
+      "id": "ch-fighterstick",
+      "references": ["https://www.chproducts.com/Fighterstick-v13-p-181.html", "https://www.chproducts.com/files/chproducts/Retail-Quickstarts/200-571%20Fighterstick%20-%20FS2020.pdf", "https://www.newegg.com/p/N82E16826169102", "https://www.chproducts.com/Fighterstick-v13-p-181.html-!do=ZG89dGh1bWJuYWlsZXIuZ2V0JnNyYz1pbWFnZXMlMkZjaHByb2R1Y3RzJTJGcHJvZHVjdHMlMkZTaW11bGF0aW9uJTJGRlRSLmpwZyZ2ZXJzaW9uPXByb2R1Y3RzLmxpZ2h0.jpeg", "https://c1.neweggimages.com/productimage/nb640/26-169-102-02.JPG"],
+      "referenceNotes": ["Stock USB inputs based on the CH control diagram. Photo sources are listed for each view.", "The hat shows the four cardinal POV inputs used by VCP."],
+      "views": [
+        {
+          "id": "face",
+          "name": "Grip and base",
+          "image": "Hardware/Images/ch-fighterstick-face-photo.png",
+          "source": "https://www.chproducts.com/Fighterstick-v13-p-181.html-!do=ZG89dGh1bWJuYWlsZXIuZ2V0JnNyYz1pbWFnZXMlMkZjaHByb2R1Y3RzJTJGcHJvZHVjdHMlMkZTaW11bGF0aW9uJTJGRlRSLmpwZyZ2ZXJzaW9uPXByb2R1Y3RzLmxpZ2h0.jpeg",
+          "hotspots": [
+            {"controlId": "pov-up", "x": 0.4476, "y": 0.0843, "width": 0.0595, "height": 0.0575},
+            {"controlId": "top-red", "x": 0.3881, "y": 0.0939, "width": 0.05, "height": 0.0421},
+            {"controlId": "left-hat-up", "x": 0.4286, "y": 0.1513, "width": 0.0595, "height": 0.0498},
+            {"controlId": "lower-hat-up", "x": 0.4929, "y": 0.159, "width": 0.0571, "height": 0.0536},
+            {"controlId": "side-hat-up", "x": 0.431, "y": 0.3103, "width": 0.0952, "height": 0.0766},
+            {"controlId": "trigger", "x": 0.3405, "y": 0.2548, "width": 0.0548, "height": 0.069},
+            {"controlId": "stick-x", "x": 0.5214, "y": 0.4157, "width": 0.0952, "height": 0.1437},
+            {"controlId": "wheel", "x": 0.3714, "y": 0.6973, "width": 0.1286, "height": 0.0517}
+          ]
+        },
+        {
+          "id": "rear",
+          "name": "Rear and pinky buttons",
+          "image": "Hardware/Images/ch-fighterstick-rear-photo.png",
+          "source": "https://c1.neweggimages.com/productimage/nb640/26-169-102-02.JPG",
+          "hotspots": [
+            {"controlId": "rear-red", "x": 0.5866, "y": 0.3485, "width": 0.0922, "height": 0.0843},
+            {"controlId": "pinky-red", "x": 0.4721, "y": 0.8246, "width": 0.1034, "height": 0.0888},
+            {"controlId": "trigger", "x": 0.6089, "y": 0.467, "width": 0.1369, "height": 0.1276}
+          ]
+        }
+      ],
+      "controls": [
+        {"id": "pov-up", "name": "POV up", "kind": "Hat", "location": "pov", "suggestedInput": "hat1_up"},
+        {"id": "pov-right", "name": "POV right", "kind": "Hat", "location": "pov", "suggestedInput": "hat1_right"},
+        {"id": "pov-down", "name": "POV down", "kind": "Hat", "location": "pov", "suggestedInput": "hat1_down"},
+        {"id": "pov-left", "name": "POV left", "kind": "Hat", "location": "pov", "suggestedInput": "hat1_left"},
+        {"id": "left-hat-up", "name": "Left Hat up", "kind": "Button", "location": "left-hat", "suggestedInput": "button5"},
+        {"id": "left-hat-right", "name": "Left Hat right", "kind": "Button", "location": "left-hat", "suggestedInput": "button6"},
+        {"id": "left-hat-down", "name": "Left Hat down", "kind": "Button", "location": "left-hat", "suggestedInput": "button7"},
+        {"id": "left-hat-left", "name": "Left Hat left", "kind": "Button", "location": "left-hat", "suggestedInput": "button8"},
+        {"id": "lower-hat-up", "name": "Lower Hat up", "kind": "Button", "location": "lower-hat", "suggestedInput": "button9"},
+        {"id": "lower-hat-right", "name": "Lower Hat right", "kind": "Button", "location": "lower-hat", "suggestedInput": "button10"},
+        {"id": "lower-hat-down", "name": "Lower Hat down", "kind": "Button", "location": "lower-hat", "suggestedInput": "button11"},
+        {"id": "lower-hat-left", "name": "Lower Hat left", "kind": "Button", "location": "lower-hat", "suggestedInput": "button12"},
+        {"id": "top-red", "name": "Top red push button", "kind": "Button", "suggestedInput": "button2"},
+        {"id": "wheel", "name": "Base throttle wheel", "kind": "Axis", "suggestedInput": "z"},
+        {"id": "stick-x", "name": "Stick X / roll", "kind": "Axis", "location": "stick", "suggestedInput": "x"},
+        {"id": "stick-y", "name": "Stick Y / pitch", "kind": "Axis", "location": "stick", "suggestedInput": "y"},
+        {"id": "trigger", "name": "Index trigger", "kind": "Button", "suggestedInput": "button1"},
+        {"id": "pinky-red", "name": "Pinky red push button", "kind": "Button", "suggestedInput": "button4"},
+        {"id": "rear-red", "name": "Rear red push button", "kind": "Button", "suggestedInput": "button3"},
+        {"id": "side-hat-up", "name": "Side hat up", "kind": "Button", "location": "side-hat", "suggestedInput": "button13"},
+        {"id": "side-hat-right", "name": "Side hat right", "kind": "Button", "location": "side-hat", "suggestedInput": "button14"},
+        {"id": "side-hat-down", "name": "Side hat down", "kind": "Button", "location": "side-hat", "suggestedInput": "button15"},
+        {"id": "side-hat-left", "name": "Side hat left", "kind": "Button", "location": "side-hat", "suggestedInput": "button16"}
+      ]
+    },
+    {
+      "id": "ch-combatstick",
+      "references": ["https://www.chproducts.com/Combatstick-v13-p-187.html", "https://www.chproducts.com/files/chproducts/Retail-Quickstarts/200-568%20Combatstick%20-%20FS2020.pdf", "https://www.newegg.com/p/N82E16826238001", "https://www.chproducts.com/Combatstick-v13-p-187.html-!do=ZG89dGh1bWJuYWlsZXIuZ2V0JnNyYz1pbWFnZXMlMkZjaHByb2R1Y3RzJTJGcHJvZHVjdHMlMkZTaW11bGF0aW9uJTJGQ0JULmpwZyZ2ZXJzaW9uPXByb2R1Y3RzLmxpZ2h0.jpeg", "https://c1.neweggimages.com/productimage/nb640/26-238-001-05.jpg"],
+      "referenceNotes": ["Stock USB inputs based on the CH control diagram. Photo sources are listed for each view.", "The hat shows the four cardinal POV inputs used by VCP."],
+      "views": [
+        {
+          "id": "face",
+          "name": "Grip and base",
+          "image": "Hardware/Images/ch-combatstick-face-photo.png",
+          "source": "https://www.chproducts.com/Combatstick-v13-p-187.html-!do=ZG89dGh1bWJuYWlsZXIuZ2V0JnNyYz1pbWFnZXMlMkZjaHByb2R1Y3RzJTJGcHJvZHVjdHMlMkZTaW11bGF0aW9uJTJGQ0JULmpwZyZ2ZXJzaW9uPXByb2R1Y3RzLmxpZ2h0.jpeg",
+          "hotspots": [
+            {"controlId": "pov-up", "x": 0.4159, "y": 0.0648, "width": 0.0619, "height": 0.0567},
+            {"controlId": "top-red", "x": 0.354, "y": 0.0713, "width": 0.0509, "height": 0.0405},
+            {"controlId": "face-hat-up", "x": 0.4004, "y": 0.128, "width": 0.0575, "height": 0.047},
+            {"controlId": "front-gray", "x": 0.4668, "y": 0.1459, "width": 0.0619, "height": 0.0486},
+            {"controlId": "side-red", "x": 0.4137, "y": 0.3047, "width": 0.0907, "height": 0.0665},
+            {"controlId": "trigger", "x": 0.3009, "y": 0.2464, "width": 0.0686, "height": 0.0648},
+            {"controlId": "stick-x", "x": 0.4912, "y": 0.41, "width": 0.0996, "height": 0.1248},
+            {"controlId": "wheel", "x": 0.365, "y": 0.709, "width": 0.139, "height": 0.041}
+          ]
+        },
+        {
+          "id": "rear",
+          "name": "Rear and pinky buttons",
+          "image": "Hardware/Images/ch-combatstick-rear-photo.png",
+          "source": "https://c1.neweggimages.com/productimage/nb640/26-238-001-05.jpg",
+          "hotspots": [
+            {"controlId": "rear-red", "x": 0.2712, "y": 0.2633, "width": 0.0746, "height": 0.0749},
+            {"controlId": "pinky-red", "x": 0.4678, "y": 0.843, "width": 0.1153, "height": 0.0797},
+            {"controlId": "trigger", "x": 0.4881, "y": 0.4179, "width": 0.1729, "height": 0.1715}
+          ]
+        }
+      ],
+      "controls": [
+        {"id": "pov-up", "name": "POV up", "kind": "Hat", "location": "pov", "suggestedInput": "hat1_up"},
+        {"id": "pov-right", "name": "POV right", "kind": "Hat", "location": "pov", "suggestedInput": "hat1_right"},
+        {"id": "pov-down", "name": "POV down", "kind": "Hat", "location": "pov", "suggestedInput": "hat1_down"},
+        {"id": "pov-left", "name": "POV left", "kind": "Hat", "location": "pov", "suggestedInput": "hat1_left"},
+        {"id": "face-hat-up", "name": "Face hat up", "kind": "Button", "location": "face-hat", "suggestedInput": "button7"},
+        {"id": "face-hat-right", "name": "Face hat right", "kind": "Button", "location": "face-hat", "suggestedInput": "button8"},
+        {"id": "face-hat-down", "name": "Face hat down", "kind": "Button", "location": "face-hat", "suggestedInput": "button9"},
+        {"id": "face-hat-left", "name": "Face hat left", "kind": "Button", "location": "face-hat", "suggestedInput": "button10"},
+        {"id": "top-red", "name": "Top red push button", "kind": "Button", "suggestedInput": "button6"},
+        {"id": "front-gray", "name": "Front gray push button", "kind": "Button", "suggestedInput": "button3"},
+        {"id": "wheel", "name": "Base throttle wheel", "kind": "Axis", "suggestedInput": "z"},
+        {"id": "stick-x", "name": "Stick X / roll", "kind": "Axis", "location": "stick", "suggestedInput": "x"},
+        {"id": "stick-y", "name": "Stick Y / pitch", "kind": "Axis", "location": "stick", "suggestedInput": "y"},
+        {"id": "trigger", "name": "Index trigger", "kind": "Button", "suggestedInput": "button1"},
+        {"id": "pinky-red", "name": "Pinky red push button", "kind": "Button", "suggestedInput": "button4"},
+        {"id": "rear-red", "name": "Rear red push button", "kind": "Button", "suggestedInput": "button5"},
+        {"id": "side-red", "name": "Side red push button", "kind": "Button", "suggestedInput": "button2"}
+      ]
+    },
+    {
+      "id": "ch-flightstick-pro",
+      "references": ["https://www.chproducts.com/Flightstick-Pro-v13-p-188.html", "https://www.chproducts.com/files/chproducts/Retail-Quickstarts/200-503%20Flightstick%20Pro%20-%20FS2020.pdf", "https://www.chproducts.com/Flightstick-Pro-v13-p-188.html-!do=ZG89dGh1bWJuYWlsZXIuZ2V0JnNyYz1pbWFnZXMlMkZjaHByb2R1Y3RzJTJGcHJvZHVjdHMlMkZTaW11bGF0aW9uJTJGRlNQLmpwZyZ2ZXJzaW9uPXByb2R1Y3RzLmxpZ2h0.jpeg"],
+      "referenceNotes": ["Stock USB inputs based on the CH control diagram. Photo sources are listed for each view.", "USB product ID is unverified. Use the library entry and pair to the attached USB device manually.", "The hat shows the four cardinal POV inputs used by VCP."],
+      "views": [
+        {
+          "id": "face",
+          "name": "Grip and base",
+          "image": "Hardware/Images/ch-flightstick-pro-face-photo.png",
+          "source": "https://www.chproducts.com/Flightstick-Pro-v13-p-188.html-!do=ZG89dGh1bWJuYWlsZXIuZ2V0JnNyYz1pbWFnZXMlMkZjaHByb2R1Y3RzJTJGcHJvZHVjdHMlMkZTaW11bGF0aW9uJTJGRlNQLmpwZyZ2ZXJzaW9uPXByb2R1Y3RzLmxpZ2h0.jpeg",
+          "hotspots": [
+            {"controlId": "pov-up", "x": 0.4825, "y": 0.0976, "width": 0.0653, "height": 0.0626},
+            {"controlId": "left-face", "x": 0.4545, "y": 0.1621, "width": 0.0559, "height": 0.0552},
+            {"controlId": "right-face", "x": 0.5408, "y": 0.1105, "width": 0.0559, "height": 0.0608},
+            {"controlId": "lower-face", "x": 0.5268, "y": 0.186, "width": 0.0513, "height": 0.0552},
+            {"controlId": "trigger", "x": 0.3054, "y": 0.2615, "width": 0.0583, "height": 0.0755},
+            {"controlId": "stick-x", "x": 0.5035, "y": 0.4273, "width": 0.1119, "height": 0.1308},
+            {"controlId": "wheel", "x": 0.4965, "y": 0.6906, "width": 0.1329, "height": 0.0589}
+          ]
+        }
+      ],
+      "controls": [
+        {"id": "pov-up", "name": "POV up", "kind": "Hat", "location": "pov", "suggestedInput": "hat1_up"},
+        {"id": "pov-right", "name": "POV right", "kind": "Hat", "location": "pov", "suggestedInput": "hat1_right"},
+        {"id": "pov-down", "name": "POV down", "kind": "Hat", "location": "pov", "suggestedInput": "hat1_down"},
+        {"id": "pov-left", "name": "POV left", "kind": "Hat", "location": "pov", "suggestedInput": "hat1_left"},
+        {"id": "left-face", "name": "Left face push button", "kind": "Button", "suggestedInput": "button2"},
+        {"id": "right-face", "name": "Right face push button", "kind": "Button", "suggestedInput": "button3"},
+        {"id": "lower-face", "name": "Lower face push button", "kind": "Button", "suggestedInput": "button4"},
+        {"id": "wheel", "name": "Base throttle wheel", "kind": "Axis", "suggestedInput": "z"},
+        {"id": "stick-x", "name": "Stick X / roll", "kind": "Axis", "location": "stick", "suggestedInput": "x"},
+        {"id": "stick-y", "name": "Stick Y / pitch", "kind": "Axis", "location": "stick", "suggestedInput": "y"},
+        {"id": "trigger", "name": "Index trigger", "kind": "Button", "suggestedInput": "button1"}
+      ]
+    },
+    {
+      "id": "ch-pro-throttle",
+      "references": ["https://www.chproducts.com/Pro-Throttle-v13-p-186.html", "https://www.chproducts.com/files/chproducts/Retail-Quickstarts/300-122%20Pro%20Throttle%20-%20FS2020.pdf", "https://www.chproducts.com/Pro-Throttle-v13-p-186.html-!do=ZG89dGh1bWJuYWlsZXIuZ2V0JnNyYz1pbWFnZXMlMkZjaHByb2R1Y3RzJTJGcHJvZHVjdHMlMkZTaW11bGF0aW9uJTJGUFQuanBnJnZlcnNpb249cHJvZHVjdHMubGlnaHQ=.jpeg"],
+      "referenceNotes": ["Stock USB inputs based on the CH control diagram. Photo sources are listed for each view.", "The hat shows the four cardinal POV inputs used by VCP."],
+      "views": [
+        {
+          "id": "rear",
+          "name": "Slide and rear push buttons",
+          "image": "Hardware/Images/ch-pro-throttle-rear-photo.png",
+          "source": "https://www.chproducts.com/Pro-Throttle-v13-p-186.html-!do=ZG89dGh1bWJuYWlsZXIuZ2V0JnNyYz1pbWFnZXMlMkZjaHByb2R1Y3RzJTJGcHJvZHVjdHMlMkZTaW11bGF0aW9uJTJGUFQuanBnJnZlcnNpb249cHJvZHVjdHMubGlnaHQ=.jpeg",
+          "hotspots": [
+            {"controlId": "slide", "x": 0.4334, "y": 0.5029, "width": 0.3042, "height": 0.1625},
+            {"controlId": "rear-left", "x": 0.3618, "y": 0.3442, "width": 0.0537, "height": 0.0421},
+            {"controlId": "rear-middle", "x": 0.4791, "y": 0.2964, "width": 0.0497, "height": 0.044},
+            {"controlId": "rear-right", "x": 0.5964, "y": 0.2505, "width": 0.0517, "height": 0.044},
+            {"controlId": "rear-hat-up", "x": 0.7654, "y": 0.1989, "width": 0.0994, "height": 0.0535}
+          ]
+        },
+        {
+          "id": "thumb",
+          "name": "Thumb controls",
+          "image": "Hardware/Images/ch-pro-throttle-thumb-photo.png",
+          "source": "https://www.chproducts.com/files/chproducts/Retail-Quickstarts/300-122%20Pro%20Throttle%20-%20FS2020.pdf",
+          "hotspots": [
+            {"controlId": "pov-up", "x": 0.4422, "y": 0.5462, "width": 0.1131, "height": 0.1933},
+            {"controlId": "top-hat-up", "x": 0.5729, "y": 0.4958, "width": 0.1332, "height": 0.2017},
+            {"controlId": "bottom-hat-up", "x": 0.4724, "y": 0.7605, "width": 0.1256, "height": 0.2185},
+            {"controlId": "mini-x", "x": 0.5905, "y": 0.7353, "width": 0.1231, "height": 0.2017},
+            {"controlId": "rear-hat-up", "x": 0.8367, "y": 0.2941, "width": 0.098, "height": 0.2017}
+          ]
+        }
+      ],
+      "controls": [
+        {"id": "slide", "name": "Main throttle slide", "kind": "Axis", "suggestedInput": "z"},
+        {"id": "mini-x", "name": "Thumb mini-stick X", "kind": "Axis", "location": "mini-stick", "suggestedInput": "x"},
+        {"id": "mini-y", "name": "Thumb mini-stick Y", "kind": "Axis", "location": "mini-stick", "suggestedInput": "y"},
+        {"id": "mini-press", "name": "Thumb mini-stick press", "kind": "Button", "location": "mini-stick", "suggestedInput": "button1"},
+        {"id": "rear-hat-up", "name": "Rear hat up", "kind": "Button", "location": "rear-hat", "suggestedInput": "button7"},
+        {"id": "rear-hat-right", "name": "Rear hat right", "kind": "Button", "location": "rear-hat", "suggestedInput": "button6"},
+        {"id": "rear-hat-down", "name": "Rear hat down", "kind": "Button", "location": "rear-hat", "suggestedInput": "button5"},
+        {"id": "rear-hat-left", "name": "Rear hat left", "kind": "Button", "location": "rear-hat", "suggestedInput": "button8"},
+        {"id": "top-hat-up", "name": "Top hat up", "kind": "Button", "location": "top-hat", "suggestedInput": "button12"},
+        {"id": "top-hat-right", "name": "Top hat right", "kind": "Button", "location": "top-hat", "suggestedInput": "button9"},
+        {"id": "top-hat-down", "name": "Top hat down", "kind": "Button", "location": "top-hat", "suggestedInput": "button10"},
+        {"id": "top-hat-left", "name": "Top hat left", "kind": "Button", "location": "top-hat", "suggestedInput": "button11"},
+        {"id": "bottom-hat-up", "name": "Bottom hat up", "kind": "Button", "location": "bottom-hat", "suggestedInput": "button16"},
+        {"id": "bottom-hat-right", "name": "Bottom hat right", "kind": "Button", "location": "bottom-hat", "suggestedInput": "button13"},
+        {"id": "bottom-hat-down", "name": "Bottom hat down", "kind": "Button", "location": "bottom-hat", "suggestedInput": "button14"},
+        {"id": "bottom-hat-left", "name": "Bottom hat left", "kind": "Button", "location": "bottom-hat", "suggestedInput": "button15"},
+        {"id": "pov-up", "name": "POV up", "kind": "Hat", "location": "pov", "suggestedInput": "hat1_up"},
+        {"id": "pov-right", "name": "POV right", "kind": "Hat", "location": "pov", "suggestedInput": "hat1_right"},
+        {"id": "pov-down", "name": "POV down", "kind": "Hat", "location": "pov", "suggestedInput": "hat1_down"},
+        {"id": "pov-left", "name": "POV left", "kind": "Hat", "location": "pov", "suggestedInput": "hat1_left"},
+        {"id": "rear-left", "name": "Rear left push button", "kind": "Button", "suggestedInput": "button4"},
+        {"id": "rear-middle", "name": "Rear middle push button", "kind": "Button", "suggestedInput": "button3"},
+        {"id": "rear-right", "name": "Rear right push button", "kind": "Button", "suggestedInput": "button2"}
+      ]
+    },
+    {
+      "id": "ch-throttle-quadrant",
+      "references": ["https://www.chproducts.com/Throttle-Quadrant-v13-p-180.html", "https://www.chproducts.com/files/chproducts/Retail-Quickstarts/300-133%20Throttle%20Quadrant%20-%20FS2020.pdf", "https://www.chproducts.com/Throttle-Quadrant-v13-p-180.html-!do=ZG89dGh1bWJuYWlsZXIuZ2V0JnNyYz1pbWFnZXMlMkZjaHByb2R1Y3RzJTJGcHJvZHVjdHMlMkZTaW11bGF0aW9uJTJGVFEyLmpwZyZ2ZXJzaW9uPXByb2R1Y3RzLmxpZ2h0.jpeg"],
+      "referenceNotes": ["Stock USB inputs based on the CH control diagram. Photo sources are listed for each view.", "CH’s diagram and accompanying text disagree on axes 4 and 5. Learn or enter the signal for those levers.", "The numbered detent signals in the CH diagram require a Control Manager configuration. Learn or enter the signals your setup reports."],
+      "views": [
+        {
+          "id": "face",
+          "name": "Levers and rockers",
+          "image": "Hardware/Images/ch-throttle-quadrant-face-photo.png",
+          "source": "https://www.chproducts.com/Throttle-Quadrant-v13-p-180.html-!do=ZG89dGh1bWJuYWlsZXIuZ2V0JnNyYz1pbWFnZXMlMkZjaHByb2R1Y3RzJTJGcHJvZHVjdHMlMkZTaW11bGF0aW9uJTJGVFEyLmpwZyZ2ZXJzaW9uPXByb2R1Y3RzLmxpZ2h0.jpeg",
+          "hotspots": [
+            {"controlId": "lever-1", "x": 0.2277, "y": 0.1092, "width": 0.0915, "height": 0.1214},
+            {"controlId": "lever-2", "x": 0.334, "y": 0.1092, "width": 0.0915, "height": 0.1214},
+            {"controlId": "lever-3", "x": 0.4404, "y": 0.1117, "width": 0.0915, "height": 0.1214},
+            {"controlId": "lever-4", "x": 0.5511, "y": 0.1141, "width": 0.0915, "height": 0.1214},
+            {"controlId": "lever-5", "x": 0.6596, "y": 0.1214, "width": 0.0915, "height": 0.1214},
+            {"controlId": "lever-6", "x": 0.7681, "y": 0.1262, "width": 0.0915, "height": 0.1214},
+            {"controlId": "rocker-1-up", "x": 0.2213, "y": 0.5607, "width": 0.0936, "height": 0.1019},
+            {"controlId": "rocker-2-up", "x": 0.3319, "y": 0.5607, "width": 0.0936, "height": 0.1019},
+            {"controlId": "rocker-3-up", "x": 0.4447, "y": 0.5607, "width": 0.0936, "height": 0.1019},
+            {"controlId": "rocker-4-up", "x": 0.5553, "y": 0.5607, "width": 0.0936, "height": 0.1019},
+            {"controlId": "rocker-5-up", "x": 0.6638, "y": 0.5607, "width": 0.0936, "height": 0.1019},
+            {"controlId": "rocker-6-up", "x": 0.7745, "y": 0.5607, "width": 0.0936, "height": 0.1019}
+          ]
+        }
+      ],
+      "controls": [
+        {"id": "lever-1", "name": "Lever 1 axis", "kind": "Axis", "suggestedInput": "x"},
+        {"id": "lever-1-detents-first", "name": "Lever 1 first detent (configured)", "kind": "Button", "location": "lever-1"},
+        {"id": "lever-1-detents-second", "name": "Lever 1 second detent (configured)", "kind": "Button", "location": "lever-1"},
+        {"id": "rocker-1-up", "name": "Rocker 1 up", "kind": "Button", "location": "rocker-1", "suggestedInput": "button1"},
+        {"id": "rocker-1-down", "name": "Rocker 1 down", "kind": "Button", "location": "rocker-1", "suggestedInput": "button2"},
+        {"id": "lever-2", "name": "Lever 2 axis", "kind": "Axis", "suggestedInput": "y"},
+        {"id": "lever-2-detents-first", "name": "Lever 2 first detent (configured)", "kind": "Button", "location": "lever-2"},
+        {"id": "lever-2-detents-second", "name": "Lever 2 second detent (configured)", "kind": "Button", "location": "lever-2"},
+        {"id": "rocker-2-up", "name": "Rocker 2 up", "kind": "Button", "location": "rocker-2", "suggestedInput": "button3"},
+        {"id": "rocker-2-down", "name": "Rocker 2 down", "kind": "Button", "location": "rocker-2", "suggestedInput": "button4"},
+        {"id": "lever-3", "name": "Lever 3 axis", "kind": "Axis", "suggestedInput": "z"},
+        {"id": "lever-3-detents-first", "name": "Lever 3 first detent (configured)", "kind": "Button", "location": "lever-3"},
+        {"id": "lever-3-detents-second", "name": "Lever 3 second detent (configured)", "kind": "Button", "location": "lever-3"},
+        {"id": "rocker-3-up", "name": "Rocker 3 up", "kind": "Button", "location": "rocker-3", "suggestedInput": "button5"},
+        {"id": "rocker-3-down", "name": "Rocker 3 down", "kind": "Button", "location": "rocker-3", "suggestedInput": "button6"},
+        {"id": "lever-4", "name": "Lever 4 axis", "kind": "Axis"},
+        {"id": "lever-4-detents-first", "name": "Lever 4 first detent (configured)", "kind": "Button", "location": "lever-4"},
+        {"id": "lever-4-detents-second", "name": "Lever 4 second detent (configured)", "kind": "Button", "location": "lever-4"},
+        {"id": "rocker-4-up", "name": "Rocker 4 up", "kind": "Button", "location": "rocker-4", "suggestedInput": "button7"},
+        {"id": "rocker-4-down", "name": "Rocker 4 down", "kind": "Button", "location": "rocker-4", "suggestedInput": "button8"},
+        {"id": "lever-5", "name": "Lever 5 axis", "kind": "Axis"},
+        {"id": "lever-5-detents-first", "name": "Lever 5 first detent (configured)", "kind": "Button", "location": "lever-5"},
+        {"id": "lever-5-detents-second", "name": "Lever 5 second detent (configured)", "kind": "Button", "location": "lever-5"},
+        {"id": "rocker-5-up", "name": "Rocker 5 up", "kind": "Button", "location": "rocker-5", "suggestedInput": "button9"},
+        {"id": "rocker-5-down", "name": "Rocker 5 down", "kind": "Button", "location": "rocker-5", "suggestedInput": "button10"},
+        {"id": "lever-6", "name": "Lever 6 axis", "kind": "Axis", "suggestedInput": "rotz"},
+        {"id": "lever-6-detents-first", "name": "Lever 6 first detent (configured)", "kind": "Button", "location": "lever-6"},
+        {"id": "lever-6-detents-second", "name": "Lever 6 second detent (configured)", "kind": "Button", "location": "lever-6"},
+        {"id": "rocker-6-up", "name": "Rocker 6 up", "kind": "Button", "location": "rocker-6", "suggestedInput": "button11"},
+        {"id": "rocker-6-down", "name": "Rocker 6 down", "kind": "Button", "location": "rocker-6", "suggestedInput": "button12"}
+      ]
+    },
+    {
+      "id": "ch-flight-sim-yoke",
+      "references": ["https://www.chproducts.com/Flight-Sim-Yoke-v13-p-177.html", "https://www.chproducts.com/files/chproducts/Retail-Quickstarts/200-615%20Flight%20Sim%20Yoke%20-%20FS2020.pdf", "https://www.ebay.com/itm/154805943792", "https://i.ebayimg.com/images/g/xhkAAOSws3ph60WJ/s-l1600.webp"],
+      "referenceNotes": ["Stock USB inputs based on the CH control diagram. Photo sources are listed for each view.", "The hat shows the four cardinal POV inputs used by VCP."],
+      "views": [
+        {
+          "id": "face",
+          "name": "Yoke face",
+          "image": "Hardware/Images/ch-flight-sim-yoke-face-photo.png",
+          "source": "https://www.chproducts.com/files/chproducts/Retail-Quickstarts/200-615%20Flight%20Sim%20Yoke%20-%20FS2020.pdf",
+          "hotspots": [
+            {"controlId": "throttle", "x": 0.5786, "y": 0.1429, "width": 0.0861, "height": 0.1092},
+            {"controlId": "prop", "x": 0.6558, "y": 0.1218, "width": 0.0534, "height": 0.1176},
+            {"controlId": "mixture", "x": 0.7062, "y": 0.1218, "width": 0.0475, "height": 0.1134},
+            {"controlId": "pov-up", "x": 0.8279, "y": 0.1849, "width": 0.0623, "height": 0.0798},
+            {"controlId": "face-upper", "x": 0.2018, "y": 0.3361, "width": 0.0386, "height": 0.0462},
+            {"controlId": "face-lower", "x": 0.2077, "y": 0.3992, "width": 0.0386, "height": 0.0504},
+            {"controlId": "left-rocker-up", "x": 0.2463, "y": 0.3655, "width": 0.0356, "height": 0.0924},
+            {"controlId": "right-rocker-left", "x": 0.8398, "y": 0.2521, "width": 0.0653, "height": 0.0462},
+            {"controlId": "gear-up", "x": 0.6291, "y": 0.4748, "width": 0.0534, "height": 0.0714},
+            {"controlId": "flaps-up", "x": 0.6825, "y": 0.4664, "width": 0.0534, "height": 0.0756},
+            {"controlId": "yoke-x", "x": 0.5282, "y": 0.6723, "width": 0.1513, "height": 0.1387}
+          ]
+        },
+        {
+          "id": "rear",
+          "name": "Rear grip buttons",
+          "image": "Hardware/Images/ch-flight-sim-yoke-rear-photo.png",
+          "source": "https://i.ebayimg.com/images/g/xhkAAOSws3ph60WJ/s-l1600.webp",
+          "hotspots": [
+            {"controlId": "rear-left", "x": 0.8962, "y": 0.44271, "width": 0.06582, "height": 0.125},
+            {"controlId": "rear-right", "x": 0.12405, "y": 0.44792, "width": 0.0557, "height": 0.13021}
+          ]
+        }
+      ],
+      "controls": [
+        {"id": "throttle", "name": "Throttle lever", "kind": "Axis", "suggestedInput": "z"},
+        {"id": "prop", "name": "Prop lever", "kind": "Axis", "suggestedInput": "roty"},
+        {"id": "mixture", "name": "Mixture lever", "kind": "Axis", "suggestedInput": "rotx"},
+        {"id": "yoke-x", "name": "Yoke roll X", "kind": "Axis", "location": "yoke", "suggestedInput": "x"},
+        {"id": "yoke-y", "name": "Yoke pitch Y", "kind": "Axis", "location": "yoke", "suggestedInput": "y"},
+        {"id": "pov-up", "name": "POV up", "kind": "Hat", "location": "pov", "suggestedInput": "hat1_up"},
+        {"id": "pov-right", "name": "POV right", "kind": "Hat", "location": "pov", "suggestedInput": "hat1_right"},
+        {"id": "pov-down", "name": "POV down", "kind": "Hat", "location": "pov", "suggestedInput": "hat1_down"},
+        {"id": "pov-left", "name": "POV left", "kind": "Hat", "location": "pov", "suggestedInput": "hat1_left"},
+        {"id": "face-upper", "name": "Upper left face push button", "kind": "Button", "suggestedInput": "button9"},
+        {"id": "face-lower", "name": "Lower left face push button", "kind": "Button", "suggestedInput": "button10"},
+        {"id": "left-rocker-up", "name": "Left trim rocker up", "kind": "Button", "location": "left-rocker", "suggestedInput": "button11"},
+        {"id": "left-rocker-down", "name": "Left trim rocker down", "kind": "Button", "location": "left-rocker", "suggestedInput": "button12"},
+        {"id": "right-rocker-left", "name": "Right grip rocker left", "kind": "Button", "location": "right-rocker", "suggestedInput": "button3"},
+        {"id": "right-rocker-right", "name": "Right grip rocker right", "kind": "Button", "location": "right-rocker", "suggestedInput": "button4"},
+        {"id": "gear-up", "name": "Gear toggle up", "kind": "Button", "location": "gear", "suggestedInput": "button5"},
+        {"id": "gear-down", "name": "Gear toggle down", "kind": "Button", "location": "gear", "suggestedInput": "button6"},
+        {"id": "flaps-up", "name": "Flaps toggle up", "kind": "Button", "location": "flaps", "suggestedInput": "button7"},
+        {"id": "flaps-down", "name": "Flaps toggle down", "kind": "Button", "location": "flaps", "suggestedInput": "button8"},
+        {"id": "rear-left", "name": "Left rear grip button", "kind": "Button", "suggestedInput": "button1"},
+        {"id": "rear-right", "name": "Right rear grip button", "kind": "Button", "suggestedInput": "button2"}
+      ]
+    },
+    {
+      "id": "ch-eclipse-yoke",
+      "references": ["https://www.chproducts.com/Eclipse-Yoke-v13-p-178.html", "https://www.chproducts.com/files/chproducts/Retail-Quickstarts/200-616%20Eclipse%20Yoke%20-%20FS2020.pdf", "https://github.com/jfedor2/hid-remapper/issues/342", "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/737/200-616_Button_Assign.pdf", "https://www.ebay.com/itm/298170807971", "https://www.chproducts.com/Eclipse-Yoke-v13-p-178.html-!do=ZG89dGh1bWJuYWlsZXIuZ2V0JnNyYz1pbWFnZXMlMkZjaHByb2R1Y3RzJTJGcHJvZHVjdHMlMkZTaW11bGF0aW9uJTJGRUNMSVBTRS1Zb2tlLTVfMy0yLmdpZiZ2ZXJzaW9uPXByb2R1Y3RzLmxpZ2h0.jpeg", "https://i.ebayimg.com/images/g/Xg4AAeSwIAhpyFyP/s-l1600.webp", "https://i.ebayimg.com/images/g/oPIAAeSw33xpyFyQ/s-l1600.webp"],
+      "referenceNotes": ["Stock USB inputs based on the CH control diagram. Photo sources are listed for each view.", "The hat shows the four cardinal POV inputs used by VCP.", "The two manufacturer diagrams disagree on the propeller and mixture rotation usages. Learn or enter these inputs.", "The two manufacturer diagrams disagree on the propeller and mixture rotation usages. Learn or enter these inputs."],
+      "views": [
+        {
+          "id": "face",
+          "name": "Yoke face, paddles and levers",
+          "image": "Hardware/Images/ch-eclipse-yoke-face-photo.png",
+          "source": "https://www.chproducts.com/Eclipse-Yoke-v13-p-178.html-!do=ZG89dGh1bWJuYWlsZXIuZ2V0JnNyYz1pbWFnZXMlMkZjaHByb2R1Y3RzJTJGcHJvZHVjdHMlMkZTaW11bGF0aW9uJTJGRUNMSVBTRS1Zb2tlLTVfMy0yLmdpZiZ2ZXJzaW9uPXByb2R1Y3RzLmxpZ2h0.jpeg",
+          "hotspots": [
+            {"controlId": "throttle", "x": 0.5372, "y": 0.1532, "width": 0.0644, "height": 0.0805},
+            {"controlId": "prop", "x": 0.6097, "y": 0.1143, "width": 0.0523, "height": 0.0909},
+            {"controlId": "mixture", "x": 0.662, "y": 0.1377, "width": 0.0563, "height": 0.0857},
+            {"controlId": "pov-up", "x": 0.3018, "y": 0.426, "width": 0.0584, "height": 0.0649},
+            {"controlId": "left-rocker-left", "x": 0.3139, "y": 0.4857, "width": 0.0604, "height": 0.0416},
+            {"controlId": "right-hat-up", "x": 0.8249, "y": 0.2286, "width": 0.0543, "height": 0.0649},
+            {"controlId": "right-rocker-left", "x": 0.8491, "y": 0.2753, "width": 0.0563, "height": 0.0416},
+            {"controlId": "gear-up", "x": 0.6117, "y": 0.4753, "width": 0.0503, "height": 0.0623},
+            {"controlId": "flaps-up", "x": 0.662, "y": 0.4571, "width": 0.0483, "height": 0.0649},
+            {"controlId": "yoke-x", "x": 0.4849, "y": 0.5403, "width": 0.0865, "height": 0.0935},
+            {"controlId": "rudder", "x": 0.4225, "y": 0.6987, "width": 0.0744, "height": 0.1351},
+            {"controlId": "rudder", "x": 0.7767, "y": 0.5377, "width": 0.0644, "height": 0.1351}
+          ]
+        },
+        {
+          "id": "panel",
+          "name": "Center controls",
+          "image": "Hardware/Images/ch-eclipse-yoke-panel-photo.png",
+          "source": "https://i.ebayimg.com/images/g/Xg4AAeSwIAhpyFyP/s-l1600.webp",
+          "hotspots": [
+            {"controlId": "vertical-wheel-up", "x": 0.1622, "y": 0.4209, "width": 0.0937, "height": 0.5133},
+            {"controlId": "horizontal-wheel-left", "x": 0.5888, "y": 0.1068, "width": 0.4825, "height": 0.117},
+            {"controlId": "mode-yellow", "x": 0.5986, "y": 0.5873, "width": 0.1818, "height": 0.2752},
+            {"controlId": "panel-left", "x": 0.358, "y": 0.8193, "width": 0.1497, "height": 0.1992},
+            {"controlId": "panel-center", "x": 0.5944, "y": 0.8316, "width": 0.1357, "height": 0.1992},
+            {"controlId": "panel-right", "x": 0.821, "y": 0.8193, "width": 0.1441, "height": 0.2074}
+          ]
+        },
+        {
+          "id": "rear",
+          "name": "Rear grip buttons",
+          "image": "Hardware/Images/ch-eclipse-yoke-rear-photo.png",
+          "source": "https://i.ebayimg.com/images/g/oPIAAeSw33xpyFyQ/s-l1600.webp",
+          "hotspots": [
+            {"controlId": "rear-left", "x": 0.69, "y": 0.102, "width": 0.0531, "height": 0.0641},
+            {"controlId": "rear-right", "x": 0.1308, "y": 0.149, "width": 0.0502, "height": 0.0706}
+          ]
+        }
+      ],
+      "controls": [
+        {"id": "throttle", "name": "Throttle lever", "kind": "Axis", "suggestedInput": "z"},
+        {"id": "prop", "name": "Prop lever", "kind": "Axis"},
+        {"id": "mixture", "name": "Mixture lever", "kind": "Axis"},
+        {"id": "yoke-x", "name": "Yoke roll X", "kind": "Axis", "location": "yoke", "suggestedInput": "x"},
+        {"id": "yoke-y", "name": "Yoke pitch Y", "kind": "Axis", "location": "yoke", "suggestedInput": "y"},
+        {"id": "pov-up", "name": "POV up", "kind": "Hat", "location": "pov", "suggestedInput": "hat1_up"},
+        {"id": "pov-right", "name": "POV right", "kind": "Hat", "location": "pov", "suggestedInput": "hat1_right"},
+        {"id": "pov-down", "name": "POV down", "kind": "Hat", "location": "pov", "suggestedInput": "hat1_down"},
+        {"id": "pov-left", "name": "POV left", "kind": "Hat", "location": "pov", "suggestedInput": "hat1_left"},
+        {"id": "right-hat-up", "name": "Right face hat up", "kind": "Button", "location": "right-hat", "suggestedInput": "button11"},
+        {"id": "right-hat-right", "name": "Right face hat right", "kind": "Button", "location": "right-hat", "suggestedInput": "button12"},
+        {"id": "right-hat-down", "name": "Right face hat down", "kind": "Button", "location": "right-hat", "suggestedInput": "button13"},
+        {"id": "right-hat-left", "name": "Right face hat left", "kind": "Button", "location": "right-hat", "suggestedInput": "button14"},
+        {"id": "left-rocker-left", "name": "Left trim rocker left", "kind": "Button", "location": "left-rocker", "suggestedInput": "button9"},
+        {"id": "left-rocker-right", "name": "Left trim rocker right", "kind": "Button", "location": "left-rocker", "suggestedInput": "button10"},
+        {"id": "right-rocker-left", "name": "Right grip rocker left", "kind": "Button", "location": "right-rocker", "suggestedInput": "button3"},
+        {"id": "right-rocker-right", "name": "Right grip rocker right", "kind": "Button", "location": "right-rocker", "suggestedInput": "button4"},
+        {"id": "gear-up", "name": "Gear toggle up", "kind": "Button", "location": "gear", "suggestedInput": "button5"},
+        {"id": "gear-down", "name": "Gear toggle down", "kind": "Button", "location": "gear", "suggestedInput": "button6"},
+        {"id": "flaps-up", "name": "Flaps toggle up", "kind": "Button", "location": "flaps", "suggestedInput": "button7"},
+        {"id": "flaps-down", "name": "Flaps toggle down", "kind": "Button", "location": "flaps", "suggestedInput": "button8"},
+        {"id": "rear-left", "name": "Left rear grip button", "kind": "Button", "suggestedInput": "button1"},
+        {"id": "rear-right", "name": "Right rear grip button", "kind": "Button", "suggestedInput": "button2"},
+        {"id": "rudder", "name": "Integrated rudder paddles", "kind": "Axis", "suggestedInput": "rotz"},
+        {"id": "vertical-wheel-up", "name": "Vertical wheel up", "kind": "Button", "location": "vertical-wheel", "suggestedInput": "button15"},
+        {"id": "vertical-wheel-down", "name": "Vertical wheel down", "kind": "Button", "location": "vertical-wheel", "suggestedInput": "button16"},
+        {"id": "vertical-wheel-press", "name": "Vertical wheel press", "kind": "Button", "location": "vertical-wheel", "suggestedInput": "button17"},
+        {"id": "horizontal-wheel-left", "name": "Horizontal wheel left", "kind": "Button", "location": "horizontal-wheel", "suggestedInput": "button18"},
+        {"id": "horizontal-wheel-right", "name": "Horizontal wheel right", "kind": "Button", "location": "horizontal-wheel", "suggestedInput": "button19"},
+        {"id": "horizontal-wheel-press", "name": "Horizontal wheel press", "kind": "Button", "location": "horizontal-wheel", "suggestedInput": "button20"},
+        {"id": "panel-left", "name": "Left center panel button", "kind": "Button", "suggestedInput": "button21"},
+        {"id": "panel-center", "name": "Center center panel button", "kind": "Button", "suggestedInput": "button22"},
+        {"id": "panel-right", "name": "Right center panel button", "kind": "Button", "suggestedInput": "button23"},
+        {"id": "mode-yellow", "name": "Mode selector yellow", "kind": "Button", "location": "mode", "suggestedInput": "button24", "isLatchingSwitch": true},
+        {"id": "mode-green", "name": "Mode selector green", "kind": "Button", "location": "mode", "suggestedInput": "button25", "isLatchingSwitch": true},
+        {"id": "mode-red", "name": "Mode selector red", "kind": "Button", "location": "mode", "suggestedInput": "button26", "isLatchingSwitch": true}
+      ]
+    },
+    {
+      "id": "ch-pro-pedals",
+      "references": ["https://www.chproducts.com/Pro-Pedals-v13-p-179.html", "https://www.chproducts.com/files/chproducts/Retail-Quickstarts/300-111%20Pro%20Pedals%20-%20FS2020.pdf", "https://www.chproducts.com/Pro-Pedals-v13-p-179.html-!do=ZG89dGh1bWJuYWlsZXIuZ2V0JnNyYz1pbWFnZXMlMkZjaHByb2R1Y3RzJTJGcHJvZHVjdHMlMkZTaW11bGF0aW9uJTJGUFAuanBnJnZlcnNpb249cHJvZHVjdHMubGlnaHQ=.jpeg"],
+      "referenceNotes": ["Stock USB inputs based on the CH control diagram. Photo sources are listed for each view."],
+      "views": [
+        {
+          "id": "face",
+          "name": "Toe brakes and pedals",
+          "image": "Hardware/Images/ch-pro-pedals-face-photo.png",
+          "source": "https://www.chproducts.com/Pro-Pedals-v13-p-179.html-!do=ZG89dGh1bWJuYWlsZXIuZ2V0JnNyYz1pbWFnZXMlMkZjaHByb2R1Y3RzJTJGcHJvZHVjdHMlMkZTaW11bGF0aW9uJTJGUFAuanBnJnZlcnNpb249cHJvZHVjdHMubGlnaHQ=.jpeg",
+          "hotspots": [
+            {"controlId": "left-toe", "x": 0.4181, "y": 0.2373, "width": 0.1908, "height": 0.2235},
+            {"controlId": "right-toe", "x": 0.6375, "y": 0.4078, "width": 0.1876, "height": 0.2189},
+            {"controlId": "rudder", "x": 0.7154, "y": 0.6313, "width": 0.1463, "height": 0.1336}
+          ]
+        },
+        {
+          "id": "front",
+          "name": "Pedals from the front",
+          "image": "Hardware/Images/ch-pro-pedals-front-photo.png",
+          "source": "https://www.chproducts.com/files/chproducts/Retail-Quickstarts/300-111%20Pro%20Pedals%20-%20FS2020.pdf",
+          "hotspots": [
+            {"controlId": "left-toe", "x": 0.229, "y": 0.3093, "width": 0.1951, "height": 0.3729},
+            {"controlId": "right-toe", "x": 0.7741, "y": 0.315, "width": 0.1889, "height": 0.3757},
+            {"controlId": "rudder", "x": 0.5051, "y": 0.6949, "width": 0.1407, "height": 0.1737}
+          ]
+        }
+      ],
+      "controls": [
+        {"id": "left-toe", "name": "Left toe brake", "kind": "Axis", "suggestedInput": "x"},
+        {"id": "right-toe", "name": "Right toe brake", "kind": "Axis", "suggestedInput": "y"},
+        {"id": "rudder", "name": "Rudder slide", "kind": "Axis", "suggestedInput": "z"}
+      ]
+    }
+  ]
+}

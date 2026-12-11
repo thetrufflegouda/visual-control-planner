@@ -15,7 +15,7 @@
         {
           "id": "front",
           "name": "Pedal face and pendular linkage",
-          "image": "Hardware/Images/tm-tpr-oem-front.jpg",
+          "image": "Hardware/Images/tm-tpr-oem-front-cutout.png",
           "source": "https://shop.thrustmaster.com/media/catalog/product/t/p/tpr_1000x100-1.jpg",
           "hotspots": [
             {"controlId": "left-brake", "x": 0.173, "y": 0.625, "width": 0.211, "height": 0.105},
@@ -26,7 +26,7 @@
         {
           "id": "overhead",
           "name": "Pedals from above",
-          "image": "Hardware/Images/tm-tpr-oem-overhead.jpg",
+          "image": "Hardware/Images/tm-tpr-oem-overhead-cutout.png",
           "source": "https://shop.thrustmaster.com/media/catalog/product/t/p/tpr_1000x100-2.jpg",
           "hotspots": [
             {"controlId": "left-brake", "x": 0.170, "y": 0.640, "width": 0.238, "height": 0.105},

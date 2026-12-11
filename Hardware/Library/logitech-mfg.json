@@ -58,7 +58,7 @@
     },
     {
       "id":"mfg-crosswind-v3-combat",
-      "views":[{"id":"pedals","name":"Pedals and linkage","image":"Hardware/Images/mfg-crosswind-v3-combat.jpg","hotspots":[
+      "views":[{"id":"pedals","name":"Pedals and linkage","image":"Hardware/Images/mfg-crosswind-v3-combat-cutout.png","hotspots":[
         {"controlId":"left-brake","x":0.202,"y":0.54,"width":0.202,"height":0.29},
         {"controlId":"right-brake","x":0.805,"y":0.174,"width":0.113,"height":0.206},
         {"controlId":"rudder","x":0.665,"y":0.765,"width":0.185,"height":0.145}

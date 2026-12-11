@@ -11,15 +11,19 @@ public sealed partial class SwgCatalog
 {
     private readonly Dictionary<(string Map, string Id), SavedInput[]> savedInputs;
 
-    private SwgCatalog(string[] files, string[] profileRoots)
+    private SwgCatalog(string[] files, string[] profileRoots, bool forPlanning = false)
     {
-        SourceFiles = files;
+        var sources = new List<string>();
         var actions = new List<GameAction>();
         savedInputs = new();
         foreach (string file in files)
         {
             string map = IsSpaceProfile(file) ? "Space" : "Ground";
-            var (definition, knownCommands, inputs) = ReadMap(file);
+            (string? definition, IReadOnlyList<string> knownCommands, IReadOnlyList<SavedInput> inputs) profile;
+            try { profile = ReadMap(file); }
+            catch (Exception error) when (forPlanning && IsUnreadableMap(error)) { continue; }
+            var (definition, knownCommands, inputs) = profile;
+            sources.Add(file);
             foreach (var group in inputs.GroupBy(input => input.Command))
             {
                 savedInputs.Add((map, group.Key), group.ToArray());
@@ -39,6 +43,15 @@ public sealed partial class SwgCatalog
             }
         }
 
+        if (forPlanning)
+        {
+            var installed = actions.Select(action => (action.Map, action.Id)).ToHashSet();
+            foreach (var (map, standard) in new[] { ("Ground", SwgStandardActions.Ground), ("Space", SwgStandardActions.Space) })
+                foreach (string id in standard)
+                    if (installed.Add((map, id)))
+                        actions.Add(new GameAction(map, id, map, "", DisplayName(id), AxisCommands.Contains(id)));
+        }
+        SourceFiles = sources;
         Actions = actions.OrderBy(action => action.Category).ThenBy(action => action.Name).ToArray();
     }
 
@@ -46,34 +59,54 @@ public sealed partial class SwgCatalog
     public IReadOnlyList<GameAction> Actions { get; }
 
     internal static string[] ProfileFolders(string gameDirectory) =>
-        [Path.Combine(gameDirectory, "profiles"), Path.Combine(gameDirectory, "x64", "profiles")];
+        [Path.Combine(gameDirectory, "profiles"), Path.Combine(gameDirectory, "x64", "profiles"),
+            Path.Combine(gameDirectory, "x64", "dx12", "profiles")];
+
+    internal static SwgCatalog ForPlanning(string gameDirectory, string? characterProfile)
+    {
+        string[] roots = ProfileFolders(gameDirectory);
+        if (!string.IsNullOrWhiteSpace(characterProfile))
+            return new SwgCatalog(File.Exists(characterProfile) ? CharacterFiles(characterProfile) : [], roots, forPlanning: true);
+
+        foreach (string candidate in SavedProfiles(roots))
+        {
+            var catalog = new SwgCatalog(CharacterFiles(candidate), roots, forPlanning: true);
+            if (catalog.SourceFiles.Contains(candidate, StringComparer.OrdinalIgnoreCase))
+                return catalog;
+        }
+        return new SwgCatalog([], roots, forPlanning: true);
+    }
 
     public static SwgCatalog Load(string gameDirectory, string? characterProfile = null)
     {
         string[] profileRoots = ProfileFolders(gameDirectory);
-        if (characterProfile is null)
-        {
-            string[] files = profileRoots
-                .Where(Directory.Exists)
-                .SelectMany(folder => Directory.EnumerateFiles(folder, "*.inp", SearchOption.AllDirectories))
-                .OrderByDescending(File.GetLastWriteTimeUtc).ToArray();
-            characterProfile = files.FirstOrDefault(IsSpaceProfile) ?? files.FirstOrDefault();
-        }
+        characterProfile ??= SavedProfiles(profileRoots).FirstOrDefault();
         if (characterProfile is null || !File.Exists(characterProfile))
-        {
             throw new FileNotFoundException("No saved SWG keymaps were found. Choose a game folder with a saved character profile.");
-        }
+        return new SwgCatalog(CharacterFiles(characterProfile), profileRoots);
+    }
 
+    private static string[] CharacterFiles(string characterProfile)
+    {
         string stem = Path.GetFileNameWithoutExtension(characterProfile);
         string directory = Path.GetDirectoryName(Path.GetFullPath(characterProfile))!;
         if (IsSpaceProfile(characterProfile))
-        {
             stem = stem[..^"_space".Length];
-        }
-        string[] sources = new[] { Path.Combine(directory, stem + ".inp"), Path.Combine(directory, stem + "_space.inp") }
+        return new[] { Path.Combine(directory, stem + ".inp"), Path.Combine(directory, stem + "_space.inp") }
             .Where(File.Exists).ToArray();
-        return new SwgCatalog(sources, profileRoots);
     }
+
+    private static IEnumerable<string> SavedProfiles(string[] roots)
+    {
+        var options = new EnumerationOptions { RecurseSubdirectories = true, IgnoreInaccessible = true,
+            AttributesToSkip = FileAttributes.ReparsePoint, MaxRecursionDepth = 5 };
+        return roots.Where(Directory.Exists).SelectMany(root => Directory.EnumerateFiles(root, "*.inp", options))
+            .Select(Path.GetFullPath)
+            .OrderByDescending(IsSpaceProfile).ThenByDescending(File.GetLastWriteTimeUtc);
+    }
+
+    private static bool IsUnreadableMap(Exception error) =>
+        error is IOException or InvalidDataException or InvalidOperationException or UnauthorizedAccessException;
 
     private static IReadOnlyList<string> AlternateCommands(string source, string definition, string[] profileRoots)
     {
@@ -98,7 +131,7 @@ public sealed partial class SwgCatalog
                     commands.AddRange(inputs.Select(input => input.Command));
                 }
             }
-            catch (Exception error) when (error is IOException or InvalidDataException or InvalidOperationException or UnauthorizedAccessException)
+            catch (Exception error) when (IsUnreadableMap(error))
             {
                 // An unreadable optional copy must not prevent opening a valid selected keymap.
             }
@@ -150,6 +183,8 @@ public sealed partial class SwgCatalog
 
     private static (string? Definition, IReadOnlyList<string> KnownCommands, IReadOnlyList<SavedInput> SavedInputs) ReadMap(string file)
     {
+        if (new FileInfo(file).Length > 16 * 1024 * 1024)
+            throw new InvalidDataException($"The SWG keymap {Path.GetFileName(file)} exceeds 16 MB.");
         byte[] data = File.ReadAllBytes(file);
         IffChunk? root = ReadChunks(data).SingleOrDefault();
         IffChunk? version = root?.Children.SingleOrDefault(child => child.Tag is "0006" or "0007");

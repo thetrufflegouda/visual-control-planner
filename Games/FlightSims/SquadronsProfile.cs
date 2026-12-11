@@ -38,6 +38,9 @@ internal sealed class SquadronsProfile
     private readonly bool _hasBom;
     private readonly Row[] _rows;
     private readonly HashSet<Row> _assigned = [];
+    private readonly Dictionary<int, string> _devices = [];
+    private readonly Dictionary<int, int> _deviceLines = [];
+    private readonly HashSet<int> _registered = [];
 
     private SquadronsProfile(string sourcePath, byte[] original)
     {
@@ -46,7 +49,6 @@ internal sealed class SquadronsProfile
         _hasBom = original.AsSpan().StartsWith(Encoding.UTF8.GetPreamble());
         string contents = Utf8.GetString(original.AsSpan(_hasBom ? Encoding.UTF8.GetPreamble().Length : 0));
         _lines = Regex.Split(contents, @"(?<=\n)");
-        var devices = new Dictionary<int, string>();
         var rows = new Dictionary<(string Map, string Concept, int Index), Dictionary<string, Field>>();
         int? version = null;
 
@@ -65,10 +67,12 @@ internal sealed class SquadronsProfile
                 version = parsed;
             }
             else if (key.StartsWith(DevicePrefix, StringComparison.Ordinal) &&
-                Integer(key[DevicePrefix.Length..], out int number) && number is > 0 and <= 512 && value.Length > 0)
+                Integer(key[DevicePrefix.Length..], out int number) && number is > 0 and <= 512)
             {
-                if (!devices.TryAdd(number - 1, value))
+                if (!_deviceLines.TryAdd(number - 1, lineIndex))
                     throw new InvalidDataException("Squadrons defines the same joystick slot more than once.");
+                if (value.Length > 0)
+                    _devices.Add(number - 1, value);
             }
             else if (key.StartsWith(BindingPrefix, StringComparison.Ordinal))
             {
@@ -87,11 +91,25 @@ internal sealed class SquadronsProfile
             throw new InvalidDataException("Choose a Squadrons settings file with input data version 4.");
         _rows = rows.Where(entry => Fields.All(entry.Value.ContainsKey) && entry.Value["type"].Value == Hotas)
             .Select(entry => new Row(entry.Key.Map, entry.Key.Concept, entry.Value)).ToArray();
-        Devices = devices;
     }
 
     public string SourcePath { get; }
-    public IReadOnlyDictionary<int, string> Devices { get; }
+    public IReadOnlyDictionary<int, string> Devices => _devices;
+
+    internal int RegisterDevice(string name)
+    {
+        name = name.Trim();
+        if (FindDeviceSlot(name) is { } existing)
+            return existing;
+        if (name.Length is 0 or > 240 || name.Any(char.IsControl) || _devices.Values.Any(value => DeviceNameMatches(value, name)))
+            throw new InvalidOperationException("Squadrons needs a unique joystick name before VCP can register it.");
+        int slot = Enumerable.Range(0, 512).FirstOrDefault(number => !_devices.ContainsKey(number), -1);
+        if (slot < 0)
+            throw new InvalidOperationException("There is no free joystick slot in the Squadrons settings file.");
+        _devices.Add(slot, name + " 1");
+        _registered.Add(slot);
+        return slot;
+    }
 
     public static SquadronsProfile Load(string path)
     {
@@ -259,15 +277,37 @@ internal sealed class SquadronsProfile
         }
     }
 
+    internal NativeBindingWrite ToCopy(string path) => new(path, null, _original);
+
     public void SaveChanges()
     {
-        var encoded = Utf8.GetBytes(string.Concat(_lines));
-        byte[] bytes = _hasBom ? [.. Encoding.UTF8.GetPreamble(), .. encoded] : encoded;
-        if (!bytes.AsSpan().SequenceEqual(_original))
-            NativeBindingWrites.Commit([new NativeBindingWrite(SourcePath, _original, bytes)], EnsureGameClosed);
+        if (ToWrite() is { } write)
+            NativeBindingWrites.Commit([write], EnsureGameClosed);
     }
 
-    private static void EnsureGameClosed()
+    internal NativeBindingWrite? ToWrite()
+    {
+        var updated = _lines.ToArray();
+        string newline = _lines.Any(line => line.EndsWith("\r\n", StringComparison.Ordinal)) ? "\r\n" : "\n";
+        var appended = new List<string>();
+        foreach (int slot in _registered.Order())
+        {
+            string key = DevicePrefix + (slot + 1).ToString(CultureInfo.InvariantCulture);
+            string line = $"{key} {_devices[slot]}";
+            if (_deviceLines.TryGetValue(slot, out int index))
+                updated[index] = line + _lines[index][_lines[index].TrimEnd('\r', '\n').Length..];
+            else
+                appended.Add(line);
+        }
+        string contents = string.Concat(updated);
+        if (appended.Count > 0)
+            contents += (contents.EndsWith('\n') ? "" : newline) + string.Join(newline, appended) + newline;
+        var encoded = Utf8.GetBytes(contents);
+        byte[] bytes = _hasBom ? [.. Encoding.UTF8.GetPreamble(), .. encoded] : encoded;
+        return bytes.AsSpan().SequenceEqual(_original) ? null : new(SourcePath, _original, bytes);
+    }
+
+    internal static void EnsureGameClosed()
     {
         var games = Process.GetProcessesByName("starwarssquadrons");
         try

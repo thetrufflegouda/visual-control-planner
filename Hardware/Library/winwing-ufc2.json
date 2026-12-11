@@ -17,7 +17,7 @@
         {
           "id": "front",
           "name": "UFC face and radio controls",
-          "image": "Hardware/Images/winwing-carrierace-ufc2-face.jpg",
+          "image": "Hardware/Images/winwing-carrierace-ufc2-face-cutout.png",
           "source": "https://winctrl.com/static/ipfs/QmRcJSzB6RoMNWUSCRkJz1MFqUXFLwLvTKCr8GdxwZLwnK",
           "hotspots": [
             {"controlId": "input-1", "x": 0.125, "y": 0.223, "width": 0.035, "height": 0.042},
@@ -82,9 +82,9 @@
         {"id": "input-24", "name": "D/L", "kind": "Button", "suggestedInput": "button24"},
         {"id": "input-25", "name": "BCN", "kind": "Button", "suggestedInput": "button25"},
         {"id": "input-26", "name": "ON/OFF", "kind": "Button", "suggestedInput": "button26"},
-        {"id": "input-39", "name": "ADF selector upper", "kind": "Switch", "suggestedInput": "button39", "location": "adf"},
-        {"id": "input-40", "name": "ADF selector center", "kind": "Switch", "suggestedInput": "button40", "location": "adf"},
-        {"id": "input-41", "name": "ADF selector lower", "kind": "Switch", "suggestedInput": "button41", "location": "adf"},
+        {"id": "input-39", "name": "ADF selector upper", "kind": "Switch", "suggestedInput": "button39", "location": "adf", "isLatchingSwitch": true},
+        {"id": "input-40", "name": "ADF selector center", "kind": "Switch", "suggestedInput": "button40", "location": "adf", "isLatchingSwitch": true},
+        {"id": "input-41", "name": "ADF selector lower", "kind": "Switch", "suggestedInput": "button41", "location": "adf", "isLatchingSwitch": true},
         {"id": "input-27", "name": "COMM 1 channel lower", "kind": "Button", "suggestedInput": "button27", "location": "comm1"},
         {"id": "input-29", "name": "COMM 1 channel center", "kind": "Button", "suggestedInput": "button29", "location": "comm1"},
         {"id": "input-28", "name": "COMM 1 channel higher", "kind": "Button", "suggestedInput": "button28", "location": "comm1"},

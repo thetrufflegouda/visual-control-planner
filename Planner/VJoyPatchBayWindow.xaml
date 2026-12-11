@@ -11,16 +11,12 @@
       <RowDefinition Height="*" />
       <RowDefinition Height="Auto" />
     </Grid.RowDefinitions>
-    <DockPanel Margin="0,0,0,17">
-      <ComboBox x:Name="KindPicker" DockPanel.Dock="Right" Width="115" VerticalAlignment="Top"
-                SelectionChanged="FilterChanged" AutomationProperties.Name="Input kind" />
-      <StackPanel>
-        <TextBlock Text="VJOY PATCH BAY" FontWeight="SemiBold" FontSize="21" />
-        <TextBlock x:Name="GameCaption" Style="{StaticResource SecondaryText}" Margin="0,4,12,0" />
-        <TextBlock x:Name="GremlinShiftCaption" Style="{StaticResource SecondaryText}" Foreground="{StaticResource GremlinShiftAccent}"
-                   Visibility="Collapsed" Margin="0,4,12,0" />
-      </StackPanel>
-    </DockPanel>
+    <StackPanel Margin="0,0,0,17">
+      <TextBlock Text="VJOY PATCH BAY" FontWeight="SemiBold" FontSize="21" />
+      <TextBlock x:Name="GameCaption" Style="{StaticResource SecondaryText}" Margin="0,4,12,0" />
+      <TextBlock x:Name="GremlinShiftCaption" Style="{StaticResource SecondaryText}" Foreground="{StaticResource GremlinShiftAccent}"
+                 Visibility="Collapsed" Margin="0,4,12,0" />
+    </StackPanel>
     <Grid Grid.Row="1" Margin="0,0,0,7">
       <Grid.ColumnDefinitions>
         <ColumnDefinition Width="*" />
@@ -63,7 +59,7 @@
     </Border>
     <DockPanel Grid.Row="3" Margin="0,12,0,0">
       <Button x:Name="RemoveRouteButton" DockPanel.Dock="Right" Content="Remove route" Click="RemoveRoute"
-              IsEnabled="False" Margin="10,0,0,0" />
+              IsEnabled="False" Margin="10,0,0,0" ToolTip="Remove the selected connection between a physical input and a vJoy output." />
       <TextBlock x:Name="RouteDetails" VerticalAlignment="Center" TextWrapping="Wrap" Style="{StaticResource SecondaryText}" />
     </DockPanel>
   </Grid>

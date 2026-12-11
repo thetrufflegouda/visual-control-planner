@@ -10,15 +10,24 @@ namespace VisualControlsBinder.Planner;
 internal sealed partial class CustomActionsWindow : Window
 {
     private readonly ObservableCollection<Draft> _rows;
+    private readonly string? _gameExecutable;
+    private readonly CustomActionSource? _initialSource;
+    private bool _closed;
 
-    public CustomActionsWindow(IEnumerable<GameAction> actions)
+    public CustomActionsWindow(IEnumerable<GameAction> actions, string? gameExecutable, CustomActionSource? initialSource)
     {
         _rows = new(actions.Select(action => Draft.FromAction(action)));
+        _gameExecutable = gameExecutable;
+        _initialSource = initialSource;
         InitializeComponent();
         ActionList.ItemsSource = _rows;
+        Closed += (_, _) => _closed = true;
     }
 
     public IReadOnlyList<GameAction> Result { get; private set; } = [];
+    public CustomActionSource? ImportedSource { get; private set; }
+    public bool ImportedRewired { get; private set; }
+    public bool ReplacedActions { get; private set; }
 
     private void AddAction(object sender, RoutedEventArgs e)
     {
@@ -38,8 +47,8 @@ internal sealed partial class CustomActionsWindow : Window
     {
         var dialog = new OpenFileDialog
         {
-            Title = "Open an action list",
-            Filter = "Action lists (*.txt;*.xml;*.json;*.inputactions)|*.txt;*.xml;*.json;*.inputactions"
+            Title = "Choose a game binding file or action list",
+            Filter = "All files (*.*)|*.*"
         };
         if (dialog.ShowDialog(this) != true || sender is not Button import)
             return;
@@ -47,11 +56,42 @@ internal sealed partial class CustomActionsWindow : Window
         try
         {
             import.IsEnabled = false;
-            var actions = await Task.Run(() => ReadActions(path));
-            var known = _rows.Select(row => row.Action()).ToHashSet(GameActionLabelComparer.Instance);
-            foreach (var action in actions.Where(known.Add))
+            EditorStatus.Text = "Reading the binding file…";
+            var previous = ImportedSource ?? _initialSource;
+            bool sameFile = string.Equals(path, previous?.File, StringComparison.OrdinalIgnoreCase);
+            string? configuredExecutable = sameFile ? previous?.Executable ?? _gameExecutable : null;
+            var file = await Task.Run(() => DiscoveredGameCatalog.ResolveActionNames(BindingFileImport.Read(path), path, configuredExecutable));
+            if (_closed)
+                return;
+            var actions = BindingImportReview.Resolve(this, file, out string? warning);
+            if (actions is null)
+            {
+                EditorStatus.Text = "";
+                return;
+            }
+            var source = new CustomActionSource(path, file.ResolvedGameExecutable ?? configuredExecutable);
+            bool replace = !source.Matches(previous);
+            var existing = replace ? [] : _rows.Select(row => row.Action()).ToArray();
+            var (newActions, renamed) = CustomActionList.Import(existing, actions, file.IsRewired);
+            if (replace && newActions.Length == 0)
+            {
+                EditorStatus.Text = "The selected file has no actions to import.";
+                return;
+            }
+            if (replace)
+                _rows.Clear();
+            ImportedSource = source;
+            ImportedRewired = file.IsRewired;
+            ReplacedActions |= replace;
+            for (int i = 0; i < existing.Length; i++)
+                if (renamed.TryGetValue(existing[i].Id, out var renamedAction))
+                    _rows[i] = Draft.FromAction(renamedAction);
+            foreach (var action in newActions)
                 _rows.Add(Draft.FromAction(action));
-            EditorStatus.Text = "";
+            EditorStatus.Text = warning ?? (replace ? $"Loaded {newActions.Length} actions from {Path.GetFileName(path)}." :
+                renamed.Count > 0 ? $"Updated {renamed.Count} action names and added {newActions.Length} actions." :
+                newActions.Length == 0 ? "These actions are already in your list." :
+                $"Added {newActions.Length} actions from {Path.GetFileName(path)}.");
         }
         catch (Exception error) { EditorStatus.Text = error.Message; }
         finally { import.IsEnabled = true; }
@@ -65,7 +105,7 @@ internal sealed partial class CustomActionsWindow : Window
             EditorStatus.Text = "Enter a name for each action.";
             return;
         }
-        if (actions.Distinct(GameActionLabelComparer.Instance).Count() != actions.Length)
+        if (actions.Distinct(CustomActionList.ByLabel).Count() != actions.Length)
         {
             EditorStatus.Text = "Give duplicate actions a different name or category.";
             return;
@@ -74,17 +114,7 @@ internal sealed partial class CustomActionsWindow : Window
         DialogResult = true;
     }
 
-    private static IReadOnlyList<GameAction> ReadActions(string path)
-    {
-        if (DiscoveredGameCatalog.SupportsFile(path))
-            return DiscoveredGameCatalog.LoadActions(path).Select(action => Draft.FromAction(action, newIdentity: true).Action()).ToArray();
-        if (!Path.GetExtension(path).Equals(".txt", StringComparison.OrdinalIgnoreCase) || new FileInfo(path).Length > 16 * 1024 * 1024)
-            throw new InvalidDataException("Choose a text, XML, JSON, or Unity Input System action list under 16 MB.");
-        return File.ReadLines(path).Select(line => line.Trim()).Where(line => line.Length > 0)
-            .Select(line => new Draft("Controls", line, "Button").Action()).ToArray();
-    }
-
-    private sealed class Draft(string category, string name, string type, string? id = null)
+    private sealed class Draft(string category, string name, string type, string? id = null, RewiredActionAddress? rewired = null, string? configNode = null)
     {
         private readonly string _id = id ?? Guid.NewGuid().ToString("N");
         public string Category { get; set; } = category;
@@ -93,19 +123,10 @@ internal sealed partial class CustomActionsWindow : Window
         public string[] InputTypes { get; } = ["Button", "Axis"];
 
         public GameAction Action() => new("Custom", _id, string.IsNullOrWhiteSpace(Category) ? "Controls" : Category.Trim(),
-            "", Name.Trim(), InputType == "Axis");
+            "", Name.Trim(), InputType == "Axis") { Rewired = rewired, ConfigNodeId = configNode };
 
-        public static Draft FromAction(GameAction action, bool newIdentity = false) => new(
+        public static Draft FromAction(GameAction action) => new(
             string.Join(" / ", new[] { action.Category, action.Section }.Where(value => !string.IsNullOrWhiteSpace(value)).Distinct()),
-            action.Name, action.IsAxis ? "Axis" : "Button", newIdentity ? null : action.Id);
-    }
-
-    private sealed class GameActionLabelComparer : IEqualityComparer<GameAction>
-    {
-        public static readonly GameActionLabelComparer Instance = new();
-        private static readonly StringComparer Labels = StringComparer.OrdinalIgnoreCase;
-        public bool Equals(GameAction? x, GameAction? y) => x is not null && y is not null &&
-            x.IsAxis == y.IsAxis && Labels.Equals(x.Category, y.Category) && Labels.Equals(x.Name, y.Name);
-        public int GetHashCode(GameAction action) => HashCode.Combine(Labels.GetHashCode(action.Category), Labels.GetHashCode(action.Name), action.IsAxis);
+            action.Name, action.IsAxis ? "Axis" : "Button", action.Id, action.Rewired, action.ConfigNodeId);
     }
 }

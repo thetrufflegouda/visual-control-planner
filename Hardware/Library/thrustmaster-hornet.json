@@ -2,7 +2,7 @@
   "manufacturer": "Thrustmaster",
   "devices": [
     {"id": "thrustmaster-fa18c-hornet-grip", "name": "THRUSTMASTER F/A-18C HORNET HOTAS ADD-ON GRIP",
-     "vendorId": 0, "productId": 0, "layout": "thrustmaster-fa18c-hornet-grip"}
+     "vendorId": 0, "productId": 0, "layout": "thrustmaster-fa18c-hornet-grip", "compatibleBaseIds": ["thrustmaster-ava-base", "thrustmaster-sol-r-5-base"]}
   ],
   "layouts": [
     {
@@ -20,7 +20,7 @@
       ],
       "views": [
         {
-          "id": "face", "name": "Grip face", "image": "Hardware/Images/thrustmaster-fa18c-hornet-face.jpg",
+          "id": "face", "name": "Grip face", "image": "Hardware/Images/thrustmaster-fa18c-hornet-face-cutout.png",
           "hotspots": [
             {"controlId": "weapon-release", "x": 0.333, "y": 0.194, "width": 0.050, "height": 0.054},
             {"controlId": "sensor-press", "x": 0.457, "y": 0.167, "width": 0.092, "height": 0.102},
@@ -32,7 +32,7 @@
           ]
         },
         {
-          "id": "trigger", "name": "Trigger and pinky controls", "image": "Hardware/Images/thrustmaster-fa18c-hornet-trigger.jpg",
+          "id": "trigger", "name": "Trigger and pinky controls", "image": "Hardware/Images/thrustmaster-fa18c-hornet-trigger-cutout.png",
           "hotspots": [
             {"controlId": "trigger-first", "x": 0.473, "y": 0.397, "width": 0.059, "height": 0.109},
             {"controlId": "nosewheel", "x": 0.596, "y": 0.621, "width": 0.061, "height": 0.066},
@@ -41,7 +41,7 @@
           ]
         },
         {
-          "id": "side", "name": "Grip side", "image": "Hardware/Images/thrustmaster-fa18c-hornet-side.jpg",
+          "id": "side", "name": "Grip side", "image": "Hardware/Images/thrustmaster-fa18c-hornet-side-cutout.png",
           "hotspots": [
             {"controlId": "weapon-release", "x": 0.422, "y": 0.161, "width": 0.042, "height": 0.041},
             {"controlId": "selector-press", "x": 0.590, "y": 0.381, "width": 0.070, "height": 0.098},

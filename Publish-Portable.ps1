@@ -21,6 +21,7 @@ $looseLibraries = Get-ChildItem -LiteralPath $staging -File -Filter '*.dll' -Rec
 if ($looseLibraries) { throw "Unbundled libraries in the single-file publish: $($looseLibraries.Name -join ', ')." }
 [IO.Directory]::CreateDirectory($destination) | Out-Null
 Copy-Item -LiteralPath (Join-Path $staging 'VisualControlPlanner.exe') -Destination $destination
+Copy-Item -LiteralPath (Join-Path $staging 'Install-Drivers.ps1') -Destination $destination
 $support = Join-Path $destination 'Support'
 
 # Ship only the standard catalog and the photo files its layouts reference.

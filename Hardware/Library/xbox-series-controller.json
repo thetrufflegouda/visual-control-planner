@@ -28,7 +28,7 @@
         {
           "id": "front",
           "name": "Front Controls",
-          "image": "Hardware/Images/microsoft-xbox-series-face.jpg",
+          "image": "Hardware/Images/microsoft-xbox-series-face-cutout.png",
           "source": "https://assets.xboxservices.com/assets/fa/b8/fab86afd-63d6-45a9-862f-798e5e45cda2.jpg?n=111101_Gallery-0_4_1350x759.jpg",
           "hotspots": [
             { "controlId": "left-stick-press", "x": 0.314, "y": 0.299, "width": 0.089, "height": 0.153 },
@@ -47,7 +47,7 @@
         {
           "id": "shoulders",
           "name": "Shoulders and Triggers",
-          "image": "Hardware/Images/microsoft-xbox-series-shoulders.jpg",
+          "image": "Hardware/Images/microsoft-xbox-series-shoulders-cutout.png",
           "source": "https://assets.xboxservices.com/assets/4a/e8/4ae80482-3d9e-4541-9d28-8a7d746cf2f2.jpg?n=111101_Gallery-0_6_1350x759.jpg",
           "hotspots": [
             { "controlId": "right-bumper", "x": 0.237, "y": 0.246, "width": 0.142, "height": 0.135 },

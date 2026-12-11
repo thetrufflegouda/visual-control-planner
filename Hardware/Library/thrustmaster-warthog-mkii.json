@@ -1,0 +1,784 @@
+{
+  "manufacturer": "Thrustmaster",
+  "devices": [
+    {
+      "id": "thrustmaster-warthog-mkii-viper",
+      "name": "THRUSTMASTER HOTAS WARTHOG MKII VIPER GRIP",
+      "vendorId": 0,
+      "productId": 0,
+      "layout": "thrustmaster-warthog-mkii-viper",
+      "compatibleBaseIds": [
+        "thrustmaster-warthog-mkii-base",
+        "thrustmaster-ava-base",
+        "thrustmaster-sol-r-5-base"
+      ]
+    },
+    {
+      "id": "thrustmaster-warthog-mkii-base",
+      "name": "THRUSTMASTER WARTHOG MKII GIMBAL",
+      "vendorId": 0,
+      "productId": 0,
+      "layout": "thrustmaster-warthog-mkii-base",
+      "isBase": true
+    },
+    {
+      "id": "thrustmaster-warthog-mkii-throttle",
+      "name": "THRUSTMASTER HOTAS WARTHOG MKII DUAL THROTTLE",
+      "vendorId": 0,
+      "productId": 0,
+      "layout": "thrustmaster-warthog-mkii-throttle"
+    }
+  ],
+  "layouts": [
+    {
+      "id": "thrustmaster-warthog-mkii-viper",
+      "references": [
+        "https://www.thrustmaster.com/en-us/products/hotas-warthog-mkii/",
+        "https://ts.thrustmaster.com/download/accessories/Manuals/HOTAS_Warthog_MKII/Hotas_Warthog_MKII_user_manual.pdf",
+        "https://support.thrustmaster.com/product/hotas-warthog-mkii/",
+        "https://www.tweaktown.com/reviews/11618/thrustmaster-hotas-warthog-mkii/index.html"
+      ],
+      "referenceNotes": [
+        "Photographs show the HOTAS Warthog MkII hardware. Control locations follow the Thrustmaster manual on printed pages 25–31.",
+        "Choose the MkII gimbal to include its X and Y axes. The throttle uses its own Windows controller.",
+        "Enter or learn inputs for the device and firmware in use."
+      ],
+      "views": [
+        {
+          "id": "face",
+          "name": "Grip face",
+          "image": "Hardware/Images/thrustmaster-warthog-mkii-viper-face-photo-cutout.png",
+          "source": "https://static.tweaktown.com/content/1/1/11618_36_thrustmaster-hotas-warthog-mkii-review_full.jpg",
+          "hotspots": [
+            {
+              "controlId": "weapons-release",
+              "x": 0.242357,
+              "y": 0.216299,
+              "width": 0.210837,
+              "height": 0.148371
+            },
+            {
+              "controlId": "trim-up",
+              "x": 0.674573,
+              "y": 0.212495,
+              "width": 0.358423,
+              "height": 0.239675
+            },
+            {
+              "controlId": "tms-up",
+              "x": 0.231815,
+              "y": 0.459779,
+              "width": 0.216108,
+              "height": 0.152175
+            },
+            {
+              "controlId": "dms-up",
+              "x": 0.674573,
+              "y": 0.505432,
+              "width": 0.237192,
+              "height": 0.155979
+            },
+            {
+              "controlId": "cms-press",
+              "x": 0.158022,
+              "y": 0.802173,
+              "width": 0.253004,
+              "height": 0.178805
+            }
+          ]
+        },
+        {
+          "id": "index",
+          "name": "Index trigger and Master Mode",
+          "image": "Hardware/Images/thrustmaster-warthog-mkii-viper-index-photo-cutout.png",
+          "source": "https://static.tweaktown.com/content/1/1/11618_39_thrustmaster-hotas-warthog-mkii-review_full.jpg",
+          "hotspots": [
+            {
+              "controlId": "master-mode",
+              "x": 0.718503,
+              "y": 0.393103,
+              "width": 0.147337,
+              "height": 0.168966
+            },
+            {
+              "controlId": "trigger-first",
+              "x": 0.573946,
+              "y": 0.724138,
+              "width": 0.127877,
+              "height": 0.217241
+            }
+          ]
+        },
+        {
+          "id": "side",
+          "name": "Nosewheel steering and pinky paddle",
+          "image": "Hardware/Images/thrustmaster-warthog-mkii-viper-side-photo-cutout.png",
+          "source": "https://static.tweaktown.com/content/1/1/11618_40_thrustmaster-hotas-warthog-mkii-review_full.jpg",
+          "hotspots": [
+            {
+              "controlId": "nosewheel-steering",
+              "x": 0.420255,
+              "y": 0.360913,
+              "width": 0.163736,
+              "height": 0.188136
+            },
+            {
+              "controlId": "pinky-paddle",
+              "x": 0.110976,
+              "y": 0.606642,
+              "width": 0.075804,
+              "height": 0.303321
+            }
+          ]
+        }
+      ],
+      "controls": [
+        {
+          "id": "trigger-first",
+          "name": "Main trigger first stage",
+          "kind": "Button",
+          "location": "trigger"
+        },
+        {
+          "id": "trigger-second",
+          "name": "Main trigger second stage",
+          "kind": "Button",
+          "location": "trigger"
+        },
+        {
+          "id": "weapons-release",
+          "name": "Weapons release button",
+          "kind": "Button"
+        },
+        {
+          "id": "master-mode",
+          "name": "Master mode control button",
+          "kind": "Button"
+        },
+        {
+          "id": "nosewheel-steering",
+          "name": "Nosewheel steering button",
+          "kind": "Button"
+        },
+        {
+          "id": "pinky-paddle",
+          "name": "Pinky paddle",
+          "kind": "Button"
+        },
+        {
+          "id": "trim-up",
+          "name": "Trim POV hat up",
+          "kind": "Hat",
+          "location": "trim"
+        },
+        {
+          "id": "trim-right",
+          "name": "Trim POV hat right",
+          "kind": "Hat",
+          "location": "trim"
+        },
+        {
+          "id": "trim-down",
+          "name": "Trim POV hat down",
+          "kind": "Hat",
+          "location": "trim"
+        },
+        {
+          "id": "trim-left",
+          "name": "Trim POV hat left",
+          "kind": "Hat",
+          "location": "trim"
+        },
+        {
+          "id": "tms-up",
+          "name": "TMS hat up",
+          "kind": "Button",
+          "location": "tms"
+        },
+        {
+          "id": "tms-right",
+          "name": "TMS hat right",
+          "kind": "Button",
+          "location": "tms"
+        },
+        {
+          "id": "tms-down",
+          "name": "TMS hat down",
+          "kind": "Button",
+          "location": "tms"
+        },
+        {
+          "id": "tms-left",
+          "name": "TMS hat left",
+          "kind": "Button",
+          "location": "tms"
+        },
+        {
+          "id": "dms-up",
+          "name": "DMS hat up",
+          "kind": "Button",
+          "location": "dms"
+        },
+        {
+          "id": "dms-right",
+          "name": "DMS hat right",
+          "kind": "Button",
+          "location": "dms"
+        },
+        {
+          "id": "dms-down",
+          "name": "DMS hat down",
+          "kind": "Button",
+          "location": "dms"
+        },
+        {
+          "id": "dms-left",
+          "name": "DMS hat left",
+          "kind": "Button",
+          "location": "dms"
+        },
+        {
+          "id": "cms-up",
+          "name": "CMS hat up",
+          "kind": "Button",
+          "location": "cms"
+        },
+        {
+          "id": "cms-right",
+          "name": "CMS hat right",
+          "kind": "Button",
+          "location": "cms"
+        },
+        {
+          "id": "cms-down",
+          "name": "CMS hat down",
+          "kind": "Button",
+          "location": "cms"
+        },
+        {
+          "id": "cms-left",
+          "name": "CMS hat left",
+          "kind": "Button",
+          "location": "cms"
+        },
+        {
+          "id": "cms-press",
+          "name": "CMS hat center press",
+          "kind": "Button",
+          "location": "cms"
+        }
+      ]
+    },
+    {
+      "id": "thrustmaster-warthog-mkii-base",
+      "references": [
+        "https://www.thrustmaster.com/en-us/products/hotas-warthog-mkii-base/",
+        "https://ts.thrustmaster.com/download/accessories/Manuals/HOTAS_Warthog_MKII/Hotas_Warthog_MKII_user_manual.pdf",
+        "https://support.thrustmaster.com/product/hotas-warthog-mkii/",
+        "https://www.tweaktown.com/reviews/11618/thrustmaster-hotas-warthog-mkii/index.html"
+      ],
+      "referenceNotes": [
+        "Photographs show the HOTAS Warthog MkII hardware. Control locations follow the Thrustmaster manual on printed pages 25–31.",
+        "The gimbal contributes dedicated X and Y axes. The attached grip supplies its switches and buttons."
+      ],
+      "views": [
+        {
+          "id": "gimbal",
+          "name": "Gimbal",
+          "image": "Hardware/Images/thrustmaster-warthog-mkii-base-gimbal-photo-cutout.png",
+          "source": "https://static.tweaktown.com/content/1/1/11618_29_thrustmaster-hotas-warthog-mkii-review_full.jpg",
+          "hotspots": [
+            {
+              "controlId": "stick-x",
+              "x": 0.522243,
+              "y": 0.318105,
+              "width": 0.274353,
+              "height": 0.291188
+            }
+          ]
+        }
+      ],
+      "controls": [
+        {
+          "id": "stick-x",
+          "name": "Stick X axis (roll)",
+          "kind": "Axis",
+          "location": "stick"
+        },
+        {
+          "id": "stick-y",
+          "name": "Stick Y axis (pitch)",
+          "kind": "Axis",
+          "location": "stick"
+        }
+      ]
+    },
+    {
+      "id": "thrustmaster-warthog-mkii-throttle",
+      "references": [
+        "https://www.thrustmaster.com/en-us/products/hotas-warthog-mkii/",
+        "https://ts.thrustmaster.com/download/accessories/Manuals/HOTAS_Warthog_MKII/Hotas_Warthog_MKII_user_manual.pdf",
+        "https://support.thrustmaster.com/product/hotas-warthog-mkii/",
+        "https://www.tweaktown.com/reviews/11618/thrustmaster-hotas-warthog-mkii/index.html"
+      ],
+      "referenceNotes": [
+        "Photographs show the HOTAS Warthog MkII hardware. Control locations follow the Thrustmaster manual on printed pages 25–31.",
+        "The two levers and their idle cut-offs have separate input groups. The bindable friction slider is separate from the mechanical friction adjuster.",
+        "Some setups expose slew as mouse input. Learn or enter the joystick signals your setup reports."
+      ],
+      "views": [
+        {
+          "id": "levers",
+          "name": "Right throttle thumb switches",
+          "image": "Hardware/Images/thrustmaster-warthog-mkii-throttle-levers-photo-cutout.png",
+          "source": "https://static.tweaktown.com/content/1/1/11618_21_thrustmaster-hotas-warthog-mkii-review_full.jpg",
+          "hotspots": [
+            {
+              "controlId": "mic-press",
+              "x": 0.397844,
+              "y": 0.207393,
+              "width": 0.2948,
+              "height": 0.173456
+            },
+            {
+              "controlId": "speedbrake-1",
+              "x": 0.618944,
+              "y": 0.441181,
+              "width": 0.2948,
+              "height": 0.188539
+            },
+            {
+              "controlId": "boat-1",
+              "x": 0.582094,
+              "y": 0.607095,
+              "width": 0.337792,
+              "height": 0.116894
+            },
+            {
+              "controlId": "china-1",
+              "x": 0.53296,
+              "y": 0.77678,
+              "width": 0.343933,
+              "height": 0.128206
+            }
+          ]
+        },
+        {
+          "id": "fingers",
+          "name": "Throttle levers, Coolie and Slew",
+          "image": "Hardware/Images/thrustmaster-warthog-mkii-throttle-fingers-photo-cutout.png",
+          "source": "https://static.tweaktown.com/content/1/1/11618_23_thrustmaster-hotas-warthog-mkii-review_full.jpg",
+          "hotspots": [
+            {
+              "controlId": "right-throttle",
+              "x": 0.271672,
+              "y": 0.759457,
+              "width": 0.316147,
+              "height": 0.238245
+            },
+            {
+              "controlId": "left-throttle",
+              "x": 0.732496,
+              "y": 0.743574,
+              "width": 0.267921,
+              "height": 0.21442
+            },
+            {
+              "controlId": "coolie-up",
+              "x": 0.228804,
+              "y": 0.203553,
+              "width": 0.128602,
+              "height": 0.154859
+            },
+            {
+              "controlId": "slew-press",
+              "x": 0.386878,
+              "y": 0.275026,
+              "width": 0.139319,
+              "height": 0.178683
+            },
+            {
+              "controlId": "left-grip-button",
+              "x": 0.729817,
+              "y": 0.338558,
+              "width": 0.112527,
+              "height": 0.170742
+            }
+          ]
+        },
+        {
+          "id": "pinky",
+          "name": "Left throttle pinky switch",
+          "image": "Hardware/Images/thrustmaster-warthog-mkii-throttle-pinky-photo-cutout.png",
+          "source": "https://static.tweaktown.com/content/1/1/11618_22_thrustmaster-hotas-warthog-mkii-review_full.jpg",
+          "hotspots": [
+            {
+              "controlId": "pinky-1",
+              "x": 0.675892,
+              "y": 0.618465,
+              "width": 0.338698,
+              "height": 0.222469
+            }
+          ]
+        },
+        {
+          "id": "panel",
+          "name": "Flight control and autopilot panel",
+          "image": "Hardware/Images/thrustmaster-warthog-mkii-throttle-panel-photo-cutout.png",
+          "source": "https://static.tweaktown.com/content/1/1/11618_16_thrustmaster-hotas-warthog-mkii-review_full.jpg",
+          "hotspots": [
+            {
+              "controlId": "flaps-up",
+              "x": 0.184853,
+              "y": 0.075862,
+              "width": 0.096542,
+              "height": 0.131034
+            },
+            {
+              "controlId": "eac",
+              "x": 0.252208,
+              "y": 0.531034,
+              "width": 0.074091,
+              "height": 0.175862
+            },
+            {
+              "controlId": "radar-altimeter",
+              "x": 0.436312,
+              "y": 0.534483,
+              "width": 0.071846,
+              "height": 0.175862
+            },
+            {
+              "controlId": "autopilot-engage",
+              "x": 0.6047,
+              "y": 0.551724,
+              "width": 0.114504,
+              "height": 0.151724
+            },
+            {
+              "controlId": "autopilot-path",
+              "x": 0.73043,
+              "y": 0.517241,
+              "width": 0.080826,
+              "height": 0.196552
+            },
+            {
+              "controlId": "gear-warning",
+              "x": 0.710223,
+              "y": 0.210345,
+              "width": 0.127975,
+              "height": 0.168966
+            },
+            {
+              "controlId": "friction-control",
+              "x": 0.811256,
+              "y": 0.131034,
+              "width": 0.089807,
+              "height": 0.210345
+            }
+          ]
+        },
+        {
+          "id": "panel-engine",
+          "name": "Engine and APU panel",
+          "image": "Hardware/Images/thrustmaster-warthog-mkii-throttle-panel-engine-photo-cutout.png",
+          "source": "https://static.tweaktown.com/content/1/1/11618_19_thrustmaster-hotas-warthog-mkii-review_full.jpg",
+          "hotspots": [
+            {
+              "controlId": "fuel-flow-left",
+              "x": 0.624355,
+              "y": 0.305446,
+              "width": 0.095975,
+              "height": 0.128886
+            },
+            {
+              "controlId": "fuel-flow-right",
+              "x": 0.807018,
+              "y": 0.305446,
+              "width": 0.095975,
+              "height": 0.132467
+            },
+            {
+              "controlId": "engine-left-ign",
+              "x": 0.627451,
+              "y": 0.609761,
+              "width": 0.108359,
+              "height": 0.168268
+            },
+            {
+              "controlId": "engine-right-ign",
+              "x": 0.807018,
+              "y": 0.613341,
+              "width": 0.105263,
+              "height": 0.171849
+            },
+            {
+              "controlId": "apu-start",
+              "x": 0.726522,
+              "y": 0.849633,
+              "width": 0.117647,
+              "height": 0.186169
+            }
+          ]
+        }
+      ],
+      "controls": [
+        {
+          "id": "left-throttle",
+          "name": "Left throttle lever axis",
+          "kind": "Axis",
+          "location": "left-throttle"
+        },
+        {
+          "id": "right-throttle",
+          "name": "Right throttle lever axis",
+          "kind": "Axis",
+          "location": "right-throttle"
+        },
+        {
+          "id": "left-cutoff",
+          "name": "Left throttle idle cut-off",
+          "kind": "Button",
+          "location": "left-throttle"
+        },
+        {
+          "id": "right-cutoff",
+          "name": "Right throttle idle cut-off",
+          "kind": "Button",
+          "location": "right-throttle"
+        },
+        {
+          "id": "mic-up",
+          "name": "MIC switch up",
+          "kind": "Button",
+          "location": "mic"
+        },
+        {
+          "id": "mic-right",
+          "name": "MIC switch right",
+          "kind": "Button",
+          "location": "mic"
+        },
+        {
+          "id": "mic-down",
+          "name": "MIC switch down",
+          "kind": "Button",
+          "location": "mic"
+        },
+        {
+          "id": "mic-left",
+          "name": "MIC switch left",
+          "kind": "Button",
+          "location": "mic"
+        },
+        {
+          "id": "mic-press",
+          "name": "MIC switch center press",
+          "kind": "Button",
+          "location": "mic"
+        },
+        {
+          "id": "speedbrake-1",
+          "name": "Speedbrake switch position 1",
+          "kind": "Button",
+          "location": "speedbrake",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "speedbrake-2",
+          "name": "Speedbrake switch position 2",
+          "kind": "Button",
+          "location": "speedbrake"
+        },
+        {
+          "id": "boat-1",
+          "name": "Boat switch position 1",
+          "kind": "Button",
+          "location": "boat",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "boat-2",
+          "name": "Boat switch position 2",
+          "kind": "Button",
+          "location": "boat",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "china-1",
+          "name": "China hat position 1",
+          "kind": "Button",
+          "location": "china"
+        },
+        {
+          "id": "china-2",
+          "name": "China hat position 2",
+          "kind": "Button",
+          "location": "china"
+        },
+        {
+          "id": "pinky-1",
+          "name": "Pinky switch position 1",
+          "kind": "Button",
+          "location": "pinky",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "pinky-2",
+          "name": "Pinky switch position 2",
+          "kind": "Button",
+          "location": "pinky",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "coolie-up",
+          "name": "Coolie POV hat up",
+          "kind": "Hat",
+          "location": "coolie"
+        },
+        {
+          "id": "coolie-right",
+          "name": "Coolie POV hat right",
+          "kind": "Hat",
+          "location": "coolie"
+        },
+        {
+          "id": "coolie-down",
+          "name": "Coolie POV hat down",
+          "kind": "Hat",
+          "location": "coolie"
+        },
+        {
+          "id": "coolie-left",
+          "name": "Coolie POV hat left",
+          "kind": "Hat",
+          "location": "coolie"
+        },
+        {
+          "id": "slew-press",
+          "name": "Slew control center press",
+          "kind": "Button",
+          "location": "slew"
+        },
+        {
+          "id": "slew-x",
+          "name": "Slew control X axis",
+          "kind": "Axis",
+          "location": "slew"
+        },
+        {
+          "id": "slew-y",
+          "name": "Slew control Y axis",
+          "kind": "Axis",
+          "location": "slew"
+        },
+        {
+          "id": "left-grip-button",
+          "name": "Left throttle grip button",
+          "kind": "Button"
+        },
+        {
+          "id": "fuel-flow-left",
+          "name": "Left engine fuel-flow toggle",
+          "kind": "Button",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "fuel-flow-right",
+          "name": "Right engine fuel-flow toggle",
+          "kind": "Button",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "engine-left-ign",
+          "name": "Left engine operate IGN",
+          "kind": "Button",
+          "location": "engine-left",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "engine-left-motor",
+          "name": "Left engine operate MOTOR",
+          "kind": "Button",
+          "location": "engine-left",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "engine-right-ign",
+          "name": "Right engine operate IGN",
+          "kind": "Button",
+          "location": "engine-right",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "engine-right-motor",
+          "name": "Right engine operate MOTOR",
+          "kind": "Button",
+          "location": "engine-right",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "apu-start",
+          "name": "APU start switch",
+          "kind": "Button",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "gear-warning",
+          "name": "Landing gear horn silence button",
+          "kind": "Button"
+        },
+        {
+          "id": "flaps-up",
+          "name": "Flap switch up",
+          "kind": "Button",
+          "location": "flaps",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "flaps-down",
+          "name": "Flap switch down",
+          "kind": "Button",
+          "location": "flaps",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "eac",
+          "name": "EAC toggle switch",
+          "kind": "Button",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "radar-altimeter",
+          "name": "Radar altimeter toggle switch",
+          "kind": "Button",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "autopilot-engage",
+          "name": "Autopilot engage / disengage button",
+          "kind": "Button"
+        },
+        {
+          "id": "autopilot-path",
+          "name": "Autopilot mode select PATH",
+          "kind": "Button",
+          "location": "autopilot",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "autopilot-alt",
+          "name": "Autopilot mode select ALT",
+          "kind": "Button",
+          "location": "autopilot",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "friction-control",
+          "name": "Throttle friction slider axis",
+          "kind": "Axis"
+        }
+      ]
+    }
+  ]
+}

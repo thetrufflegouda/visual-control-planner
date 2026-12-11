@@ -1,0 +1,4418 @@
+{
+  "manufacturer": "VKB",
+  "devices": [
+    {
+      "id": "vkb-gnx-thq-v-wwii",
+      "name": "VKB GNX THQ-V — WWII THROTTLE QUADRANT",
+      "layout": "vkb-gnx-thq-v-wwii"
+    },
+    {
+      "id": "vkb-gnx-dual-thq-fsm-ga",
+      "name": "VKB GNX DUAL THQ + FSM-GA",
+      "layout": "vkb-gnx-dual-thq-fsm-ga"
+    },
+    {
+      "id": "vkb-gnx-dual-thq-sem-v",
+      "name": "VKB GNX DUAL THQ + SEM-V",
+      "layout": "vkb-gnx-dual-thq-sem-v"
+    },
+    {
+      "id": "vkb-gnx-dual-thq-sem-fsm-ga",
+      "name": "VKB GNX DUAL THQ + SEM + FSM-GA",
+      "layout": "vkb-gnx-dual-thq-sem-fsm-ga"
+    },
+    {
+      "id": "vkb-gnx-dual-thq-sem-v-thq-v",
+      "name": "VKB GNX DUAL THQ + SEM-V + THQ-V",
+      "layout": "vkb-gnx-dual-thq-sem-v-thq-v"
+    },
+    {
+      "id": "vkb-gnx-triple-thq-fsm-ga",
+      "name": "VKB GNX TRIPLE THQ + FSM-GA",
+      "layout": "vkb-gnx-triple-thq-fsm-ga"
+    },
+    {
+      "id": "vkb-gnx-triple-thq-sem-v",
+      "name": "VKB GNX TRIPLE THQ + SEM-V",
+      "layout": "vkb-gnx-triple-thq-sem-v"
+    }
+  ],
+  "layouts": [
+    {
+      "id": "vkb-gnx-thq-v-wwii",
+      "references": [
+        "https://cdn.shopify.com/s/files/1/0808/7827/2731/files/VKB-THQ-V-WW2-v1.0.pdf?v=1769327122",
+        "https://vkbsimcontrollers.com/products/wwii-gnx-thq-add-on-grip-us"
+      ],
+      "referenceNotes": [
+        "The THQ-V USB controller or the GNX master controller presents the installed grip controls."
+      ],
+      "views": [
+        {
+          "id": "quadrant",
+          "name": "THQ-V quadrant",
+          "image": "Hardware/Images/vkb-gnx-thq-v-wwii-quadrant-photo.png",
+          "source": "https://cdn.shopify.com/s/files/1/0808/7827/2731/files/VKB-THQ-V-WW2-v1.0.pdf?v=1769327122",
+          "hotspots": [
+            {
+              "controlId": "b2",
+              "x": 0.258675,
+              "y": 0.292308,
+              "width": 0.094637,
+              "height": 0.1
+            },
+            {
+              "controlId": "c2",
+              "x": 0.391167,
+              "y": 0.246154,
+              "width": 0.091483,
+              "height": 0.096154
+            },
+            {
+              "controlId": "c1",
+              "x": 0.533123,
+              "y": 0.188462,
+              "width": 0.088328,
+              "height": 0.096154
+            },
+            {
+              "controlId": "b1",
+              "x": 0.643533,
+              "y": 0.134615,
+              "width": 0.085174,
+              "height": 0.096154
+            },
+            {
+              "controlId": "a4",
+              "x": 0.362776,
+              "y": 0.469231,
+              "width": 0.107256,
+              "height": 0.111538
+            },
+            {
+              "controlId": "a3",
+              "x": 0.479495,
+              "y": 0.4,
+              "width": 0.107256,
+              "height": 0.111538
+            },
+            {
+              "controlId": "a2",
+              "x": 0.602524,
+              "y": 0.35,
+              "width": 0.104101,
+              "height": 0.115385
+            },
+            {
+              "controlId": "a1",
+              "x": 0.73817,
+              "y": 0.288462,
+              "width": 0.104101,
+              "height": 0.111538
+            },
+            {
+              "controlId": "left-lever-axis",
+              "x": 0.507886,
+              "y": 0.707692,
+              "width": 0.148265,
+              "height": 0.153846
+            },
+            {
+              "controlId": "center-lever-axis",
+              "x": 0.728707,
+              "y": 0.638462,
+              "width": 0.148265,
+              "height": 0.176923
+            },
+            {
+              "controlId": "right-lever-axis",
+              "x": 0.883281,
+              "y": 0.519231,
+              "width": 0.129338,
+              "height": 0.142308
+            }
+          ]
+        },
+        {
+          "id": "grip",
+          "name": "WWII handle face",
+          "image": "Hardware/Images/vkb-thq-wwii-grip-face.png",
+          "source": "https://cdn.shopify.com/s/files/1/0808/7827/2731/files/WWII_Grip_for_THQ_800_4.webp?v=1769865426",
+          "hotspots": [
+            {
+              "controlId": "black-button",
+              "x": 0.224852,
+              "y": 0.209549,
+              "width": 0.260355,
+              "height": 0.111406
+            },
+            {
+              "controlId": "red-button",
+              "x": 0.763314,
+              "y": 0.201592,
+              "width": 0.254438,
+              "height": 0.106101
+            },
+            {
+              "controlId": "wwii-rocker-up",
+              "x": 0.497041,
+              "y": 0.180371,
+              "width": 0.218935,
+              "height": 0.225464
+            }
+          ]
+        },
+        {
+          "id": "side",
+          "name": "WWII handle side buttons",
+          "image": "Hardware/Images/vkb-thq-wwii-grip-side.png",
+          "source": "https://cdn.shopify.com/s/files/1/0808/7827/2731/files/WWII_Grip_for_THQ_800_3.webp?v=1769865426",
+          "hotspots": [
+            {
+              "controlId": "wwii-button-left",
+              "x": 0.342657,
+              "y": 0.268657,
+              "width": 0.157343,
+              "height": 0.122388
+            },
+            {
+              "controlId": "wwii-button-right",
+              "x": 0.576923,
+              "y": 0.319403,
+              "width": 0.15035,
+              "height": 0.119403
+            }
+          ]
+        }
+      ],
+      "controls": [
+        {
+          "id": "b2",
+          "name": "B2",
+          "kind": "Button"
+        },
+        {
+          "id": "c2",
+          "name": "C2",
+          "kind": "Button"
+        },
+        {
+          "id": "c1",
+          "name": "C1",
+          "kind": "Button"
+        },
+        {
+          "id": "b1",
+          "name": "B1",
+          "kind": "Button"
+        },
+        {
+          "id": "a4",
+          "name": "A4",
+          "kind": "Button"
+        },
+        {
+          "id": "a3",
+          "name": "A3",
+          "kind": "Button"
+        },
+        {
+          "id": "a2",
+          "name": "A2",
+          "kind": "Button"
+        },
+        {
+          "id": "a1",
+          "name": "A1",
+          "kind": "Button"
+        },
+        {
+          "id": "left-lever-axis",
+          "name": "Left lever axis",
+          "kind": "Axis"
+        },
+        {
+          "id": "center-lever-axis",
+          "name": "Center lever axis",
+          "kind": "Axis"
+        },
+        {
+          "id": "right-lever-axis",
+          "name": "Right lever axis",
+          "kind": "Axis"
+        },
+        {
+          "id": "black-button",
+          "name": "Black button",
+          "kind": "Button"
+        },
+        {
+          "id": "red-button",
+          "name": "Red button",
+          "kind": "Button"
+        },
+        {
+          "id": "wwii-rocker-up",
+          "name": "WWII rocker · up",
+          "kind": "Button",
+          "location": "wwii-rocker-up"
+        },
+        {
+          "id": "wwii-rocker-down",
+          "name": "WWII rocker · down",
+          "kind": "Button",
+          "location": "wwii-rocker-up"
+        },
+        {
+          "id": "wwii-button-left",
+          "name": "WWII button · left",
+          "kind": "Button"
+        },
+        {
+          "id": "wwii-button-right",
+          "name": "WWII button · right",
+          "kind": "Button"
+        }
+      ]
+    },
+    {
+      "id": "vkb-gnx-dual-thq-fsm-ga",
+      "references": [
+        "https://vkbsimcontrollers.com/products/gnx-dual-thq-fsm-ga-combo-us",
+        "https://vkbsimcontrollers.com/products/gnx-dual-thq-fsm-ga-combo-us",
+        "https://vkbsimcontrollers.com/products/gnx-thq-throttle-quadrant-us",
+        "https://cdn.shopify.com/s/files/1/0808/7827/2731/files/VKB-THQ-v1.0.pdf?v=1769327122",
+        "https://vkbsimcontrollers.com/products/gnx-fsm-ga-front-switchboard-module-general-aviation-us",
+        "https://cdn.shopify.com/s/files/1/0808/7827/2731/files/VKB-FSM-GA-v1.0.pdf?v=1769327122"
+      ],
+      "referenceNotes": [
+        "Use as one plan device when modules share a single GNX USB controller. Axis and button numbering depends on VKB configuration. Use Learn Input."
+      ],
+      "views": [
+        {
+          "id": "overview",
+          "name": "Assembled overview",
+          "image": "Hardware/Images/vkb-gnx-dual-thq-fsm-ga-overview-photo.png",
+          "source": "https://cdn.shopify.com/s/files/1/0808/7827/2731/files/09_THQFSM-GATHQ_4SH_750_2.webp?v=1769356113",
+          "hotspots": []
+        },
+        {
+          "id": "thq-1-top",
+          "name": "THQ 1 · Levers and buttons",
+          "image": "Hardware/Images/vkb-gnx-thq-top.png",
+          "source": "https://vkbsimcontrollers.com/cdn/shop/files/15_THQ_4SH_750_4.webp?v=1769865742",
+          "hotspots": [
+            {
+              "controlId": "thq-1-lever-left",
+              "x": 0.303,
+              "y": 0.38,
+              "width": 0.124,
+              "height": 0.106
+            },
+            {
+              "controlId": "thq-1-lever-center",
+              "x": 0.523,
+              "y": 0.379,
+              "width": 0.098,
+              "height": 0.135
+            },
+            {
+              "controlId": "thq-1-lever-right",
+              "x": 0.737,
+              "y": 0.394,
+              "width": 0.112,
+              "height": 0.105
+            },
+            {
+              "controlId": "thq-1-a1",
+              "x": 0.311,
+              "y": 0.572,
+              "width": 0.061,
+              "height": 0.065
+            },
+            {
+              "controlId": "thq-1-a2",
+              "x": 0.435,
+              "y": 0.56,
+              "width": 0.059,
+              "height": 0.062
+            },
+            {
+              "controlId": "thq-1-a3",
+              "x": 0.602,
+              "y": 0.561,
+              "width": 0.062,
+              "height": 0.063
+            },
+            {
+              "controlId": "thq-1-a4",
+              "x": 0.725,
+              "y": 0.572,
+              "width": 0.063,
+              "height": 0.065
+            },
+            {
+              "controlId": "thq-1-b1",
+              "x": 0.316,
+              "y": 0.693,
+              "width": 0.055,
+              "height": 0.048
+            },
+            {
+              "controlId": "thq-1-b2",
+              "x": 0.716,
+              "y": 0.694,
+              "width": 0.055,
+              "height": 0.047
+            },
+            {
+              "controlId": "thq-1-c1",
+              "x": 0.434,
+              "y": 0.696,
+              "width": 0.067,
+              "height": 0.056
+            },
+            {
+              "controlId": "thq-1-c2",
+              "x": 0.599,
+              "y": 0.696,
+              "width": 0.067,
+              "height": 0.056
+            }
+          ]
+        },
+        {
+          "id": "thq-2-top",
+          "name": "THQ 2 · Levers and buttons",
+          "image": "Hardware/Images/vkb-gnx-thq-top.png",
+          "source": "https://vkbsimcontrollers.com/cdn/shop/files/15_THQ_4SH_750_4.webp?v=1769865742",
+          "hotspots": [
+            {
+              "controlId": "thq-2-lever-left",
+              "x": 0.303,
+              "y": 0.38,
+              "width": 0.124,
+              "height": 0.106
+            },
+            {
+              "controlId": "thq-2-lever-center",
+              "x": 0.523,
+              "y": 0.379,
+              "width": 0.098,
+              "height": 0.135
+            },
+            {
+              "controlId": "thq-2-lever-right",
+              "x": 0.737,
+              "y": 0.394,
+              "width": 0.112,
+              "height": 0.105
+            },
+            {
+              "controlId": "thq-2-a1",
+              "x": 0.311,
+              "y": 0.572,
+              "width": 0.061,
+              "height": 0.065
+            },
+            {
+              "controlId": "thq-2-a2",
+              "x": 0.435,
+              "y": 0.56,
+              "width": 0.059,
+              "height": 0.062
+            },
+            {
+              "controlId": "thq-2-a3",
+              "x": 0.602,
+              "y": 0.561,
+              "width": 0.062,
+              "height": 0.063
+            },
+            {
+              "controlId": "thq-2-a4",
+              "x": 0.725,
+              "y": 0.572,
+              "width": 0.063,
+              "height": 0.065
+            },
+            {
+              "controlId": "thq-2-b1",
+              "x": 0.316,
+              "y": 0.693,
+              "width": 0.055,
+              "height": 0.048
+            },
+            {
+              "controlId": "thq-2-b2",
+              "x": 0.716,
+              "y": 0.694,
+              "width": 0.055,
+              "height": 0.047
+            },
+            {
+              "controlId": "thq-2-c1",
+              "x": 0.434,
+              "y": 0.696,
+              "width": 0.067,
+              "height": 0.056
+            },
+            {
+              "controlId": "thq-2-c2",
+              "x": 0.599,
+              "y": 0.696,
+              "width": 0.067,
+              "height": 0.056
+            }
+          ]
+        },
+        {
+          "id": "fsm-ga-front",
+          "name": "FSM-GA · Face and encoders",
+          "image": "Hardware/Images/vkb-gnx-fsm-ga-front.png",
+          "source": "https://vkbsimcontrollers.com/cdn/shop/files/16_FSM-GA_4SH_750_2.webp?v=1769347364",
+          "hotspots": [
+            {
+              "controlId": "fsm-ga-hdg",
+              "x": 0.168,
+              "y": 0.397,
+              "width": 0.055,
+              "height": 0.047
+            },
+            {
+              "controlId": "fsm-ga-trk",
+              "x": 0.168,
+              "y": 0.465,
+              "width": 0.055,
+              "height": 0.048
+            },
+            {
+              "controlId": "fsm-ga-nav",
+              "x": 0.168,
+              "y": 0.533,
+              "width": 0.055,
+              "height": 0.048
+            },
+            {
+              "controlId": "fsm-ga-apr",
+              "x": 0.168,
+              "y": 0.602,
+              "width": 0.055,
+              "height": 0.048
+            },
+            {
+              "controlId": "fsm-ga-alt",
+              "x": 0.837,
+              "y": 0.397,
+              "width": 0.053,
+              "height": 0.045
+            },
+            {
+              "controlId": "fsm-ga-lvl",
+              "x": 0.838,
+              "y": 0.465,
+              "width": 0.053,
+              "height": 0.045
+            },
+            {
+              "controlId": "fsm-ga-vnav",
+              "x": 0.838,
+              "y": 0.533,
+              "width": 0.053,
+              "height": 0.047
+            },
+            {
+              "controlId": "fsm-ga-ias",
+              "x": 0.838,
+              "y": 0.602,
+              "width": 0.053,
+              "height": 0.047
+            },
+            {
+              "controlId": "fsm-ga-ap",
+              "x": 0.432,
+              "y": 0.363,
+              "width": 0.07,
+              "height": 0.048
+            },
+            {
+              "controlId": "fsm-ga-fd",
+              "x": 0.572,
+              "y": 0.363,
+              "width": 0.07,
+              "height": 0.048
+            },
+            {
+              "controlId": "fsm-ga-yd",
+              "x": 0.502,
+              "y": 0.45,
+              "width": 0.072,
+              "height": 0.048
+            },
+            {
+              "controlId": "fsm-ga-vs",
+              "x": 0.463,
+              "y": 0.555,
+              "width": 0.07,
+              "height": 0.048
+            },
+            {
+              "controlId": "fsm-ga-avionic",
+              "x": 0.32,
+              "y": 0.677,
+              "width": 0.072,
+              "height": 0.048
+            },
+            {
+              "controlId": "fsm-ga-landing-lights",
+              "x": 0.44,
+              "y": 0.675,
+              "width": 0.073,
+              "height": 0.048
+            },
+            {
+              "controlId": "fsm-ga-strobe",
+              "x": 0.563,
+              "y": 0.675,
+              "width": 0.072,
+              "height": 0.048
+            },
+            {
+              "controlId": "fsm-ga-nav-lights",
+              "x": 0.687,
+              "y": 0.675,
+              "width": 0.073,
+              "height": 0.048
+            },
+            {
+              "controlId": "fsm-ga-heading-encoder-press",
+              "x": 0.333,
+              "y": 0.428,
+              "width": 0.09,
+              "height": 0.092
+            },
+            {
+              "controlId": "fsm-ga-altitude-encoder-press",
+              "x": 0.67,
+              "y": 0.43,
+              "width": 0.093,
+              "height": 0.092
+            },
+            {
+              "controlId": "fsm-ga-vertical-speed-wheel-up",
+              "x": 0.562,
+              "y": 0.555,
+              "width": 0.057,
+              "height": 0.11
+            }
+          ]
+        }
+      ],
+      "controls": [
+        {
+          "id": "thq-1-lever-left",
+          "name": "THQ 1 · Left throttle lever axis",
+          "kind": "Axis"
+        },
+        {
+          "id": "thq-1-lever-center",
+          "name": "THQ 1 · Center throttle lever axis",
+          "kind": "Axis"
+        },
+        {
+          "id": "thq-1-lever-right",
+          "name": "THQ 1 · Right throttle lever axis",
+          "kind": "Axis"
+        },
+        {
+          "id": "thq-1-a1",
+          "name": "THQ 1 · A1 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-1-a2",
+          "name": "THQ 1 · A2 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-1-a3",
+          "name": "THQ 1 · A3 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-1-a4",
+          "name": "THQ 1 · A4 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-1-b1",
+          "name": "THQ 1 · B1 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-1-b2",
+          "name": "THQ 1 · B2 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-1-c1",
+          "name": "THQ 1 · C1 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-1-c2",
+          "name": "THQ 1 · C2 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-2-lever-left",
+          "name": "THQ 2 · Left throttle lever axis",
+          "kind": "Axis"
+        },
+        {
+          "id": "thq-2-lever-center",
+          "name": "THQ 2 · Center throttle lever axis",
+          "kind": "Axis"
+        },
+        {
+          "id": "thq-2-lever-right",
+          "name": "THQ 2 · Right throttle lever axis",
+          "kind": "Axis"
+        },
+        {
+          "id": "thq-2-a1",
+          "name": "THQ 2 · A1 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-2-a2",
+          "name": "THQ 2 · A2 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-2-a3",
+          "name": "THQ 2 · A3 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-2-a4",
+          "name": "THQ 2 · A4 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-2-b1",
+          "name": "THQ 2 · B1 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-2-b2",
+          "name": "THQ 2 · B2 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-2-c1",
+          "name": "THQ 2 · C1 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-2-c2",
+          "name": "THQ 2 · C2 button",
+          "kind": "Button"
+        },
+        {
+          "id": "fsm-ga-hdg",
+          "name": "FSM-GA · HDG button",
+          "kind": "Button"
+        },
+        {
+          "id": "fsm-ga-trk",
+          "name": "FSM-GA · TRK button",
+          "kind": "Button"
+        },
+        {
+          "id": "fsm-ga-nav",
+          "name": "FSM-GA · NAV button",
+          "kind": "Button"
+        },
+        {
+          "id": "fsm-ga-apr",
+          "name": "FSM-GA · APR button",
+          "kind": "Button"
+        },
+        {
+          "id": "fsm-ga-alt",
+          "name": "FSM-GA · ALT button",
+          "kind": "Button"
+        },
+        {
+          "id": "fsm-ga-lvl",
+          "name": "FSM-GA · LVL button",
+          "kind": "Button"
+        },
+        {
+          "id": "fsm-ga-vnav",
+          "name": "FSM-GA · VNAV button",
+          "kind": "Button"
+        },
+        {
+          "id": "fsm-ga-ias",
+          "name": "FSM-GA · IAS button",
+          "kind": "Button"
+        },
+        {
+          "id": "fsm-ga-ap",
+          "name": "FSM-GA · AP button",
+          "kind": "Button"
+        },
+        {
+          "id": "fsm-ga-fd",
+          "name": "FSM-GA · FD button",
+          "kind": "Button"
+        },
+        {
+          "id": "fsm-ga-yd",
+          "name": "FSM-GA · YD button",
+          "kind": "Button"
+        },
+        {
+          "id": "fsm-ga-vs",
+          "name": "FSM-GA · VS button",
+          "kind": "Button"
+        },
+        {
+          "id": "fsm-ga-avionic",
+          "name": "FSM-GA · AVIONIC button",
+          "kind": "Button"
+        },
+        {
+          "id": "fsm-ga-landing-lights",
+          "name": "FSM-GA · LANDING LIGHTS button",
+          "kind": "Button"
+        },
+        {
+          "id": "fsm-ga-strobe",
+          "name": "FSM-GA · STROBE button",
+          "kind": "Button"
+        },
+        {
+          "id": "fsm-ga-nav-lights",
+          "name": "FSM-GA · NAV LIGHTS button",
+          "kind": "Button"
+        },
+        {
+          "id": "fsm-ga-heading-encoder-press",
+          "name": "FSM-GA · HDG / TRK encoder center press",
+          "kind": "Button",
+          "location": "fsm-ga-heading-encoder"
+        },
+        {
+          "id": "fsm-ga-heading-encoder-cw",
+          "name": "FSM-GA · HDG / TRK encoder clockwise",
+          "kind": "Button",
+          "location": "fsm-ga-heading-encoder"
+        },
+        {
+          "id": "fsm-ga-heading-encoder-ccw",
+          "name": "FSM-GA · HDG / TRK encoder counterclockwise",
+          "kind": "Button",
+          "location": "fsm-ga-heading-encoder"
+        },
+        {
+          "id": "fsm-ga-altitude-encoder-press",
+          "name": "FSM-GA · ALT SEL encoder center press",
+          "kind": "Button",
+          "location": "fsm-ga-altitude-encoder"
+        },
+        {
+          "id": "fsm-ga-altitude-encoder-cw",
+          "name": "FSM-GA · ALT SEL encoder clockwise",
+          "kind": "Button",
+          "location": "fsm-ga-altitude-encoder"
+        },
+        {
+          "id": "fsm-ga-altitude-encoder-ccw",
+          "name": "FSM-GA · ALT SEL encoder counterclockwise",
+          "kind": "Button",
+          "location": "fsm-ga-altitude-encoder"
+        },
+        {
+          "id": "fsm-ga-vertical-speed-wheel-up",
+          "name": "FSM-GA · VS wheel up",
+          "kind": "Button",
+          "location": "fsm-ga-vertical-speed-wheel"
+        },
+        {
+          "id": "fsm-ga-vertical-speed-wheel-down",
+          "name": "FSM-GA · VS wheel down",
+          "kind": "Button",
+          "location": "fsm-ga-vertical-speed-wheel"
+        }
+      ]
+    },
+    {
+      "id": "vkb-gnx-dual-thq-sem-v",
+      "references": [
+        "https://flightsimcontrols.com/product-category/nxt-throttle-combos/",
+        "https://vkbsimcontrollers.com/products/gnx-thq-throttle-quadrant-us",
+        "https://cdn.shopify.com/s/files/1/0808/7827/2731/files/VKB-THQ-v1.0.pdf?v=1769327122",
+        "https://vkbsimcontrollers.com/products/gnx-sem-v-side-extension-module-vertical-us",
+        "https://cdn.shopify.com/s/files/1/0808/7827/2731/files/VKB-SEM-V-v1.0.pdf?v=1769327122"
+      ],
+      "referenceNotes": [
+        "Use as one plan device when modules share a single GNX USB controller. Axis and button numbering depends on VKB configuration. Use Learn Input."
+      ],
+      "views": [
+        {
+          "id": "thq-1-top",
+          "name": "THQ 1 · Levers and buttons",
+          "image": "Hardware/Images/vkb-gnx-thq-top.png",
+          "source": "https://vkbsimcontrollers.com/cdn/shop/files/15_THQ_4SH_750_4.webp?v=1769865742",
+          "hotspots": [
+            {
+              "controlId": "thq-1-lever-left",
+              "x": 0.303,
+              "y": 0.38,
+              "width": 0.124,
+              "height": 0.106
+            },
+            {
+              "controlId": "thq-1-lever-center",
+              "x": 0.523,
+              "y": 0.379,
+              "width": 0.098,
+              "height": 0.135
+            },
+            {
+              "controlId": "thq-1-lever-right",
+              "x": 0.737,
+              "y": 0.394,
+              "width": 0.112,
+              "height": 0.105
+            },
+            {
+              "controlId": "thq-1-a1",
+              "x": 0.311,
+              "y": 0.572,
+              "width": 0.061,
+              "height": 0.065
+            },
+            {
+              "controlId": "thq-1-a2",
+              "x": 0.435,
+              "y": 0.56,
+              "width": 0.059,
+              "height": 0.062
+            },
+            {
+              "controlId": "thq-1-a3",
+              "x": 0.602,
+              "y": 0.561,
+              "width": 0.062,
+              "height": 0.063
+            },
+            {
+              "controlId": "thq-1-a4",
+              "x": 0.725,
+              "y": 0.572,
+              "width": 0.063,
+              "height": 0.065
+            },
+            {
+              "controlId": "thq-1-b1",
+              "x": 0.316,
+              "y": 0.693,
+              "width": 0.055,
+              "height": 0.048
+            },
+            {
+              "controlId": "thq-1-b2",
+              "x": 0.716,
+              "y": 0.694,
+              "width": 0.055,
+              "height": 0.047
+            },
+            {
+              "controlId": "thq-1-c1",
+              "x": 0.434,
+              "y": 0.696,
+              "width": 0.067,
+              "height": 0.056
+            },
+            {
+              "controlId": "thq-1-c2",
+              "x": 0.599,
+              "y": 0.696,
+              "width": 0.067,
+              "height": 0.056
+            }
+          ]
+        },
+        {
+          "id": "thq-2-top",
+          "name": "THQ 2 · Levers and buttons",
+          "image": "Hardware/Images/vkb-gnx-thq-top.png",
+          "source": "https://vkbsimcontrollers.com/cdn/shop/files/15_THQ_4SH_750_4.webp?v=1769865742",
+          "hotspots": [
+            {
+              "controlId": "thq-2-lever-left",
+              "x": 0.303,
+              "y": 0.38,
+              "width": 0.124,
+              "height": 0.106
+            },
+            {
+              "controlId": "thq-2-lever-center",
+              "x": 0.523,
+              "y": 0.379,
+              "width": 0.098,
+              "height": 0.135
+            },
+            {
+              "controlId": "thq-2-lever-right",
+              "x": 0.737,
+              "y": 0.394,
+              "width": 0.112,
+              "height": 0.105
+            },
+            {
+              "controlId": "thq-2-a1",
+              "x": 0.311,
+              "y": 0.572,
+              "width": 0.061,
+              "height": 0.065
+            },
+            {
+              "controlId": "thq-2-a2",
+              "x": 0.435,
+              "y": 0.56,
+              "width": 0.059,
+              "height": 0.062
+            },
+            {
+              "controlId": "thq-2-a3",
+              "x": 0.602,
+              "y": 0.561,
+              "width": 0.062,
+              "height": 0.063
+            },
+            {
+              "controlId": "thq-2-a4",
+              "x": 0.725,
+              "y": 0.572,
+              "width": 0.063,
+              "height": 0.065
+            },
+            {
+              "controlId": "thq-2-b1",
+              "x": 0.316,
+              "y": 0.693,
+              "width": 0.055,
+              "height": 0.048
+            },
+            {
+              "controlId": "thq-2-b2",
+              "x": 0.716,
+              "y": 0.694,
+              "width": 0.055,
+              "height": 0.047
+            },
+            {
+              "controlId": "thq-2-c1",
+              "x": 0.434,
+              "y": 0.696,
+              "width": 0.067,
+              "height": 0.056
+            },
+            {
+              "controlId": "thq-2-c2",
+              "x": 0.599,
+              "y": 0.696,
+              "width": 0.067,
+              "height": 0.056
+            }
+          ]
+        },
+        {
+          "id": "sem-v-front",
+          "name": "SEM-V · Switches and levers",
+          "image": "Hardware/Images/vkb-gnx-sem-v-front.png",
+          "source": "https://vkbsimcontrollers.com/cdn/shop/files/17_SEM-V_4SH_1024_2.webp?v=1769865853",
+          "hotspots": [
+            {
+              "controlId": "sem-v-a1",
+              "x": 0.753,
+              "y": 0.555,
+              "width": 0.068,
+              "height": 0.057
+            },
+            {
+              "controlId": "sem-v-a2",
+              "x": 0.753,
+              "y": 0.65,
+              "width": 0.068,
+              "height": 0.057
+            },
+            {
+              "controlId": "sem-v-start",
+              "x": 0.69,
+              "y": 0.428,
+              "width": 0.07,
+              "height": 0.072
+            },
+            {
+              "controlId": "sem-v-b1",
+              "x": 0.41,
+              "y": 0.427,
+              "width": 0.07,
+              "height": 0.068
+            },
+            {
+              "controlId": "sem-v-b2",
+              "x": 0.498,
+              "y": 0.427,
+              "width": 0.07,
+              "height": 0.068
+            },
+            {
+              "controlId": "sem-v-b3",
+              "x": 0.585,
+              "y": 0.427,
+              "width": 0.07,
+              "height": 0.068
+            },
+            {
+              "controlId": "sem-v-sw1-up",
+              "x": 0.568,
+              "y": 0.603,
+              "width": 0.075,
+              "height": 0.148
+            },
+            {
+              "controlId": "sem-v-sw2-up",
+              "x": 0.462,
+              "y": 0.603,
+              "width": 0.075,
+              "height": 0.148
+            },
+            {
+              "controlId": "sem-v-c1",
+              "x": 0.485,
+              "y": 0.298,
+              "width": 0.08,
+              "height": 0.065
+            },
+            {
+              "controlId": "sem-v-mode-1",
+              "x": 0.643,
+              "y": 0.268,
+              "width": 0.1,
+              "height": 0.112
+            },
+            {
+              "controlId": "sem-v-flaps-1",
+              "x": 0.273,
+              "y": 0.472,
+              "width": 0.165,
+              "height": 0.088
+            },
+            {
+              "controlId": "sem-v-gear-up",
+              "x": 0.277,
+              "y": 0.248,
+              "width": 0.083,
+              "height": 0.103
+            }
+          ]
+        }
+      ],
+      "controls": [
+        {
+          "id": "thq-1-lever-left",
+          "name": "THQ 1 · Left throttle lever axis",
+          "kind": "Axis"
+        },
+        {
+          "id": "thq-1-lever-center",
+          "name": "THQ 1 · Center throttle lever axis",
+          "kind": "Axis"
+        },
+        {
+          "id": "thq-1-lever-right",
+          "name": "THQ 1 · Right throttle lever axis",
+          "kind": "Axis"
+        },
+        {
+          "id": "thq-1-a1",
+          "name": "THQ 1 · A1 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-1-a2",
+          "name": "THQ 1 · A2 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-1-a3",
+          "name": "THQ 1 · A3 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-1-a4",
+          "name": "THQ 1 · A4 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-1-b1",
+          "name": "THQ 1 · B1 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-1-b2",
+          "name": "THQ 1 · B2 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-1-c1",
+          "name": "THQ 1 · C1 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-1-c2",
+          "name": "THQ 1 · C2 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-2-lever-left",
+          "name": "THQ 2 · Left throttle lever axis",
+          "kind": "Axis"
+        },
+        {
+          "id": "thq-2-lever-center",
+          "name": "THQ 2 · Center throttle lever axis",
+          "kind": "Axis"
+        },
+        {
+          "id": "thq-2-lever-right",
+          "name": "THQ 2 · Right throttle lever axis",
+          "kind": "Axis"
+        },
+        {
+          "id": "thq-2-a1",
+          "name": "THQ 2 · A1 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-2-a2",
+          "name": "THQ 2 · A2 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-2-a3",
+          "name": "THQ 2 · A3 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-2-a4",
+          "name": "THQ 2 · A4 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-2-b1",
+          "name": "THQ 2 · B1 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-2-b2",
+          "name": "THQ 2 · B2 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-2-c1",
+          "name": "THQ 2 · C1 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-2-c2",
+          "name": "THQ 2 · C2 button",
+          "kind": "Button"
+        },
+        {
+          "id": "sem-v-a1",
+          "name": "SEM-V · A1 button",
+          "kind": "Button"
+        },
+        {
+          "id": "sem-v-a2",
+          "name": "SEM-V · A2 button",
+          "kind": "Button"
+        },
+        {
+          "id": "sem-v-b1",
+          "name": "SEM-V · B1 button",
+          "kind": "Button"
+        },
+        {
+          "id": "sem-v-b2",
+          "name": "SEM-V · B2 button",
+          "kind": "Button"
+        },
+        {
+          "id": "sem-v-b3",
+          "name": "SEM-V · B3 button",
+          "kind": "Button"
+        },
+        {
+          "id": "sem-v-c1",
+          "name": "SEM-V · C1 button",
+          "kind": "Button"
+        },
+        {
+          "id": "sem-v-start",
+          "name": "SEM-V · Start button",
+          "kind": "Button"
+        },
+        {
+          "id": "sem-v-sw1-up",
+          "name": "SEM-V · SW1 up",
+          "kind": "Button",
+          "location": "sem-v-sw1"
+        },
+        {
+          "id": "sem-v-sw1-press",
+          "name": "SEM-V · SW1 center press",
+          "kind": "Button",
+          "location": "sem-v-sw1"
+        },
+        {
+          "id": "sem-v-sw1-down",
+          "name": "SEM-V · SW1 down",
+          "kind": "Button",
+          "location": "sem-v-sw1"
+        },
+        {
+          "id": "sem-v-sw2-up",
+          "name": "SEM-V · SW2 up",
+          "kind": "Button",
+          "location": "sem-v-sw2"
+        },
+        {
+          "id": "sem-v-sw2-press",
+          "name": "SEM-V · SW2 center press",
+          "kind": "Button",
+          "location": "sem-v-sw2"
+        },
+        {
+          "id": "sem-v-sw2-down",
+          "name": "SEM-V · SW2 down",
+          "kind": "Button",
+          "location": "sem-v-sw2"
+        },
+        {
+          "id": "sem-v-mode-1",
+          "name": "SEM-V · Mode dial position 1",
+          "kind": "Button",
+          "location": "sem-v-mode-selector",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "sem-v-mode-2",
+          "name": "SEM-V · Mode dial position 2",
+          "kind": "Button",
+          "location": "sem-v-mode-selector",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "sem-v-mode-3",
+          "name": "SEM-V · Mode dial position 3",
+          "kind": "Button",
+          "location": "sem-v-mode-selector",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "sem-v-mode-4",
+          "name": "SEM-V · Mode dial position 4",
+          "kind": "Button",
+          "location": "sem-v-mode-selector",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "sem-v-flaps-1",
+          "name": "SEM-V · Flaps lever position 1",
+          "kind": "Button",
+          "location": "sem-v-flaps",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "sem-v-flaps-2",
+          "name": "SEM-V · Flaps lever position 2",
+          "kind": "Button",
+          "location": "sem-v-flaps",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "sem-v-flaps-3",
+          "name": "SEM-V · Flaps lever position 3",
+          "kind": "Button",
+          "location": "sem-v-flaps",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "sem-v-flaps-4",
+          "name": "SEM-V · Flaps lever position 4",
+          "kind": "Button",
+          "location": "sem-v-flaps",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "sem-v-flaps-axis",
+          "name": "SEM-V · Flaps lever axis",
+          "kind": "Axis",
+          "location": "sem-v-flaps"
+        },
+        {
+          "id": "sem-v-gear-up",
+          "name": "SEM-V · Landing gear lever up",
+          "kind": "Button",
+          "location": "sem-v-gear",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "sem-v-gear-middle",
+          "name": "SEM-V · Landing gear lever middle",
+          "kind": "Button",
+          "location": "sem-v-gear",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "sem-v-gear-down",
+          "name": "SEM-V · Landing gear lever down",
+          "kind": "Button",
+          "location": "sem-v-gear",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "sem-v-gear-axis",
+          "name": "SEM-V · Landing gear lever axis",
+          "kind": "Axis",
+          "location": "sem-v-gear"
+        }
+      ]
+    },
+    {
+      "id": "vkb-gnx-dual-thq-sem-fsm-ga",
+      "references": [
+        "https://flightsimcontrols.com/product-category/nxt-throttle-combos/",
+        "https://vkbsimcontrollers.com/products/gnx-thq-throttle-quadrant-us",
+        "https://cdn.shopify.com/s/files/1/0808/7827/2731/files/VKB-THQ-v1.0.pdf?v=1769327122",
+        "https://vkbsimcontrollers.com/products/gnx-sem-side-extension-module-us",
+        "https://cdn.shopify.com/s/files/1/0808/7827/2731/files/VKB-SEM-v1.0.pdf?v=1769327122",
+        "https://vkbsimcontrollers.com/products/gnx-fsm-ga-front-switchboard-module-general-aviation-us",
+        "https://cdn.shopify.com/s/files/1/0808/7827/2731/files/VKB-FSM-GA-v1.0.pdf?v=1769327122"
+      ],
+      "referenceNotes": [
+        "Use as one plan device when modules share a single GNX USB controller. Axis and button numbering depends on VKB configuration. Use Learn Input."
+      ],
+      "views": [
+        {
+          "id": "thq-1-top",
+          "name": "THQ 1 · Levers and buttons",
+          "image": "Hardware/Images/vkb-gnx-thq-top.png",
+          "source": "https://vkbsimcontrollers.com/cdn/shop/files/15_THQ_4SH_750_4.webp?v=1769865742",
+          "hotspots": [
+            {
+              "controlId": "thq-1-lever-left",
+              "x": 0.303,
+              "y": 0.38,
+              "width": 0.124,
+              "height": 0.106
+            },
+            {
+              "controlId": "thq-1-lever-center",
+              "x": 0.523,
+              "y": 0.379,
+              "width": 0.098,
+              "height": 0.135
+            },
+            {
+              "controlId": "thq-1-lever-right",
+              "x": 0.737,
+              "y": 0.394,
+              "width": 0.112,
+              "height": 0.105
+            },
+            {
+              "controlId": "thq-1-a1",
+              "x": 0.311,
+              "y": 0.572,
+              "width": 0.061,
+              "height": 0.065
+            },
+            {
+              "controlId": "thq-1-a2",
+              "x": 0.435,
+              "y": 0.56,
+              "width": 0.059,
+              "height": 0.062
+            },
+            {
+              "controlId": "thq-1-a3",
+              "x": 0.602,
+              "y": 0.561,
+              "width": 0.062,
+              "height": 0.063
+            },
+            {
+              "controlId": "thq-1-a4",
+              "x": 0.725,
+              "y": 0.572,
+              "width": 0.063,
+              "height": 0.065
+            },
+            {
+              "controlId": "thq-1-b1",
+              "x": 0.316,
+              "y": 0.693,
+              "width": 0.055,
+              "height": 0.048
+            },
+            {
+              "controlId": "thq-1-b2",
+              "x": 0.716,
+              "y": 0.694,
+              "width": 0.055,
+              "height": 0.047
+            },
+            {
+              "controlId": "thq-1-c1",
+              "x": 0.434,
+              "y": 0.696,
+              "width": 0.067,
+              "height": 0.056
+            },
+            {
+              "controlId": "thq-1-c2",
+              "x": 0.599,
+              "y": 0.696,
+              "width": 0.067,
+              "height": 0.056
+            }
+          ]
+        },
+        {
+          "id": "thq-2-top",
+          "name": "THQ 2 · Levers and buttons",
+          "image": "Hardware/Images/vkb-gnx-thq-top.png",
+          "source": "https://vkbsimcontrollers.com/cdn/shop/files/15_THQ_4SH_750_4.webp?v=1769865742",
+          "hotspots": [
+            {
+              "controlId": "thq-2-lever-left",
+              "x": 0.303,
+              "y": 0.38,
+              "width": 0.124,
+              "height": 0.106
+            },
+            {
+              "controlId": "thq-2-lever-center",
+              "x": 0.523,
+              "y": 0.379,
+              "width": 0.098,
+              "height": 0.135
+            },
+            {
+              "controlId": "thq-2-lever-right",
+              "x": 0.737,
+              "y": 0.394,
+              "width": 0.112,
+              "height": 0.105
+            },
+            {
+              "controlId": "thq-2-a1",
+              "x": 0.311,
+              "y": 0.572,
+              "width": 0.061,
+              "height": 0.065
+            },
+            {
+              "controlId": "thq-2-a2",
+              "x": 0.435,
+              "y": 0.56,
+              "width": 0.059,
+              "height": 0.062
+            },
+            {
+              "controlId": "thq-2-a3",
+              "x": 0.602,
+              "y": 0.561,
+              "width": 0.062,
+              "height": 0.063
+            },
+            {
+              "controlId": "thq-2-a4",
+              "x": 0.725,
+              "y": 0.572,
+              "width": 0.063,
+              "height": 0.065
+            },
+            {
+              "controlId": "thq-2-b1",
+              "x": 0.316,
+              "y": 0.693,
+              "width": 0.055,
+              "height": 0.048
+            },
+            {
+              "controlId": "thq-2-b2",
+              "x": 0.716,
+              "y": 0.694,
+              "width": 0.055,
+              "height": 0.047
+            },
+            {
+              "controlId": "thq-2-c1",
+              "x": 0.434,
+              "y": 0.696,
+              "width": 0.067,
+              "height": 0.056
+            },
+            {
+              "controlId": "thq-2-c2",
+              "x": 0.599,
+              "y": 0.696,
+              "width": 0.067,
+              "height": 0.056
+            }
+          ]
+        },
+        {
+          "id": "sem-front",
+          "name": "SEM · Front panel",
+          "image": "Hardware/Images/vkb-gnx-sem-front.png",
+          "source": "https://vkbsimcontrollers.com/cdn/shop/files/14_SEM_4SH_750_1.webp?v=1769865326",
+          "hotspots": [
+            {
+              "controlId": "sem-a1",
+              "x": 0.304,
+              "y": 0.324,
+              "width": 0.051,
+              "height": 0.032
+            },
+            {
+              "controlId": "sem-a2",
+              "x": 0.3,
+              "y": 0.363,
+              "width": 0.051,
+              "height": 0.033
+            },
+            {
+              "controlId": "sem-start",
+              "x": 0.343,
+              "y": 0.444,
+              "width": 0.049,
+              "height": 0.038
+            },
+            {
+              "controlId": "sem-b1",
+              "x": 0.437,
+              "y": 0.446,
+              "width": 0.055,
+              "height": 0.05
+            },
+            {
+              "controlId": "sem-b2",
+              "x": 0.511,
+              "y": 0.446,
+              "width": 0.055,
+              "height": 0.05
+            },
+            {
+              "controlId": "sem-b3",
+              "x": 0.585,
+              "y": 0.446,
+              "width": 0.054,
+              "height": 0.05
+            },
+            {
+              "controlId": "sem-sw1-up",
+              "x": 0.455,
+              "y": 0.352,
+              "width": 0.058,
+              "height": 0.08
+            },
+            {
+              "controlId": "sem-sw2-up",
+              "x": 0.542,
+              "y": 0.352,
+              "width": 0.058,
+              "height": 0.08
+            },
+            {
+              "controlId": "sem-c1",
+              "x": 0.52,
+              "y": 0.589,
+              "width": 0.056,
+              "height": 0.056
+            },
+            {
+              "controlId": "sem-mode-1",
+              "x": 0.376,
+              "y": 0.58,
+              "width": 0.09,
+              "height": 0.087
+            },
+            {
+              "controlId": "sem-flaps-1",
+              "x": 0.7,
+              "y": 0.28,
+              "width": 0.125,
+              "height": 0.076
+            },
+            {
+              "controlId": "sem-gear-up",
+              "x": 0.702,
+              "y": 0.574,
+              "width": 0.063,
+              "height": 0.073
+            }
+          ]
+        },
+        {
+          "id": "sem-angled",
+          "name": "SEM · Levers and switches",
+          "image": "Hardware/Images/vkb-gnx-sem-angled.png",
+          "source": "https://vkbsimcontrollers.com/cdn/shop/files/14_SEM_4SH_750_1_2.webp?v=1769865326",
+          "hotspots": [
+            {
+              "controlId": "sem-a1",
+              "x": 0.279,
+              "y": 0.412,
+              "width": 0.059,
+              "height": 0.04
+            },
+            {
+              "controlId": "sem-a2",
+              "x": 0.33,
+              "y": 0.451,
+              "width": 0.058,
+              "height": 0.038
+            },
+            {
+              "controlId": "sem-start",
+              "x": 0.448,
+              "y": 0.5,
+              "width": 0.046,
+              "height": 0.042
+            },
+            {
+              "controlId": "sem-b1",
+              "x": 0.515,
+              "y": 0.461,
+              "width": 0.055,
+              "height": 0.054
+            },
+            {
+              "controlId": "sem-b2",
+              "x": 0.567,
+              "y": 0.434,
+              "width": 0.055,
+              "height": 0.049
+            },
+            {
+              "controlId": "sem-b3",
+              "x": 0.62,
+              "y": 0.404,
+              "width": 0.057,
+              "height": 0.048
+            },
+            {
+              "controlId": "sem-sw1-up",
+              "x": 0.415,
+              "y": 0.383,
+              "width": 0.096,
+              "height": 0.071
+            },
+            {
+              "controlId": "sem-sw2-up",
+              "x": 0.482,
+              "y": 0.353,
+              "width": 0.091,
+              "height": 0.074
+            },
+            {
+              "controlId": "sem-c1",
+              "x": 0.655,
+              "y": 0.567,
+              "width": 0.045,
+              "height": 0.073
+            },
+            {
+              "controlId": "sem-mode-1",
+              "x": 0.571,
+              "y": 0.617,
+              "width": 0.102,
+              "height": 0.082
+            },
+            {
+              "controlId": "sem-flaps-1",
+              "x": 0.619,
+              "y": 0.22,
+              "width": 0.118,
+              "height": 0.091
+            },
+            {
+              "controlId": "sem-gear-up",
+              "x": 0.792,
+              "y": 0.476,
+              "width": 0.1,
+              "height": 0.035
+            }
+          ]
+        },
+        {
+          "id": "fsm-ga-front",
+          "name": "FSM-GA · Face and encoders",
+          "image": "Hardware/Images/vkb-gnx-fsm-ga-front.png",
+          "source": "https://vkbsimcontrollers.com/cdn/shop/files/16_FSM-GA_4SH_750_2.webp?v=1769347364",
+          "hotspots": [
+            {
+              "controlId": "fsm-ga-hdg",
+              "x": 0.168,
+              "y": 0.397,
+              "width": 0.055,
+              "height": 0.047
+            },
+            {
+              "controlId": "fsm-ga-trk",
+              "x": 0.168,
+              "y": 0.465,
+              "width": 0.055,
+              "height": 0.048
+            },
+            {
+              "controlId": "fsm-ga-nav",
+              "x": 0.168,
+              "y": 0.533,
+              "width": 0.055,
+              "height": 0.048
+            },
+            {
+              "controlId": "fsm-ga-apr",
+              "x": 0.168,
+              "y": 0.602,
+              "width": 0.055,
+              "height": 0.048
+            },
+            {
+              "controlId": "fsm-ga-alt",
+              "x": 0.837,
+              "y": 0.397,
+              "width": 0.053,
+              "height": 0.045
+            },
+            {
+              "controlId": "fsm-ga-lvl",
+              "x": 0.838,
+              "y": 0.465,
+              "width": 0.053,
+              "height": 0.045
+            },
+            {
+              "controlId": "fsm-ga-vnav",
+              "x": 0.838,
+              "y": 0.533,
+              "width": 0.053,
+              "height": 0.047
+            },
+            {
+              "controlId": "fsm-ga-ias",
+              "x": 0.838,
+              "y": 0.602,
+              "width": 0.053,
+              "height": 0.047
+            },
+            {
+              "controlId": "fsm-ga-ap",
+              "x": 0.432,
+              "y": 0.363,
+              "width": 0.07,
+              "height": 0.048
+            },
+            {
+              "controlId": "fsm-ga-fd",
+              "x": 0.572,
+              "y": 0.363,
+              "width": 0.07,
+              "height": 0.048
+            },
+            {
+              "controlId": "fsm-ga-yd",
+              "x": 0.502,
+              "y": 0.45,
+              "width": 0.072,
+              "height": 0.048
+            },
+            {
+              "controlId": "fsm-ga-vs",
+              "x": 0.463,
+              "y": 0.555,
+              "width": 0.07,
+              "height": 0.048
+            },
+            {
+              "controlId": "fsm-ga-avionic",
+              "x": 0.32,
+              "y": 0.677,
+              "width": 0.072,
+              "height": 0.048
+            },
+            {
+              "controlId": "fsm-ga-landing-lights",
+              "x": 0.44,
+              "y": 0.675,
+              "width": 0.073,
+              "height": 0.048
+            },
+            {
+              "controlId": "fsm-ga-strobe",
+              "x": 0.563,
+              "y": 0.675,
+              "width": 0.072,
+              "height": 0.048
+            },
+            {
+              "controlId": "fsm-ga-nav-lights",
+              "x": 0.687,
+              "y": 0.675,
+              "width": 0.073,
+              "height": 0.048
+            },
+            {
+              "controlId": "fsm-ga-heading-encoder-press",
+              "x": 0.333,
+              "y": 0.428,
+              "width": 0.09,
+              "height": 0.092
+            },
+            {
+              "controlId": "fsm-ga-altitude-encoder-press",
+              "x": 0.67,
+              "y": 0.43,
+              "width": 0.093,
+              "height": 0.092
+            },
+            {
+              "controlId": "fsm-ga-vertical-speed-wheel-up",
+              "x": 0.562,
+              "y": 0.555,
+              "width": 0.057,
+              "height": 0.11
+            }
+          ]
+        }
+      ],
+      "controls": [
+        {
+          "id": "thq-1-lever-left",
+          "name": "THQ 1 · Left throttle lever axis",
+          "kind": "Axis"
+        },
+        {
+          "id": "thq-1-lever-center",
+          "name": "THQ 1 · Center throttle lever axis",
+          "kind": "Axis"
+        },
+        {
+          "id": "thq-1-lever-right",
+          "name": "THQ 1 · Right throttle lever axis",
+          "kind": "Axis"
+        },
+        {
+          "id": "thq-1-a1",
+          "name": "THQ 1 · A1 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-1-a2",
+          "name": "THQ 1 · A2 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-1-a3",
+          "name": "THQ 1 · A3 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-1-a4",
+          "name": "THQ 1 · A4 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-1-b1",
+          "name": "THQ 1 · B1 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-1-b2",
+          "name": "THQ 1 · B2 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-1-c1",
+          "name": "THQ 1 · C1 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-1-c2",
+          "name": "THQ 1 · C2 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-2-lever-left",
+          "name": "THQ 2 · Left throttle lever axis",
+          "kind": "Axis"
+        },
+        {
+          "id": "thq-2-lever-center",
+          "name": "THQ 2 · Center throttle lever axis",
+          "kind": "Axis"
+        },
+        {
+          "id": "thq-2-lever-right",
+          "name": "THQ 2 · Right throttle lever axis",
+          "kind": "Axis"
+        },
+        {
+          "id": "thq-2-a1",
+          "name": "THQ 2 · A1 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-2-a2",
+          "name": "THQ 2 · A2 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-2-a3",
+          "name": "THQ 2 · A3 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-2-a4",
+          "name": "THQ 2 · A4 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-2-b1",
+          "name": "THQ 2 · B1 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-2-b2",
+          "name": "THQ 2 · B2 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-2-c1",
+          "name": "THQ 2 · C1 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-2-c2",
+          "name": "THQ 2 · C2 button",
+          "kind": "Button"
+        },
+        {
+          "id": "sem-a1",
+          "name": "SEM · A1 button",
+          "kind": "Button"
+        },
+        {
+          "id": "sem-a2",
+          "name": "SEM · A2 button",
+          "kind": "Button"
+        },
+        {
+          "id": "sem-b1",
+          "name": "SEM · B1 button",
+          "kind": "Button"
+        },
+        {
+          "id": "sem-b2",
+          "name": "SEM · B2 button",
+          "kind": "Button"
+        },
+        {
+          "id": "sem-b3",
+          "name": "SEM · B3 button",
+          "kind": "Button"
+        },
+        {
+          "id": "sem-c1",
+          "name": "SEM · C1 button",
+          "kind": "Button"
+        },
+        {
+          "id": "sem-start",
+          "name": "SEM · Start button",
+          "kind": "Button"
+        },
+        {
+          "id": "sem-sw1-up",
+          "name": "SEM · SW1 up",
+          "kind": "Button",
+          "location": "sem-sw1"
+        },
+        {
+          "id": "sem-sw1-press",
+          "name": "SEM · SW1 center press",
+          "kind": "Button",
+          "location": "sem-sw1"
+        },
+        {
+          "id": "sem-sw1-down",
+          "name": "SEM · SW1 down",
+          "kind": "Button",
+          "location": "sem-sw1"
+        },
+        {
+          "id": "sem-sw2-up",
+          "name": "SEM · SW2 up",
+          "kind": "Button",
+          "location": "sem-sw2"
+        },
+        {
+          "id": "sem-sw2-press",
+          "name": "SEM · SW2 center press",
+          "kind": "Button",
+          "location": "sem-sw2"
+        },
+        {
+          "id": "sem-sw2-down",
+          "name": "SEM · SW2 down",
+          "kind": "Button",
+          "location": "sem-sw2"
+        },
+        {
+          "id": "sem-mode-1",
+          "name": "SEM · Mode dial position 1",
+          "kind": "Button",
+          "location": "sem-mode-selector",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "sem-mode-2",
+          "name": "SEM · Mode dial position 2",
+          "kind": "Button",
+          "location": "sem-mode-selector",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "sem-mode-3",
+          "name": "SEM · Mode dial position 3",
+          "kind": "Button",
+          "location": "sem-mode-selector",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "sem-mode-4",
+          "name": "SEM · Mode dial position 4",
+          "kind": "Button",
+          "location": "sem-mode-selector",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "sem-flaps-1",
+          "name": "SEM · Flaps lever position 1",
+          "kind": "Button",
+          "location": "sem-flaps",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "sem-flaps-2",
+          "name": "SEM · Flaps lever position 2",
+          "kind": "Button",
+          "location": "sem-flaps",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "sem-flaps-3",
+          "name": "SEM · Flaps lever position 3",
+          "kind": "Button",
+          "location": "sem-flaps",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "sem-flaps-4",
+          "name": "SEM · Flaps lever position 4",
+          "kind": "Button",
+          "location": "sem-flaps",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "sem-flaps-axis",
+          "name": "SEM · Flaps lever axis",
+          "kind": "Axis",
+          "location": "sem-flaps"
+        },
+        {
+          "id": "sem-gear-up",
+          "name": "SEM · Landing gear lever up",
+          "kind": "Button",
+          "location": "sem-gear",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "sem-gear-middle",
+          "name": "SEM · Landing gear lever middle",
+          "kind": "Button",
+          "location": "sem-gear",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "sem-gear-down",
+          "name": "SEM · Landing gear lever down",
+          "kind": "Button",
+          "location": "sem-gear",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "sem-gear-axis",
+          "name": "SEM · Landing gear lever axis",
+          "kind": "Axis",
+          "location": "sem-gear"
+        },
+        {
+          "id": "fsm-ga-hdg",
+          "name": "FSM-GA · HDG button",
+          "kind": "Button"
+        },
+        {
+          "id": "fsm-ga-trk",
+          "name": "FSM-GA · TRK button",
+          "kind": "Button"
+        },
+        {
+          "id": "fsm-ga-nav",
+          "name": "FSM-GA · NAV button",
+          "kind": "Button"
+        },
+        {
+          "id": "fsm-ga-apr",
+          "name": "FSM-GA · APR button",
+          "kind": "Button"
+        },
+        {
+          "id": "fsm-ga-alt",
+          "name": "FSM-GA · ALT button",
+          "kind": "Button"
+        },
+        {
+          "id": "fsm-ga-lvl",
+          "name": "FSM-GA · LVL button",
+          "kind": "Button"
+        },
+        {
+          "id": "fsm-ga-vnav",
+          "name": "FSM-GA · VNAV button",
+          "kind": "Button"
+        },
+        {
+          "id": "fsm-ga-ias",
+          "name": "FSM-GA · IAS button",
+          "kind": "Button"
+        },
+        {
+          "id": "fsm-ga-ap",
+          "name": "FSM-GA · AP button",
+          "kind": "Button"
+        },
+        {
+          "id": "fsm-ga-fd",
+          "name": "FSM-GA · FD button",
+          "kind": "Button"
+        },
+        {
+          "id": "fsm-ga-yd",
+          "name": "FSM-GA · YD button",
+          "kind": "Button"
+        },
+        {
+          "id": "fsm-ga-vs",
+          "name": "FSM-GA · VS button",
+          "kind": "Button"
+        },
+        {
+          "id": "fsm-ga-avionic",
+          "name": "FSM-GA · AVIONIC button",
+          "kind": "Button"
+        },
+        {
+          "id": "fsm-ga-landing-lights",
+          "name": "FSM-GA · LANDING LIGHTS button",
+          "kind": "Button"
+        },
+        {
+          "id": "fsm-ga-strobe",
+          "name": "FSM-GA · STROBE button",
+          "kind": "Button"
+        },
+        {
+          "id": "fsm-ga-nav-lights",
+          "name": "FSM-GA · NAV LIGHTS button",
+          "kind": "Button"
+        },
+        {
+          "id": "fsm-ga-heading-encoder-press",
+          "name": "FSM-GA · HDG / TRK encoder center press",
+          "kind": "Button",
+          "location": "fsm-ga-heading-encoder"
+        },
+        {
+          "id": "fsm-ga-heading-encoder-cw",
+          "name": "FSM-GA · HDG / TRK encoder clockwise",
+          "kind": "Button",
+          "location": "fsm-ga-heading-encoder"
+        },
+        {
+          "id": "fsm-ga-heading-encoder-ccw",
+          "name": "FSM-GA · HDG / TRK encoder counterclockwise",
+          "kind": "Button",
+          "location": "fsm-ga-heading-encoder"
+        },
+        {
+          "id": "fsm-ga-altitude-encoder-press",
+          "name": "FSM-GA · ALT SEL encoder center press",
+          "kind": "Button",
+          "location": "fsm-ga-altitude-encoder"
+        },
+        {
+          "id": "fsm-ga-altitude-encoder-cw",
+          "name": "FSM-GA · ALT SEL encoder clockwise",
+          "kind": "Button",
+          "location": "fsm-ga-altitude-encoder"
+        },
+        {
+          "id": "fsm-ga-altitude-encoder-ccw",
+          "name": "FSM-GA · ALT SEL encoder counterclockwise",
+          "kind": "Button",
+          "location": "fsm-ga-altitude-encoder"
+        },
+        {
+          "id": "fsm-ga-vertical-speed-wheel-up",
+          "name": "FSM-GA · VS wheel up",
+          "kind": "Button",
+          "location": "fsm-ga-vertical-speed-wheel"
+        },
+        {
+          "id": "fsm-ga-vertical-speed-wheel-down",
+          "name": "FSM-GA · VS wheel down",
+          "kind": "Button",
+          "location": "fsm-ga-vertical-speed-wheel"
+        }
+      ]
+    },
+    {
+      "id": "vkb-gnx-dual-thq-sem-v-thq-v",
+      "references": [
+        "https://flightsimcontrols.com/product-category/nxt-throttle-combos/",
+        "https://vkbsimcontrollers.com/products/gnx-dual-thq-thq-v-sem-v-combo",
+        "https://vkbsimcontrollers.com/products/gnx-thq-throttle-quadrant-us",
+        "https://cdn.shopify.com/s/files/1/0808/7827/2731/files/VKB-THQ-v1.0.pdf?v=1769327122",
+        "https://vkbsimcontrollers.com/products/gnx-sem-v-side-extension-module-vertical-us",
+        "https://cdn.shopify.com/s/files/1/0808/7827/2731/files/VKB-SEM-V-v1.0.pdf?v=1769327122",
+        "https://vkbsimcontrollers.com/products/gnx-thq-v-throttle-quadrant-vertical-us",
+        "https://cdn.shopify.com/s/files/1/0551/4739/7238/files/VKB-THQ-V-v1.0.pdf?v=1733172045"
+      ],
+      "referenceNotes": [
+        "Use as one plan device when modules share a single GNX USB controller. Axis and button numbering depends on VKB configuration. Use Learn Input."
+      ],
+      "views": [
+        {
+          "id": "thq-1-top",
+          "name": "THQ 1 · Levers and buttons",
+          "image": "Hardware/Images/vkb-gnx-thq-top.png",
+          "source": "https://vkbsimcontrollers.com/cdn/shop/files/15_THQ_4SH_750_4.webp?v=1769865742",
+          "hotspots": [
+            {
+              "controlId": "thq-1-lever-left",
+              "x": 0.303,
+              "y": 0.38,
+              "width": 0.124,
+              "height": 0.106
+            },
+            {
+              "controlId": "thq-1-lever-center",
+              "x": 0.523,
+              "y": 0.379,
+              "width": 0.098,
+              "height": 0.135
+            },
+            {
+              "controlId": "thq-1-lever-right",
+              "x": 0.737,
+              "y": 0.394,
+              "width": 0.112,
+              "height": 0.105
+            },
+            {
+              "controlId": "thq-1-a1",
+              "x": 0.311,
+              "y": 0.572,
+              "width": 0.061,
+              "height": 0.065
+            },
+            {
+              "controlId": "thq-1-a2",
+              "x": 0.435,
+              "y": 0.56,
+              "width": 0.059,
+              "height": 0.062
+            },
+            {
+              "controlId": "thq-1-a3",
+              "x": 0.602,
+              "y": 0.561,
+              "width": 0.062,
+              "height": 0.063
+            },
+            {
+              "controlId": "thq-1-a4",
+              "x": 0.725,
+              "y": 0.572,
+              "width": 0.063,
+              "height": 0.065
+            },
+            {
+              "controlId": "thq-1-b1",
+              "x": 0.316,
+              "y": 0.693,
+              "width": 0.055,
+              "height": 0.048
+            },
+            {
+              "controlId": "thq-1-b2",
+              "x": 0.716,
+              "y": 0.694,
+              "width": 0.055,
+              "height": 0.047
+            },
+            {
+              "controlId": "thq-1-c1",
+              "x": 0.434,
+              "y": 0.696,
+              "width": 0.067,
+              "height": 0.056
+            },
+            {
+              "controlId": "thq-1-c2",
+              "x": 0.599,
+              "y": 0.696,
+              "width": 0.067,
+              "height": 0.056
+            }
+          ]
+        },
+        {
+          "id": "thq-2-top",
+          "name": "THQ 2 · Levers and buttons",
+          "image": "Hardware/Images/vkb-gnx-thq-top.png",
+          "source": "https://vkbsimcontrollers.com/cdn/shop/files/15_THQ_4SH_750_4.webp?v=1769865742",
+          "hotspots": [
+            {
+              "controlId": "thq-2-lever-left",
+              "x": 0.303,
+              "y": 0.38,
+              "width": 0.124,
+              "height": 0.106
+            },
+            {
+              "controlId": "thq-2-lever-center",
+              "x": 0.523,
+              "y": 0.379,
+              "width": 0.098,
+              "height": 0.135
+            },
+            {
+              "controlId": "thq-2-lever-right",
+              "x": 0.737,
+              "y": 0.394,
+              "width": 0.112,
+              "height": 0.105
+            },
+            {
+              "controlId": "thq-2-a1",
+              "x": 0.311,
+              "y": 0.572,
+              "width": 0.061,
+              "height": 0.065
+            },
+            {
+              "controlId": "thq-2-a2",
+              "x": 0.435,
+              "y": 0.56,
+              "width": 0.059,
+              "height": 0.062
+            },
+            {
+              "controlId": "thq-2-a3",
+              "x": 0.602,
+              "y": 0.561,
+              "width": 0.062,
+              "height": 0.063
+            },
+            {
+              "controlId": "thq-2-a4",
+              "x": 0.725,
+              "y": 0.572,
+              "width": 0.063,
+              "height": 0.065
+            },
+            {
+              "controlId": "thq-2-b1",
+              "x": 0.316,
+              "y": 0.693,
+              "width": 0.055,
+              "height": 0.048
+            },
+            {
+              "controlId": "thq-2-b2",
+              "x": 0.716,
+              "y": 0.694,
+              "width": 0.055,
+              "height": 0.047
+            },
+            {
+              "controlId": "thq-2-c1",
+              "x": 0.434,
+              "y": 0.696,
+              "width": 0.067,
+              "height": 0.056
+            },
+            {
+              "controlId": "thq-2-c2",
+              "x": 0.599,
+              "y": 0.696,
+              "width": 0.067,
+              "height": 0.056
+            }
+          ]
+        },
+        {
+          "id": "sem-v-front",
+          "name": "SEM-V · Switches and levers",
+          "image": "Hardware/Images/vkb-gnx-sem-v-front.png",
+          "source": "https://vkbsimcontrollers.com/cdn/shop/files/17_SEM-V_4SH_1024_2.webp?v=1769865853",
+          "hotspots": [
+            {
+              "controlId": "sem-v-a1",
+              "x": 0.753,
+              "y": 0.555,
+              "width": 0.068,
+              "height": 0.057
+            },
+            {
+              "controlId": "sem-v-a2",
+              "x": 0.753,
+              "y": 0.65,
+              "width": 0.068,
+              "height": 0.057
+            },
+            {
+              "controlId": "sem-v-start",
+              "x": 0.69,
+              "y": 0.428,
+              "width": 0.07,
+              "height": 0.072
+            },
+            {
+              "controlId": "sem-v-b1",
+              "x": 0.41,
+              "y": 0.427,
+              "width": 0.07,
+              "height": 0.068
+            },
+            {
+              "controlId": "sem-v-b2",
+              "x": 0.498,
+              "y": 0.427,
+              "width": 0.07,
+              "height": 0.068
+            },
+            {
+              "controlId": "sem-v-b3",
+              "x": 0.585,
+              "y": 0.427,
+              "width": 0.07,
+              "height": 0.068
+            },
+            {
+              "controlId": "sem-v-sw1-up",
+              "x": 0.568,
+              "y": 0.603,
+              "width": 0.075,
+              "height": 0.148
+            },
+            {
+              "controlId": "sem-v-sw2-up",
+              "x": 0.462,
+              "y": 0.603,
+              "width": 0.075,
+              "height": 0.148
+            },
+            {
+              "controlId": "sem-v-c1",
+              "x": 0.485,
+              "y": 0.298,
+              "width": 0.08,
+              "height": 0.065
+            },
+            {
+              "controlId": "sem-v-mode-1",
+              "x": 0.643,
+              "y": 0.268,
+              "width": 0.1,
+              "height": 0.112
+            },
+            {
+              "controlId": "sem-v-flaps-1",
+              "x": 0.273,
+              "y": 0.472,
+              "width": 0.165,
+              "height": 0.088
+            },
+            {
+              "controlId": "sem-v-gear-up",
+              "x": 0.277,
+              "y": 0.248,
+              "width": 0.083,
+              "height": 0.103
+            }
+          ]
+        },
+        {
+          "id": "thq-v-front",
+          "name": "THQ-V · Levers and buttons",
+          "image": "Hardware/Images/vkb-gnx-thq-v-front.png",
+          "source": "https://vkbsimcontrollers.com/cdn/shop/files/18_THQ-V_4SH_750_2.webp?v=1769865540",
+          "hotspots": [
+            {
+              "controlId": "thq-v-lever-left",
+              "x": 0.283,
+              "y": 0.628,
+              "width": 0.142,
+              "height": 0.125
+            },
+            {
+              "controlId": "thq-v-lever-center",
+              "x": 0.513,
+              "y": 0.645,
+              "width": 0.12,
+              "height": 0.152
+            },
+            {
+              "controlId": "thq-v-lever-right",
+              "x": 0.728,
+              "y": 0.628,
+              "width": 0.143,
+              "height": 0.125
+            },
+            {
+              "controlId": "thq-v-a1",
+              "x": 0.73,
+              "y": 0.427,
+              "width": 0.063,
+              "height": 0.065
+            },
+            {
+              "controlId": "thq-v-a2",
+              "x": 0.598,
+              "y": 0.44,
+              "width": 0.063,
+              "height": 0.062
+            },
+            {
+              "controlId": "thq-v-a3",
+              "x": 0.415,
+              "y": 0.442,
+              "width": 0.062,
+              "height": 0.06
+            },
+            {
+              "controlId": "thq-v-a4",
+              "x": 0.283,
+              "y": 0.425,
+              "width": 0.062,
+              "height": 0.067
+            },
+            {
+              "controlId": "thq-v-b1",
+              "x": 0.725,
+              "y": 0.288,
+              "width": 0.068,
+              "height": 0.05
+            },
+            {
+              "controlId": "thq-v-b2",
+              "x": 0.287,
+              "y": 0.288,
+              "width": 0.068,
+              "height": 0.05
+            },
+            {
+              "controlId": "thq-v-c1",
+              "x": 0.595,
+              "y": 0.295,
+              "width": 0.077,
+              "height": 0.067
+            },
+            {
+              "controlId": "thq-v-c2",
+              "x": 0.413,
+              "y": 0.295,
+              "width": 0.073,
+              "height": 0.067
+            }
+          ]
+        }
+      ],
+      "controls": [
+        {
+          "id": "thq-1-lever-left",
+          "name": "THQ 1 · Left throttle lever axis",
+          "kind": "Axis"
+        },
+        {
+          "id": "thq-1-lever-center",
+          "name": "THQ 1 · Center throttle lever axis",
+          "kind": "Axis"
+        },
+        {
+          "id": "thq-1-lever-right",
+          "name": "THQ 1 · Right throttle lever axis",
+          "kind": "Axis"
+        },
+        {
+          "id": "thq-1-a1",
+          "name": "THQ 1 · A1 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-1-a2",
+          "name": "THQ 1 · A2 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-1-a3",
+          "name": "THQ 1 · A3 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-1-a4",
+          "name": "THQ 1 · A4 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-1-b1",
+          "name": "THQ 1 · B1 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-1-b2",
+          "name": "THQ 1 · B2 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-1-c1",
+          "name": "THQ 1 · C1 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-1-c2",
+          "name": "THQ 1 · C2 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-2-lever-left",
+          "name": "THQ 2 · Left throttle lever axis",
+          "kind": "Axis"
+        },
+        {
+          "id": "thq-2-lever-center",
+          "name": "THQ 2 · Center throttle lever axis",
+          "kind": "Axis"
+        },
+        {
+          "id": "thq-2-lever-right",
+          "name": "THQ 2 · Right throttle lever axis",
+          "kind": "Axis"
+        },
+        {
+          "id": "thq-2-a1",
+          "name": "THQ 2 · A1 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-2-a2",
+          "name": "THQ 2 · A2 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-2-a3",
+          "name": "THQ 2 · A3 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-2-a4",
+          "name": "THQ 2 · A4 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-2-b1",
+          "name": "THQ 2 · B1 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-2-b2",
+          "name": "THQ 2 · B2 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-2-c1",
+          "name": "THQ 2 · C1 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-2-c2",
+          "name": "THQ 2 · C2 button",
+          "kind": "Button"
+        },
+        {
+          "id": "sem-v-a1",
+          "name": "SEM-V · A1 button",
+          "kind": "Button"
+        },
+        {
+          "id": "sem-v-a2",
+          "name": "SEM-V · A2 button",
+          "kind": "Button"
+        },
+        {
+          "id": "sem-v-b1",
+          "name": "SEM-V · B1 button",
+          "kind": "Button"
+        },
+        {
+          "id": "sem-v-b2",
+          "name": "SEM-V · B2 button",
+          "kind": "Button"
+        },
+        {
+          "id": "sem-v-b3",
+          "name": "SEM-V · B3 button",
+          "kind": "Button"
+        },
+        {
+          "id": "sem-v-c1",
+          "name": "SEM-V · C1 button",
+          "kind": "Button"
+        },
+        {
+          "id": "sem-v-start",
+          "name": "SEM-V · Start button",
+          "kind": "Button"
+        },
+        {
+          "id": "sem-v-sw1-up",
+          "name": "SEM-V · SW1 up",
+          "kind": "Button",
+          "location": "sem-v-sw1"
+        },
+        {
+          "id": "sem-v-sw1-press",
+          "name": "SEM-V · SW1 center press",
+          "kind": "Button",
+          "location": "sem-v-sw1"
+        },
+        {
+          "id": "sem-v-sw1-down",
+          "name": "SEM-V · SW1 down",
+          "kind": "Button",
+          "location": "sem-v-sw1"
+        },
+        {
+          "id": "sem-v-sw2-up",
+          "name": "SEM-V · SW2 up",
+          "kind": "Button",
+          "location": "sem-v-sw2"
+        },
+        {
+          "id": "sem-v-sw2-press",
+          "name": "SEM-V · SW2 center press",
+          "kind": "Button",
+          "location": "sem-v-sw2"
+        },
+        {
+          "id": "sem-v-sw2-down",
+          "name": "SEM-V · SW2 down",
+          "kind": "Button",
+          "location": "sem-v-sw2"
+        },
+        {
+          "id": "sem-v-mode-1",
+          "name": "SEM-V · Mode dial position 1",
+          "kind": "Button",
+          "location": "sem-v-mode-selector",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "sem-v-mode-2",
+          "name": "SEM-V · Mode dial position 2",
+          "kind": "Button",
+          "location": "sem-v-mode-selector",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "sem-v-mode-3",
+          "name": "SEM-V · Mode dial position 3",
+          "kind": "Button",
+          "location": "sem-v-mode-selector",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "sem-v-mode-4",
+          "name": "SEM-V · Mode dial position 4",
+          "kind": "Button",
+          "location": "sem-v-mode-selector",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "sem-v-flaps-1",
+          "name": "SEM-V · Flaps lever position 1",
+          "kind": "Button",
+          "location": "sem-v-flaps",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "sem-v-flaps-2",
+          "name": "SEM-V · Flaps lever position 2",
+          "kind": "Button",
+          "location": "sem-v-flaps",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "sem-v-flaps-3",
+          "name": "SEM-V · Flaps lever position 3",
+          "kind": "Button",
+          "location": "sem-v-flaps",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "sem-v-flaps-4",
+          "name": "SEM-V · Flaps lever position 4",
+          "kind": "Button",
+          "location": "sem-v-flaps",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "sem-v-flaps-axis",
+          "name": "SEM-V · Flaps lever axis",
+          "kind": "Axis",
+          "location": "sem-v-flaps"
+        },
+        {
+          "id": "sem-v-gear-up",
+          "name": "SEM-V · Landing gear lever up",
+          "kind": "Button",
+          "location": "sem-v-gear",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "sem-v-gear-middle",
+          "name": "SEM-V · Landing gear lever middle",
+          "kind": "Button",
+          "location": "sem-v-gear",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "sem-v-gear-down",
+          "name": "SEM-V · Landing gear lever down",
+          "kind": "Button",
+          "location": "sem-v-gear",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "sem-v-gear-axis",
+          "name": "SEM-V · Landing gear lever axis",
+          "kind": "Axis",
+          "location": "sem-v-gear"
+        },
+        {
+          "id": "thq-v-lever-left",
+          "name": "THQ-V · Left throttle lever axis",
+          "kind": "Axis"
+        },
+        {
+          "id": "thq-v-lever-center",
+          "name": "THQ-V · Center throttle lever axis",
+          "kind": "Axis"
+        },
+        {
+          "id": "thq-v-lever-right",
+          "name": "THQ-V · Right throttle lever axis",
+          "kind": "Axis"
+        },
+        {
+          "id": "thq-v-a1",
+          "name": "THQ-V · A1 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-v-a2",
+          "name": "THQ-V · A2 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-v-a3",
+          "name": "THQ-V · A3 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-v-a4",
+          "name": "THQ-V · A4 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-v-b1",
+          "name": "THQ-V · B1 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-v-b2",
+          "name": "THQ-V · B2 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-v-c1",
+          "name": "THQ-V · C1 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-v-c2",
+          "name": "THQ-V · C2 button",
+          "kind": "Button"
+        }
+      ]
+    },
+    {
+      "id": "vkb-gnx-triple-thq-fsm-ga",
+      "references": [
+        "https://vkbsimcontrollers.com/products/gnx-triple-thq-fsm-ga-combo",
+        "https://vkbsimcontrollers.com/products/gnx-triple-thq-sem-v-combo",
+        "https://vkbsimcontrollers.com/products/gnx-triple-thq-fsm-ga-combo",
+        "https://vkbsimcontrollers.com/products/gnx-thq-throttle-quadrant-us",
+        "https://cdn.shopify.com/s/files/1/0808/7827/2731/files/VKB-THQ-v1.0.pdf?v=1769327122",
+        "https://vkbsimcontrollers.com/products/gnx-fsm-ga-front-switchboard-module-general-aviation-us",
+        "https://cdn.shopify.com/s/files/1/0808/7827/2731/files/VKB-FSM-GA-v1.0.pdf?v=1769327122"
+      ],
+      "referenceNotes": [
+        "Use as one plan device when modules share a single GNX USB controller. Axis and button numbering depends on VKB configuration. Use Learn Input."
+      ],
+      "views": [
+        {
+          "id": "overview",
+          "name": "Assembled overview",
+          "image": "Hardware/Images/vkb-gnx-triple-thq-fsm-ga-overview-photo.png",
+          "source": "https://cdn.shopify.com/s/files/1/0808/7827/2731/files/25_THQTHQTHQFSM-GA_4SH_750_3.webp?v=1769356451",
+          "hotspots": []
+        },
+        {
+          "id": "thq-1-top",
+          "name": "THQ 1 · Levers and buttons",
+          "image": "Hardware/Images/vkb-gnx-thq-top.png",
+          "source": "https://vkbsimcontrollers.com/cdn/shop/files/15_THQ_4SH_750_4.webp?v=1769865742",
+          "hotspots": [
+            {
+              "controlId": "thq-1-lever-left",
+              "x": 0.303,
+              "y": 0.38,
+              "width": 0.124,
+              "height": 0.106
+            },
+            {
+              "controlId": "thq-1-lever-center",
+              "x": 0.523,
+              "y": 0.379,
+              "width": 0.098,
+              "height": 0.135
+            },
+            {
+              "controlId": "thq-1-lever-right",
+              "x": 0.737,
+              "y": 0.394,
+              "width": 0.112,
+              "height": 0.105
+            },
+            {
+              "controlId": "thq-1-a1",
+              "x": 0.311,
+              "y": 0.572,
+              "width": 0.061,
+              "height": 0.065
+            },
+            {
+              "controlId": "thq-1-a2",
+              "x": 0.435,
+              "y": 0.56,
+              "width": 0.059,
+              "height": 0.062
+            },
+            {
+              "controlId": "thq-1-a3",
+              "x": 0.602,
+              "y": 0.561,
+              "width": 0.062,
+              "height": 0.063
+            },
+            {
+              "controlId": "thq-1-a4",
+              "x": 0.725,
+              "y": 0.572,
+              "width": 0.063,
+              "height": 0.065
+            },
+            {
+              "controlId": "thq-1-b1",
+              "x": 0.316,
+              "y": 0.693,
+              "width": 0.055,
+              "height": 0.048
+            },
+            {
+              "controlId": "thq-1-b2",
+              "x": 0.716,
+              "y": 0.694,
+              "width": 0.055,
+              "height": 0.047
+            },
+            {
+              "controlId": "thq-1-c1",
+              "x": 0.434,
+              "y": 0.696,
+              "width": 0.067,
+              "height": 0.056
+            },
+            {
+              "controlId": "thq-1-c2",
+              "x": 0.599,
+              "y": 0.696,
+              "width": 0.067,
+              "height": 0.056
+            }
+          ]
+        },
+        {
+          "id": "thq-2-top",
+          "name": "THQ 2 · Levers and buttons",
+          "image": "Hardware/Images/vkb-gnx-thq-top.png",
+          "source": "https://vkbsimcontrollers.com/cdn/shop/files/15_THQ_4SH_750_4.webp?v=1769865742",
+          "hotspots": [
+            {
+              "controlId": "thq-2-lever-left",
+              "x": 0.303,
+              "y": 0.38,
+              "width": 0.124,
+              "height": 0.106
+            },
+            {
+              "controlId": "thq-2-lever-center",
+              "x": 0.523,
+              "y": 0.379,
+              "width": 0.098,
+              "height": 0.135
+            },
+            {
+              "controlId": "thq-2-lever-right",
+              "x": 0.737,
+              "y": 0.394,
+              "width": 0.112,
+              "height": 0.105
+            },
+            {
+              "controlId": "thq-2-a1",
+              "x": 0.311,
+              "y": 0.572,
+              "width": 0.061,
+              "height": 0.065
+            },
+            {
+              "controlId": "thq-2-a2",
+              "x": 0.435,
+              "y": 0.56,
+              "width": 0.059,
+              "height": 0.062
+            },
+            {
+              "controlId": "thq-2-a3",
+              "x": 0.602,
+              "y": 0.561,
+              "width": 0.062,
+              "height": 0.063
+            },
+            {
+              "controlId": "thq-2-a4",
+              "x": 0.725,
+              "y": 0.572,
+              "width": 0.063,
+              "height": 0.065
+            },
+            {
+              "controlId": "thq-2-b1",
+              "x": 0.316,
+              "y": 0.693,
+              "width": 0.055,
+              "height": 0.048
+            },
+            {
+              "controlId": "thq-2-b2",
+              "x": 0.716,
+              "y": 0.694,
+              "width": 0.055,
+              "height": 0.047
+            },
+            {
+              "controlId": "thq-2-c1",
+              "x": 0.434,
+              "y": 0.696,
+              "width": 0.067,
+              "height": 0.056
+            },
+            {
+              "controlId": "thq-2-c2",
+              "x": 0.599,
+              "y": 0.696,
+              "width": 0.067,
+              "height": 0.056
+            }
+          ]
+        },
+        {
+          "id": "thq-3-top",
+          "name": "THQ 3 · Levers and buttons",
+          "image": "Hardware/Images/vkb-gnx-thq-top.png",
+          "source": "https://vkbsimcontrollers.com/cdn/shop/files/15_THQ_4SH_750_4.webp?v=1769865742",
+          "hotspots": [
+            {
+              "controlId": "thq-3-lever-left",
+              "x": 0.303,
+              "y": 0.38,
+              "width": 0.124,
+              "height": 0.106
+            },
+            {
+              "controlId": "thq-3-lever-center",
+              "x": 0.523,
+              "y": 0.379,
+              "width": 0.098,
+              "height": 0.135
+            },
+            {
+              "controlId": "thq-3-lever-right",
+              "x": 0.737,
+              "y": 0.394,
+              "width": 0.112,
+              "height": 0.105
+            },
+            {
+              "controlId": "thq-3-a1",
+              "x": 0.311,
+              "y": 0.572,
+              "width": 0.061,
+              "height": 0.065
+            },
+            {
+              "controlId": "thq-3-a2",
+              "x": 0.435,
+              "y": 0.56,
+              "width": 0.059,
+              "height": 0.062
+            },
+            {
+              "controlId": "thq-3-a3",
+              "x": 0.602,
+              "y": 0.561,
+              "width": 0.062,
+              "height": 0.063
+            },
+            {
+              "controlId": "thq-3-a4",
+              "x": 0.725,
+              "y": 0.572,
+              "width": 0.063,
+              "height": 0.065
+            },
+            {
+              "controlId": "thq-3-b1",
+              "x": 0.316,
+              "y": 0.693,
+              "width": 0.055,
+              "height": 0.048
+            },
+            {
+              "controlId": "thq-3-b2",
+              "x": 0.716,
+              "y": 0.694,
+              "width": 0.055,
+              "height": 0.047
+            },
+            {
+              "controlId": "thq-3-c1",
+              "x": 0.434,
+              "y": 0.696,
+              "width": 0.067,
+              "height": 0.056
+            },
+            {
+              "controlId": "thq-3-c2",
+              "x": 0.599,
+              "y": 0.696,
+              "width": 0.067,
+              "height": 0.056
+            }
+          ]
+        },
+        {
+          "id": "fsm-ga-front",
+          "name": "FSM-GA · Face and encoders",
+          "image": "Hardware/Images/vkb-gnx-fsm-ga-front.png",
+          "source": "https://vkbsimcontrollers.com/cdn/shop/files/16_FSM-GA_4SH_750_2.webp?v=1769347364",
+          "hotspots": [
+            {
+              "controlId": "fsm-ga-hdg",
+              "x": 0.168,
+              "y": 0.397,
+              "width": 0.055,
+              "height": 0.047
+            },
+            {
+              "controlId": "fsm-ga-trk",
+              "x": 0.168,
+              "y": 0.465,
+              "width": 0.055,
+              "height": 0.048
+            },
+            {
+              "controlId": "fsm-ga-nav",
+              "x": 0.168,
+              "y": 0.533,
+              "width": 0.055,
+              "height": 0.048
+            },
+            {
+              "controlId": "fsm-ga-apr",
+              "x": 0.168,
+              "y": 0.602,
+              "width": 0.055,
+              "height": 0.048
+            },
+            {
+              "controlId": "fsm-ga-alt",
+              "x": 0.837,
+              "y": 0.397,
+              "width": 0.053,
+              "height": 0.045
+            },
+            {
+              "controlId": "fsm-ga-lvl",
+              "x": 0.838,
+              "y": 0.465,
+              "width": 0.053,
+              "height": 0.045
+            },
+            {
+              "controlId": "fsm-ga-vnav",
+              "x": 0.838,
+              "y": 0.533,
+              "width": 0.053,
+              "height": 0.047
+            },
+            {
+              "controlId": "fsm-ga-ias",
+              "x": 0.838,
+              "y": 0.602,
+              "width": 0.053,
+              "height": 0.047
+            },
+            {
+              "controlId": "fsm-ga-ap",
+              "x": 0.432,
+              "y": 0.363,
+              "width": 0.07,
+              "height": 0.048
+            },
+            {
+              "controlId": "fsm-ga-fd",
+              "x": 0.572,
+              "y": 0.363,
+              "width": 0.07,
+              "height": 0.048
+            },
+            {
+              "controlId": "fsm-ga-yd",
+              "x": 0.502,
+              "y": 0.45,
+              "width": 0.072,
+              "height": 0.048
+            },
+            {
+              "controlId": "fsm-ga-vs",
+              "x": 0.463,
+              "y": 0.555,
+              "width": 0.07,
+              "height": 0.048
+            },
+            {
+              "controlId": "fsm-ga-avionic",
+              "x": 0.32,
+              "y": 0.677,
+              "width": 0.072,
+              "height": 0.048
+            },
+            {
+              "controlId": "fsm-ga-landing-lights",
+              "x": 0.44,
+              "y": 0.675,
+              "width": 0.073,
+              "height": 0.048
+            },
+            {
+              "controlId": "fsm-ga-strobe",
+              "x": 0.563,
+              "y": 0.675,
+              "width": 0.072,
+              "height": 0.048
+            },
+            {
+              "controlId": "fsm-ga-nav-lights",
+              "x": 0.687,
+              "y": 0.675,
+              "width": 0.073,
+              "height": 0.048
+            },
+            {
+              "controlId": "fsm-ga-heading-encoder-press",
+              "x": 0.333,
+              "y": 0.428,
+              "width": 0.09,
+              "height": 0.092
+            },
+            {
+              "controlId": "fsm-ga-altitude-encoder-press",
+              "x": 0.67,
+              "y": 0.43,
+              "width": 0.093,
+              "height": 0.092
+            },
+            {
+              "controlId": "fsm-ga-vertical-speed-wheel-up",
+              "x": 0.562,
+              "y": 0.555,
+              "width": 0.057,
+              "height": 0.11
+            }
+          ]
+        }
+      ],
+      "controls": [
+        {
+          "id": "thq-1-lever-left",
+          "name": "THQ 1 · Left throttle lever axis",
+          "kind": "Axis"
+        },
+        {
+          "id": "thq-1-lever-center",
+          "name": "THQ 1 · Center throttle lever axis",
+          "kind": "Axis"
+        },
+        {
+          "id": "thq-1-lever-right",
+          "name": "THQ 1 · Right throttle lever axis",
+          "kind": "Axis"
+        },
+        {
+          "id": "thq-1-a1",
+          "name": "THQ 1 · A1 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-1-a2",
+          "name": "THQ 1 · A2 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-1-a3",
+          "name": "THQ 1 · A3 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-1-a4",
+          "name": "THQ 1 · A4 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-1-b1",
+          "name": "THQ 1 · B1 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-1-b2",
+          "name": "THQ 1 · B2 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-1-c1",
+          "name": "THQ 1 · C1 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-1-c2",
+          "name": "THQ 1 · C2 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-2-lever-left",
+          "name": "THQ 2 · Left throttle lever axis",
+          "kind": "Axis"
+        },
+        {
+          "id": "thq-2-lever-center",
+          "name": "THQ 2 · Center throttle lever axis",
+          "kind": "Axis"
+        },
+        {
+          "id": "thq-2-lever-right",
+          "name": "THQ 2 · Right throttle lever axis",
+          "kind": "Axis"
+        },
+        {
+          "id": "thq-2-a1",
+          "name": "THQ 2 · A1 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-2-a2",
+          "name": "THQ 2 · A2 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-2-a3",
+          "name": "THQ 2 · A3 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-2-a4",
+          "name": "THQ 2 · A4 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-2-b1",
+          "name": "THQ 2 · B1 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-2-b2",
+          "name": "THQ 2 · B2 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-2-c1",
+          "name": "THQ 2 · C1 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-2-c2",
+          "name": "THQ 2 · C2 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-3-lever-left",
+          "name": "THQ 3 · Left throttle lever axis",
+          "kind": "Axis"
+        },
+        {
+          "id": "thq-3-lever-center",
+          "name": "THQ 3 · Center throttle lever axis",
+          "kind": "Axis"
+        },
+        {
+          "id": "thq-3-lever-right",
+          "name": "THQ 3 · Right throttle lever axis",
+          "kind": "Axis"
+        },
+        {
+          "id": "thq-3-a1",
+          "name": "THQ 3 · A1 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-3-a2",
+          "name": "THQ 3 · A2 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-3-a3",
+          "name": "THQ 3 · A3 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-3-a4",
+          "name": "THQ 3 · A4 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-3-b1",
+          "name": "THQ 3 · B1 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-3-b2",
+          "name": "THQ 3 · B2 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-3-c1",
+          "name": "THQ 3 · C1 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-3-c2",
+          "name": "THQ 3 · C2 button",
+          "kind": "Button"
+        },
+        {
+          "id": "fsm-ga-hdg",
+          "name": "FSM-GA · HDG button",
+          "kind": "Button"
+        },
+        {
+          "id": "fsm-ga-trk",
+          "name": "FSM-GA · TRK button",
+          "kind": "Button"
+        },
+        {
+          "id": "fsm-ga-nav",
+          "name": "FSM-GA · NAV button",
+          "kind": "Button"
+        },
+        {
+          "id": "fsm-ga-apr",
+          "name": "FSM-GA · APR button",
+          "kind": "Button"
+        },
+        {
+          "id": "fsm-ga-alt",
+          "name": "FSM-GA · ALT button",
+          "kind": "Button"
+        },
+        {
+          "id": "fsm-ga-lvl",
+          "name": "FSM-GA · LVL button",
+          "kind": "Button"
+        },
+        {
+          "id": "fsm-ga-vnav",
+          "name": "FSM-GA · VNAV button",
+          "kind": "Button"
+        },
+        {
+          "id": "fsm-ga-ias",
+          "name": "FSM-GA · IAS button",
+          "kind": "Button"
+        },
+        {
+          "id": "fsm-ga-ap",
+          "name": "FSM-GA · AP button",
+          "kind": "Button"
+        },
+        {
+          "id": "fsm-ga-fd",
+          "name": "FSM-GA · FD button",
+          "kind": "Button"
+        },
+        {
+          "id": "fsm-ga-yd",
+          "name": "FSM-GA · YD button",
+          "kind": "Button"
+        },
+        {
+          "id": "fsm-ga-vs",
+          "name": "FSM-GA · VS button",
+          "kind": "Button"
+        },
+        {
+          "id": "fsm-ga-avionic",
+          "name": "FSM-GA · AVIONIC button",
+          "kind": "Button"
+        },
+        {
+          "id": "fsm-ga-landing-lights",
+          "name": "FSM-GA · LANDING LIGHTS button",
+          "kind": "Button"
+        },
+        {
+          "id": "fsm-ga-strobe",
+          "name": "FSM-GA · STROBE button",
+          "kind": "Button"
+        },
+        {
+          "id": "fsm-ga-nav-lights",
+          "name": "FSM-GA · NAV LIGHTS button",
+          "kind": "Button"
+        },
+        {
+          "id": "fsm-ga-heading-encoder-press",
+          "name": "FSM-GA · HDG / TRK encoder center press",
+          "kind": "Button",
+          "location": "fsm-ga-heading-encoder"
+        },
+        {
+          "id": "fsm-ga-heading-encoder-cw",
+          "name": "FSM-GA · HDG / TRK encoder clockwise",
+          "kind": "Button",
+          "location": "fsm-ga-heading-encoder"
+        },
+        {
+          "id": "fsm-ga-heading-encoder-ccw",
+          "name": "FSM-GA · HDG / TRK encoder counterclockwise",
+          "kind": "Button",
+          "location": "fsm-ga-heading-encoder"
+        },
+        {
+          "id": "fsm-ga-altitude-encoder-press",
+          "name": "FSM-GA · ALT SEL encoder center press",
+          "kind": "Button",
+          "location": "fsm-ga-altitude-encoder"
+        },
+        {
+          "id": "fsm-ga-altitude-encoder-cw",
+          "name": "FSM-GA · ALT SEL encoder clockwise",
+          "kind": "Button",
+          "location": "fsm-ga-altitude-encoder"
+        },
+        {
+          "id": "fsm-ga-altitude-encoder-ccw",
+          "name": "FSM-GA · ALT SEL encoder counterclockwise",
+          "kind": "Button",
+          "location": "fsm-ga-altitude-encoder"
+        },
+        {
+          "id": "fsm-ga-vertical-speed-wheel-up",
+          "name": "FSM-GA · VS wheel up",
+          "kind": "Button",
+          "location": "fsm-ga-vertical-speed-wheel"
+        },
+        {
+          "id": "fsm-ga-vertical-speed-wheel-down",
+          "name": "FSM-GA · VS wheel down",
+          "kind": "Button",
+          "location": "fsm-ga-vertical-speed-wheel"
+        }
+      ]
+    },
+    {
+      "id": "vkb-gnx-triple-thq-sem-v",
+      "references": [
+        "https://vkbsimcontrollers.com/products/gnx-triple-thq-sem-v-combo",
+        "https://vkbsimcontrollers.com/products/gnx-triple-thq-sem-v-combo",
+        "https://vkbsimcontrollers.com/products/gnx-thq-throttle-quadrant-us",
+        "https://cdn.shopify.com/s/files/1/0808/7827/2731/files/VKB-THQ-v1.0.pdf?v=1769327122",
+        "https://vkbsimcontrollers.com/products/gnx-sem-v-side-extension-module-vertical-us",
+        "https://cdn.shopify.com/s/files/1/0808/7827/2731/files/VKB-SEM-V-v1.0.pdf?v=1769327122"
+      ],
+      "referenceNotes": [
+        "Use as one plan device when modules share a single GNX USB controller. Axis and button numbering depends on VKB configuration. Use Learn Input."
+      ],
+      "views": [
+        {
+          "id": "overview",
+          "name": "Assembled overview",
+          "image": "Hardware/Images/vkb-gnx-triple-thq-sem-v-overview-photo.png",
+          "source": "https://cdn.shopify.com/s/files/1/0808/7827/2731/files/26_THQTHQTHQSEM-V_4SH_750_1.webp?v=1769356187",
+          "hotspots": []
+        },
+        {
+          "id": "thq-1-top",
+          "name": "THQ 1 · Levers and buttons",
+          "image": "Hardware/Images/vkb-gnx-thq-top.png",
+          "source": "https://vkbsimcontrollers.com/cdn/shop/files/15_THQ_4SH_750_4.webp?v=1769865742",
+          "hotspots": [
+            {
+              "controlId": "thq-1-lever-left",
+              "x": 0.303,
+              "y": 0.38,
+              "width": 0.124,
+              "height": 0.106
+            },
+            {
+              "controlId": "thq-1-lever-center",
+              "x": 0.523,
+              "y": 0.379,
+              "width": 0.098,
+              "height": 0.135
+            },
+            {
+              "controlId": "thq-1-lever-right",
+              "x": 0.737,
+              "y": 0.394,
+              "width": 0.112,
+              "height": 0.105
+            },
+            {
+              "controlId": "thq-1-a1",
+              "x": 0.311,
+              "y": 0.572,
+              "width": 0.061,
+              "height": 0.065
+            },
+            {
+              "controlId": "thq-1-a2",
+              "x": 0.435,
+              "y": 0.56,
+              "width": 0.059,
+              "height": 0.062
+            },
+            {
+              "controlId": "thq-1-a3",
+              "x": 0.602,
+              "y": 0.561,
+              "width": 0.062,
+              "height": 0.063
+            },
+            {
+              "controlId": "thq-1-a4",
+              "x": 0.725,
+              "y": 0.572,
+              "width": 0.063,
+              "height": 0.065
+            },
+            {
+              "controlId": "thq-1-b1",
+              "x": 0.316,
+              "y": 0.693,
+              "width": 0.055,
+              "height": 0.048
+            },
+            {
+              "controlId": "thq-1-b2",
+              "x": 0.716,
+              "y": 0.694,
+              "width": 0.055,
+              "height": 0.047
+            },
+            {
+              "controlId": "thq-1-c1",
+              "x": 0.434,
+              "y": 0.696,
+              "width": 0.067,
+              "height": 0.056
+            },
+            {
+              "controlId": "thq-1-c2",
+              "x": 0.599,
+              "y": 0.696,
+              "width": 0.067,
+              "height": 0.056
+            }
+          ]
+        },
+        {
+          "id": "thq-2-top",
+          "name": "THQ 2 · Levers and buttons",
+          "image": "Hardware/Images/vkb-gnx-thq-top.png",
+          "source": "https://vkbsimcontrollers.com/cdn/shop/files/15_THQ_4SH_750_4.webp?v=1769865742",
+          "hotspots": [
+            {
+              "controlId": "thq-2-lever-left",
+              "x": 0.303,
+              "y": 0.38,
+              "width": 0.124,
+              "height": 0.106
+            },
+            {
+              "controlId": "thq-2-lever-center",
+              "x": 0.523,
+              "y": 0.379,
+              "width": 0.098,
+              "height": 0.135
+            },
+            {
+              "controlId": "thq-2-lever-right",
+              "x": 0.737,
+              "y": 0.394,
+              "width": 0.112,
+              "height": 0.105
+            },
+            {
+              "controlId": "thq-2-a1",
+              "x": 0.311,
+              "y": 0.572,
+              "width": 0.061,
+              "height": 0.065
+            },
+            {
+              "controlId": "thq-2-a2",
+              "x": 0.435,
+              "y": 0.56,
+              "width": 0.059,
+              "height": 0.062
+            },
+            {
+              "controlId": "thq-2-a3",
+              "x": 0.602,
+              "y": 0.561,
+              "width": 0.062,
+              "height": 0.063
+            },
+            {
+              "controlId": "thq-2-a4",
+              "x": 0.725,
+              "y": 0.572,
+              "width": 0.063,
+              "height": 0.065
+            },
+            {
+              "controlId": "thq-2-b1",
+              "x": 0.316,
+              "y": 0.693,
+              "width": 0.055,
+              "height": 0.048
+            },
+            {
+              "controlId": "thq-2-b2",
+              "x": 0.716,
+              "y": 0.694,
+              "width": 0.055,
+              "height": 0.047
+            },
+            {
+              "controlId": "thq-2-c1",
+              "x": 0.434,
+              "y": 0.696,
+              "width": 0.067,
+              "height": 0.056
+            },
+            {
+              "controlId": "thq-2-c2",
+              "x": 0.599,
+              "y": 0.696,
+              "width": 0.067,
+              "height": 0.056
+            }
+          ]
+        },
+        {
+          "id": "thq-3-top",
+          "name": "THQ 3 · Levers and buttons",
+          "image": "Hardware/Images/vkb-gnx-thq-top.png",
+          "source": "https://vkbsimcontrollers.com/cdn/shop/files/15_THQ_4SH_750_4.webp?v=1769865742",
+          "hotspots": [
+            {
+              "controlId": "thq-3-lever-left",
+              "x": 0.303,
+              "y": 0.38,
+              "width": 0.124,
+              "height": 0.106
+            },
+            {
+              "controlId": "thq-3-lever-center",
+              "x": 0.523,
+              "y": 0.379,
+              "width": 0.098,
+              "height": 0.135
+            },
+            {
+              "controlId": "thq-3-lever-right",
+              "x": 0.737,
+              "y": 0.394,
+              "width": 0.112,
+              "height": 0.105
+            },
+            {
+              "controlId": "thq-3-a1",
+              "x": 0.311,
+              "y": 0.572,
+              "width": 0.061,
+              "height": 0.065
+            },
+            {
+              "controlId": "thq-3-a2",
+              "x": 0.435,
+              "y": 0.56,
+              "width": 0.059,
+              "height": 0.062
+            },
+            {
+              "controlId": "thq-3-a3",
+              "x": 0.602,
+              "y": 0.561,
+              "width": 0.062,
+              "height": 0.063
+            },
+            {
+              "controlId": "thq-3-a4",
+              "x": 0.725,
+              "y": 0.572,
+              "width": 0.063,
+              "height": 0.065
+            },
+            {
+              "controlId": "thq-3-b1",
+              "x": 0.316,
+              "y": 0.693,
+              "width": 0.055,
+              "height": 0.048
+            },
+            {
+              "controlId": "thq-3-b2",
+              "x": 0.716,
+              "y": 0.694,
+              "width": 0.055,
+              "height": 0.047
+            },
+            {
+              "controlId": "thq-3-c1",
+              "x": 0.434,
+              "y": 0.696,
+              "width": 0.067,
+              "height": 0.056
+            },
+            {
+              "controlId": "thq-3-c2",
+              "x": 0.599,
+              "y": 0.696,
+              "width": 0.067,
+              "height": 0.056
+            }
+          ]
+        },
+        {
+          "id": "sem-v-front",
+          "name": "SEM-V · Switches and levers",
+          "image": "Hardware/Images/vkb-gnx-sem-v-front.png",
+          "source": "https://vkbsimcontrollers.com/cdn/shop/files/17_SEM-V_4SH_1024_2.webp?v=1769865853",
+          "hotspots": [
+            {
+              "controlId": "sem-v-a1",
+              "x": 0.753,
+              "y": 0.555,
+              "width": 0.068,
+              "height": 0.057
+            },
+            {
+              "controlId": "sem-v-a2",
+              "x": 0.753,
+              "y": 0.65,
+              "width": 0.068,
+              "height": 0.057
+            },
+            {
+              "controlId": "sem-v-start",
+              "x": 0.69,
+              "y": 0.428,
+              "width": 0.07,
+              "height": 0.072
+            },
+            {
+              "controlId": "sem-v-b1",
+              "x": 0.41,
+              "y": 0.427,
+              "width": 0.07,
+              "height": 0.068
+            },
+            {
+              "controlId": "sem-v-b2",
+              "x": 0.498,
+              "y": 0.427,
+              "width": 0.07,
+              "height": 0.068
+            },
+            {
+              "controlId": "sem-v-b3",
+              "x": 0.585,
+              "y": 0.427,
+              "width": 0.07,
+              "height": 0.068
+            },
+            {
+              "controlId": "sem-v-sw1-up",
+              "x": 0.568,
+              "y": 0.603,
+              "width": 0.075,
+              "height": 0.148
+            },
+            {
+              "controlId": "sem-v-sw2-up",
+              "x": 0.462,
+              "y": 0.603,
+              "width": 0.075,
+              "height": 0.148
+            },
+            {
+              "controlId": "sem-v-c1",
+              "x": 0.485,
+              "y": 0.298,
+              "width": 0.08,
+              "height": 0.065
+            },
+            {
+              "controlId": "sem-v-mode-1",
+              "x": 0.643,
+              "y": 0.268,
+              "width": 0.1,
+              "height": 0.112
+            },
+            {
+              "controlId": "sem-v-flaps-1",
+              "x": 0.273,
+              "y": 0.472,
+              "width": 0.165,
+              "height": 0.088
+            },
+            {
+              "controlId": "sem-v-gear-up",
+              "x": 0.277,
+              "y": 0.248,
+              "width": 0.083,
+              "height": 0.103
+            }
+          ]
+        }
+      ],
+      "controls": [
+        {
+          "id": "thq-1-lever-left",
+          "name": "THQ 1 · Left throttle lever axis",
+          "kind": "Axis"
+        },
+        {
+          "id": "thq-1-lever-center",
+          "name": "THQ 1 · Center throttle lever axis",
+          "kind": "Axis"
+        },
+        {
+          "id": "thq-1-lever-right",
+          "name": "THQ 1 · Right throttle lever axis",
+          "kind": "Axis"
+        },
+        {
+          "id": "thq-1-a1",
+          "name": "THQ 1 · A1 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-1-a2",
+          "name": "THQ 1 · A2 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-1-a3",
+          "name": "THQ 1 · A3 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-1-a4",
+          "name": "THQ 1 · A4 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-1-b1",
+          "name": "THQ 1 · B1 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-1-b2",
+          "name": "THQ 1 · B2 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-1-c1",
+          "name": "THQ 1 · C1 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-1-c2",
+          "name": "THQ 1 · C2 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-2-lever-left",
+          "name": "THQ 2 · Left throttle lever axis",
+          "kind": "Axis"
+        },
+        {
+          "id": "thq-2-lever-center",
+          "name": "THQ 2 · Center throttle lever axis",
+          "kind": "Axis"
+        },
+        {
+          "id": "thq-2-lever-right",
+          "name": "THQ 2 · Right throttle lever axis",
+          "kind": "Axis"
+        },
+        {
+          "id": "thq-2-a1",
+          "name": "THQ 2 · A1 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-2-a2",
+          "name": "THQ 2 · A2 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-2-a3",
+          "name": "THQ 2 · A3 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-2-a4",
+          "name": "THQ 2 · A4 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-2-b1",
+          "name": "THQ 2 · B1 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-2-b2",
+          "name": "THQ 2 · B2 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-2-c1",
+          "name": "THQ 2 · C1 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-2-c2",
+          "name": "THQ 2 · C2 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-3-lever-left",
+          "name": "THQ 3 · Left throttle lever axis",
+          "kind": "Axis"
+        },
+        {
+          "id": "thq-3-lever-center",
+          "name": "THQ 3 · Center throttle lever axis",
+          "kind": "Axis"
+        },
+        {
+          "id": "thq-3-lever-right",
+          "name": "THQ 3 · Right throttle lever axis",
+          "kind": "Axis"
+        },
+        {
+          "id": "thq-3-a1",
+          "name": "THQ 3 · A1 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-3-a2",
+          "name": "THQ 3 · A2 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-3-a3",
+          "name": "THQ 3 · A3 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-3-a4",
+          "name": "THQ 3 · A4 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-3-b1",
+          "name": "THQ 3 · B1 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-3-b2",
+          "name": "THQ 3 · B2 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-3-c1",
+          "name": "THQ 3 · C1 button",
+          "kind": "Button"
+        },
+        {
+          "id": "thq-3-c2",
+          "name": "THQ 3 · C2 button",
+          "kind": "Button"
+        },
+        {
+          "id": "sem-v-a1",
+          "name": "SEM-V · A1 button",
+          "kind": "Button"
+        },
+        {
+          "id": "sem-v-a2",
+          "name": "SEM-V · A2 button",
+          "kind": "Button"
+        },
+        {
+          "id": "sem-v-b1",
+          "name": "SEM-V · B1 button",
+          "kind": "Button"
+        },
+        {
+          "id": "sem-v-b2",
+          "name": "SEM-V · B2 button",
+          "kind": "Button"
+        },
+        {
+          "id": "sem-v-b3",
+          "name": "SEM-V · B3 button",
+          "kind": "Button"
+        },
+        {
+          "id": "sem-v-c1",
+          "name": "SEM-V · C1 button",
+          "kind": "Button"
+        },
+        {
+          "id": "sem-v-start",
+          "name": "SEM-V · Start button",
+          "kind": "Button"
+        },
+        {
+          "id": "sem-v-sw1-up",
+          "name": "SEM-V · SW1 up",
+          "kind": "Button",
+          "location": "sem-v-sw1"
+        },
+        {
+          "id": "sem-v-sw1-press",
+          "name": "SEM-V · SW1 center press",
+          "kind": "Button",
+          "location": "sem-v-sw1"
+        },
+        {
+          "id": "sem-v-sw1-down",
+          "name": "SEM-V · SW1 down",
+          "kind": "Button",
+          "location": "sem-v-sw1"
+        },
+        {
+          "id": "sem-v-sw2-up",
+          "name": "SEM-V · SW2 up",
+          "kind": "Button",
+          "location": "sem-v-sw2"
+        },
+        {
+          "id": "sem-v-sw2-press",
+          "name": "SEM-V · SW2 center press",
+          "kind": "Button",
+          "location": "sem-v-sw2"
+        },
+        {
+          "id": "sem-v-sw2-down",
+          "name": "SEM-V · SW2 down",
+          "kind": "Button",
+          "location": "sem-v-sw2"
+        },
+        {
+          "id": "sem-v-mode-1",
+          "name": "SEM-V · Mode dial position 1",
+          "kind": "Button",
+          "location": "sem-v-mode-selector",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "sem-v-mode-2",
+          "name": "SEM-V · Mode dial position 2",
+          "kind": "Button",
+          "location": "sem-v-mode-selector",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "sem-v-mode-3",
+          "name": "SEM-V · Mode dial position 3",
+          "kind": "Button",
+          "location": "sem-v-mode-selector",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "sem-v-mode-4",
+          "name": "SEM-V · Mode dial position 4",
+          "kind": "Button",
+          "location": "sem-v-mode-selector",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "sem-v-flaps-1",
+          "name": "SEM-V · Flaps lever position 1",
+          "kind": "Button",
+          "location": "sem-v-flaps",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "sem-v-flaps-2",
+          "name": "SEM-V · Flaps lever position 2",
+          "kind": "Button",
+          "location": "sem-v-flaps",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "sem-v-flaps-3",
+          "name": "SEM-V · Flaps lever position 3",
+          "kind": "Button",
+          "location": "sem-v-flaps",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "sem-v-flaps-4",
+          "name": "SEM-V · Flaps lever position 4",
+          "kind": "Button",
+          "location": "sem-v-flaps",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "sem-v-flaps-axis",
+          "name": "SEM-V · Flaps lever axis",
+          "kind": "Axis",
+          "location": "sem-v-flaps"
+        },
+        {
+          "id": "sem-v-gear-up",
+          "name": "SEM-V · Landing gear lever up",
+          "kind": "Button",
+          "location": "sem-v-gear",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "sem-v-gear-middle",
+          "name": "SEM-V · Landing gear lever middle",
+          "kind": "Button",
+          "location": "sem-v-gear",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "sem-v-gear-down",
+          "name": "SEM-V · Landing gear lever down",
+          "kind": "Button",
+          "location": "sem-v-gear",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "sem-v-gear-axis",
+          "name": "SEM-V · Landing gear lever axis",
+          "kind": "Axis",
+          "location": "sem-v-gear"
+        }
+      ]
+    }
+  ]
+}

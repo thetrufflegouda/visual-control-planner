@@ -138,6 +138,13 @@ internal sealed class MsfsBindingProfile
         return new NativeBindingWrite(Path, _original, Content());
     }
 
+    internal NativeBindingWrite ToCopy(string path)
+    {
+        if (IsCloudSave || IsCloudPath(path) || !System.IO.Path.GetExtension(path).Equals(".xml", StringComparison.OrdinalIgnoreCase))
+            throw new InvalidOperationException("Choose a local .xml file outside Xbox cloud saves.");
+        return new NativeBindingWrite(path, null, Content());
+    }
+
     public NativeBindingWrite ToCloudWrite()
     {
         if (!IsCloudSave)
@@ -166,7 +173,7 @@ internal sealed class MsfsBindingProfile
                         throw new InvalidOperationException("Close Microsoft Flight Simulator before writing its active controls.");
     }
 
-    private static bool IsCloudPath(string path)
+    internal static bool IsCloudPath(string path)
     {
         string[] parts = System.IO.Path.GetFullPath(path)
             .Split(System.IO.Path.DirectorySeparatorChar, System.IO.Path.AltDirectorySeparatorChar);
@@ -244,7 +251,7 @@ internal sealed class MsfsBindingProfile
         };
     }
 
-    private static (int Code, string Information) Encode(InputSignal signal)
+    internal static (int Code, string Information) Encode(InputSignal signal)
     {
         if (signal.Kind == "axis" && signal.Index is >= 1 and <= 8)
             return (AxisCodes[signal.Index - 1], AxisNames[signal.Index - 1]);

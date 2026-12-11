@@ -37,13 +37,17 @@ internal sealed class SwgVJoyBindings
 
     public void EnsureGameClosed() => _profile.EnsureGameClosed();
 
-    private InputSignal RequireSignal(GremlinOutput output) => Signal(output)
-        ?? throw new InvalidOperationException("Choose a button 1–32 or axis on the vJoy device selected for this SWG keymap.");
-
-    private InputSignal? Signal(GremlinOutput output) => _deviceId == output.DeviceId ? (output.Kind, output.InputId) switch
+    private InputSignal RequireSignal(GremlinOutput output)
     {
-        ("button", >= 1 and <= 32) => InputSignal.Button(output.InputId),
-        ("axis", >= 1 and <= 8) => InputSignal.Axis(output.InputId),
-        _ => null
-    } : null;
+        if (_deviceId is not { } device)
+            throw new InvalidOperationException("Choose a vJoy device for SWG Space bindings.");
+        if (output.DeviceId != device)
+            throw new InvalidOperationException($"SWG Space uses vJoy {device}. vJoy {output.DeviceId} is available for remapping only.");
+        return (output.Kind, output.InputId) switch
+        {
+            ("button", >= 1 and <= 32) => InputSignal.Button(output.InputId),
+            ("axis", >= 1 and <= 8) => InputSignal.Axis(output.InputId),
+            _ => throw new InvalidOperationException("SWG Space bindings support buttons 1–32 and axes.")
+        };
+    }
 }

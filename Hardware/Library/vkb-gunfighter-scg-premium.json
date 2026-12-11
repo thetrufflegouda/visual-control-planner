@@ -1,8 +1,8 @@
 {
   "manufacturer": "VKB",
   "devices": [
-    {"id": "vkb-gunfighter-scg-premium-left", "name": "VKB GUNFIGHTER SCG PREMIUM SIDE HAT — LEFT HAND", "vendorId": 8989, "productId": 0, "layout": "vkb-gunfighter-scg-premium", "mirrorGrip": true},
-    {"id": "vkb-gunfighter-scg-premium-right", "name": "VKB GUNFIGHTER SCG PREMIUM SIDE HAT — RIGHT HAND", "vendorId": 8989, "productId": 0, "layout": "vkb-gunfighter-scg-premium"}
+    {"id": "vkb-gunfighter-scg-premium-left", "name": "VKB GUNFIGHTER SCG PREMIUM SIDE HAT — LEFT HAND", "vendorId": 8989, "productId": 0, "layout": "vkb-gunfighter-scg-premium", "mirrorGrip": true, "compatibleBaseIds": ["vkb-gunfighter-mk4-base", "vkb-gunfighter-mk2-mk3-base"]},
+    {"id": "vkb-gunfighter-scg-premium-right", "name": "VKB GUNFIGHTER SCG PREMIUM SIDE HAT — RIGHT HAND", "vendorId": 8989, "productId": 0, "layout": "vkb-gunfighter-scg-premium", "compatibleBaseIds": ["vkb-gunfighter-mk4-base", "vkb-gunfighter-mk2-mk3-base"]}
   ],
   "layouts": [
     {

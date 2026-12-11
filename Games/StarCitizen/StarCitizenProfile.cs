@@ -24,21 +24,30 @@ public sealed class StarCitizenProfile
     private const string FileSuffix = "_exported";
     private readonly XDocument document;
     private readonly XElement root;
-    private byte[] sourceBytes;
+    private byte[]? sourceBytes;
     private bool hasChanges;
 
-    internal StarCitizenProfile(string path)
+    internal StarCitizenProfile(string path, bool createActiveProfile = false)
     {
         SourcePath = Path.GetFullPath(path);
-        sourceBytes = File.ReadAllBytes(SourcePath);
-        using var original = new MemoryStream(sourceBytes, writable: false);
-        document = XDocument.Load(original, LoadOptions.PreserveWhitespace);
-        root = document.Root ?? throw new InvalidDataException("The Star Citizen profile is empty.");
-        if (root.Name != "ActionMaps" || root.Element("ActionProfiles") is not null)
-            throw new InvalidDataException("Choose a Star Citizen Control Profiles export from Controls\\Mappings.");
+        try
+        {
+            sourceBytes = File.ReadAllBytes(SourcePath);
+            using var original = new MemoryStream(sourceBytes, writable: false);
+            document = XDocument.Load(original, LoadOptions.PreserveWhitespace);
+        }
+        catch (IOException error) when (createActiveProfile && error is FileNotFoundException or DirectoryNotFoundException)
+        {
+            document = new XDocument(new XElement("ActionMaps", new XElement("ActionProfiles",
+                new XAttribute("version", 1), new XAttribute("optionsVersion", 2), new XAttribute("rebindVersion", 2),
+                new XAttribute("profileName", "default"))));
+        }
+        root = BindingRoot(document);
     }
 
     public string SourcePath { get; }
+
+    internal bool IsActiveProfile => !ReferenceEquals(root, document.Root);
 
     public IReadOnlyList<StarCitizenDevice> Devices => JoystickOptions()
         .Where(option => !string.IsNullOrWhiteSpace(option.Attribute("Product")?.Value))
@@ -46,13 +55,22 @@ public sealed class StarCitizenProfile
         .OrderBy(device => device.Instance)
         .ToArray();
 
-    internal bool IsVJoyOnly => Devices is [var device] && device.ProductGuid == StarCitizenVJoyBindings.ProductId &&
-        HasUniqueJoystickSlot(device.Instance) && JoystickOptions().Count() == 1 &&
-        Bindings.All(binding => !StarCitizenGame.IsJoystickInput(binding.Input.Trim()) ||
-            binding.Input.Trim().StartsWith($"js{device.Instance}_", StringComparison.OrdinalIgnoreCase));
-
     internal bool HasUniqueJoystickSlot(int slot) =>
         JoystickOptions().Count(option => (int)option.Attribute("instance")! == slot) == 1;
+
+    internal int FreeJoystickSlot()
+    {
+        var reserved = JoystickOptions().Select(option => (int)option.Attribute("instance")!).ToHashSet();
+        foreach (var binding in Bindings)
+        {
+            string input = binding.Input.Trim();
+            int separator = input.IndexOf('_');
+            if (separator > 2 && input.StartsWith("js", StringComparison.OrdinalIgnoreCase) &&
+                int.TryParse(input.AsSpan(2, separator - 2), NumberStyles.None, CultureInfo.InvariantCulture, out int slot))
+                reserved.Add(slot);
+        }
+        return Enumerable.Range(1, 16).FirstOrDefault(slot => !reserved.Contains(slot));
+    }
 
     public IReadOnlyList<GameBinding> Bindings =>
         (from map in root.Elements("actionmap")
@@ -174,16 +192,18 @@ public sealed class StarCitizenProfile
         bool MatchesMode(XElement rebind) => !exactMode || ReadActivationMode(rebind) == mode;
     }
 
-    internal bool RemoveActivationForDevice(string map, string action, string input, Guid? product, string? nativeActivation)
+    internal bool RemoveActivationForDevice(string map, string action, string input, Guid? product, string? nativeActivation,
+        int? expectedSlot = null)
     {
-        VerifyRemovalDevice(input, product);
+        VerifyRemovalDevice(input, product, expectedSlot);
         return RemoveCore(map, action, input, nativeActivation, exactMode: true);
     }
 
-    private void VerifyRemovalDevice(string input, Guid? product)
+    private void VerifyRemovalDevice(string input, Guid? product, int? expectedSlot)
     {
         var devices = Devices;
-        var matches = devices.Where(device => product.HasValue && device.ProductGuid == product).Take(2).ToArray();
+        var matches = devices.Where(device => product.HasValue && device.ProductGuid == product &&
+            (!expectedSlot.HasValue || device.Instance == expectedSlot.Value)).Take(2).ToArray();
         if (matches is not [var device] ||
             devices.Count(candidate => candidate.Instance == device.Instance) != 1 ||
             !input.StartsWith($"js{device.Instance}_", StringComparison.OrdinalIgnoreCase))
@@ -243,7 +263,7 @@ public sealed class StarCitizenProfile
             throw new ArgumentException("Use the game’s export filename format: layout_Name_exported.xml.", nameof(path));
 
         string profileName = file[FilePrefix.Length..^FileSuffix.Length];
-        var copy = new XDocument(document);
+        var copy = ExportDocument(document);
         copy.Root!.SetAttributeValue("profileName", profileName);
         copy.Root.Element("CustomisationUIHeader")?.SetAttributeValue("label", profileName);
         return new NativeBindingWrite(path, null, Serialize(copy));
@@ -256,6 +276,29 @@ public sealed class StarCitizenProfile
         NativeBindingWrites.Commit([write], createBackups: false);
         sourceBytes = write.Content;
         hasChanges = false;
+    }
+
+    private static XElement BindingRoot(XDocument document)
+    {
+        if (document.Root is not { } outer || outer.Name != "ActionMaps")
+            throw new InvalidDataException("Choose a Star Citizen active controls file or a Control Profiles export.");
+        var active = outer.Elements("ActionProfiles").Take(2).ToArray();
+        if (active.Length == 0)
+            return outer;
+        if (active is [var profile] && !outer.Elements("actionmap").Any())
+            return profile;
+        throw new InvalidDataException("The Star Citizen file must contain one controls profile.");
+    }
+
+    internal static XDocument ExportDocument(XDocument document)
+    {
+        var bindings = BindingRoot(document);
+        if (ReferenceEquals(bindings, document.Root))
+            return new XDocument(document);
+        var export = new XDocument(new XElement("ActionMaps", bindings.Attributes(), bindings.Nodes()));
+        if (document.Declaration is { } declaration)
+            export.Declaration = new XDeclaration(declaration);
+        return export;
     }
 
     private static byte[] Serialize(XDocument contents)

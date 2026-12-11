@@ -16,6 +16,8 @@ public partial class MainWindow
     private IReadOnlyList<GremlinRouteView> ProjectGremlinRoutes(GameTarget game,
         IReadOnlyList<HardwareDefinition> layouts, ControlAddress? only, bool savedOnly = false)
     {
+        if (OutputFor(game) == OutputMode.VcpNative)
+            return ProjectNativeRoutes(game, layouts, only);
         string scope = ScopeOf(game);
         var planRoutes = _plan.VirtualRoutes.Where(route => !savedOnly && route.Game == scope && route.Output is not null)
             .DistinctBy(route => route.Address).ToDictionary(route => route.Address, route => route.Output!);

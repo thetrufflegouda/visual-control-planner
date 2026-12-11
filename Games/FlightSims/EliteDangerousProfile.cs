@@ -21,8 +21,10 @@ public sealed class EliteDangerousProfile
 
     public string SourcePath { get; }
 
-    public IReadOnlyList<GameAction> Actions => _document.Root!.Elements()
-        .Where(action => Slots(action).Any()).Select(EliteDangerousGame.Describe).ToArray();
+    public IReadOnlyList<GameAction> Actions => ReadActions(_document.Root!);
+
+    internal static IReadOnlyList<GameAction> ReadActions(XElement root) => root.Name == "Root" ? root.Elements()
+        .Where(action => Slots(action).Any()).Select(EliteDangerousGame.Describe).ToArray() : [];
 
     public IReadOnlyList<EliteDangerousBinding> Bindings => _document.Root!.Elements()
         .SelectMany(action => Slots(action).Select(slot => ReadBinding(action.Name.LocalName, slot)))
@@ -58,9 +60,13 @@ public sealed class EliteDangerousProfile
 
         if (matching is not null)
             return new EliteDangerousChange(false);
-        XElement? destination = element.Element("Binding") ?? slots.FirstOrDefault(slot => ReadBinding(action.Id, slot) is null);
+        XElement? destination = slots.FirstOrDefault(slot => ReadBinding(action.Id, slot) is null);
+        var axisSlot = element.Element("Binding");
+        if (destination is null && axisSlot is not null && ReadBinding(action.Id, axisSlot) is { HasModifiers: false } axis &&
+            axis.Device.Equals(device, StringComparison.OrdinalIgnoreCase))
+            destination = axisSlot;
         if (destination is null)
-            throw new InvalidOperationException($"{action.Name} already has two inputs. Remove one before assigning another.");
+            throw new InvalidOperationException($"{action.Name} has no free binding slot. The existing inputs were kept.");
         EliteDangerousBinding? replaced = ReadBinding(action.Id, destination);
         if (replaced?.HasModifiers == true)
             throw new InvalidOperationException($"{action.Name} uses an axis chord in the selected preset. Change that chord in the game's controls.");
@@ -88,7 +94,18 @@ public sealed class EliteDangerousProfile
         _sourceBytes = bytes;
     }
 
-    private void EnsureGameClosed()
+    internal NativeBindingWrite ToWrite() => new(SourcePath, _sourceBytes, Serialize(_document));
+
+    internal NativeBindingWrite ToNewPreset(string path, int major, int minor)
+    {
+        var copy = new XDocument(_document);
+        copy.Root!.SetAttributeValue("PresetName", EliteDangerousGame.PresetFileName(path));
+        copy.Root.SetAttributeValue("MajorVersion", major);
+        copy.Root.SetAttributeValue("MinorVersion", minor);
+        return new(path, null, Serialize(copy));
+    }
+
+    internal void EnsureGameClosed()
     {
         string install = Path.TrimEndingDirectorySeparator(EliteDangerousGame.DefaultInstallDirectory) + Path.DirectorySeparatorChar;
         string userPresets = Path.TrimEndingDirectorySeparator(EliteDangerousGame.BindingsDirectory) + Path.DirectorySeparatorChar;

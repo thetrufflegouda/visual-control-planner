@@ -26,7 +26,7 @@
         {
           "id": "pedals",
           "name": "Mk.V pedals",
-          "image": "Hardware/Images/vkb-t-rudder-mk5-pedals.jpg",
+          "image": "Hardware/Images/vkb-t-rudder-mk5-pedals-cutout.png",
           "source": "https://flightsimcontrols.com/wp-content/uploads/2023/10/T-Rudder5_1200_03.jpg",
           "hotspots": [
             {
@@ -41,7 +41,7 @@
         {
           "id": "top",
           "name": "Mk.V above",
-          "image": "Hardware/Images/vkb-t-rudder-mk5-overhead.jpg",
+          "image": "Hardware/Images/vkb-t-rudder-mk5-overhead-cutout.png",
           "source": "https://flightsimcontrols.com/wp-content/uploads/2023/10/T-Rudder5_1200_01.jpg",
           "hotspots": [
             {
@@ -56,7 +56,7 @@
         {
           "id": "mk4",
           "name": "Mk.IV pedals",
-          "image": "Hardware/Images/vkb-t-rudder-mk4-pedals.png",
+          "image": "Hardware/Images/vkb-t-rudder-mk4-pedals-cutout.png",
           "source": "https://www.virtualracinghub.com/cdn/shop/files/VKBT-RuddersMkIV_1.webp?v=1723096803&width=1445",
           "hotspots": [
             {

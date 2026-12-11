@@ -1,0 +1,11 @@
+The offline catalogs contain game control names, identifiers, categories and
+input types. They do not include controller mappings or game programs.
+
+DCS World public control exports:
+https://github.com/Holdi601/JoystickProfiler/tree/38badbcf962cc363efb4c787ca2f02170e9f8aaf/JoyPro/JoyPro/DB/DCS
+
+Additional DCS World command labels extracted from public controller profiles:
+https://github.com/bwRavencl/ControllerBuddy-Profiles/tree/bc373880ae17815370925b2998591bd93f5609f1/configs/DCS
+
+Microsoft Flight Simulator 2020 event identifiers:
+https://docs.flightsimulator.com/html/Programming_Tools/Event_IDs/Event_IDs.htm

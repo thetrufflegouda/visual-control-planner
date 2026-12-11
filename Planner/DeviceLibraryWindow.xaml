@@ -53,10 +53,13 @@
         <Button x:Name="OwnedDeviceButton" Content="Add to My Devices" IsEnabled="False"
                 Click="ToggleOwnedDevice" Margin="0,0,8,0" />
         <Button x:Name="AddButton" Content="Add to plan" IsDefault="True" IsEnabled="False"
-                Style="{StaticResource PrimaryButton}" Click="AddDevice" />
+                Style="{StaticResource PrimaryButton}" Click="AddSelectedDevices"
+                ToolTip="Add all selected controllers to the plan. Click a controller again to deselect it." />
       </StackPanel>
-      <TextBlock x:Name="LibraryStatus" Foreground="{StaticResource TextSecondary}"
-                 VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,12,0" />
+      <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
+        <TextBlock x:Name="SelectionStatus" Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" />
+        <TextBlock x:Name="LibraryStatus" Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" />
+      </StackPanel>
     </DockPanel>
     <Border DockPanel.Dock="Left" Width="158" Margin="0,0,15,0" Padding="9,12,9,8"
             Background="{StaticResource PanelBackground}" BorderBrush="{StaticResource PanelBorder}"
@@ -76,8 +79,9 @@
       </DockPanel>
     </Border>
     <Grid>
-    <ListBox x:Name="DeviceGrid" AutomationProperties.Name="Device library"
-             SelectionChanged="SelectDevice" MouseDoubleClick="OpenTile"
+    <ListBox x:Name="DeviceGrid" AutomationProperties.Name="Device library" SelectionMode="Multiple"
+             SelectionChanged="SelectDevices" PreviewMouseLeftButtonDown="FocusClickedTile"
+             GotKeyboardFocus="FocusKeyboardTile"
              Loaded="PreviewVisibilityChanged" SizeChanged="PreviewVisibilityChanged"
              ScrollViewer.ScrollChanged="PreviewVisibilityChanged"
              ScrollViewer.CanContentScroll="False" ScrollViewer.VerticalScrollBarVisibility="Auto">
@@ -97,7 +101,16 @@
               <ControlTemplate TargetType="ListBoxItem">
                 <Border x:Name="Tile" CornerRadius="7" BorderThickness="1" BorderBrush="{StaticResource PanelBorder}"
                         Background="{StaticResource PanelBackground}" Padding="11">
-                  <ContentPresenter />
+                  <Grid>
+                    <ContentPresenter />
+                    <Border x:Name="SelectionMark" Width="22" Height="22" CornerRadius="11"
+                            HorizontalAlignment="Right" VerticalAlignment="Top" Background="{StaticResource Accent}"
+                            IsHitTestVisible="False" Visibility="Collapsed">
+                      <TextBlock Text="&#x2713;" Foreground="{StaticResource WindowBackground}"
+                                 FontFamily="Segoe UI Symbol" FontSize="14" FontWeight="Bold"
+                                 HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                  </Grid>
                 </Border>
                 <ControlTemplate.Triggers>
                   <Trigger Property="IsMouseOver" Value="True">
@@ -107,6 +120,7 @@
                   <Trigger Property="IsSelected" Value="True">
                     <Setter TargetName="Tile" Property="Background" Value="{StaticResource SelectionBackground}" />
                     <Setter TargetName="Tile" Property="BorderBrush" Value="{StaticResource Accent}" />
+                    <Setter TargetName="SelectionMark" Property="Visibility" Value="Visible" />
                   </Trigger>
                   <Trigger Property="IsKeyboardFocusWithin" Value="True">
                     <Setter TargetName="Tile" Property="BorderBrush" Value="{StaticResource Accent}" />

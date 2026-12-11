@@ -23,7 +23,7 @@
         {
           "id": "shaft",
           "name": "Base and shaft",
-          "image": "Hardware/Images/virpil-vector-flight-yoke-base-shaft.jpg",
+          "image": "Hardware/Images/virpil-vector-flight-yoke-base-shaft.png",
           "source": "https://cdn.shopify.com/s/files/1/0950/8264/3722/files/VectorYoke_01.jpg?v=1785903225",
           "hotspots": [
             {"controlId": "stick-x","x": 0.76417,"y": 0.54583,"width": 0.10167,"height": 0.03917}
@@ -111,7 +111,7 @@
         {
           "id": "face",
           "name": "Face",
-          "image": "Hardware/Images/virpil-p-jet-yoke-handle-face.jpg",
+          "image": "Hardware/Images/virpil-p-jet-yoke-handle-face.png",
           "source": "https://cdn.shopify.com/s/files/1/0950/8264/3722/files/PJET_01.jpg?v=1785903510",
           "hotspots": [
             {"controlId": "trim-inner-up","x": 0.36,"y": 0.31667,"width": 0.0675,"height": 0.06417},
@@ -234,8 +234,8 @@
         }
       ],
       "controls": [
-        {"id": "gear-lever-up","name": "Landing gear lever up","kind": "Button","location": "gear-lever"},
-        {"id": "gear-lever-down","name": "Landing gear lever down","kind": "Button","location": "gear-lever"},
+        {"id": "gear-lever-up","name": "Landing gear lever up","kind": "Button","location": "gear-lever", "isLatchingSwitch": true},
+        {"id": "gear-lever-down","name": "Landing gear lever down","kind": "Button","location": "gear-lever", "isLatchingSwitch": true},
         {"id": "emergency-extension","name": "EMER EXTN push button","kind": "Button"}
       ]
     },
@@ -267,24 +267,24 @@
         }
       ],
       "controls": [
-        {"id": "nav-up","name": "Navigation lights STR & NAV","kind": "Button","location": "nav"},
-        {"id": "nav-center","name": "Navigation lights NAV","kind": "Button","location": "nav"},
-        {"id": "nav-down","name": "Navigation lights OFF","kind": "Button","location": "nav"},
-        {"id": "beacon-up","name": "Beacon ON","kind": "Button","location": "beacon"},
-        {"id": "beacon-center","name": "Beacon center","kind": "Button","location": "beacon"},
-        {"id": "beacon-down","name": "Beacon OFF","kind": "Button","location": "beacon"},
-        {"id": "wing-up","name": "Wing lights ON","kind": "Button","location": "wing"},
-        {"id": "wing-center","name": "Wing lights center","kind": "Button","location": "wing"},
-        {"id": "wing-down","name": "Wing lights OFF","kind": "Button","location": "wing"},
-        {"id": "runway-turnoff-up","name": "Runway turnoff lights ON","kind": "Button","location": "runway-turnoff"},
-        {"id": "runway-turnoff-center","name": "Runway turnoff lights center","kind": "Button","location": "runway-turnoff"},
-        {"id": "runway-turnoff-down","name": "Runway turnoff lights OFF","kind": "Button","location": "runway-turnoff"},
-        {"id": "landing-light-up","name": "Landing light ON","kind": "Button","location": "landing-light"},
-        {"id": "landing-light-center","name": "Landing light center","kind": "Button","location": "landing-light"},
-        {"id": "landing-light-down","name": "Landing light RETRACT","kind": "Button","location": "landing-light"},
-        {"id": "taxi-light-up","name": "Taxi light ON","kind": "Button","location": "taxi-light"},
-        {"id": "taxi-light-center","name": "Taxi light center","kind": "Button","location": "taxi-light"},
-        {"id": "taxi-light-down","name": "Taxi light OFF","kind": "Button","location": "taxi-light"}
+        {"id": "nav-up","name": "Navigation lights STR & NAV","kind": "Button","location": "nav", "isLatchingSwitch": true},
+        {"id": "nav-center","name": "Navigation lights NAV","kind": "Button","location": "nav", "isLatchingSwitch": true},
+        {"id": "nav-down","name": "Navigation lights OFF","kind": "Button","location": "nav", "isLatchingSwitch": true},
+        {"id": "beacon-up","name": "Beacon ON","kind": "Button","location": "beacon", "isLatchingSwitch": true},
+        {"id": "beacon-center","name": "Beacon center","kind": "Button","location": "beacon", "isLatchingSwitch": true},
+        {"id": "beacon-down","name": "Beacon OFF","kind": "Button","location": "beacon", "isLatchingSwitch": true},
+        {"id": "wing-up","name": "Wing lights ON","kind": "Button","location": "wing", "isLatchingSwitch": true},
+        {"id": "wing-center","name": "Wing lights center","kind": "Button","location": "wing", "isLatchingSwitch": true},
+        {"id": "wing-down","name": "Wing lights OFF","kind": "Button","location": "wing", "isLatchingSwitch": true},
+        {"id": "runway-turnoff-up","name": "Runway turnoff lights ON","kind": "Button","location": "runway-turnoff", "isLatchingSwitch": true},
+        {"id": "runway-turnoff-center","name": "Runway turnoff lights center","kind": "Button","location": "runway-turnoff", "isLatchingSwitch": true},
+        {"id": "runway-turnoff-down","name": "Runway turnoff lights OFF","kind": "Button","location": "runway-turnoff", "isLatchingSwitch": true},
+        {"id": "landing-light-up","name": "Landing light ON","kind": "Button","location": "landing-light", "isLatchingSwitch": true},
+        {"id": "landing-light-center","name": "Landing light center","kind": "Button","location": "landing-light", "isLatchingSwitch": true},
+        {"id": "landing-light-down","name": "Landing light RETRACT","kind": "Button","location": "landing-light", "isLatchingSwitch": true},
+        {"id": "taxi-light-up","name": "Taxi light ON","kind": "Button","location": "taxi-light", "isLatchingSwitch": true},
+        {"id": "taxi-light-center","name": "Taxi light center","kind": "Button","location": "taxi-light", "isLatchingSwitch": true},
+        {"id": "taxi-light-down","name": "Taxi light OFF","kind": "Button","location": "taxi-light", "isLatchingSwitch": true}
       ]
     },
     {
@@ -313,20 +313,20 @@
         }
       ],
       "controls": [
-        {"id": "engine-master-1-up","name": "Engine master 1 ON","kind": "Button","location": "engine-master-1"},
-        {"id": "engine-master-1-center","name": "Engine master 1 center","kind": "Button","location": "engine-master-1"},
-        {"id": "engine-master-1-down","name": "Engine master 1 OFF","kind": "Button","location": "engine-master-1"},
-        {"id": "engine-master-2-up","name": "Engine master 2 ON","kind": "Button","location": "engine-master-2"},
-        {"id": "engine-master-2-center","name": "Engine master 2 center","kind": "Button","location": "engine-master-2"},
-        {"id": "engine-master-2-down","name": "Engine master 2 OFF","kind": "Button","location": "engine-master-2"},
-        {"id": "engine-selector-left","name": "Engine selector L","kind": "Button","location": "engine-selector"},
-        {"id": "engine-selector-both","name": "Engine selector BOTH","kind": "Button","location": "engine-selector"},
-        {"id": "engine-selector-right","name": "Engine selector R","kind": "Button","location": "engine-selector"},
-        {"id": "starter-off","name": "Starter dial OFF","kind": "Button","location": "starter"},
-        {"id": "starter-crank","name": "Starter dial CRANK","kind": "Button","location": "starter"},
-        {"id": "starter-norm","name": "Starter dial NORM","kind": "Button","location": "starter"},
-        {"id": "starter-cont","name": "Starter dial CONT","kind": "Button","location": "starter"},
-        {"id": "starter-start","name": "Starter dial START","kind": "Button","location": "starter"}
+        {"id": "engine-master-1-up","name": "Engine master 1 ON","kind": "Button","location": "engine-master-1", "isLatchingSwitch": true},
+        {"id": "engine-master-1-center","name": "Engine master 1 center","kind": "Button","location": "engine-master-1", "isLatchingSwitch": true},
+        {"id": "engine-master-1-down","name": "Engine master 1 OFF","kind": "Button","location": "engine-master-1", "isLatchingSwitch": true},
+        {"id": "engine-master-2-up","name": "Engine master 2 ON","kind": "Button","location": "engine-master-2", "isLatchingSwitch": true},
+        {"id": "engine-master-2-center","name": "Engine master 2 center","kind": "Button","location": "engine-master-2", "isLatchingSwitch": true},
+        {"id": "engine-master-2-down","name": "Engine master 2 OFF","kind": "Button","location": "engine-master-2", "isLatchingSwitch": true},
+        {"id": "engine-selector-left","name": "Engine selector L","kind": "Button","location": "engine-selector", "isLatchingSwitch": true},
+        {"id": "engine-selector-both","name": "Engine selector BOTH","kind": "Button","location": "engine-selector", "isLatchingSwitch": true},
+        {"id": "engine-selector-right","name": "Engine selector R","kind": "Button","location": "engine-selector", "isLatchingSwitch": true},
+        {"id": "starter-off","name": "Starter dial OFF","kind": "Button","location": "starter", "isLatchingSwitch": true},
+        {"id": "starter-crank","name": "Starter dial CRANK","kind": "Button","location": "starter", "isLatchingSwitch": true},
+        {"id": "starter-norm","name": "Starter dial NORM","kind": "Button","location": "starter", "isLatchingSwitch": true},
+        {"id": "starter-cont","name": "Starter dial CONT","kind": "Button","location": "starter", "isLatchingSwitch": true},
+        {"id": "starter-start","name": "Starter dial START","kind": "Button","location": "starter", "isLatchingSwitch": true}
       ]
     }
   ]

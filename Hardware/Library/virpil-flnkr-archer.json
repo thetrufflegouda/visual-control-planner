@@ -24,7 +24,7 @@
         {
           "id": "face",
           "name": "Face",
-          "image": "Hardware/Images/virpil-flnkr-grip-face.jpg",
+          "image": "Hardware/Images/virpil-flnkr-grip-face.png",
           "source": "https://cdn.shopify.com/s/files/1/0950/8264/3722/files/VPC-015_07.jpg?v=1785806065",
           "hotspots": [
             {"controlId": "autopilot-off","x": 0.39917,"y": 0.075,"width": 0.04,"height": 0.04},
@@ -39,24 +39,24 @@
         {
           "id": "triggers",
           "name": "Trigger side",
-          "image": "Hardware/Images/virpil-flnkr-grip-trigger.jpg",
+          "image": "Hardware/Images/virpil-flnkr-grip-trigger.png",
           "source": "https://cdn.shopify.com/s/files/1/0950/8264/3722/files/VPC-015_05.jpg?v=1785806064",
           "hotspots": [
             {"controlId": "gun-hat-up","x": 0.53333,"y": 0.22,"width": 0.05917,"height": 0.06417},
             {"controlId": "front-flip-up","x": 0.7175,"y": 0.3075,"width": 0.0725,"height": 0.04},
             {"controlId": "weapon-trigger-half","x": 0.62417,"y": 0.38083,"width": 0.05667,"height": 0.035},
             {"controlId": "autopilot-trigger","x": 0.555,"y": 0.37167,"width": 0.05667,"height": 0.05167},
-            {"controlId": "brake-axis","x": 0.59417,"y": 0.63,"width": 0.085,"height": 0.035},
+            {"controlId": "brake-axis","x": 0.5920833,"y": 0.6266667,"width": 0.0391667,"height": 0.0183333},
             {"controlId": "stick-x","x": 0.44833,"y": 0.8675,"width": 0.09583,"height": 0.05167}
           ]
         },
         {
           "id": "side",
           "name": "Task reset side",
-          "image": "Hardware/Images/virpil-flnkr-grip-side.jpg",
+          "image": "Hardware/Images/virpil-flnkr-grip-side.png",
           "source": "https://cdn.shopify.com/s/files/1/0950/8264/3722/files/VPC-015_02.jpg?v=1785806064",
           "hotspots": [
-            {"controlId": "front-flip-up","x": 0.14083,"y": 0.2525,"width": 0.0575,"height": 0.035},
+            {"controlId": "front-flip-up","x": 0.1429167,"y": 0.2479167,"width": 0.0391667,"height": 0.0208333},
             {"controlId": "autopilot-trigger","x": 0.43667,"y": 0.37417,"width": 0.05,"height": 0.04333},
             {"controlId": "task-reset-press","x": 0.63083,"y": 0.38,"width": 0.0475,"height": 0.045},
             {"controlId": "lower-side-button","x": 0.59333,"y": 0.5775,"width": 0.045,"height": 0.0425},
@@ -113,7 +113,7 @@
         {
           "id": "face",
           "name": "Face",
-          "image": "Hardware/Images/virpil-flnkr-grip-face.jpg",
+          "image": "Hardware/Images/virpil-flnkr-grip-face.png",
           "source": "https://cdn.shopify.com/s/files/1/0950/8264/3722/files/VPC-015_07.jpg?v=1785806065",
           "hotspots": [
             {"controlId": "autopilot-off","x": 0.39917,"y": 0.075,"width": 0.04,"height": 0.04},
@@ -128,24 +128,24 @@
         {
           "id": "triggers",
           "name": "Trigger side",
-          "image": "Hardware/Images/virpil-flnkr-grip-trigger.jpg",
+          "image": "Hardware/Images/virpil-flnkr-grip-trigger.png",
           "source": "https://cdn.shopify.com/s/files/1/0950/8264/3722/files/VPC-015_05.jpg?v=1785806064",
           "hotspots": [
             {"controlId": "gun-hat-up","x": 0.53333,"y": 0.22,"width": 0.05917,"height": 0.06417},
             {"controlId": "front-flip-up","x": 0.7175,"y": 0.3075,"width": 0.0725,"height": 0.04},
             {"controlId": "weapon-trigger-half","x": 0.62417,"y": 0.38083,"width": 0.05667,"height": 0.035},
             {"controlId": "autopilot-trigger","x": 0.555,"y": 0.37167,"width": 0.05667,"height": 0.05167},
-            {"controlId": "brake-axis","x": 0.59417,"y": 0.63,"width": 0.085,"height": 0.035},
+            {"controlId": "brake-axis","x": 0.5920833,"y": 0.6266667,"width": 0.0391667,"height": 0.0183333},
             {"controlId": "stick-x","x": 0.44833,"y": 0.8675,"width": 0.09583,"height": 0.05167}
           ]
         },
         {
           "id": "side",
           "name": "Task reset side",
-          "image": "Hardware/Images/virpil-flnkr-grip-side.jpg",
+          "image": "Hardware/Images/virpil-flnkr-grip-side.png",
           "source": "https://cdn.shopify.com/s/files/1/0950/8264/3722/files/VPC-015_02.jpg?v=1785806064",
           "hotspots": [
-            {"controlId": "front-flip-up","x": 0.14083,"y": 0.2525,"width": 0.0575,"height": 0.035},
+            {"controlId": "front-flip-up","x": 0.1429167,"y": 0.2479167,"width": 0.0391667,"height": 0.0208333},
             {"controlId": "autopilot-trigger","x": 0.43667,"y": 0.37417,"width": 0.05,"height": 0.04333},
             {"controlId": "task-reset-press","x": 0.63083,"y": 0.38,"width": 0.0475,"height": 0.045},
             {"controlId": "lower-side-button","x": 0.59333,"y": 0.5775,"width": 0.045,"height": 0.0425},
@@ -205,7 +205,7 @@
         {
           "id": "face",
           "name": "Face",
-          "image": "Hardware/Images/virpil-archer-sf-cyclic-face.jpg",
+          "image": "Hardware/Images/virpil-archer-sf-cyclic-face.png",
           "source": "https://cdn.shopify.com/s/files/1/0950/8264/3722/files/virpil-controls-archer-sf-cyclic-grip.1615.jpg?v=1784073719",
           "hotspots": [
             {"controlId": "force-trim-up","x": 0.38203,"y": 0.26094,"width": 0.06406,"height": 0.06172},
@@ -220,7 +220,7 @@
         {
           "id": "trigger",
           "name": "Trigger side",
-          "image": "Hardware/Images/virpil-archer-sf-cyclic-trigger.jpg",
+          "image": "Hardware/Images/virpil-archer-sf-cyclic-trigger.png",
           "source": "https://cdn.shopify.com/s/files/1/0950/8264/3722/files/virpil-controls-archer-sf-cyclic-grip.1617.jpg?v=1784073720",
           "hotspots": [
             {"controlId": "trigger-half","x": 0.54531,"y": 0.46016,"width": 0.04063,"height": 0.03906},

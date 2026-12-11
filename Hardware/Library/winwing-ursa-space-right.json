@@ -18,7 +18,7 @@
         {
           "id": "face",
           "name": "Grip face and left bank",
-          "image": "Hardware/Images/winwing-ursa-minor-space-r-face.jpg",
+          "image": "Hardware/Images/winwing-ursa-minor-space-r-face-cutout.png",
           "source": "https://winctrl.com/static/ipfs/QmfWnajVjN3JmBnuz5LZ1HcMJC6GeZQo4tC9hgtgspPJ5G",
           "hotspots": [
             {"controlId": "upper-button", "x": 0.31375, "y": 0.16375, "width": 0.0375, "height": 0.0425},
@@ -44,7 +44,7 @@
         {
           "id": "outer",
           "name": "Outer grip and right bank",
-          "image": "Hardware/Images/winwing-ursa-minor-space-r-right-bank.jpg",
+          "image": "Hardware/Images/winwing-ursa-minor-space-r-right-bank-cutout.png",
           "source": "https://winctrl.com/static/ipfs/QmVyL7WEJjnpjsrcBgoPBJbWNBAug8agSnLsuziCp69zpe",
           "hotspots": [
             {"controlId": "head-side-hat-press", "x": 0.64625, "y": 0.07625, "width": 0.06625, "height": 0.055},
@@ -64,7 +64,7 @@
         {
           "id": "triggers",
           "name": "Trigger and flip lever",
-          "image": "Hardware/Images/winwing-ursa-minor-space-r-triggers.jpg",
+          "image": "Hardware/Images/winwing-ursa-minor-space-r-triggers-cutout.png",
           "source": "https://winctrl.com/static/ipfs/QmQXP4i9a5dj2Y3CvNt5KnCeP96RTto2yDgLGpf3nPQAXF",
           "hotspots": [
             {"controlId": "head-side-hat-press", "x": 0.67, "y": 0.19625, "width": 0.07, "height": 0.07125},
@@ -78,7 +78,7 @@
         {
           "id": "lower-grip",
           "name": "Lower grip and pinky button",
-          "image": "Hardware/Images/winwing-ursa-minor-space-r-lower-grip.jpg",
+          "image": "Hardware/Images/winwing-ursa-minor-space-r-lower-grip-cutout.png",
           "source": "https://winctrl.com/static/ipfs/QmY8FpXmcw1UdfMjTgwPPSphyo4k22NKdweyyoHc6pkyXt",
           "hotspots": [
             {"controlId": "pinky-button", "x": 0.32125, "y": 0.39375, "width": 0.03125, "height": 0.0325},

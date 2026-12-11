@@ -22,7 +22,7 @@ internal sealed partial class Il2AircraftProfile
         _newline = text.Contains("\r\n", StringComparison.Ordinal) ? "\r\n" : "\n";
         _lines = Regex.Split(text, @"(?<=\n)").ToList();
         if (!_lines.Any(line => line.TrimStart().StartsWith("&actions=action,command,invert|", StringComparison.Ordinal)))
-            throw new InvalidDataException("The aircraft profile does not have the IL-2 action table.");
+            throw new InvalidDataException("The profile does not have the IL-2 action table.");
     }
 
     public bool Apply(GameAction action, string input, bool remove)
@@ -34,7 +34,7 @@ internal sealed partial class Il2AircraftProfile
         var rows = _lines.Select((line, index) => (Index: index, Fields: ActionLine().Match(line)))
             .Where(row => row.Fields.Success && row.Fields.Groups["id"].Value == action.Id).ToArray();
         if (rows.Length == 0)
-            throw new InvalidOperationException($"{action.Name} is unavailable in the assigned aircraft profile.");
+            throw new InvalidOperationException($"{action.Name} is unavailable in this IL-2 profile.");
         var same = rows.Where(row => row.Fields.Groups["input"].Value.Trim().Equals(input, StringComparison.OrdinalIgnoreCase)).ToArray();
         if (remove)
         {

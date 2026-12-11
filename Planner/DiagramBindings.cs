@@ -181,7 +181,7 @@ internal static class DiagramBindings
             var known = new Dictionary<ControlAddress, Placement>();
             foreach (var item in learnedByDevice[device.Id])
             {
-                if (controls.ContainsKey(item.Address.Control) && InputSignal.Parse(item.Token) is { } signal)
+                if (controls.ContainsKey(item.Address.Control) && InputSignal.Parse(item.Token) is { IsButtonOffPosition: false } signal)
                     known.TryAdd(item.Address, new Placement(item.Address, signal, false));
             }
             if (useReferenceInputs(device))
@@ -189,7 +189,8 @@ internal static class DiagramBindings
                 foreach (var control in device.Controls)
                 {
                     var address = new ControlAddress(device.Id, control.Id, referenceLayer);
-                    if (InputSignal.Parse(control.SuggestedInput) is { } hint)
+                    if (plan.UnlearnedSignal(address) is null && plan.GetPhysicalSignal(address)?.IsButtonOffPosition != true &&
+                        InputSignal.Parse(control.SuggestedInput) is { } hint)
                         known.TryAdd(address, new Placement(address, hint, true));
                 }
             }

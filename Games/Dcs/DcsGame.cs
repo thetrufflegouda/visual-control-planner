@@ -5,7 +5,10 @@ namespace VisualControlsBinder.Games;
 
 public sealed record DcsModule(
     string Id, string Name, string InstallDirectory, string SavedGamesDirectory,
-    string ModuleDirectory, string InputDirectory, bool IsUserMod);
+    string ModuleDirectory, string InputDirectory, bool IsUserMod)
+{
+    internal bool HasInstalledControls { get; init; } = true;
+}
 
 public sealed record DcsSavedBinding(string ActionId, string ActionName, string Key,
     bool IsAxis, string Change, IReadOnlyList<string> Reformers);
@@ -52,7 +55,7 @@ public static class DcsGame
     public static IReadOnlyList<DcsModule> DiscoverModules(string installDirectory, string? savedGamesDirectory = null)
     {
         var install = Path.GetFullPath(installDirectory);
-        var saved = Path.GetFullPath(savedGamesDirectory ?? SavedGamesDirectory(install));
+        var saved = Path.GetFullPath(savedGamesDirectory ?? FindSavedGamesDirectory(install));
         var modules = new Dictionary<string, DcsModule>(StringComparer.OrdinalIgnoreCase);
         foreach (var (id, relative) in SystemInputs)
         {
@@ -110,7 +113,7 @@ public static class DcsGame
         ? Path.Combine(module.SavedGamesDirectory, "Config", "Input", module.Id, "joystick")
         : throw new ArgumentException("Invalid DCS input profile name.", nameof(module));
 
-    private static string SavedGamesDirectory(string installDirectory)
+    internal static string FindSavedGamesDirectory(string installDirectory)
     {
         var folder = Path.GetDirectoryName(DefaultSavedGamesDirectory)!;
         var variantFile = Path.Combine(installDirectory, "dcs_variant.txt");

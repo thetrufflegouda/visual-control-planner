@@ -24,7 +24,7 @@
         {
           "id": "fcu",
           "name": "Flight control unit",
-          "image": "Hardware/Images/winwing-airbus-fcu-panel.jpg",
+          "image": "Hardware/Images/winwing-airbus-fcu-panel-cutout.png",
           "source": "https://winctrl.com/static/ipfs/QmdUtYTBr9WyssgZ32KpyKbhq3NpFZWcrr9uSZ8B7HUYzA",
           "hotspots": [
             {"controlId": "speed-mach", "x": 0.1281, "y": 0.3281, "width": 0.0213, "height": 0.03},
@@ -74,8 +74,8 @@
         {"id": "vertical-speed-increase", "name": "Vertical speed knob increase", "kind": "Button", "location": "vertical-speed"},
         {"id": "vertical-speed-push", "name": "Vertical speed knob push", "kind": "Button", "suggestedInput": "button24", "location": "vertical-speed"},
         {"id": "vertical-speed-pull", "name": "Vertical speed knob pull", "kind": "Button", "suggestedInput": "button25", "location": "vertical-speed"},
-        {"id": "altitude-step-100", "name": "Altitude increment selector 100 ft", "kind": "Button", "suggestedInput": "button26", "location": "altitude-step"},
-        {"id": "altitude-step-1000", "name": "Altitude increment selector 1000 ft", "kind": "Button", "suggestedInput": "button27", "location": "altitude-step"}
+        {"id": "altitude-step-100", "name": "Altitude increment selector 100 ft", "kind": "Button", "suggestedInput": "button26", "location": "altitude-step", "isLatchingSwitch": true},
+        {"id": "altitude-step-1000", "name": "Altitude increment selector 1000 ft", "kind": "Button", "suggestedInput": "button27", "location": "altitude-step", "isLatchingSwitch": true}
       ]
     },
     {
@@ -98,7 +98,7 @@
         {
           "id": "fcu",
           "name": "Flight control unit",
-          "image": "Hardware/Images/winwing-airbus-fcu-panel.jpg",
+          "image": "Hardware/Images/winwing-airbus-fcu-panel-cutout.png",
           "source": "https://winctrl.com/static/ipfs/QmdUtYTBr9WyssgZ32KpyKbhq3NpFZWcrr9uSZ8B7HUYzA",
           "hotspots": [
             {"controlId": "speed-mach", "x": 0.1281, "y": 0.3281, "width": 0.0213, "height": 0.03},
@@ -120,7 +120,7 @@
         {
           "id": "efis-left",
           "name": "Left EFIS panel",
-          "image": "Hardware/Images/winwing-airbus-efis-left-panel.jpg",
+          "image": "Hardware/Images/winwing-airbus-efis-left-panel-cutout.png",
           "source": "https://winctrl.com/static/ipfs/QmXLUC4bruDP4enB7pjt5xcnnduCmw6oQAXzHT1mjxxbNk",
           "hotspots": [
             {"controlId": "efis-left-flight-director", "x": 0.4562, "y": 0.7825, "width": 0.0569, "height": 0.065},
@@ -169,8 +169,8 @@
         {"id": "vertical-speed-increase", "name": "Vertical speed knob increase", "kind": "Button", "location": "vertical-speed"},
         {"id": "vertical-speed-push", "name": "Vertical speed knob push", "kind": "Button", "suggestedInput": "button24", "location": "vertical-speed"},
         {"id": "vertical-speed-pull", "name": "Vertical speed knob pull", "kind": "Button", "suggestedInput": "button25", "location": "vertical-speed"},
-        {"id": "altitude-step-100", "name": "Altitude increment selector 100 ft", "kind": "Button", "suggestedInput": "button26", "location": "altitude-step"},
-        {"id": "altitude-step-1000", "name": "Altitude increment selector 1000 ft", "kind": "Button", "suggestedInput": "button27", "location": "altitude-step"},
+        {"id": "altitude-step-100", "name": "Altitude increment selector 100 ft", "kind": "Button", "suggestedInput": "button26", "location": "altitude-step", "isLatchingSwitch": true},
+        {"id": "altitude-step-1000", "name": "Altitude increment selector 1000 ft", "kind": "Button", "suggestedInput": "button27", "location": "altitude-step", "isLatchingSwitch": true},
         {"id": "efis-left-flight-director", "name": "Left EFIS FD", "kind": "Button", "suggestedInput": "button33"},
         {"id": "efis-left-landing-system", "name": "Left EFIS LS", "kind": "Button", "suggestedInput": "button34"},
         {"id": "efis-left-constraints", "name": "Left EFIS CSTR", "kind": "Button", "suggestedInput": "button35"},
@@ -195,12 +195,12 @@
         {"id": "efis-left-range-80", "name": "Left EFIS range 80 NM", "kind": "Button", "suggestedInput": "button54", "location": "efis-left-range"},
         {"id": "efis-left-range-160", "name": "Left EFIS range 160 NM", "kind": "Button", "suggestedInput": "button55", "location": "efis-left-range"},
         {"id": "efis-left-range-320", "name": "Left EFIS range 320 NM", "kind": "Button", "suggestedInput": "button56", "location": "efis-left-range"},
-        {"id": "efis-left-nav-1-adf", "name": "Left EFIS NAV 1 selector ADF", "kind": "Button", "suggestedInput": "button57", "location": "efis-left-nav-1"},
-        {"id": "efis-left-nav-1-off", "name": "Left EFIS NAV 1 selector OFF", "kind": "Button", "suggestedInput": "button58", "location": "efis-left-nav-1"},
-        {"id": "efis-left-nav-1-vor", "name": "Left EFIS NAV 1 selector VOR", "kind": "Button", "suggestedInput": "button59", "location": "efis-left-nav-1"},
-        {"id": "efis-left-nav-2-adf", "name": "Left EFIS NAV 2 selector ADF", "kind": "Button", "suggestedInput": "button60", "location": "efis-left-nav-2"},
-        {"id": "efis-left-nav-2-off", "name": "Left EFIS NAV 2 selector OFF", "kind": "Button", "suggestedInput": "button61", "location": "efis-left-nav-2"},
-        {"id": "efis-left-nav-2-vor", "name": "Left EFIS NAV 2 selector VOR", "kind": "Button", "suggestedInput": "button62", "location": "efis-left-nav-2"}
+        {"id": "efis-left-nav-1-adf", "name": "Left EFIS NAV 1 selector ADF", "kind": "Button", "suggestedInput": "button57", "location": "efis-left-nav-1", "isLatchingSwitch": true},
+        {"id": "efis-left-nav-1-off", "name": "Left EFIS NAV 1 selector OFF", "kind": "Button", "suggestedInput": "button58", "location": "efis-left-nav-1", "isLatchingSwitch": true},
+        {"id": "efis-left-nav-1-vor", "name": "Left EFIS NAV 1 selector VOR", "kind": "Button", "suggestedInput": "button59", "location": "efis-left-nav-1", "isLatchingSwitch": true},
+        {"id": "efis-left-nav-2-adf", "name": "Left EFIS NAV 2 selector ADF", "kind": "Button", "suggestedInput": "button60", "location": "efis-left-nav-2", "isLatchingSwitch": true},
+        {"id": "efis-left-nav-2-off", "name": "Left EFIS NAV 2 selector OFF", "kind": "Button", "suggestedInput": "button61", "location": "efis-left-nav-2", "isLatchingSwitch": true},
+        {"id": "efis-left-nav-2-vor", "name": "Left EFIS NAV 2 selector VOR", "kind": "Button", "suggestedInput": "button62", "location": "efis-left-nav-2", "isLatchingSwitch": true}
       ]
     },
     {
@@ -223,7 +223,7 @@
         {
           "id": "fcu",
           "name": "Flight control unit",
-          "image": "Hardware/Images/winwing-airbus-fcu-panel.jpg",
+          "image": "Hardware/Images/winwing-airbus-fcu-panel-cutout.png",
           "source": "https://winctrl.com/static/ipfs/QmdUtYTBr9WyssgZ32KpyKbhq3NpFZWcrr9uSZ8B7HUYzA",
           "hotspots": [
             {"controlId": "speed-mach", "x": 0.1281, "y": 0.3281, "width": 0.0213, "height": 0.03},
@@ -245,7 +245,7 @@
         {
           "id": "efis-right",
           "name": "Right EFIS panel",
-          "image": "Hardware/Images/winwing-airbus-efis-right-panel.jpg",
+          "image": "Hardware/Images/winwing-airbus-efis-right-panel-cutout.png",
           "source": "https://winctrl.com/static/ipfs/QmeT8JXsvyggkPD4yjEh9za2nVPzKvXLiMm4sC1347GDC2",
           "hotspots": [
             {"controlId": "efis-right-flight-director", "x": 0.5806, "y": 0.7612, "width": 0.0656, "height": 0.0587},
@@ -294,8 +294,8 @@
         {"id": "vertical-speed-increase", "name": "Vertical speed knob increase", "kind": "Button", "location": "vertical-speed"},
         {"id": "vertical-speed-push", "name": "Vertical speed knob push", "kind": "Button", "suggestedInput": "button24", "location": "vertical-speed"},
         {"id": "vertical-speed-pull", "name": "Vertical speed knob pull", "kind": "Button", "suggestedInput": "button25", "location": "vertical-speed"},
-        {"id": "altitude-step-100", "name": "Altitude increment selector 100 ft", "kind": "Button", "suggestedInput": "button26", "location": "altitude-step"},
-        {"id": "altitude-step-1000", "name": "Altitude increment selector 1000 ft", "kind": "Button", "suggestedInput": "button27", "location": "altitude-step"},
+        {"id": "altitude-step-100", "name": "Altitude increment selector 100 ft", "kind": "Button", "suggestedInput": "button26", "location": "altitude-step", "isLatchingSwitch": true},
+        {"id": "altitude-step-1000", "name": "Altitude increment selector 1000 ft", "kind": "Button", "suggestedInput": "button27", "location": "altitude-step", "isLatchingSwitch": true},
         {"id": "efis-right-flight-director", "name": "Right EFIS FD", "kind": "Button", "suggestedInput": "button65"},
         {"id": "efis-right-landing-system", "name": "Right EFIS LS", "kind": "Button", "suggestedInput": "button66"},
         {"id": "efis-right-constraints", "name": "Right EFIS CSTR", "kind": "Button", "suggestedInput": "button67"},
@@ -320,12 +320,12 @@
         {"id": "efis-right-range-80", "name": "Right EFIS range 80 NM", "kind": "Button", "suggestedInput": "button86", "location": "efis-right-range"},
         {"id": "efis-right-range-160", "name": "Right EFIS range 160 NM", "kind": "Button", "suggestedInput": "button87", "location": "efis-right-range"},
         {"id": "efis-right-range-320", "name": "Right EFIS range 320 NM", "kind": "Button", "suggestedInput": "button88", "location": "efis-right-range"},
-        {"id": "efis-right-nav-1-vor", "name": "Right EFIS NAV 1 selector VOR", "kind": "Button", "suggestedInput": "button89", "location": "efis-right-nav-1"},
-        {"id": "efis-right-nav-1-off", "name": "Right EFIS NAV 1 selector OFF", "kind": "Button", "suggestedInput": "button90", "location": "efis-right-nav-1"},
-        {"id": "efis-right-nav-1-adf", "name": "Right EFIS NAV 1 selector ADF", "kind": "Button", "suggestedInput": "button91", "location": "efis-right-nav-1"},
-        {"id": "efis-right-nav-2-vor", "name": "Right EFIS NAV 2 selector VOR", "kind": "Button", "suggestedInput": "button92", "location": "efis-right-nav-2"},
-        {"id": "efis-right-nav-2-off", "name": "Right EFIS NAV 2 selector OFF", "kind": "Button", "suggestedInput": "button93", "location": "efis-right-nav-2"},
-        {"id": "efis-right-nav-2-adf", "name": "Right EFIS NAV 2 selector ADF", "kind": "Button", "suggestedInput": "button94", "location": "efis-right-nav-2"}
+        {"id": "efis-right-nav-1-vor", "name": "Right EFIS NAV 1 selector VOR", "kind": "Button", "suggestedInput": "button89", "location": "efis-right-nav-1", "isLatchingSwitch": true},
+        {"id": "efis-right-nav-1-off", "name": "Right EFIS NAV 1 selector OFF", "kind": "Button", "suggestedInput": "button90", "location": "efis-right-nav-1", "isLatchingSwitch": true},
+        {"id": "efis-right-nav-1-adf", "name": "Right EFIS NAV 1 selector ADF", "kind": "Button", "suggestedInput": "button91", "location": "efis-right-nav-1", "isLatchingSwitch": true},
+        {"id": "efis-right-nav-2-vor", "name": "Right EFIS NAV 2 selector VOR", "kind": "Button", "suggestedInput": "button92", "location": "efis-right-nav-2", "isLatchingSwitch": true},
+        {"id": "efis-right-nav-2-off", "name": "Right EFIS NAV 2 selector OFF", "kind": "Button", "suggestedInput": "button93", "location": "efis-right-nav-2", "isLatchingSwitch": true},
+        {"id": "efis-right-nav-2-adf", "name": "Right EFIS NAV 2 selector ADF", "kind": "Button", "suggestedInput": "button94", "location": "efis-right-nav-2", "isLatchingSwitch": true}
       ]
     },
     {
@@ -349,7 +349,7 @@
         {
           "id": "fcu",
           "name": "Flight control unit",
-          "image": "Hardware/Images/winwing-airbus-fcu-panel.jpg",
+          "image": "Hardware/Images/winwing-airbus-fcu-panel-cutout.png",
           "source": "https://winctrl.com/static/ipfs/QmdUtYTBr9WyssgZ32KpyKbhq3NpFZWcrr9uSZ8B7HUYzA",
           "hotspots": [
             {"controlId": "speed-mach", "x": 0.1281, "y": 0.3281, "width": 0.0213, "height": 0.03},
@@ -371,7 +371,7 @@
         {
           "id": "efis-left",
           "name": "Left EFIS panel",
-          "image": "Hardware/Images/winwing-airbus-efis-left-panel.jpg",
+          "image": "Hardware/Images/winwing-airbus-efis-left-panel-cutout.png",
           "source": "https://winctrl.com/static/ipfs/QmXLUC4bruDP4enB7pjt5xcnnduCmw6oQAXzHT1mjxxbNk",
           "hotspots": [
             {"controlId": "efis-left-flight-director", "x": 0.4562, "y": 0.7825, "width": 0.0569, "height": 0.065},
@@ -392,7 +392,7 @@
         {
           "id": "efis-right",
           "name": "Right EFIS panel",
-          "image": "Hardware/Images/winwing-airbus-efis-right-panel.jpg",
+          "image": "Hardware/Images/winwing-airbus-efis-right-panel-cutout.png",
           "source": "https://winctrl.com/static/ipfs/QmeT8JXsvyggkPD4yjEh9za2nVPzKvXLiMm4sC1347GDC2",
           "hotspots": [
             {"controlId": "efis-right-flight-director", "x": 0.5806, "y": 0.7612, "width": 0.0656, "height": 0.0587},
@@ -441,8 +441,8 @@
         {"id": "vertical-speed-increase", "name": "Vertical speed knob increase", "kind": "Button", "location": "vertical-speed"},
         {"id": "vertical-speed-push", "name": "Vertical speed knob push", "kind": "Button", "suggestedInput": "button24", "location": "vertical-speed"},
         {"id": "vertical-speed-pull", "name": "Vertical speed knob pull", "kind": "Button", "suggestedInput": "button25", "location": "vertical-speed"},
-        {"id": "altitude-step-100", "name": "Altitude increment selector 100 ft", "kind": "Button", "suggestedInput": "button26", "location": "altitude-step"},
-        {"id": "altitude-step-1000", "name": "Altitude increment selector 1000 ft", "kind": "Button", "suggestedInput": "button27", "location": "altitude-step"},
+        {"id": "altitude-step-100", "name": "Altitude increment selector 100 ft", "kind": "Button", "suggestedInput": "button26", "location": "altitude-step", "isLatchingSwitch": true},
+        {"id": "altitude-step-1000", "name": "Altitude increment selector 1000 ft", "kind": "Button", "suggestedInput": "button27", "location": "altitude-step", "isLatchingSwitch": true},
         {"id": "efis-left-flight-director", "name": "Left EFIS FD", "kind": "Button", "suggestedInput": "button33"},
         {"id": "efis-left-landing-system", "name": "Left EFIS LS", "kind": "Button", "suggestedInput": "button34"},
         {"id": "efis-left-constraints", "name": "Left EFIS CSTR", "kind": "Button", "suggestedInput": "button35"},
@@ -467,12 +467,12 @@
         {"id": "efis-left-range-80", "name": "Left EFIS range 80 NM", "kind": "Button", "suggestedInput": "button54", "location": "efis-left-range"},
         {"id": "efis-left-range-160", "name": "Left EFIS range 160 NM", "kind": "Button", "suggestedInput": "button55", "location": "efis-left-range"},
         {"id": "efis-left-range-320", "name": "Left EFIS range 320 NM", "kind": "Button", "suggestedInput": "button56", "location": "efis-left-range"},
-        {"id": "efis-left-nav-1-adf", "name": "Left EFIS NAV 1 selector ADF", "kind": "Button", "suggestedInput": "button57", "location": "efis-left-nav-1"},
-        {"id": "efis-left-nav-1-off", "name": "Left EFIS NAV 1 selector OFF", "kind": "Button", "suggestedInput": "button58", "location": "efis-left-nav-1"},
-        {"id": "efis-left-nav-1-vor", "name": "Left EFIS NAV 1 selector VOR", "kind": "Button", "suggestedInput": "button59", "location": "efis-left-nav-1"},
-        {"id": "efis-left-nav-2-adf", "name": "Left EFIS NAV 2 selector ADF", "kind": "Button", "suggestedInput": "button60", "location": "efis-left-nav-2"},
-        {"id": "efis-left-nav-2-off", "name": "Left EFIS NAV 2 selector OFF", "kind": "Button", "suggestedInput": "button61", "location": "efis-left-nav-2"},
-        {"id": "efis-left-nav-2-vor", "name": "Left EFIS NAV 2 selector VOR", "kind": "Button", "suggestedInput": "button62", "location": "efis-left-nav-2"},
+        {"id": "efis-left-nav-1-adf", "name": "Left EFIS NAV 1 selector ADF", "kind": "Button", "suggestedInput": "button57", "location": "efis-left-nav-1", "isLatchingSwitch": true},
+        {"id": "efis-left-nav-1-off", "name": "Left EFIS NAV 1 selector OFF", "kind": "Button", "suggestedInput": "button58", "location": "efis-left-nav-1", "isLatchingSwitch": true},
+        {"id": "efis-left-nav-1-vor", "name": "Left EFIS NAV 1 selector VOR", "kind": "Button", "suggestedInput": "button59", "location": "efis-left-nav-1", "isLatchingSwitch": true},
+        {"id": "efis-left-nav-2-adf", "name": "Left EFIS NAV 2 selector ADF", "kind": "Button", "suggestedInput": "button60", "location": "efis-left-nav-2", "isLatchingSwitch": true},
+        {"id": "efis-left-nav-2-off", "name": "Left EFIS NAV 2 selector OFF", "kind": "Button", "suggestedInput": "button61", "location": "efis-left-nav-2", "isLatchingSwitch": true},
+        {"id": "efis-left-nav-2-vor", "name": "Left EFIS NAV 2 selector VOR", "kind": "Button", "suggestedInput": "button62", "location": "efis-left-nav-2", "isLatchingSwitch": true},
         {"id": "efis-right-flight-director", "name": "Right EFIS FD", "kind": "Button", "suggestedInput": "button65"},
         {"id": "efis-right-landing-system", "name": "Right EFIS LS", "kind": "Button", "suggestedInput": "button66"},
         {"id": "efis-right-constraints", "name": "Right EFIS CSTR", "kind": "Button", "suggestedInput": "button67"},
@@ -497,12 +497,12 @@
         {"id": "efis-right-range-80", "name": "Right EFIS range 80 NM", "kind": "Button", "suggestedInput": "button86", "location": "efis-right-range"},
         {"id": "efis-right-range-160", "name": "Right EFIS range 160 NM", "kind": "Button", "suggestedInput": "button87", "location": "efis-right-range"},
         {"id": "efis-right-range-320", "name": "Right EFIS range 320 NM", "kind": "Button", "suggestedInput": "button88", "location": "efis-right-range"},
-        {"id": "efis-right-nav-1-vor", "name": "Right EFIS NAV 1 selector VOR", "kind": "Button", "suggestedInput": "button89", "location": "efis-right-nav-1"},
-        {"id": "efis-right-nav-1-off", "name": "Right EFIS NAV 1 selector OFF", "kind": "Button", "suggestedInput": "button90", "location": "efis-right-nav-1"},
-        {"id": "efis-right-nav-1-adf", "name": "Right EFIS NAV 1 selector ADF", "kind": "Button", "suggestedInput": "button91", "location": "efis-right-nav-1"},
-        {"id": "efis-right-nav-2-vor", "name": "Right EFIS NAV 2 selector VOR", "kind": "Button", "suggestedInput": "button92", "location": "efis-right-nav-2"},
-        {"id": "efis-right-nav-2-off", "name": "Right EFIS NAV 2 selector OFF", "kind": "Button", "suggestedInput": "button93", "location": "efis-right-nav-2"},
-        {"id": "efis-right-nav-2-adf", "name": "Right EFIS NAV 2 selector ADF", "kind": "Button", "suggestedInput": "button94", "location": "efis-right-nav-2"}
+        {"id": "efis-right-nav-1-vor", "name": "Right EFIS NAV 1 selector VOR", "kind": "Button", "suggestedInput": "button89", "location": "efis-right-nav-1", "isLatchingSwitch": true},
+        {"id": "efis-right-nav-1-off", "name": "Right EFIS NAV 1 selector OFF", "kind": "Button", "suggestedInput": "button90", "location": "efis-right-nav-1", "isLatchingSwitch": true},
+        {"id": "efis-right-nav-1-adf", "name": "Right EFIS NAV 1 selector ADF", "kind": "Button", "suggestedInput": "button91", "location": "efis-right-nav-1", "isLatchingSwitch": true},
+        {"id": "efis-right-nav-2-vor", "name": "Right EFIS NAV 2 selector VOR", "kind": "Button", "suggestedInput": "button92", "location": "efis-right-nav-2", "isLatchingSwitch": true},
+        {"id": "efis-right-nav-2-off", "name": "Right EFIS NAV 2 selector OFF", "kind": "Button", "suggestedInput": "button93", "location": "efis-right-nav-2", "isLatchingSwitch": true},
+        {"id": "efis-right-nav-2-adf", "name": "Right EFIS NAV 2 selector ADF", "kind": "Button", "suggestedInput": "button94", "location": "efis-right-nav-2", "isLatchingSwitch": true}
       ]
     }
   ]

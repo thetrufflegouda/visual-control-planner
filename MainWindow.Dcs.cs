@@ -21,12 +21,12 @@ public partial class MainWindow
             return;
         bool active = SelectedGame?.Kind == GameKind.Dcs;
         bool direct = active && SelectedGame is { } game && OutputFor(game) == OutputMode.DirectToGame;
-        DcsProfileRow.Visibility = active ? Visibility.Visible : Visibility.Collapsed;
+        DcsProfileRow.Visibility = direct ? Visibility.Visible : Visibility.Collapsed;
         _selectedDcsProfile = active && _aircraft is { } module && _hardware is { } hardware
             ? DcsProfileFor(module, hardware) : null;
         var profile = _selectedDcsProfile;
         ChooseDcsProfileButton.IsEnabled = active && _aircraft is not null && _hardware is not null;
-        ChooseDcsProfileButton.Visibility = direct ? Visibility.Collapsed : Visibility.Visible;
+        ChooseDcsProfileButton.Visibility = Visibility.Collapsed;
         CopyDcsProfileButton.IsEnabled = profile?.Path is not null;
         DcsProfileText.Text = profile switch
         {
@@ -38,14 +38,7 @@ public partial class MainWindow
             _ => "No saved DCS file for this aircraft and controller."
         };
         DcsProfileText.ToolTip = profile?.Path ?? (_aircraft is { } aircraft ? DcsGame.SavedJoystickDirectory(aircraft) : null);
-        if (direct)
-        {
-            SourceButton.IsEnabled = ChooseDcsProfileButton.IsEnabled;
-            SourceButton.Content = profile?.Path is { } path ? Path.GetFileName(path) : "Choose DCS profile…";
-            SourceButton.ToolTip = DcsProfileText.ToolTip;
-            NewProfileButton.IsEnabled = ChooseDcsProfileButton.IsEnabled &&
-                (profile is { Path: not null, Error: null } || _hardware is { } layout && ConnectedDevice(layout) is not null);
-        }
+
     }
 
     private DcsProfile? DcsProfileFor(DcsModule module, HardwareDefinition hardware)

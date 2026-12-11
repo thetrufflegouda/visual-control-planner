@@ -1,6 +1,5 @@
 using Microsoft.Win32;
 using System.IO;
-using System.Text;
 using VisualControlsBinder.Games;
 using VisualControlsBinder.Hardware;
 using VisualControlsBinder.Inputs;
@@ -16,54 +15,51 @@ public partial class MainWindow
             throw new InvalidOperationException("Choose a DCS aircraft or input module first.");
         var commands = DcsNativeCommands.Read(module);
         var profiles = new List<(string Slot, Guid Device, DcsDiffProfile Profile)>();
-        var preview = new StringBuilder();
         foreach (var deviceEdits in edits.GroupBy(edit => edit.Address.Device))
         {
             var hardware = GetLayout(deviceEdits.Key);
-            var device = ConnectedDevice(hardware) ?? throw new InvalidOperationException($"Connect {hardware.Name} before exporting.");
+            var device = ConnectedDevice(hardware) ?? throw new InvalidOperationException($"Connect {hardware.Name} before writing its bindings.");
             var profile = OpenDcsProfileForWrite(module, hardware, device);
             var savedBindings = profile.Bindings;
-            preview.AppendLine($"{module.Name} · {hardware.Name}")
-                .AppendLine($"{(profile.Exists ? "Update" : "Create")} · {profile.Path}");
             bool changed = false;
             foreach (var edit in deviceEdits)
             {
                 var signal = edit.RemoveInput is { } token
                     ? InputSignal.Parse(token) ?? throw new InvalidDataException("The DCS binding to remove has an invalid input.")
                     : RequireInput(hardware, edit.Address).Signal;
-                string key = DcsJoystickInputs.Encode(signal)
-                    ?? throw new InvalidOperationException($"{signal} cannot be represented as a DCS joystick input.");
-                var oldHashes = edit.RemoveInput is not null ? savedBindings
-                    .Where(binding => binding.ActionName == edit.Action.Name && binding.IsAxis == edit.Action.IsAxis &&
-                        binding.Key == key && binding.Reformers.Count == 0 && binding.Change is "added" or "changed")
-                    .Select(binding => binding.ActionId).Distinct().Take(2).ToArray() : [];
-                string hash = oldHashes is [var saved] ? saved : commands.ResolveForProfile(edit.Action, savedBindings);
-                bool applied = profile.Apply(hash, edit.Action, key, edit.RemoveInput is not null);
-                changed |= applied;
-                preview.AppendLine($"  {(edit.RemoveInput is null ? "Assign" : "Remove")} · {edit.Action.Name} · {signal}{(applied ? "" : " · already matches")}");
+                changed |= ApplyDcsBinding(profile, commands, savedBindings, edit, signal);
             }
             if (changed)
                 profiles.Add((deviceEdits.Key, device.Id, profile));
-            preview.AppendLine();
         }
         if (profiles.Count == 0)
             return "The DCS device profiles already match the plan.";
 
-        preview.AppendLine("Existing profiles get a backup beside each file.");
-        if (!ReviewWindow.Confirm(this, "DCS binding preview", preview.ToString(), "Write controller profiles"))
-            return null;
         RequireLivePlanDevices(edits, game);
         foreach (var item in profiles)
         {
             var hardware = GetLayout(item.Slot);
             if (ConnectedDevice(hardware) is not { } device || device.Id != item.Device ||
                 !item.Profile.Path.Equals(DcsProfilePathForWrite(module, hardware, device), StringComparison.OrdinalIgnoreCase))
-                throw new InvalidOperationException("A DCS controller or binding file changed during preview. Open the preview again.");
+                throw new InvalidOperationException("A DCS controller or binding file changed. Reload the profile and write the bindings again.");
         }
         var writes = profiles.Select(item => item.Profile.ToWrite()).ToArray();
         NativeBindingWrites.Commit(writes, writes.Any(write => IsDcsInputPath(module, write.Path))
             ? DcsDiffProfile.EnsureDcsClosed : null);
         return $"Wrote {writes.Length} DCS controller profile(s) for {module.Name}.";
+    }
+
+    private static bool ApplyDcsBinding(DcsDiffProfile profile, DcsNativeCommands commands,
+        IReadOnlyList<DcsSavedBinding> savedBindings, BindingEdit edit, InputSignal signal)
+    {
+        string key = DcsJoystickInputs.Encode(signal)
+            ?? throw new InvalidOperationException($"{signal} cannot be represented as a DCS joystick input.");
+        var oldHashes = edit.RemoveInput is not null ? savedBindings
+            .Where(binding => binding.ActionName == edit.Action.Name && binding.IsAxis == edit.Action.IsAxis &&
+                binding.Key == key && binding.Reformers.Count == 0 && binding.Change is "added" or "changed")
+            .Select(binding => binding.ActionId).Distinct().Take(2).ToArray() : [];
+        string hash = oldHashes is [var saved] ? saved : commands.ResolveForProfile(edit.Action, savedBindings);
+        return profile.Apply(hash, edit.Action, key, edit.RemoveInput is not null);
     }
 
     private string? CreateDcsProfile()

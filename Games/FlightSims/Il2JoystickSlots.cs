@@ -1,24 +1,36 @@
 using System.Globalization;
 using System.IO;
+using System.Text;
 using VisualControlsBinder.Inputs;
 
 namespace VisualControlsBinder.Games;
 
 internal sealed record Il2JoystickSlot(int Number, string InstancePrefix, string Name);
 
-internal sealed class Il2JoystickSlots(IReadOnlyList<Il2JoystickSlot> slots)
+internal sealed class Il2JoystickSlots
 {
+    private const string Header = "configId,guid,model|";
     private static readonly char[] AxisLetters = ['x', 'y', 'z', 'w', 's', 't', 'p', 'q'];
     private static readonly string[] Directions = ["up", "right", "down", "left"];
+    private readonly List<Il2JoystickSlot> slots;
+    private readonly string path;
+    private readonly byte[]? original;
+    private readonly List<string> appended = [];
+
+    private Il2JoystickSlots(string path, byte[]? original, List<Il2JoystickSlot> slots)
+    {
+        this.path = path;
+        this.original = original;
+        this.slots = slots;
+    }
 
     internal static Il2JoystickSlots Load(string gameFolder)
     {
         var path = Path.Combine(gameFolder, "data", "input", "devices.txt");
-        if (!File.Exists(path))
-            return new([]);
-
+        byte[]? original = File.Exists(path) ? File.ReadAllBytes(path) : null;
+        using var reader = new StringReader(original is null ? "" : Encoding.UTF8.GetString(original).TrimStart('\uFEFF'));
         var slots = new List<Il2JoystickSlot>();
-        foreach (string line in File.ReadLines(path))
+        while (reader.ReadLine() is { } line)
         {
             string[] fields = line.Trim().TrimEnd('|').Split(',', 3, StringSplitOptions.TrimEntries);
             if (fields.Length != 3 || !ReadNumber(fields[0], out int slot))
@@ -28,12 +40,64 @@ internal sealed class Il2JoystickSlots(IReadOnlyList<Il2JoystickSlot> slots)
             if (instance.Length >= 18 && name.Length > 0)
                 slots.Add(new(slot, instance[..18], name));
         }
-        return new(slots);
+        return new(path, original, slots);
+    }
+
+    internal int Register(JoystickDevice device, IReadOnlySet<int> reserved)
+    {
+        if (device.Id == Guid.Empty || string.IsNullOrWhiteSpace(device.Name) || device.Name.Any(char.IsControl))
+            throw new InvalidOperationException("Windows did not expose an IL-2-compatible game controller identity.");
+        string identity = NativeInstance(device.Id);
+        string prefix = identity[..18];
+        var existing = slots.Where(slot => slot.InstancePrefix.Equals(prefix, StringComparison.OrdinalIgnoreCase)).ToArray();
+        if (existing.Length == 1)
+            return existing[0].Number;
+        if (existing.Length > 1 || original is { Length: > 0 } source &&
+            !Encoding.UTF8.GetString(source).TrimStart('\uFEFF').StartsWith(Header, StringComparison.OrdinalIgnoreCase))
+            throw new InvalidDataException("IL-2's devices.txt is ambiguous. Save the controller in the game first.");
+
+        int number = 0;
+        while (reserved.Contains(number) || slots.Any(slot => slot.Number == number))
+            number++;
+        slots.Add(new(number, prefix, device.Name));
+        appended.Add(FormattableString.Invariant($"{number},{Uri.EscapeDataString($"\"{identity}\"")},{Uri.EscapeDataString(device.Name)}"));
+        return number;
+    }
+
+    internal NativeBindingWrite? ToWrite()
+    {
+        if (appended.Count == 0)
+            return null;
+        const string standardLineEnd = "\r\r\n";
+        if (original is null || original.Length == 0)
+            return new(path, original, Encoding.UTF8.GetBytes(Header + standardLineEnd + string.Join("|" + standardLineEnd, appended)));
+        var bytes = original.AsSpan();
+        int firstEnd = bytes.IndexOfAny((byte)'\r', (byte)'\n');
+        int lastEnd = bytes.Length;
+        while (lastEnd > 0 && IsLineEnd(bytes[lastEnd - 1]))
+            lastEnd--;
+        int afterHeader = firstEnd;
+        while (afterHeader >= 0 && afterHeader < bytes.Length && IsLineEnd(bytes[afterHeader]))
+            afterHeader++;
+        string lineEnd = firstEnd < 0 ? standardLineEnd : Encoding.ASCII.GetString(bytes[firstEnd..afterHeader]);
+        bool finalPipe = lastEnd > 0 && bytes[lastEnd - 1] == '|';
+        string suffix = (finalPipe ? "" : "|") + lineEnd + string.Join("|" + lineEnd, appended) + (finalPipe ? "|" : "");
+        return new(path, original, [.. bytes[..lastEnd], .. Encoding.UTF8.GetBytes(suffix), .. bytes[lastEnd..]]);
+
+        static bool IsLineEnd(byte value) => value is (byte)'\r' or (byte)'\n';
+    }
+
+    internal static string NativeInstance(Guid instance)
+    {
+        Span<byte> bytes = stackalloc byte[16];
+        instance.TryWriteBytes(bytes);
+        bytes[8..].Reverse();
+        return $"{instance.ToString("D")[..18]}-{Convert.ToHexString(bytes[8..]).ToLowerInvariant()}";
     }
 
     internal int? FindSlot(Guid? instance, string? name)
     {
-        // IL-2 keeps the first three DirectInput instance groups and adds its own device suffix.
+        // The first three groups identify the DirectInput instance in the game's device roster.
         if (instance is { } id)
         {
             string prefix = id.ToString("D")[..18];

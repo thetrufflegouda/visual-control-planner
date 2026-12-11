@@ -1,5 +1,4 @@
 using System.IO;
-using System.Text;
 using Microsoft.Win32;
 using VisualControlsBinder.Games;
 using VisualControlsBinder.Inputs;
@@ -39,11 +38,12 @@ public partial class MainWindow
     private string? ExportCliffs(GameTarget game, IReadOnlyList<BindingEdit> edits)
     {
         string target = CliffsProfilePath(game);
-        string source = File.Exists(target) ? target : Path.Combine(GameFolder(game), "confUser.ini");
+        string installDirectory = GameFolder(game);
+        string source = File.Exists(target) || _plan.SourceProfiles.ContainsKey(game.Id)
+            ? target : Path.Combine(installDirectory, "confUser.ini");
         if (!File.Exists(source))
             throw new InvalidOperationException("Choose a Cliffs of Dover controls INI or save the controls once in the game.");
         var profile = CliffsBindingProfile.Load(source);
-        var preview = new StringBuilder();
         var slots = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         var devices = new Dictionary<string, (Guid Id, string Slot)>();
         foreach (var group in edits.GroupBy(edit => edit.Address.Device))
@@ -64,7 +64,6 @@ public partial class MainWindow
             if (!slots.Add(slot))
                 throw new InvalidOperationException("Two controllers selected the same Cliffs of Dover joystick slot.");
             devices.Add(group.Key, (device.Id, slot));
-            preview.AppendLine($"{hardware.Name} · {slot}");
             foreach (var edit in group)
             {
                 var signal = edit.RemoveInput is { } token
@@ -72,31 +71,18 @@ public partial class MainWindow
                     : RequireInput(hardware, edit.Address).Signal;
                 var native = CliffsBindingProfile.EncodeInput(slot, signal)
                     ?? throw new InvalidOperationException($"{signal} cannot be represented in Cliffs of Dover.");
-                bool changed = profile.Apply(edit.Action, native, edit.RemoveInput is not null);
-                preview.AppendLine($"  {(edit.RemoveInput is null ? "Assign" : "Remove")} · {edit.Action.Name} · {signal}{(changed ? "" : " · already matches")}");
+                profile.Apply(edit.Action, native, edit.RemoveInput is not null);
             }
-            preview.AppendLine();
         }
-
-        bool? update = ChooseBindingFileDisposition();
-        if (update is null)
-            return null;
-        preview.AppendLine(update.Value ? target : "Save a separate controls INI to load in the game.");
-        if (!ReviewWindow.Confirm(this, "Cliffs of Dover binding preview", preview.ToString(), update.Value ? "Write controls" : "Choose new file…"))
-            return null;
-        string? destination = update.Value ? target : PickNewProfilePath("Save Cliffs of Dover controls",
-            FlightProfileFilter(game.Kind), "VCP-controls.ini", NativeProfileDirectory(game));
-        if (destination is null)
-            return null;
         RequireLivePlanDevices(edits, game);
         if (devices.Any(entry => ConnectedDevice(GetLayout(entry.Key))?.Id != entry.Value.Id))
-            throw new InvalidOperationException("A controller changed during preview. Preview the Cliffs of Dover bindings again.");
-        var write = profile.ToWrite(destination.Equals(profile.Path, StringComparison.OrdinalIgnoreCase) ? null : destination);
-        NativeBindingWrites.Commit([write], update.Value ? () => CliffsBindingProfile.EnsureGameClosed(GameFolder(game)) : null);
+            throw new InvalidOperationException("A controller changed. Check its Cliffs of Dover joystick slot and write the bindings again.");
+        var write = profile.ToWrite(target.Equals(profile.Path, StringComparison.OrdinalIgnoreCase) ? null : target);
+        NativeBindingWrites.Commit([write], () => CliffsBindingProfile.EnsureGameClosed(installDirectory));
         foreach (var (_, device) in devices)
-            _cliffsSlots[(destination, device.Id)] = device.Slot;
-        _plan.SourceProfiles[game.Id] = destination;
-        return $"Saved {Path.GetFileName(destination)}.";
+            _cliffsSlots[(target, device.Id)] = device.Slot;
+        _plan.SourceProfiles[game.Id] = target;
+        return $"Saved {Path.GetFileName(target)}.";
     }
 
     private string CliffsControlsTooltip(GameTarget game)
@@ -113,10 +99,10 @@ public partial class MainWindow
         var choice = ReviewWindow.Pick(this, "Cliffs of Dover controls", new[] { installation, profile });
         if (choice == installation)
         {
-            var folder = new OpenFolderDialog { Title = "Choose the Cliffs of Dover installation", InitialDirectory = GameFolder(game) };
-            if (folder.ShowDialog(this) != true)
+            string? folder = ShowGameFolderPicker("Choose the Cliffs of Dover installation", GameFolder(game), picker => picker.ShowDialog(this));
+            if (folder is null)
                 return;
-            _plan.GameFolders[game.Id] = folder.FolderName;
+            _plan.GameFolders[game.Id] = folder;
             _plan.SourceProfiles.Remove(game.Id);
         }
         else if (choice == profile)

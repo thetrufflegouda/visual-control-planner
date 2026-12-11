@@ -1,0 +1,4763 @@
+{
+  "manufacturer": "MOZA Flight",
+  "devices": [
+    {
+      "id": "moza-mrp-rudder",
+      "name": "MOZA MRP RUDDER PEDALS",
+      "vendorId": 0,
+      "productId": 0,
+      "layout": "moza-mrp-rudder"
+    },
+    {
+      "id": "moza-ab6",
+      "name": "MOZA AB6 FORCE FEEDBACK BASE",
+      "vendorId": 0,
+      "productId": 0,
+      "layout": "moza-ab6",
+      "isBase": true
+    },
+    {
+      "id": "moza-ab9",
+      "name": "MOZA AB9 FORCE FEEDBACK BASE",
+      "vendorId": 0,
+      "productId": 0,
+      "layout": "moza-ab9",
+      "isBase": true
+    },
+    {
+      "id": "moza-mh16",
+      "name": "MOZA MH16 FLIGHTSTICK",
+      "vendorId": 0,
+      "productId": 0,
+      "layout": "moza-mh16",
+      "compatibleBaseIds": [
+        "moza-ab6",
+        "moza-ab9"
+      ]
+    },
+    {
+      "id": "moza-mhg",
+      "name": "MOZA MHG FLIGHTSTICK",
+      "vendorId": 0,
+      "productId": 0,
+      "layout": "moza-mhg",
+      "compatibleBaseIds": [
+        "moza-ab6",
+        "moza-ab9"
+      ]
+    },
+    {
+      "id": "moza-ma3x",
+      "name": "MOZA MA3X SIDE STICK · RIGHT HAND",
+      "vendorId": 0,
+      "productId": 0,
+      "layout": "moza-ma3x",
+      "compatibleBaseIds": [
+        "moza-ab6",
+        "moza-ab9"
+      ]
+    },
+    {
+      "id": "moza-ma3f",
+      "name": "MOZA MA3F AIRBUS SIDESTICK · LEFT HAND",
+      "vendorId": 0,
+      "productId": 0,
+      "layout": "moza-ma3f",
+      "compatibleBaseIds": [
+        "moza-ab6",
+        "moza-ab9"
+      ]
+    },
+    {
+      "id": "moza-ay90",
+      "name": "MOZA AY90 YOKE BASE",
+      "vendorId": 0,
+      "productId": 0,
+      "layout": "moza-ay90",
+      "isBase": true
+    },
+    {
+      "id": "moza-ay210",
+      "name": "MOZA AY210 YOKE BASE",
+      "vendorId": 0,
+      "productId": 0,
+      "layout": "moza-ay210",
+      "isBase": true
+    },
+    {
+      "id": "moza-mfy",
+      "name": "MOZA MFY YOKE HANDLE",
+      "vendorId": 0,
+      "productId": 0,
+      "layout": "moza-mfy",
+      "compatibleBaseIds": [
+        "moza-ay90",
+        "moza-ay210"
+      ]
+    },
+    {
+      "id": "moza-mtlp",
+      "name": "MOZA MTLP TAKE-OFF AND LANDING PANEL",
+      "vendorId": 0,
+      "productId": 0,
+      "layout": "moza-mtlp"
+    },
+    {
+      "id": "moza-mtq-tqf",
+      "name": "MOZA MTQ THROTTLE QUADRANT · TQF FIGHTER LEVERS",
+      "vendorId": 0,
+      "productId": 0,
+      "layout": "moza-mtq-tqf"
+    },
+    {
+      "id": "moza-mtq-tqa",
+      "name": "MOZA MTQ THROTTLE QUADRANT · TQA AIRBUS LEVERS",
+      "vendorId": 0,
+      "productId": 0,
+      "layout": "moza-mtq-tqa"
+    },
+    {
+      "id": "moza-mtq-tqb",
+      "name": "MOZA MTQ THROTTLE QUADRANT · TQB BOEING LEVERS",
+      "vendorId": 0,
+      "productId": 0,
+      "layout": "moza-mtq-tqb"
+    },
+    {
+      "id": "moza-mtp",
+      "name": "MOZA MTP THROTTLE",
+      "vendorId": 0,
+      "productId": 0,
+      "layout": "moza-mtp"
+    },
+    {
+      "id": "moza-mfy-pro",
+      "name": "MOZA MFY PRO YOKE HANDLE",
+      "vendorId": 0,
+      "productId": 0,
+      "layout": "moza-mfy-pro",
+      "compatibleBaseIds": [
+        "moza-ay90",
+        "moza-ay210"
+      ]
+    }
+  ],
+  "layouts": [
+    {
+      "id": "moza-mrp-rudder",
+      "references": [
+        "https://us.mozaracing.com/products/mrp-rudder-pedals",
+        "https://support.mozaracing.com/en/support/solutions/articles/70000684204-mrp-rudder-pedals",
+        "https://mozaracing.com/products/mrp-rudder-pedals"
+      ],
+      "referenceNotes": [
+        "The two toe brakes and the shared swing-arm rudder are independent axes.",
+        "Use Learn input for the Windows axis numbers reported by your setup."
+      ],
+      "views": [
+        {
+          "id": "pedals",
+          "name": "Pedals and rudder linkage",
+          "image": "Hardware/Images/moza-mrp-rudder-pedals-cutout.png",
+          "source": "https://cdn.shopify.com/s/files/1/0937/0802/6176/files/moza-mrp-rudder-pedals-1.jpg?v=1794292720",
+          "hotspots": [
+            {
+              "controlId": "left-brake",
+              "x": 0.18,
+              "y": 0.3,
+              "width": 0.22,
+              "height": 0.3
+            },
+            {
+              "controlId": "rudder",
+              "x": 0.49,
+              "y": 0.65,
+              "width": 0.28,
+              "height": 0.21
+            },
+            {
+              "controlId": "right-brake",
+              "x": 0.83,
+              "y": 0.3,
+              "width": 0.22,
+              "height": 0.3
+            }
+          ]
+        }
+      ],
+      "controls": [
+        {
+          "id": "left-brake",
+          "name": "Left toe brake",
+          "kind": "Axis"
+        },
+        {
+          "id": "rudder",
+          "name": "Rudder axis",
+          "kind": "Axis"
+        },
+        {
+          "id": "right-brake",
+          "name": "Right toe brake",
+          "kind": "Axis"
+        }
+      ]
+    },
+    {
+      "id": "moza-ab6",
+      "references": [
+        "https://cdn.shopify.com/s/files/1/0937/0802/6176/files/moza_ab6_flight_simulator_manual.pdf",
+        "https://support.mozaracing.com/en/support/solutions/articles/70000666514-user-manual",
+        "https://support.mozaracing.com/en/support/solutions/articles/70000684201-ab6-force-feedback-base",
+        "https://mozaracing.com/products/ab6-bundle"
+      ],
+      "referenceNotes": [
+        "Use Learn input to identify the axes and buttons reported through Windows."
+      ],
+      "views": [
+        {
+          "id": "panel",
+          "name": "Base controls",
+          "image": "Hardware/Images/moza-ab6-panel-cutout.png",
+          "source": "https://cdn.shopify.com/s/files/1/0937/0802/6176/files/MOZA_AB6_FFB_BASE1_59104cc8-a795-468e-8f36-2b4018929785.png?v=1783909989",
+          "hotspots": [
+            {
+              "controlId": "stick-x",
+              "x": 0.4906,
+              "y": 0.1351,
+              "width": 0.2087,
+              "height": 0.1441
+            },
+            {
+              "controlId": "panel-left-1",
+              "x": 0.245,
+              "y": 0.197,
+              "width": 0.044,
+              "height": 0.038
+            },
+            {
+              "controlId": "panel-left-2",
+              "x": 0.285,
+              "y": 0.181,
+              "width": 0.042,
+              "height": 0.036
+            },
+            {
+              "controlId": "panel-left-3",
+              "x": 0.317,
+              "y": 0.164,
+              "width": 0.041,
+              "height": 0.038
+            },
+            {
+              "controlId": "panel-left-4",
+              "x": 0.352,
+              "y": 0.151,
+              "width": 0.045,
+              "height": 0.035
+            },
+            {
+              "controlId": "panel-right-1",
+              "x": 0.6244,
+              "y": 0.2928,
+              "width": 0.05,
+              "height": 0.0333
+            },
+            {
+              "controlId": "panel-right-2",
+              "x": 0.6673,
+              "y": 0.2694,
+              "width": 0.0437,
+              "height": 0.0333
+            },
+            {
+              "controlId": "panel-right-3",
+              "x": 0.711,
+              "y": 0.2432,
+              "width": 0.0428,
+              "height": 0.0315
+            },
+            {
+              "controlId": "panel-right-4",
+              "x": 0.76,
+              "y": 0.2153,
+              "width": 0.0446,
+              "height": 0.0324
+            },
+            {
+              "controlId": "panel-left-slider",
+              "x": 0.23,
+              "y": 0.288,
+              "width": 0.084,
+              "height": 0.075
+            },
+            {
+              "controlId": "panel-right-slider",
+              "x": 0.412,
+              "y": 0.356,
+              "width": 0.089,
+              "height": 0.079
+            }
+          ]
+        }
+      ],
+      "controls": [
+        {
+          "id": "stick-x",
+          "name": "Roll axis",
+          "kind": "Axis",
+          "location": "stick"
+        },
+        {
+          "id": "stick-y",
+          "name": "Pitch axis",
+          "kind": "Axis",
+          "location": "stick"
+        },
+        {
+          "id": "panel-left-1",
+          "name": "Left bank button 1",
+          "kind": "Button"
+        },
+        {
+          "id": "panel-left-2",
+          "name": "Left bank button 2",
+          "kind": "Button"
+        },
+        {
+          "id": "panel-left-3",
+          "name": "Left bank button 3",
+          "kind": "Button"
+        },
+        {
+          "id": "panel-left-4",
+          "name": "Left bank button 4",
+          "kind": "Button"
+        },
+        {
+          "id": "panel-left-slider",
+          "name": "Left slider",
+          "kind": "Axis"
+        },
+        {
+          "id": "panel-right-1",
+          "name": "Right bank button 1",
+          "kind": "Button"
+        },
+        {
+          "id": "panel-right-2",
+          "name": "Right bank button 2",
+          "kind": "Button"
+        },
+        {
+          "id": "panel-right-3",
+          "name": "Right bank button 3",
+          "kind": "Button"
+        },
+        {
+          "id": "panel-right-4",
+          "name": "Right bank button 4",
+          "kind": "Button"
+        },
+        {
+          "id": "panel-right-slider",
+          "name": "Right slider",
+          "kind": "Axis"
+        }
+      ]
+    },
+    {
+      "id": "moza-ab9",
+      "references": [
+        "https://cdn.shopify.com/s/files/1/0937/0802/6176/files/moza_ab9_force_feedback_base_manual.pdf",
+        "https://support.mozaracing.com/en/support/solutions/articles/70000666514-user-manual",
+        "https://mozaracing.com/products/ab9-base"
+      ],
+      "referenceNotes": [
+        "Use Learn input to identify the axes and buttons reported through Windows."
+      ],
+      "views": [
+        {
+          "id": "axes",
+          "name": "Stick axes",
+          "image": "Hardware/Images/moza-ab9-axes-cutout.png",
+          "source": "https://cdn.shopify.com/s/files/1/0937/0802/6176/files/MOZA-AB9-2-3_61806d80-a5f7-46b2-b377-ef054189266b.jpg?v=1783436341",
+          "hotspots": [
+            {
+              "controlId": "stick-x",
+              "x": 0.493,
+              "y": 0.181,
+              "width": 0.28,
+              "height": 0.19
+            }
+          ]
+        }
+      ],
+      "controls": [
+        {
+          "id": "stick-x",
+          "name": "Roll axis",
+          "kind": "Axis",
+          "location": "stick"
+        },
+        {
+          "id": "stick-y",
+          "name": "Pitch axis",
+          "kind": "Axis",
+          "location": "stick"
+        }
+      ]
+    },
+    {
+      "id": "moza-mh16",
+      "references": [
+        "https://cdn.shopify.com/s/files/1/0937/0802/6176/files/moza_mh16_flightstick_manual.pdf",
+        "https://support.mozaracing.com/en/support/solutions/articles/70000679587-moza-mh16-flightstick-support",
+        "https://support.mozaracing.com/en/support/solutions/articles/70000666514-user-manual",
+        "https://mozaracing.com/products/mh16-flightstick"
+      ],
+      "referenceNotes": [
+        "Use Learn input to identify the axes and buttons reported through Windows.",
+        "Connect the handle through its selected base to use its inputs."
+      ],
+      "views": [
+        {
+          "id": "face",
+          "name": "Grip face",
+          "image": "Hardware/Images/moza-mh16-face-cutout.png",
+          "source": "https://cdn.shopify.com/s/files/1/0937/0802/6176/files/MH16-2_converted_f1a9b0d7-1fa4-41a5-9689-11e540002f4a.png?v=1783474910",
+          "hotspots": [
+            {
+              "controlId": "side-hat-up",
+              "x": 0.166,
+              "y": 0.085,
+              "width": 0.142,
+              "height": 0.073
+            },
+            {
+              "controlId": "launch",
+              "x": 0.416,
+              "y": 0.099,
+              "width": 0.12,
+              "height": 0.063
+            },
+            {
+              "controlId": "trim-up",
+              "x": 0.67,
+              "y": 0.1,
+              "width": 0.186,
+              "height": 0.084
+            },
+            {
+              "controlId": "side-selector-up",
+              "x": 0.165,
+              "y": 0.166,
+              "width": 0.173,
+              "height": 0.067
+            },
+            {
+              "controlId": "tms-up",
+              "x": 0.426,
+              "y": 0.172,
+              "width": 0.116,
+              "height": 0.064
+            },
+            {
+              "controlId": "dms-up",
+              "x": 0.67,
+              "y": 0.19,
+              "width": 0.166,
+              "height": 0.083
+            },
+            {
+              "controlId": "nws",
+              "x": 0.795,
+              "y": 0.293,
+              "width": 0.077,
+              "height": 0.071
+            },
+            {
+              "controlId": "cms-up",
+              "x": 0.398,
+              "y": 0.362,
+              "width": 0.17,
+              "height": 0.082
+            }
+          ]
+        },
+        {
+          "id": "trigger",
+          "name": "Trigger side",
+          "image": "Hardware/Images/moza-mh16-trigger-cutout.png",
+          "source": "https://cdn.shopify.com/s/files/1/0937/0802/6176/files/MH16-4_converted_1757b262-985d-4f6d-9aea-2cb27e9aa1bc.png?v=1783474910",
+          "hotspots": [
+            {
+              "controlId": "trigger-first-stage",
+              "x": 0.3,
+              "y": 0.368,
+              "width": 0.117,
+              "height": 0.104
+            },
+            {
+              "controlId": "fov",
+              "x": 0.568,
+              "y": 0.658,
+              "width": 0.095,
+              "height": 0.083
+            },
+            {
+              "controlId": "paddle",
+              "x": 0.36,
+              "y": 0.716,
+              "width": 0.113,
+              "height": 0.183
+            }
+          ]
+        }
+      ],
+      "controls": [
+        {
+          "id": "dms-up",
+          "name": "Display management · Up",
+          "kind": "Hat",
+          "location": "dms"
+        },
+        {
+          "id": "dms-right",
+          "name": "Display management · Right",
+          "kind": "Hat",
+          "location": "dms"
+        },
+        {
+          "id": "dms-down",
+          "name": "Display management · Down",
+          "kind": "Hat",
+          "location": "dms"
+        },
+        {
+          "id": "dms-left",
+          "name": "Display management · Left",
+          "kind": "Hat",
+          "location": "dms"
+        },
+        {
+          "id": "dms-press",
+          "name": "Display management · Press",
+          "kind": "Hat",
+          "location": "dms"
+        },
+        {
+          "id": "launch",
+          "name": "Weapon release",
+          "kind": "Button"
+        },
+        {
+          "id": "trim-up",
+          "name": "Trim / POV · Up",
+          "kind": "Hat",
+          "location": "trim"
+        },
+        {
+          "id": "trim-right",
+          "name": "Trim / POV · Right",
+          "kind": "Hat",
+          "location": "trim"
+        },
+        {
+          "id": "trim-down",
+          "name": "Trim / POV · Down",
+          "kind": "Hat",
+          "location": "trim"
+        },
+        {
+          "id": "trim-left",
+          "name": "Trim / POV · Left",
+          "kind": "Hat",
+          "location": "trim"
+        },
+        {
+          "id": "trim-up-right",
+          "name": "Trim / POV · Up right",
+          "kind": "Hat",
+          "location": "trim"
+        },
+        {
+          "id": "trim-down-right",
+          "name": "Trim / POV · Down right",
+          "kind": "Hat",
+          "location": "trim"
+        },
+        {
+          "id": "trim-down-left",
+          "name": "Trim / POV · Down left",
+          "kind": "Hat",
+          "location": "trim"
+        },
+        {
+          "id": "trim-up-left",
+          "name": "Trim / POV · Up left",
+          "kind": "Hat",
+          "location": "trim"
+        },
+        {
+          "id": "nws",
+          "name": "Nosewheel steering",
+          "kind": "Button"
+        },
+        {
+          "id": "tms-up",
+          "name": "Target management · Up",
+          "kind": "Hat",
+          "location": "tms"
+        },
+        {
+          "id": "tms-right",
+          "name": "Target management · Right",
+          "kind": "Hat",
+          "location": "tms"
+        },
+        {
+          "id": "tms-down",
+          "name": "Target management · Down",
+          "kind": "Hat",
+          "location": "tms"
+        },
+        {
+          "id": "tms-left",
+          "name": "Target management · Left",
+          "kind": "Hat",
+          "location": "tms"
+        },
+        {
+          "id": "tms-press",
+          "name": "Target management · Press",
+          "kind": "Hat",
+          "location": "tms"
+        },
+        {
+          "id": "cms-up",
+          "name": "Countermeasures · Up",
+          "kind": "Hat",
+          "location": "cms"
+        },
+        {
+          "id": "cms-right",
+          "name": "Countermeasures · Right",
+          "kind": "Hat",
+          "location": "cms"
+        },
+        {
+          "id": "cms-down",
+          "name": "Countermeasures · Down",
+          "kind": "Hat",
+          "location": "cms"
+        },
+        {
+          "id": "cms-left",
+          "name": "Countermeasures · Left",
+          "kind": "Hat",
+          "location": "cms"
+        },
+        {
+          "id": "cms-press",
+          "name": "Countermeasures · Press",
+          "kind": "Hat",
+          "location": "cms"
+        },
+        {
+          "id": "trigger-first-stage",
+          "name": "Trigger · First stage",
+          "kind": "Button",
+          "location": "trigger"
+        },
+        {
+          "id": "trigger-second-stage",
+          "name": "Trigger · Second stage",
+          "kind": "Button",
+          "location": "trigger"
+        },
+        {
+          "id": "fov",
+          "name": "Field of view",
+          "kind": "Button"
+        },
+        {
+          "id": "paddle",
+          "name": "Paddle switch",
+          "kind": "Button"
+        },
+        {
+          "id": "side-hat-up",
+          "name": "Expansion module hat · Up",
+          "kind": "Hat",
+          "location": "side-hat"
+        },
+        {
+          "id": "side-hat-right",
+          "name": "Expansion module hat · Right",
+          "kind": "Hat",
+          "location": "side-hat"
+        },
+        {
+          "id": "side-hat-down",
+          "name": "Expansion module hat · Down",
+          "kind": "Hat",
+          "location": "side-hat"
+        },
+        {
+          "id": "side-hat-left",
+          "name": "Expansion module hat · Left",
+          "kind": "Hat",
+          "location": "side-hat"
+        },
+        {
+          "id": "side-hat-press",
+          "name": "Expansion module hat · Press",
+          "kind": "Hat",
+          "location": "side-hat"
+        },
+        {
+          "id": "side-selector-up",
+          "name": "Expansion selector · Up",
+          "kind": "Button",
+          "location": "side-selector",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "side-selector-center",
+          "name": "Expansion selector · Center",
+          "kind": "Button",
+          "location": "side-selector",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "side-selector-down",
+          "name": "Expansion selector · Down",
+          "kind": "Button",
+          "location": "side-selector",
+          "isLatchingSwitch": true
+        }
+      ]
+    },
+    {
+      "id": "moza-mhg",
+      "references": [
+        "https://cdn.shopify.com/s/files/1/0937/0802/6176/files/moza_mhg_flightsticks_manual.pdf",
+        "https://mozaracing.com/products/mhg-flightstick",
+        "https://support.mozaracing.com/en/support/solutions/articles/70000666514-user-manual"
+      ],
+      "referenceNotes": [
+        "Use Learn input to identify the axes and buttons reported through Windows.",
+        "Connect the handle through its selected base to use its inputs."
+      ],
+      "views": [
+        {
+          "id": "face",
+          "name": "Grip face",
+          "image": "Hardware/Images/moza-mhg-face-cutout.png",
+          "source": "https://cdn.shopify.com/s/files/1/0937/0802/6176/files/MOZAMHGFLightstick-1.png?v=1758168975",
+          "hotspots": [
+            {
+              "controlId": "launch",
+              "x": 0.279,
+              "y": 0.162,
+              "width": 0.114,
+              "height": 0.069
+            },
+            {
+              "controlId": "ministick-up",
+              "x": 0.502,
+              "y": 0.177,
+              "width": 0.163,
+              "height": 0.092
+            },
+            {
+              "controlId": "sms-up",
+              "x": 0.714,
+              "y": 0.157,
+              "width": 0.161,
+              "height": 0.095
+            },
+            {
+              "controlId": "tms-up",
+              "x": 0.26,
+              "y": 0.244,
+              "width": 0.191,
+              "height": 0.073
+            },
+            {
+              "controlId": "cms-up",
+              "x": 0.156,
+              "y": 0.431,
+              "width": 0.119,
+              "height": 0.065
+            },
+            {
+              "controlId": "mode",
+              "x": 0.713,
+              "y": 0.242,
+              "width": 0.176,
+              "height": 0.071
+            }
+          ]
+        },
+        {
+          "id": "trigger",
+          "name": "Trigger and base collar",
+          "image": "Hardware/Images/moza-mhg-trigger-cutout.png",
+          "source": "https://cdn.shopify.com/s/files/1/0937/0802/6176/files/MOZAMHGFLightstick-2.png?v=1758168975",
+          "hotspots": [
+            {
+              "controlId": "trigger-first-stage",
+              "x": 0.63,
+              "y": 0.325,
+              "width": 0.127,
+              "height": 0.1
+            },
+            {
+              "controlId": "twist",
+              "x": 0.324,
+              "y": 0.761,
+              "width": 0.22,
+              "height": 0.079
+            },
+            {
+              "controlId": "warning",
+              "x": 0.636,
+              "y": 0.147,
+              "width": 0.101,
+              "height": 0.071
+            },
+            {
+              "controlId": "navigation-up",
+              "x": 0.762,
+              "y": 0.184,
+              "width": 0.182,
+              "height": 0.103
+            }
+          ]
+        },
+        {
+          "id": "left",
+          "name": "Nosewheel steering side",
+          "image": "Hardware/Images/moza-mhg-left-cutout.png",
+          "source": "https://cdn.shopify.com/s/files/1/0937/0802/6176/files/MOZAMHGFLightstick-3.png?v=1758168975",
+          "hotspots": [
+            {
+              "controlId": "nws",
+              "x": 0.66,
+              "y": 0.374,
+              "width": 0.144,
+              "height": 0.102
+            }
+          ]
+        }
+      ],
+      "controls": [
+        {
+          "id": "launch",
+          "name": "Launch",
+          "kind": "Button"
+        },
+        {
+          "id": "ministick-up",
+          "name": "Ministick · Up",
+          "kind": "Hat",
+          "location": "ministick"
+        },
+        {
+          "id": "ministick-right",
+          "name": "Ministick · Right",
+          "kind": "Hat",
+          "location": "ministick"
+        },
+        {
+          "id": "ministick-down",
+          "name": "Ministick · Down",
+          "kind": "Hat",
+          "location": "ministick"
+        },
+        {
+          "id": "ministick-left",
+          "name": "Ministick · Left",
+          "kind": "Hat",
+          "location": "ministick"
+        },
+        {
+          "id": "ministick-press",
+          "name": "Ministick · Press",
+          "kind": "Hat",
+          "location": "ministick"
+        },
+        {
+          "id": "ministick-x",
+          "name": "Ministick · X axis",
+          "kind": "Axis",
+          "location": "ministick"
+        },
+        {
+          "id": "ministick-y",
+          "name": "Ministick · Y axis",
+          "kind": "Axis",
+          "location": "ministick"
+        },
+        {
+          "id": "sms-up",
+          "name": "Sensor management · Up",
+          "kind": "Hat",
+          "location": "sms"
+        },
+        {
+          "id": "sms-right",
+          "name": "Sensor management · Right",
+          "kind": "Hat",
+          "location": "sms"
+        },
+        {
+          "id": "sms-down",
+          "name": "Sensor management · Down",
+          "kind": "Hat",
+          "location": "sms"
+        },
+        {
+          "id": "sms-left",
+          "name": "Sensor management · Left",
+          "kind": "Hat",
+          "location": "sms"
+        },
+        {
+          "id": "sms-press",
+          "name": "Sensor management · Press",
+          "kind": "Hat",
+          "location": "sms"
+        },
+        {
+          "id": "tms-up",
+          "name": "Target management · Up",
+          "kind": "Hat",
+          "location": "tms"
+        },
+        {
+          "id": "tms-right",
+          "name": "Target management · Right",
+          "kind": "Hat",
+          "location": "tms"
+        },
+        {
+          "id": "tms-down",
+          "name": "Target management · Down",
+          "kind": "Hat",
+          "location": "tms"
+        },
+        {
+          "id": "tms-left",
+          "name": "Target management · Left",
+          "kind": "Hat",
+          "location": "tms"
+        },
+        {
+          "id": "tms-press",
+          "name": "Target management · Press",
+          "kind": "Hat",
+          "location": "tms"
+        },
+        {
+          "id": "mode",
+          "name": "Mode cycle",
+          "kind": "Button"
+        },
+        {
+          "id": "navigation-up",
+          "name": "Navigation switch · Up",
+          "kind": "Hat",
+          "location": "navigation"
+        },
+        {
+          "id": "navigation-right",
+          "name": "Navigation switch · Right",
+          "kind": "Hat",
+          "location": "navigation"
+        },
+        {
+          "id": "navigation-down",
+          "name": "Navigation switch · Down",
+          "kind": "Hat",
+          "location": "navigation"
+        },
+        {
+          "id": "navigation-left",
+          "name": "Navigation switch · Left",
+          "kind": "Hat",
+          "location": "navigation"
+        },
+        {
+          "id": "navigation-press",
+          "name": "Navigation switch · Press",
+          "kind": "Hat",
+          "location": "navigation"
+        },
+        {
+          "id": "cms-up",
+          "name": "Countermeasures · Up",
+          "kind": "Button",
+          "location": "cms"
+        },
+        {
+          "id": "cms-down",
+          "name": "Countermeasures · Down",
+          "kind": "Button",
+          "location": "cms"
+        },
+        {
+          "id": "cms-press",
+          "name": "Countermeasures · Press",
+          "kind": "Button",
+          "location": "cms"
+        },
+        {
+          "id": "warning",
+          "name": "Warning button",
+          "kind": "Button"
+        },
+        {
+          "id": "trigger-first-stage",
+          "name": "Trigger · First stage",
+          "kind": "Button",
+          "location": "trigger"
+        },
+        {
+          "id": "trigger-second-stage",
+          "name": "Trigger · Second stage",
+          "kind": "Button",
+          "location": "trigger"
+        },
+        {
+          "id": "nws",
+          "name": "Nosewheel steering",
+          "kind": "Button"
+        },
+        {
+          "id": "twist",
+          "name": "Z-axis / twist",
+          "kind": "Axis"
+        }
+      ]
+    },
+    {
+      "id": "moza-ma3x",
+      "references": [
+        "https://cdn.shopify.com/s/files/1/0937/0802/6176/files/moza_ma3x_side_stick_manual.pdf",
+        "https://support.mozaracing.com/en/support/solutions/articles/70000679588-moza-ma3x-side-stick-support",
+        "https://support.mozaracing.com/en/support/solutions/articles/70000666514-user-manual",
+        "https://mozaracing.com/products/ma3x-sidestick"
+      ],
+      "referenceNotes": [
+        "Use Learn input to identify the axes and buttons reported through Windows.",
+        "Connect the handle through its selected base to use its inputs."
+      ],
+      "views": [
+        {
+          "id": "face",
+          "name": "Grip face",
+          "image": "Hardware/Images/moza-ma3x-face-cutout.png",
+          "source": "https://cdn.shopify.com/s/files/1/0937/0802/6176/files/MOZA-MA3X-Side-Stick-1-png_converted.png?v=1783475927",
+          "hotspots": [
+            {
+              "controlId": "ap",
+              "x": 0.212,
+              "y": 0.132,
+              "width": 0.175,
+              "height": 0.09
+            },
+            {
+              "controlId": "view-up",
+              "x": 0.691,
+              "y": 0.125,
+              "width": 0.218,
+              "height": 0.113
+            }
+          ]
+        },
+        {
+          "id": "trigger",
+          "name": "Microphone trigger",
+          "image": "Hardware/Images/moza-ma3x-trigger-cutout.png",
+          "source": "https://cdn.shopify.com/s/files/1/0937/0802/6176/files/MOZA-MA3X-Side-Stick-2-png_converted_04973ae7-b9ac-498c-946d-b4ad471fa267.png?v=1783475927",
+          "hotspots": [
+            {
+              "controlId": "ptt",
+              "x": 0.132,
+              "y": 0.357,
+              "width": 0.119,
+              "height": 0.177
+            },
+            {
+              "controlId": "aux-left",
+              "x": 0.386,
+              "y": 0.252,
+              "width": 0.13,
+              "height": 0.065
+            }
+          ]
+        }
+      ],
+      "controls": [
+        {
+          "id": "ap",
+          "name": "Autopilot disconnect",
+          "kind": "Button"
+        },
+        {
+          "id": "view-up",
+          "name": "View control · Up",
+          "kind": "Hat",
+          "location": "view"
+        },
+        {
+          "id": "view-right",
+          "name": "View control · Right",
+          "kind": "Hat",
+          "location": "view"
+        },
+        {
+          "id": "view-down",
+          "name": "View control · Down",
+          "kind": "Hat",
+          "location": "view"
+        },
+        {
+          "id": "view-left",
+          "name": "View control · Left",
+          "kind": "Hat",
+          "location": "view"
+        },
+        {
+          "id": "view-up-right",
+          "name": "View control · Up right",
+          "kind": "Hat",
+          "location": "view"
+        },
+        {
+          "id": "view-down-right",
+          "name": "View control · Down right",
+          "kind": "Hat",
+          "location": "view"
+        },
+        {
+          "id": "view-down-left",
+          "name": "View control · Down left",
+          "kind": "Hat",
+          "location": "view"
+        },
+        {
+          "id": "view-up-left",
+          "name": "View control · Up left",
+          "kind": "Hat",
+          "location": "view"
+        },
+        {
+          "id": "aux-left",
+          "name": "Auxiliary switch · Left",
+          "kind": "Button",
+          "location": "aux"
+        },
+        {
+          "id": "aux-right",
+          "name": "Auxiliary switch · Right",
+          "kind": "Button",
+          "location": "aux"
+        },
+        {
+          "id": "ptt",
+          "name": "Microphone trigger",
+          "kind": "Button"
+        }
+      ]
+    },
+    {
+      "id": "moza-ma3f",
+      "references": [
+        "https://cdn.shopify.com/s/files/1/0937/0802/6176/files/MOZA_Airbus_MA3F_Sidestick_User_Manual.pdf",
+        "https://uk.mozaracing.com/products/ma3f-airbus-sidestick",
+        "https://support.mozaracing.com/en/support/solutions/articles/70000666514-user-manual",
+        "https://mozaracing.com/products/ma3f-airbus-sidestick"
+      ],
+      "referenceNotes": [
+        "Use Learn input to identify the axes and buttons reported through Windows.",
+        "Connect the handle through its selected base to use its inputs."
+      ],
+      "views": [
+        {
+          "id": "face",
+          "name": "Hat and disconnect",
+          "image": "Hardware/Images/moza-ma3f-face-cutout.png",
+          "source": "https://cdn.shopify.com/s/files/1/0937/0802/6176/files/moza-airbus-ma3f-sidestick-1.png?v=1792481447",
+          "hotspots": [
+            {
+              "controlId": "ap",
+              "x": 0.795,
+              "y": 0.2,
+              "width": 0.13,
+              "height": 0.089
+            },
+            {
+              "controlId": "view-up",
+              "x": 0.543,
+              "y": 0.133,
+              "width": 0.186,
+              "height": 0.103
+            }
+          ]
+        },
+        {
+          "id": "trigger",
+          "name": "Side buttons and trigger",
+          "image": "Hardware/Images/moza-ma3f-trigger-cutout.png",
+          "source": "https://cdn.shopify.com/s/files/1/0937/0802/6176/files/moza-airbus-ma3f-sidestick-4.png?v=1792481447",
+          "hotspots": [
+            {
+              "controlId": "side-top",
+              "x": 0.167,
+              "y": 0.151,
+              "width": 0.08,
+              "height": 0.068
+            },
+            {
+              "controlId": "side-bottom",
+              "x": 0.24,
+              "y": 0.188,
+              "width": 0.075,
+              "height": 0.059
+            },
+            {
+              "controlId": "ptt",
+              "x": 0.163,
+              "y": 0.395,
+              "width": 0.096,
+              "height": 0.161
+            }
+          ]
+        }
+      ],
+      "controls": [
+        {
+          "id": "ap",
+          "name": "Autopilot disconnect",
+          "kind": "Button"
+        },
+        {
+          "id": "view-up",
+          "name": "Removable hat switch · Up",
+          "kind": "Hat",
+          "location": "view"
+        },
+        {
+          "id": "view-right",
+          "name": "Removable hat switch · Right",
+          "kind": "Hat",
+          "location": "view"
+        },
+        {
+          "id": "view-down",
+          "name": "Removable hat switch · Down",
+          "kind": "Hat",
+          "location": "view"
+        },
+        {
+          "id": "view-left",
+          "name": "Removable hat switch · Left",
+          "kind": "Hat",
+          "location": "view"
+        },
+        {
+          "id": "view-press",
+          "name": "Removable hat switch · Press",
+          "kind": "Hat",
+          "location": "view"
+        },
+        {
+          "id": "side-top",
+          "name": "Upper side button",
+          "kind": "Button"
+        },
+        {
+          "id": "side-bottom",
+          "name": "Lower side button",
+          "kind": "Button"
+        },
+        {
+          "id": "ptt",
+          "name": "Push-to-talk trigger",
+          "kind": "Button"
+        }
+      ]
+    },
+    {
+      "id": "moza-ay90",
+      "references": [
+        "https://mozaracing.com/pages/ay90-yoke-base",
+        "https://cdn.shopify.com/s/files/1/0937/0802/6176/files/MOZA_AY90_Yoke_Base_User_Manual.pdf",
+        "https://support.mozaracing.com/en/support/solutions/articles/70000666514-user-manual",
+        "https://mozaracing.com/products/ay90-yoke-base"
+      ],
+      "referenceNotes": [
+        "Use Learn input to identify the axes and buttons reported through Windows."
+      ],
+      "views": [
+        {
+          "id": "panel",
+          "name": "Front panel and yoke axes",
+          "image": "Hardware/Images/moza-ay90-panel-cutout.png",
+          "source": "https://cdn.shopify.com/s/files/1/0937/0802/6176/files/AY90-Yoke-Base-3.png?v=1785122409",
+          "hotspots": [
+            {
+              "controlId": "magnetos-off",
+              "x": 0.24,
+              "y": 0.581,
+              "width": 0.149,
+              "height": 0.14
+            },
+            {
+              "controlId": "flaps",
+              "x": 0.691,
+              "y": 0.674,
+              "width": 0.085,
+              "height": 0.294
+            },
+            {
+              "controlId": "eng",
+              "x": 0.806,
+              "y": 0.674,
+              "width": 0.081,
+              "height": 0.294
+            },
+            {
+              "controlId": "master-alt-on",
+              "x": 0.177,
+              "y": 0.79,
+              "width": 0.057,
+              "height": 0.133
+            },
+            {
+              "controlId": "master-bat-on",
+              "x": 0.244,
+              "y": 0.79,
+              "width": 0.057,
+              "height": 0.133
+            },
+            {
+              "controlId": "avionics-1-on",
+              "x": 0.307,
+              "y": 0.79,
+              "width": 0.054,
+              "height": 0.133
+            },
+            {
+              "controlId": "avionics-2-on",
+              "x": 0.369,
+              "y": 0.79,
+              "width": 0.054,
+              "height": 0.133
+            },
+            {
+              "controlId": "stick-x",
+              "x": 0.501,
+              "y": 0.771,
+              "width": 0.144,
+              "height": 0.239
+            }
+          ]
+        }
+      ],
+      "controls": [
+        {
+          "id": "magnetos-off",
+          "name": "Magnetos · Off",
+          "kind": "Button",
+          "location": "magnetos",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "magnetos-right",
+          "name": "Magnetos · Right",
+          "kind": "Button",
+          "location": "magnetos",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "magnetos-left",
+          "name": "Magnetos · Left",
+          "kind": "Button",
+          "location": "magnetos",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "magnetos-both",
+          "name": "Magnetos · Both",
+          "kind": "Button",
+          "location": "magnetos",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "magnetos-start",
+          "name": "Magnetos · Start",
+          "kind": "Button",
+          "location": "magnetos"
+        },
+        {
+          "id": "flaps",
+          "name": "Flaps slider",
+          "kind": "Axis"
+        },
+        {
+          "id": "eng",
+          "name": "Engine slider",
+          "kind": "Axis"
+        },
+        {
+          "id": "master-alt-on",
+          "name": "Master alternator · On",
+          "kind": "Button",
+          "location": "master-alt",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "master-alt-off",
+          "name": "Master alternator · Off",
+          "kind": "Button",
+          "location": "master-alt",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "master-bat-on",
+          "name": "Master battery · On",
+          "kind": "Button",
+          "location": "master-bat",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "master-bat-off",
+          "name": "Master battery · Off",
+          "kind": "Button",
+          "location": "master-bat",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "avionics-1-on",
+          "name": "Avionics bus 1 · On",
+          "kind": "Button",
+          "location": "avionics-1",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "avionics-1-off",
+          "name": "Avionics bus 1 · Off",
+          "kind": "Button",
+          "location": "avionics-1",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "avionics-2-on",
+          "name": "Avionics bus 2 · On",
+          "kind": "Button",
+          "location": "avionics-2",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "avionics-2-off",
+          "name": "Avionics bus 2 · Off",
+          "kind": "Button",
+          "location": "avionics-2",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "stick-x",
+          "name": "Roll axis",
+          "kind": "Axis",
+          "location": "stick"
+        },
+        {
+          "id": "stick-y",
+          "name": "Pitch axis",
+          "kind": "Axis",
+          "location": "stick"
+        }
+      ]
+    },
+    {
+      "id": "moza-ay210",
+      "references": [
+        "https://support.mozaracing.com/en/support/solutions/articles/70000679586-moza-ay210-yoke-base-support",
+        "https://cdn.shopify.com/s/files/1/0937/0802/6176/files/moza_ay210_ffb_yoke_base_manual.pdf",
+        "https://support.mozaracing.com/en/support/solutions/articles/70000666514-user-manual",
+        "https://mozaracing.com/products/ay210-yoke-base"
+      ],
+      "referenceNotes": [
+        "Use Learn input to identify the axes and buttons reported through Windows."
+      ],
+      "views": [
+        {
+          "id": "panel",
+          "name": "Front panel and yoke axes",
+          "image": "Hardware/Images/moza-ay210-panel-cutout.png",
+          "source": "https://cdn.shopify.com/s/files/1/0937/0802/6176/files/BA1-YOKE-BASE-1_579fdca2-7c86-40d1-9dd3-289311bc3fb4.webp?v=1783395776",
+          "hotspots": [
+            {
+              "controlId": "nav-on",
+              "x": 0.179,
+              "y": 0.636,
+              "width": 0.082,
+              "height": 0.084
+            },
+            {
+              "controlId": "beacon-on",
+              "x": 0.268,
+              "y": 0.635,
+              "width": 0.077,
+              "height": 0.086
+            },
+            {
+              "controlId": "strobe-on",
+              "x": 0.346,
+              "y": 0.636,
+              "width": 0.073,
+              "height": 0.082
+            },
+            {
+              "controlId": "sys-left",
+              "x": 0.611,
+              "y": 0.559,
+              "width": 0.077,
+              "height": 0.074
+            },
+            {
+              "controlId": "sys-right",
+              "x": 0.695,
+              "y": 0.559,
+              "width": 0.068,
+              "height": 0.074
+            },
+            {
+              "controlId": "gear-up",
+              "x": 0.839,
+              "y": 0.645,
+              "width": 0.071,
+              "height": 0.154
+            },
+            {
+              "controlId": "batt-on",
+              "x": 0.177,
+              "y": 0.802,
+              "width": 0.079,
+              "height": 0.087
+            },
+            {
+              "controlId": "fuel-on",
+              "x": 0.257,
+              "y": 0.802,
+              "width": 0.074,
+              "height": 0.088
+            },
+            {
+              "controlId": "pitot-on",
+              "x": 0.344,
+              "y": 0.799,
+              "width": 0.075,
+              "height": 0.089
+            },
+            {
+              "controlId": "eng-left",
+              "x": 0.609,
+              "y": 0.644,
+              "width": 0.072,
+              "height": 0.072
+            },
+            {
+              "controlId": "eng-right",
+              "x": 0.692,
+              "y": 0.644,
+              "width": 0.068,
+              "height": 0.072
+            },
+            {
+              "controlId": "flaps-up",
+              "x": 0.827,
+              "y": 0.785,
+              "width": 0.079,
+              "height": 0.085
+            },
+            {
+              "controlId": "selector-1",
+              "x": 0.656,
+              "y": 0.811,
+              "width": 0.126,
+              "height": 0.094
+            },
+            {
+              "controlId": "stick-x",
+              "x": 0.505,
+              "y": 0.757,
+              "width": 0.111,
+              "height": 0.254
+            }
+          ]
+        }
+      ],
+      "controls": [
+        {
+          "id": "nav-on",
+          "name": "Navigation lights · On",
+          "kind": "Button",
+          "location": "nav",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "nav-off",
+          "name": "Navigation lights · Off",
+          "kind": "Button",
+          "location": "nav",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "beacon-on",
+          "name": "Beacon lights · On",
+          "kind": "Button",
+          "location": "beacon",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "beacon-off",
+          "name": "Beacon lights · Off",
+          "kind": "Button",
+          "location": "beacon",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "strobe-on",
+          "name": "Strobe lights · On",
+          "kind": "Button",
+          "location": "strobe",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "strobe-off",
+          "name": "Strobe lights · Off",
+          "kind": "Button",
+          "location": "strobe",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "sys-left",
+          "name": "SYS left",
+          "kind": "Button"
+        },
+        {
+          "id": "sys-right",
+          "name": "SYS right",
+          "kind": "Button"
+        },
+        {
+          "id": "gear-up",
+          "name": "Landing gear · Up",
+          "kind": "Button",
+          "location": "gear",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "gear-down",
+          "name": "Landing gear · Down",
+          "kind": "Button",
+          "location": "gear",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "batt-on",
+          "name": "Battery · On",
+          "kind": "Button",
+          "location": "batt",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "batt-off",
+          "name": "Battery · Off",
+          "kind": "Button",
+          "location": "batt",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "fuel-on",
+          "name": "Fuel pump · On",
+          "kind": "Button",
+          "location": "fuel",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "fuel-off",
+          "name": "Fuel pump · Off",
+          "kind": "Button",
+          "location": "fuel",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "pitot-on",
+          "name": "Pitot heat · On",
+          "kind": "Button",
+          "location": "pitot",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "pitot-off",
+          "name": "Pitot heat · Off",
+          "kind": "Button",
+          "location": "pitot",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "eng-left",
+          "name": "ENG left",
+          "kind": "Button"
+        },
+        {
+          "id": "eng-right",
+          "name": "ENG right",
+          "kind": "Button"
+        },
+        {
+          "id": "flaps-up",
+          "name": "Flaps switch · Up",
+          "kind": "Button",
+          "location": "flaps"
+        },
+        {
+          "id": "flaps-down",
+          "name": "Flaps switch · Down",
+          "kind": "Button",
+          "location": "flaps"
+        },
+        {
+          "id": "selector-1",
+          "name": "Rotary selector · 1",
+          "kind": "Button",
+          "location": "selector",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "selector-2",
+          "name": "Rotary selector · 2",
+          "kind": "Button",
+          "location": "selector",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "selector-3",
+          "name": "Rotary selector · 3",
+          "kind": "Button",
+          "location": "selector",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "selector-4",
+          "name": "Rotary selector · 4",
+          "kind": "Button",
+          "location": "selector",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "selector-5",
+          "name": "Rotary selector · 5",
+          "kind": "Button",
+          "location": "selector",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "stick-x",
+          "name": "Roll axis",
+          "kind": "Axis",
+          "location": "stick"
+        },
+        {
+          "id": "stick-y",
+          "name": "Pitch axis",
+          "kind": "Axis",
+          "location": "stick"
+        }
+      ]
+    },
+    {
+      "id": "moza-mfy",
+      "references": [
+        "https://cdn.shopify.com/s/files/1/0937/0802/6176/files/MOZA_MFY_Yoke_Handle-User_Manual_update.pdf",
+        "https://support.mozaracing.com/en/support/solutions/articles/70000679589-moza-mfy-yoke-support",
+        "https://support.mozaracing.com/en/support/solutions/articles/70000666514-user-manual",
+        "https://mozaracing.com/products/mfy-yoke"
+      ],
+      "referenceNotes": [
+        "Use Learn input to identify the axes and buttons reported through Windows.",
+        "Connect the handle through its selected base to use its inputs."
+      ],
+      "views": [
+        {
+          "id": "front",
+          "name": "Yoke front",
+          "image": "Hardware/Images/moza-mfy-front-cutout.png",
+          "source": "https://cdn.shopify.com/s/files/1/0937/0802/6176/files/J04-YOKE_cabcb50b-0f32-4b39-a60c-f581c85a5289.webp?v=1783474968",
+          "hotspots": [
+            {
+              "controlId": "aux-stick-up",
+              "x": 0.2342,
+              "y": 0.1049,
+              "width": 0.0594,
+              "height": 0.0936
+            },
+            {
+              "controlId": "ap-left",
+              "x": 0.1671,
+              "y": 0.1096,
+              "width": 0.0348,
+              "height": 0.0487
+            },
+            {
+              "controlId": "trim-up",
+              "x": 0.2019,
+              "y": 0.1592,
+              "width": 0.0471,
+              "height": 0.059
+            },
+            {
+              "controlId": "view-up",
+              "x": 0.7935,
+              "y": 0.1639,
+              "width": 0.049,
+              "height": 0.0618
+            },
+            {
+              "controlId": "ap-right",
+              "x": 0.8355,
+              "y": 0.1096,
+              "width": 0.0342,
+              "height": 0.0487
+            },
+            {
+              "controlId": "pov-stick-up",
+              "x": 0.7561,
+              "y": 0.1058,
+              "width": 0.0587,
+              "height": 0.0936
+            },
+            {
+              "controlId": "menu",
+              "x": 0.5,
+              "y": 0.7584,
+              "width": 0.0426,
+              "height": 0.0599
+            },
+            {
+              "controlId": "aux-one",
+              "x": 0.4587,
+              "y": 0.7996,
+              "width": 0.0277,
+              "height": 0.0384
+            },
+            {
+              "controlId": "screenshot",
+              "x": 0.5,
+              "y": 0.823,
+              "width": 0.0381,
+              "height": 0.0346
+            },
+            {
+              "controlId": "aux-two",
+              "x": 0.5419,
+              "y": 0.8006,
+              "width": 0.0277,
+              "height": 0.0384
+            },
+            {
+              "controlId": "heading",
+              "x": 0.5852,
+              "y": 0.3914,
+              "width": 0.0297,
+              "height": 0.0431
+            },
+            {
+              "controlId": "nav",
+              "x": 0.5858,
+              "y": 0.4466,
+              "width": 0.0303,
+              "height": 0.0431
+            },
+            {
+              "controlId": "altitude",
+              "x": 0.5865,
+              "y": 0.5037,
+              "width": 0.0303,
+              "height": 0.0431
+            },
+            {
+              "controlId": "approach",
+              "x": 0.5865,
+              "y": 0.5581,
+              "width": 0.0297,
+              "height": 0.044
+            }
+          ]
+        },
+        {
+          "id": "rear",
+          "name": "Triggers and rudder",
+          "image": "Hardware/Images/moza-mfy-rear-cutout.png",
+          "source": "https://cdn.shopify.com/s/files/1/0937/0802/6176/files/J04-YOKE-3_57495d09-687c-4fce-b793-a11364fd1062.webp?v=1783474968",
+          "hotspots": [
+            {
+              "controlId": "ptt-left",
+              "x": 0.3699,
+              "y": 0.1261,
+              "width": 0.0883,
+              "height": 0.0613
+            },
+            {
+              "controlId": "yoke-rudder",
+              "x": 0.3715,
+              "y": 0.2495,
+              "width": 0.0536,
+              "height": 0.0946
+            },
+            {
+              "controlId": "ptt-right",
+              "x": 0.9401,
+              "y": 0.1964,
+              "width": 0.0394,
+              "height": 0.0559
+            }
+          ]
+        }
+      ],
+      "controls": [
+        {
+          "id": "aux-stick-up",
+          "name": "Auxiliary ministick · Up",
+          "kind": "Hat",
+          "location": "aux-stick"
+        },
+        {
+          "id": "aux-stick-right",
+          "name": "Auxiliary ministick · Right",
+          "kind": "Hat",
+          "location": "aux-stick"
+        },
+        {
+          "id": "aux-stick-down",
+          "name": "Auxiliary ministick · Down",
+          "kind": "Hat",
+          "location": "aux-stick"
+        },
+        {
+          "id": "aux-stick-left",
+          "name": "Auxiliary ministick · Left",
+          "kind": "Hat",
+          "location": "aux-stick"
+        },
+        {
+          "id": "aux-stick-press",
+          "name": "Auxiliary ministick · Press",
+          "kind": "Hat",
+          "location": "aux-stick"
+        },
+        {
+          "id": "aux-stick-x",
+          "name": "Auxiliary ministick · X axis",
+          "kind": "Axis",
+          "location": "aux-stick"
+        },
+        {
+          "id": "aux-stick-y",
+          "name": "Auxiliary ministick · Y axis",
+          "kind": "Axis",
+          "location": "aux-stick"
+        },
+        {
+          "id": "ap-left",
+          "name": "Left AP disconnect",
+          "kind": "Button"
+        },
+        {
+          "id": "trim-up",
+          "name": "Trim switch · Up",
+          "kind": "Hat",
+          "location": "trim"
+        },
+        {
+          "id": "trim-right",
+          "name": "Trim switch · Right",
+          "kind": "Hat",
+          "location": "trim"
+        },
+        {
+          "id": "trim-down",
+          "name": "Trim switch · Down",
+          "kind": "Hat",
+          "location": "trim"
+        },
+        {
+          "id": "trim-left",
+          "name": "Trim switch · Left",
+          "kind": "Hat",
+          "location": "trim"
+        },
+        {
+          "id": "trim-up-right",
+          "name": "Trim switch · Up right",
+          "kind": "Hat",
+          "location": "trim"
+        },
+        {
+          "id": "trim-down-right",
+          "name": "Trim switch · Down right",
+          "kind": "Hat",
+          "location": "trim"
+        },
+        {
+          "id": "trim-down-left",
+          "name": "Trim switch · Down left",
+          "kind": "Hat",
+          "location": "trim"
+        },
+        {
+          "id": "trim-up-left",
+          "name": "Trim switch · Up left",
+          "kind": "Hat",
+          "location": "trim"
+        },
+        {
+          "id": "view-up",
+          "name": "View switch · Up",
+          "kind": "Hat",
+          "location": "view"
+        },
+        {
+          "id": "view-right",
+          "name": "View switch · Right",
+          "kind": "Hat",
+          "location": "view"
+        },
+        {
+          "id": "view-down",
+          "name": "View switch · Down",
+          "kind": "Hat",
+          "location": "view"
+        },
+        {
+          "id": "view-left",
+          "name": "View switch · Left",
+          "kind": "Hat",
+          "location": "view"
+        },
+        {
+          "id": "view-up-right",
+          "name": "View switch · Up right",
+          "kind": "Hat",
+          "location": "view"
+        },
+        {
+          "id": "view-down-right",
+          "name": "View switch · Down right",
+          "kind": "Hat",
+          "location": "view"
+        },
+        {
+          "id": "view-down-left",
+          "name": "View switch · Down left",
+          "kind": "Hat",
+          "location": "view"
+        },
+        {
+          "id": "view-up-left",
+          "name": "View switch · Up left",
+          "kind": "Hat",
+          "location": "view"
+        },
+        {
+          "id": "ap-right",
+          "name": "Right AP disconnect",
+          "kind": "Button"
+        },
+        {
+          "id": "pov-stick-up",
+          "name": "POV ministick · Up",
+          "kind": "Hat",
+          "location": "pov-stick"
+        },
+        {
+          "id": "pov-stick-right",
+          "name": "POV ministick · Right",
+          "kind": "Hat",
+          "location": "pov-stick"
+        },
+        {
+          "id": "pov-stick-down",
+          "name": "POV ministick · Down",
+          "kind": "Hat",
+          "location": "pov-stick"
+        },
+        {
+          "id": "pov-stick-left",
+          "name": "POV ministick · Left",
+          "kind": "Hat",
+          "location": "pov-stick"
+        },
+        {
+          "id": "pov-stick-press",
+          "name": "POV ministick · Press",
+          "kind": "Hat",
+          "location": "pov-stick"
+        },
+        {
+          "id": "pov-stick-x",
+          "name": "POV ministick · X axis",
+          "kind": "Axis",
+          "location": "pov-stick"
+        },
+        {
+          "id": "pov-stick-y",
+          "name": "POV ministick · Y axis",
+          "kind": "Axis",
+          "location": "pov-stick"
+        },
+        {
+          "id": "menu",
+          "name": "Menu",
+          "kind": "Button"
+        },
+        {
+          "id": "aux-one",
+          "name": "Auxiliary 1",
+          "kind": "Button"
+        },
+        {
+          "id": "screenshot",
+          "name": "Screenshot",
+          "kind": "Button"
+        },
+        {
+          "id": "aux-two",
+          "name": "Auxiliary 2",
+          "kind": "Button"
+        },
+        {
+          "id": "heading",
+          "name": "Heading hold",
+          "kind": "Button"
+        },
+        {
+          "id": "nav",
+          "name": "Navigation mode",
+          "kind": "Button"
+        },
+        {
+          "id": "altitude",
+          "name": "Altitude hold",
+          "kind": "Button"
+        },
+        {
+          "id": "approach",
+          "name": "Approach mode",
+          "kind": "Button"
+        },
+        {
+          "id": "ptt-left",
+          "name": "Left push-to-talk",
+          "kind": "Button"
+        },
+        {
+          "id": "yoke-rudder",
+          "name": "Rudder axis",
+          "kind": "Axis"
+        },
+        {
+          "id": "ptt-right",
+          "name": "Right push-to-talk",
+          "kind": "Button"
+        }
+      ]
+    },
+    {
+      "id": "moza-mtlp",
+      "references": [
+        "https://cdn.shopify.com/s/files/1/0937/0802/6176/files/moza_mtlp_panel_manual.pdf",
+        "https://support.mozaracing.com/en/support/solutions/articles/70000679592-moza-mtlp-panel-support",
+        "https://mozaracing.com/products/mtlp-panel",
+        "https://support.mozaracing.com/en/support/solutions/articles/70000666514-user-manual"
+      ],
+      "referenceNotes": [
+        "MOZA documents USB operation as a standalone DirectInput device.",
+        "Use Learn input to identify the axes and buttons reported through Windows."
+      ],
+      "views": [
+        {
+          "id": "panel",
+          "name": "Control panel",
+          "image": "Hardware/Images/moza-mtlp-panel-cutout.png",
+          "source": "https://cdn.shopify.com/s/files/1/0937/0802/6176/files/moza_mtlp_1.png?v=1787110622",
+          "hotspots": [
+            {
+              "controlId": "launch-retract",
+              "x": 0.287,
+              "y": 0.216,
+              "width": 0.089,
+              "height": 0.088
+            },
+            {
+              "controlId": "flap-auto",
+              "x": 0.424,
+              "y": 0.222,
+              "width": 0.094,
+              "height": 0.11
+            },
+            {
+              "controlId": "jett-selector-safe",
+              "x": 0.639,
+              "y": 0.177,
+              "width": 0.13,
+              "height": 0.073
+            },
+            {
+              "controlId": "hook-up",
+              "x": 0.857,
+              "y": 0.364,
+              "width": 0.125,
+              "height": 0.233
+            },
+            {
+              "controlId": "gear-up",
+              "x": 0.15,
+              "y": 0.467,
+              "width": 0.121,
+              "height": 0.218
+            },
+            {
+              "controlId": "light-on",
+              "x": 0.294,
+              "y": 0.455,
+              "width": 0.09,
+              "height": 0.097
+            },
+            {
+              "controlId": "antiskid-on",
+              "x": 0.424,
+              "y": 0.431,
+              "width": 0.076,
+              "height": 0.097
+            },
+            {
+              "controlId": "jett",
+              "x": 0.631,
+              "y": 0.28,
+              "width": 0.131,
+              "height": 0.133
+            },
+            {
+              "controlId": "park-brake-pull",
+              "x": 0.554,
+              "y": 0.556,
+              "width": 0.236,
+              "height": 0.126
+            }
+          ]
+        }
+      ],
+      "controls": [
+        {
+          "id": "launch-retract",
+          "name": "Launch bar · Retract",
+          "kind": "Button",
+          "location": "launch",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "launch-extend",
+          "name": "Launch bar · Extend",
+          "kind": "Button",
+          "location": "launch",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "flap-auto",
+          "name": "Flap switch · Auto",
+          "kind": "Button",
+          "location": "flap",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "flap-half",
+          "name": "Flap switch · Half",
+          "kind": "Button",
+          "location": "flap",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "flap-full",
+          "name": "Flap switch · Full",
+          "kind": "Button",
+          "location": "flap",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "jett-selector-safe",
+          "name": "Jettison select · Safe",
+          "kind": "Button",
+          "location": "jett-selector",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "jett-selector-left-fuselage-missile",
+          "name": "Jettison select · Left fuselage missile",
+          "kind": "Button",
+          "location": "jett-selector",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "jett-selector-right-fuselage-missile",
+          "name": "Jettison select · Right fuselage missile",
+          "kind": "Button",
+          "location": "jett-selector",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "jett-selector-rack-launcher",
+          "name": "Jettison select · Rack / launcher",
+          "kind": "Button",
+          "location": "jett-selector",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "jett-selector-stores",
+          "name": "Jettison select · Stores",
+          "kind": "Button",
+          "location": "jett-selector",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "hook-up",
+          "name": "Hook lever · Up",
+          "kind": "Button",
+          "location": "hook",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "hook-down",
+          "name": "Hook lever · Down",
+          "kind": "Button",
+          "location": "hook",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "gear-up",
+          "name": "Landing gear · Up",
+          "kind": "Button",
+          "location": "gear",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "gear-down",
+          "name": "Landing gear · Down",
+          "kind": "Button",
+          "location": "gear",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "light-on",
+          "name": "Landing / taxi light · On",
+          "kind": "Button",
+          "location": "light",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "light-off",
+          "name": "Landing / taxi light · Off",
+          "kind": "Button",
+          "location": "light",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "antiskid-on",
+          "name": "Anti-skid · On",
+          "kind": "Button",
+          "location": "antiskid",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "antiskid-off",
+          "name": "Anti-skid · Off",
+          "kind": "Button",
+          "location": "antiskid",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "jett",
+          "name": "Jettison button",
+          "kind": "Button"
+        },
+        {
+          "id": "park-brake-pull",
+          "name": "Emergency / parking brake · Pull",
+          "kind": "Button",
+          "location": "park-brake",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "park-brake-turn",
+          "name": "Emergency / parking brake · Turn",
+          "kind": "Button",
+          "location": "park-brake",
+          "isLatchingSwitch": true
+        }
+      ]
+    },
+    {
+      "id": "moza-mtq-tqf",
+      "references": [
+        "https://cdn.shopify.com/s/files/1/0937/0802/6176/files/moza_mtq_throttle_panel_manual.pdf",
+        "https://mozaracing.com/products/mtq-throttle",
+        "https://support.mozaracing.com/en/support/solutions/articles/70000684203-mtq-throttle-quadrant"
+      ],
+      "referenceNotes": [
+        "The four lever axes can be learned from the device. MOZA Cockpit can also expose detents or flap and speedbrake positions as buttons."
+      ],
+      "views": [
+        {
+          "id": "levers",
+          "name": "Fighter levers",
+          "image": "Hardware/Images/moza-mtq-tqf-levers-cutout.png",
+          "source": "https://cdn.shopify.com/s/files/1/0937/0802/6176/files/MOZAMTQ-3.png?v=1761816376",
+          "hotspots": [
+            {
+              "controlId": "spoiler",
+              "x": 0.1784,
+              "y": 0.4308,
+              "width": 0.1973,
+              "height": 0.0827
+            },
+            {
+              "controlId": "throttle-left",
+              "x": 0.3351,
+              "y": 0.2019,
+              "width": 0.2135,
+              "height": 0.2019
+            },
+            {
+              "controlId": "throttle-right",
+              "x": 0.6649,
+              "y": 0.2019,
+              "width": 0.2838,
+              "height": 0.1981
+            },
+            {
+              "controlId": "flaps",
+              "x": 0.7676,
+              "y": 0.4327,
+              "width": 0.1973,
+              "height": 0.0904
+            },
+            {
+              "controlId": "upper-hat-up",
+              "x": 0.9135,
+              "y": 0.0962,
+              "width": 0.0595,
+              "height": 0.0654
+            },
+            {
+              "controlId": "middle-hat-up",
+              "x": 0.9054,
+              "y": 0.1538,
+              "width": 0.0595,
+              "height": 0.0462
+            },
+            {
+              "controlId": "speedbrake-forward",
+              "x": 0.9162,
+              "y": 0.2308,
+              "width": 0.0595,
+              "height": 0.0769
+            },
+            {
+              "controlId": "left-hat-up",
+              "x": 0.2081,
+              "y": 0.1769,
+              "width": 0.0784,
+              "height": 0.1058
+            }
+          ]
+        },
+        {
+          "id": "rear",
+          "name": "Slew and EXEC",
+          "image": "Hardware/Images/moza-mtq-tqf-rear-cutout.png",
+          "source": "https://cdn.shopify.com/s/files/1/0937/0802/6176/files/MOZAMTQ-4.png?v=1761816376",
+          "hotspots": [
+            {
+              "controlId": "slew-up",
+              "x": 0.519,
+              "y": 0.199,
+              "width": 0.139,
+              "height": 0.116
+            },
+            {
+              "controlId": "exec",
+              "x": 0.682,
+              "y": 0.226,
+              "width": 0.1,
+              "height": 0.089
+            }
+          ]
+        },
+        {
+          "id": "panel",
+          "name": "Quadrant panel",
+          "image": "Hardware/Images/moza-mtq-panel-cutout.png",
+          "source": "https://cdn.shopify.com/s/files/1/0937/0802/6176/files/MOZAMTQ-3.png?v=1761816376",
+          "hotspots": [
+            {
+              "controlId": "panel-left-1",
+              "x": 0.1403,
+              "y": 0.3103,
+              "width": 0.1191,
+              "height": 0.0991
+            },
+            {
+              "controlId": "panel-left-2",
+              "x": 0.134,
+              "y": 0.4506,
+              "width": 0.1191,
+              "height": 0.0991
+            },
+            {
+              "controlId": "panel-left-3",
+              "x": 0.1309,
+              "y": 0.5828,
+              "width": 0.1223,
+              "height": 0.091
+            },
+            {
+              "controlId": "panel-left-4",
+              "x": 0.1246,
+              "y": 0.7232,
+              "width": 0.1285,
+              "height": 0.0991
+            },
+            {
+              "controlId": "panel-backlit-1",
+              "x": 0.3126,
+              "y": 0.3433,
+              "width": 0.0847,
+              "height": 0.1236
+            },
+            {
+              "controlId": "panel-backlit-2",
+              "x": 0.4537,
+              "y": 0.3433,
+              "width": 0.0847,
+              "height": 0.1236
+            },
+            {
+              "controlId": "panel-backlit-3",
+              "x": 0.3095,
+              "y": 0.5167,
+              "width": 0.0847,
+              "height": 0.1236
+            },
+            {
+              "controlId": "panel-backlit-4",
+              "x": 0.4506,
+              "y": 0.5086,
+              "width": 0.0847,
+              "height": 0.1236
+            },
+            {
+              "controlId": "panel-backlit-5",
+              "x": 0.3032,
+              "y": 0.6815,
+              "width": 0.0878,
+              "height": 0.1322
+            },
+            {
+              "controlId": "panel-backlit-6",
+              "x": 0.4506,
+              "y": 0.6815,
+              "width": 0.0847,
+              "height": 0.1322
+            },
+            {
+              "controlId": "dial-1-decrease",
+              "x": 0.645,
+              "y": 0.1206,
+              "width": 0.0753,
+              "height": 0.1652
+            },
+            {
+              "controlId": "dial-2-decrease",
+              "x": 0.6419,
+              "y": 0.4013,
+              "width": 0.1035,
+              "height": 0.2807
+            },
+            {
+              "controlId": "dial-3-decrease",
+              "x": 0.8332,
+              "y": 0.1451,
+              "width": 0.0972,
+              "height": 0.1983
+            },
+            {
+              "controlId": "toggle-1-up",
+              "x": 0.6419,
+              "y": 0.6652,
+              "width": 0.0628,
+              "height": 0.2227
+            },
+            {
+              "controlId": "toggle-2-up",
+              "x": 0.761,
+              "y": 0.6815,
+              "width": 0.069,
+              "height": 0.2227
+            },
+            {
+              "controlId": "toggle-3-up",
+              "x": 0.8426,
+              "y": 0.4425,
+              "width": 0.0564,
+              "height": 0.2725
+            },
+            {
+              "controlId": "gear-up",
+              "x": 0.8927,
+              "y": 0.6815,
+              "width": 0.0722,
+              "height": 0.3798
+            }
+          ]
+        }
+      ],
+      "controls": [
+        {
+          "id": "spoiler",
+          "name": "Speedbrake lever",
+          "kind": "Axis"
+        },
+        {
+          "id": "throttle-left",
+          "name": "Left throttle",
+          "kind": "Axis"
+        },
+        {
+          "id": "throttle-right",
+          "name": "Right throttle",
+          "kind": "Axis"
+        },
+        {
+          "id": "flaps",
+          "name": "Flaps lever",
+          "kind": "Axis"
+        },
+        {
+          "id": "slew-up",
+          "name": "Slew ministick · Up",
+          "kind": "Hat",
+          "location": "slew"
+        },
+        {
+          "id": "slew-right",
+          "name": "Slew ministick · Right",
+          "kind": "Hat",
+          "location": "slew"
+        },
+        {
+          "id": "slew-down",
+          "name": "Slew ministick · Down",
+          "kind": "Hat",
+          "location": "slew"
+        },
+        {
+          "id": "slew-left",
+          "name": "Slew ministick · Left",
+          "kind": "Hat",
+          "location": "slew"
+        },
+        {
+          "id": "slew-press",
+          "name": "Slew ministick · Press",
+          "kind": "Hat",
+          "location": "slew"
+        },
+        {
+          "id": "slew-x",
+          "name": "Slew ministick · X axis",
+          "kind": "Axis",
+          "location": "slew"
+        },
+        {
+          "id": "slew-y",
+          "name": "Slew ministick · Y axis",
+          "kind": "Axis",
+          "location": "slew"
+        },
+        {
+          "id": "exec",
+          "name": "EXEC button",
+          "kind": "Button"
+        },
+        {
+          "id": "upper-hat-up",
+          "name": "Upper right hat · Up",
+          "kind": "Hat",
+          "location": "upper-hat"
+        },
+        {
+          "id": "upper-hat-right",
+          "name": "Upper right hat · Right",
+          "kind": "Hat",
+          "location": "upper-hat"
+        },
+        {
+          "id": "upper-hat-down",
+          "name": "Upper right hat · Down",
+          "kind": "Hat",
+          "location": "upper-hat"
+        },
+        {
+          "id": "upper-hat-left",
+          "name": "Upper right hat · Left",
+          "kind": "Hat",
+          "location": "upper-hat"
+        },
+        {
+          "id": "upper-hat-press",
+          "name": "Upper right hat · Press",
+          "kind": "Hat",
+          "location": "upper-hat"
+        },
+        {
+          "id": "middle-hat-up",
+          "name": "Center right hat · Up",
+          "kind": "Hat",
+          "location": "middle-hat"
+        },
+        {
+          "id": "middle-hat-right",
+          "name": "Center right hat · Right",
+          "kind": "Hat",
+          "location": "middle-hat"
+        },
+        {
+          "id": "middle-hat-down",
+          "name": "Center right hat · Down",
+          "kind": "Hat",
+          "location": "middle-hat"
+        },
+        {
+          "id": "middle-hat-left",
+          "name": "Center right hat · Left",
+          "kind": "Hat",
+          "location": "middle-hat"
+        },
+        {
+          "id": "middle-hat-press",
+          "name": "Center right hat · Press",
+          "kind": "Hat",
+          "location": "middle-hat"
+        },
+        {
+          "id": "speedbrake-forward",
+          "name": "Speedbrake switch · Forward",
+          "kind": "Button",
+          "location": "speedbrake"
+        },
+        {
+          "id": "speedbrake-aft",
+          "name": "Speedbrake switch · Aft",
+          "kind": "Button",
+          "location": "speedbrake"
+        },
+        {
+          "id": "speedbrake-press",
+          "name": "Speedbrake switch · Press",
+          "kind": "Button",
+          "location": "speedbrake"
+        },
+        {
+          "id": "left-hat-up",
+          "name": "Left outer hat · Up",
+          "kind": "Hat",
+          "location": "left-hat"
+        },
+        {
+          "id": "left-hat-right",
+          "name": "Left outer hat · Right",
+          "kind": "Hat",
+          "location": "left-hat"
+        },
+        {
+          "id": "left-hat-down",
+          "name": "Left outer hat · Down",
+          "kind": "Hat",
+          "location": "left-hat"
+        },
+        {
+          "id": "left-hat-left",
+          "name": "Left outer hat · Left",
+          "kind": "Hat",
+          "location": "left-hat"
+        },
+        {
+          "id": "left-hat-press",
+          "name": "Left outer hat · Press",
+          "kind": "Hat",
+          "location": "left-hat"
+        },
+        {
+          "id": "panel-left-1",
+          "name": "Left button 1",
+          "kind": "Button"
+        },
+        {
+          "id": "panel-left-2",
+          "name": "Left button 2",
+          "kind": "Button"
+        },
+        {
+          "id": "panel-left-3",
+          "name": "Left button 3",
+          "kind": "Button"
+        },
+        {
+          "id": "panel-left-4",
+          "name": "Left button 4",
+          "kind": "Button"
+        },
+        {
+          "id": "panel-backlit-1",
+          "name": "NAV",
+          "kind": "Button"
+        },
+        {
+          "id": "panel-backlit-2",
+          "name": "HDG",
+          "kind": "Button"
+        },
+        {
+          "id": "panel-backlit-3",
+          "name": "SPD",
+          "kind": "Button"
+        },
+        {
+          "id": "panel-backlit-4",
+          "name": "ALT",
+          "kind": "Button"
+        },
+        {
+          "id": "panel-backlit-5",
+          "name": "FD",
+          "kind": "Button"
+        },
+        {
+          "id": "panel-backlit-6",
+          "name": "AP",
+          "kind": "Button"
+        },
+        {
+          "id": "dial-1-decrease",
+          "name": "Rotary 1 · Decrease",
+          "kind": "Button",
+          "location": "dial-1"
+        },
+        {
+          "id": "dial-1-increase",
+          "name": "Rotary 1 · Increase",
+          "kind": "Button",
+          "location": "dial-1"
+        },
+        {
+          "id": "dial-2-decrease",
+          "name": "Rotary 2 · Decrease",
+          "kind": "Button",
+          "location": "dial-2"
+        },
+        {
+          "id": "dial-2-increase",
+          "name": "Rotary 2 · Increase",
+          "kind": "Button",
+          "location": "dial-2"
+        },
+        {
+          "id": "dial-3-decrease",
+          "name": "Rotary 3 · Decrease",
+          "kind": "Button",
+          "location": "dial-3"
+        },
+        {
+          "id": "dial-3-increase",
+          "name": "Rotary 3 · Increase",
+          "kind": "Button",
+          "location": "dial-3"
+        },
+        {
+          "id": "gear-up",
+          "name": "Gear lever · Up",
+          "kind": "Button",
+          "location": "gear",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "gear-down",
+          "name": "Gear lever · Down",
+          "kind": "Button",
+          "location": "gear",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "toggle-1-up",
+          "name": "Toggle 1 · Up",
+          "kind": "Button",
+          "location": "toggle-1",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "toggle-1-down",
+          "name": "Toggle 1 · Down",
+          "kind": "Button",
+          "location": "toggle-1",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "toggle-2-up",
+          "name": "Toggle 2 · Up",
+          "kind": "Button",
+          "location": "toggle-2",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "toggle-2-down",
+          "name": "Toggle 2 · Down",
+          "kind": "Button",
+          "location": "toggle-2",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "toggle-3-up",
+          "name": "Toggle 3 · Up",
+          "kind": "Button",
+          "location": "toggle-3",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "toggle-3-down",
+          "name": "Toggle 3 · Down",
+          "kind": "Button",
+          "location": "toggle-3",
+          "isLatchingSwitch": true
+        }
+      ]
+    },
+    {
+      "id": "moza-mtq-tqa",
+      "references": [
+        "https://cdn.shopify.com/s/files/1/0937/0802/6176/files/moza_mtq_throttle_panel_manual.pdf",
+        "https://mozaracing.com/products/mtq-throttle",
+        "https://support.mozaracing.com/en/support/solutions/articles/70000684203-mtq-throttle-quadrant",
+        "https://uk.mozaracing.com/products/tqa-mod",
+        "https://mozaracing.com/products/tqa-mod",
+        "https://boostedmedia.net/flight-sim/hardware-reviews-flight/moza-flight/moza-mtq-flight-sim-throttle-detailed-review/2/"
+      ],
+      "referenceNotes": [
+        "The four lever axes can be learned from the device. MOZA Cockpit can also expose detents or flap and speedbrake positions as buttons.",
+        "The finger lifts unlock reverse travel on the throttle axes."
+      ],
+      "views": [
+        {
+          "id": "levers",
+          "name": "Airbus lever modules",
+          "image": "Hardware/Images/moza-mtq-tqa-levers-photo-cutout.png",
+          "source": "https://boostedmedia.net/wp-content/uploads/2025/12/MOZA-MTQ-Throttles-Review-1.webp",
+          "hotspots": [
+            {
+              "controlId": "spoiler",
+              "x": 0.2407,
+              "y": 0.7088,
+              "width": 0.106,
+              "height": 0.1099
+            },
+            {
+              "controlId": "throttle-left",
+              "x": 0.2813,
+              "y": 0.4793,
+              "width": 0.2347,
+              "height": 0.2166
+            },
+            {
+              "controlId": "throttle-right",
+              "x": 0.6716,
+              "y": 0.5245,
+              "width": 0.2234,
+              "height": 0.2004
+            },
+            {
+              "controlId": "flaps",
+              "x": 0.807,
+              "y": 0.7799,
+              "width": 0.1196,
+              "height": 0.1358
+            }
+          ]
+        },
+        {
+          "id": "panel",
+          "name": "Quadrant panel",
+          "image": "Hardware/Images/moza-mtq-panel-cutout.png",
+          "source": "https://cdn.shopify.com/s/files/1/0937/0802/6176/files/MOZAMTQ-3.png?v=1761816376",
+          "hotspots": [
+            {
+              "controlId": "panel-left-1",
+              "x": 0.1403,
+              "y": 0.3103,
+              "width": 0.1191,
+              "height": 0.0991
+            },
+            {
+              "controlId": "panel-left-2",
+              "x": 0.134,
+              "y": 0.4506,
+              "width": 0.1191,
+              "height": 0.0991
+            },
+            {
+              "controlId": "panel-left-3",
+              "x": 0.1309,
+              "y": 0.5828,
+              "width": 0.1223,
+              "height": 0.091
+            },
+            {
+              "controlId": "panel-left-4",
+              "x": 0.1246,
+              "y": 0.7232,
+              "width": 0.1285,
+              "height": 0.0991
+            },
+            {
+              "controlId": "panel-backlit-1",
+              "x": 0.3126,
+              "y": 0.3433,
+              "width": 0.0847,
+              "height": 0.1236
+            },
+            {
+              "controlId": "panel-backlit-2",
+              "x": 0.4537,
+              "y": 0.3433,
+              "width": 0.0847,
+              "height": 0.1236
+            },
+            {
+              "controlId": "panel-backlit-3",
+              "x": 0.3095,
+              "y": 0.5167,
+              "width": 0.0847,
+              "height": 0.1236
+            },
+            {
+              "controlId": "panel-backlit-4",
+              "x": 0.4506,
+              "y": 0.5086,
+              "width": 0.0847,
+              "height": 0.1236
+            },
+            {
+              "controlId": "panel-backlit-5",
+              "x": 0.3032,
+              "y": 0.6815,
+              "width": 0.0878,
+              "height": 0.1322
+            },
+            {
+              "controlId": "panel-backlit-6",
+              "x": 0.4506,
+              "y": 0.6815,
+              "width": 0.0847,
+              "height": 0.1322
+            },
+            {
+              "controlId": "dial-1-decrease",
+              "x": 0.645,
+              "y": 0.1206,
+              "width": 0.0753,
+              "height": 0.1652
+            },
+            {
+              "controlId": "dial-2-decrease",
+              "x": 0.6419,
+              "y": 0.4013,
+              "width": 0.1035,
+              "height": 0.2807
+            },
+            {
+              "controlId": "dial-3-decrease",
+              "x": 0.8332,
+              "y": 0.1451,
+              "width": 0.0972,
+              "height": 0.1983
+            },
+            {
+              "controlId": "toggle-1-up",
+              "x": 0.6419,
+              "y": 0.6652,
+              "width": 0.0628,
+              "height": 0.2227
+            },
+            {
+              "controlId": "toggle-2-up",
+              "x": 0.761,
+              "y": 0.6815,
+              "width": 0.069,
+              "height": 0.2227
+            },
+            {
+              "controlId": "toggle-3-up",
+              "x": 0.8426,
+              "y": 0.4425,
+              "width": 0.0564,
+              "height": 0.2725
+            },
+            {
+              "controlId": "gear-up",
+              "x": 0.8927,
+              "y": 0.6815,
+              "width": 0.0722,
+              "height": 0.3798
+            }
+          ]
+        }
+      ],
+      "controls": [
+        {
+          "id": "spoiler",
+          "name": "Speedbrake lever",
+          "kind": "Axis"
+        },
+        {
+          "id": "throttle-left",
+          "name": "Left throttle",
+          "kind": "Axis"
+        },
+        {
+          "id": "throttle-right",
+          "name": "Right throttle",
+          "kind": "Axis"
+        },
+        {
+          "id": "flaps",
+          "name": "Flaps lever",
+          "kind": "Axis"
+        },
+        {
+          "id": "panel-left-1",
+          "name": "Left button 1",
+          "kind": "Button"
+        },
+        {
+          "id": "panel-left-2",
+          "name": "Left button 2",
+          "kind": "Button"
+        },
+        {
+          "id": "panel-left-3",
+          "name": "Left button 3",
+          "kind": "Button"
+        },
+        {
+          "id": "panel-left-4",
+          "name": "Left button 4",
+          "kind": "Button"
+        },
+        {
+          "id": "panel-backlit-1",
+          "name": "NAV",
+          "kind": "Button"
+        },
+        {
+          "id": "panel-backlit-2",
+          "name": "HDG",
+          "kind": "Button"
+        },
+        {
+          "id": "panel-backlit-3",
+          "name": "SPD",
+          "kind": "Button"
+        },
+        {
+          "id": "panel-backlit-4",
+          "name": "ALT",
+          "kind": "Button"
+        },
+        {
+          "id": "panel-backlit-5",
+          "name": "FD",
+          "kind": "Button"
+        },
+        {
+          "id": "panel-backlit-6",
+          "name": "AP",
+          "kind": "Button"
+        },
+        {
+          "id": "dial-1-decrease",
+          "name": "Rotary 1 · Decrease",
+          "kind": "Button",
+          "location": "dial-1"
+        },
+        {
+          "id": "dial-1-increase",
+          "name": "Rotary 1 · Increase",
+          "kind": "Button",
+          "location": "dial-1"
+        },
+        {
+          "id": "dial-2-decrease",
+          "name": "Rotary 2 · Decrease",
+          "kind": "Button",
+          "location": "dial-2"
+        },
+        {
+          "id": "dial-2-increase",
+          "name": "Rotary 2 · Increase",
+          "kind": "Button",
+          "location": "dial-2"
+        },
+        {
+          "id": "dial-3-decrease",
+          "name": "Rotary 3 · Decrease",
+          "kind": "Button",
+          "location": "dial-3"
+        },
+        {
+          "id": "dial-3-increase",
+          "name": "Rotary 3 · Increase",
+          "kind": "Button",
+          "location": "dial-3"
+        },
+        {
+          "id": "gear-up",
+          "name": "Gear lever · Up",
+          "kind": "Button",
+          "location": "gear",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "gear-down",
+          "name": "Gear lever · Down",
+          "kind": "Button",
+          "location": "gear",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "toggle-1-up",
+          "name": "Toggle 1 · Up",
+          "kind": "Button",
+          "location": "toggle-1",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "toggle-1-down",
+          "name": "Toggle 1 · Down",
+          "kind": "Button",
+          "location": "toggle-1",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "toggle-2-up",
+          "name": "Toggle 2 · Up",
+          "kind": "Button",
+          "location": "toggle-2",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "toggle-2-down",
+          "name": "Toggle 2 · Down",
+          "kind": "Button",
+          "location": "toggle-2",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "toggle-3-up",
+          "name": "Toggle 3 · Up",
+          "kind": "Button",
+          "location": "toggle-3",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "toggle-3-down",
+          "name": "Toggle 3 · Down",
+          "kind": "Button",
+          "location": "toggle-3",
+          "isLatchingSwitch": true
+        }
+      ]
+    },
+    {
+      "id": "moza-mtq-tqb",
+      "references": [
+        "https://cdn.shopify.com/s/files/1/0937/0802/6176/files/moza_mtq_throttle_panel_manual.pdf",
+        "https://mozaracing.com/products/mtq-throttle",
+        "https://support.mozaracing.com/en/support/solutions/articles/70000684203-mtq-throttle-quadrant",
+        "https://mozaracing.com/products/tqb-mod",
+        "https://boostedmedia.net/flight-sim/hardware-reviews-flight/moza-flight/moza-mtq-flight-sim-throttle-detailed-review/2/"
+      ],
+      "referenceNotes": [
+        "The four lever axes can be learned from the device. MOZA Cockpit can also expose detents or flap and speedbrake positions as buttons."
+      ],
+      "views": [
+        {
+          "id": "levers",
+          "name": "Boeing levers installed",
+          "image": "Hardware/Images/moza-mtq-tqb-levers-photo-cutout.png",
+          "source": "https://boostedmedia.net/wp-content/uploads/2025/12/MOZA-MTQ-Throttles-Review-8.webp",
+          "hotspots": [
+            {
+              "controlId": "spoiler",
+              "x": 0.119,
+              "y": 0.6114,
+              "width": 0.1376,
+              "height": 0.1068
+            },
+            {
+              "controlId": "throttle-left",
+              "x": 0.3767,
+              "y": 0.3353,
+              "width": 0.1464,
+              "height": 0.1436
+            },
+            {
+              "controlId": "throttle-right",
+              "x": 0.5494,
+              "y": 0.3464,
+              "width": 0.1347,
+              "height": 0.1436
+            },
+            {
+              "controlId": "flaps",
+              "x": 0.8891,
+              "y": 0.6004,
+              "width": 0.1083,
+              "height": 0.173
+            }
+          ]
+        },
+        {
+          "id": "toga-left",
+          "name": "TO/GA buttons",
+          "image": "Hardware/Images/moza-mtq-tqb-toga-left-photo-cutout.png",
+          "source": "https://boostedmedia.net/wp-content/uploads/2025/12/MOZA-MTQ-Throttles-Review-8.webp",
+          "hotspots": [
+            {
+              "controlId": "left-toga",
+              "x": 0.5406,
+              "y": 0.718,
+              "width": 0.0751,
+              "height": 0.0901
+            },
+            {
+              "controlId": "right-toga",
+              "x": 0.7572,
+              "y": 0.7116,
+              "width": 0.0707,
+              "height": 0.0966
+            }
+          ]
+        },
+        {
+          "id": "toga-right",
+          "name": "A/T disconnect buttons",
+          "image": "Hardware/Images/moza-mtq-tqb-toga-right-photo-cutout.png",
+          "source": "https://boostedmedia.net/wp-content/uploads/2025/12/MOZA-MTQ-Throttles-Review-1.webp",
+          "hotspots": [
+            {
+              "controlId": "left-at-disengage",
+              "x": 0.1915,
+              "y": 0.2711,
+              "width": 0.0912,
+              "height": 0.0818
+            },
+            {
+              "controlId": "right-at-disengage",
+              "x": 0.5269,
+              "y": 0.1074,
+              "width": 0.0883,
+              "height": 0.0893
+            }
+          ]
+        },
+        {
+          "id": "panel",
+          "name": "Quadrant panel",
+          "image": "Hardware/Images/moza-mtq-panel-cutout.png",
+          "source": "https://cdn.shopify.com/s/files/1/0937/0802/6176/files/MOZAMTQ-3.png?v=1761816376",
+          "hotspots": [
+            {
+              "controlId": "panel-left-1",
+              "x": 0.1403,
+              "y": 0.3103,
+              "width": 0.1191,
+              "height": 0.0991
+            },
+            {
+              "controlId": "panel-left-2",
+              "x": 0.134,
+              "y": 0.4506,
+              "width": 0.1191,
+              "height": 0.0991
+            },
+            {
+              "controlId": "panel-left-3",
+              "x": 0.1309,
+              "y": 0.5828,
+              "width": 0.1223,
+              "height": 0.091
+            },
+            {
+              "controlId": "panel-left-4",
+              "x": 0.1246,
+              "y": 0.7232,
+              "width": 0.1285,
+              "height": 0.0991
+            },
+            {
+              "controlId": "panel-backlit-1",
+              "x": 0.3126,
+              "y": 0.3433,
+              "width": 0.0847,
+              "height": 0.1236
+            },
+            {
+              "controlId": "panel-backlit-2",
+              "x": 0.4537,
+              "y": 0.3433,
+              "width": 0.0847,
+              "height": 0.1236
+            },
+            {
+              "controlId": "panel-backlit-3",
+              "x": 0.3095,
+              "y": 0.5167,
+              "width": 0.0847,
+              "height": 0.1236
+            },
+            {
+              "controlId": "panel-backlit-4",
+              "x": 0.4506,
+              "y": 0.5086,
+              "width": 0.0847,
+              "height": 0.1236
+            },
+            {
+              "controlId": "panel-backlit-5",
+              "x": 0.3032,
+              "y": 0.6815,
+              "width": 0.0878,
+              "height": 0.1322
+            },
+            {
+              "controlId": "panel-backlit-6",
+              "x": 0.4506,
+              "y": 0.6815,
+              "width": 0.0847,
+              "height": 0.1322
+            },
+            {
+              "controlId": "dial-1-decrease",
+              "x": 0.645,
+              "y": 0.1206,
+              "width": 0.0753,
+              "height": 0.1652
+            },
+            {
+              "controlId": "dial-2-decrease",
+              "x": 0.6419,
+              "y": 0.4013,
+              "width": 0.1035,
+              "height": 0.2807
+            },
+            {
+              "controlId": "dial-3-decrease",
+              "x": 0.8332,
+              "y": 0.1451,
+              "width": 0.0972,
+              "height": 0.1983
+            },
+            {
+              "controlId": "toggle-1-up",
+              "x": 0.6419,
+              "y": 0.6652,
+              "width": 0.0628,
+              "height": 0.2227
+            },
+            {
+              "controlId": "toggle-2-up",
+              "x": 0.761,
+              "y": 0.6815,
+              "width": 0.069,
+              "height": 0.2227
+            },
+            {
+              "controlId": "toggle-3-up",
+              "x": 0.8426,
+              "y": 0.4425,
+              "width": 0.0564,
+              "height": 0.2725
+            },
+            {
+              "controlId": "gear-up",
+              "x": 0.8927,
+              "y": 0.6815,
+              "width": 0.0722,
+              "height": 0.3798
+            }
+          ]
+        }
+      ],
+      "controls": [
+        {
+          "id": "spoiler",
+          "name": "Speedbrake lever",
+          "kind": "Axis"
+        },
+        {
+          "id": "throttle-left",
+          "name": "Left throttle",
+          "kind": "Axis"
+        },
+        {
+          "id": "throttle-right",
+          "name": "Right throttle",
+          "kind": "Axis"
+        },
+        {
+          "id": "flaps",
+          "name": "Flaps lever",
+          "kind": "Axis"
+        },
+        {
+          "id": "left-at-disengage",
+          "name": "Left A/T disengage",
+          "kind": "Button"
+        },
+        {
+          "id": "right-at-disengage",
+          "name": "Right A/T disengage",
+          "kind": "Button"
+        },
+        {
+          "id": "panel-left-1",
+          "name": "Left button 1",
+          "kind": "Button"
+        },
+        {
+          "id": "panel-left-2",
+          "name": "Left button 2",
+          "kind": "Button"
+        },
+        {
+          "id": "panel-left-3",
+          "name": "Left button 3",
+          "kind": "Button"
+        },
+        {
+          "id": "panel-left-4",
+          "name": "Left button 4",
+          "kind": "Button"
+        },
+        {
+          "id": "panel-backlit-1",
+          "name": "NAV",
+          "kind": "Button"
+        },
+        {
+          "id": "panel-backlit-2",
+          "name": "HDG",
+          "kind": "Button"
+        },
+        {
+          "id": "panel-backlit-3",
+          "name": "SPD",
+          "kind": "Button"
+        },
+        {
+          "id": "panel-backlit-4",
+          "name": "ALT",
+          "kind": "Button"
+        },
+        {
+          "id": "panel-backlit-5",
+          "name": "FD",
+          "kind": "Button"
+        },
+        {
+          "id": "panel-backlit-6",
+          "name": "AP",
+          "kind": "Button"
+        },
+        {
+          "id": "dial-1-decrease",
+          "name": "Rotary 1 · Decrease",
+          "kind": "Button",
+          "location": "dial-1"
+        },
+        {
+          "id": "dial-1-increase",
+          "name": "Rotary 1 · Increase",
+          "kind": "Button",
+          "location": "dial-1"
+        },
+        {
+          "id": "dial-2-decrease",
+          "name": "Rotary 2 · Decrease",
+          "kind": "Button",
+          "location": "dial-2"
+        },
+        {
+          "id": "dial-2-increase",
+          "name": "Rotary 2 · Increase",
+          "kind": "Button",
+          "location": "dial-2"
+        },
+        {
+          "id": "dial-3-decrease",
+          "name": "Rotary 3 · Decrease",
+          "kind": "Button",
+          "location": "dial-3"
+        },
+        {
+          "id": "dial-3-increase",
+          "name": "Rotary 3 · Increase",
+          "kind": "Button",
+          "location": "dial-3"
+        },
+        {
+          "id": "gear-up",
+          "name": "Gear lever · Up",
+          "kind": "Button",
+          "location": "gear",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "gear-down",
+          "name": "Gear lever · Down",
+          "kind": "Button",
+          "location": "gear",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "toggle-1-up",
+          "name": "Toggle 1 · Up",
+          "kind": "Button",
+          "location": "toggle-1",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "toggle-1-down",
+          "name": "Toggle 1 · Down",
+          "kind": "Button",
+          "location": "toggle-1",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "toggle-2-up",
+          "name": "Toggle 2 · Up",
+          "kind": "Button",
+          "location": "toggle-2",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "toggle-2-down",
+          "name": "Toggle 2 · Down",
+          "kind": "Button",
+          "location": "toggle-2",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "toggle-3-up",
+          "name": "Toggle 3 · Up",
+          "kind": "Button",
+          "location": "toggle-3",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "toggle-3-down",
+          "name": "Toggle 3 · Down",
+          "kind": "Button",
+          "location": "toggle-3",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "left-toga",
+          "name": "Left TO/GA",
+          "kind": "Button"
+        },
+        {
+          "id": "right-toga",
+          "name": "Right TO/GA",
+          "kind": "Button"
+        }
+      ]
+    },
+    {
+      "id": "moza-mtp",
+      "references": [
+        "https://cdn.shopify.com/s/files/1/0937/0802/6176/files/moza_mtp_throttle_panel_manual.pdf",
+        "https://support.mozaracing.com/en/support/solutions/articles/70000679591-moza-mtp-throttle-support",
+        "https://mozaracing.com/pages/mtp-throttle",
+        "https://mozaracing.com/products/mtp-throttle",
+        "https://boostedmedia.net/flight-sim/moza-mtp-throttle-detailed-review/2/"
+      ],
+      "referenceNotes": [
+        "The panel dimmer is a hardware setting. Grip switches, rotary behavior, and detent signals can depend on the MOZA Cockpit configuration.",
+        "The control map follows the manufacturer's MTP manual. Learn button numbers and any alternate modes on the connected controller."
+      ],
+      "views": [
+        {
+          "id": "panel",
+          "name": "Switches, trim and throttle axes",
+          "image": "Hardware/Images/moza-mtp-panel-cutout.png",
+          "source": "https://mozaracing.com/cdn/shop/files/MTP-Block-3-1_dfaf221c-48c3-4f65-a0a7-0a0bc9570351.webp?v=1783426886&width=1388",
+          "hotspots": [
+            {
+              "controlId": "throttle-left",
+              "x": 0.4602,
+              "y": 0.488,
+              "width": 0.1748,
+              "height": 0.1282
+            },
+            {
+              "controlId": "throttle-right",
+              "x": 0.7224,
+              "y": 0.5045,
+              "width": 0.2416,
+              "height": 0.1572
+            },
+            {
+              "controlId": "lgen-normal",
+              "x": 0.1645,
+              "y": 0.2502,
+              "width": 0.0668,
+              "height": 0.0682
+            },
+            {
+              "controlId": "batt-on",
+              "x": 0.2648,
+              "y": 0.2543,
+              "width": 0.0694,
+              "height": 0.0641
+            },
+            {
+              "controlId": "rgen-normal",
+              "x": 0.3548,
+              "y": 0.2502,
+              "width": 0.0746,
+              "height": 0.0682
+            },
+            {
+              "controlId": "flir-on",
+              "x": 0.1645,
+              "y": 0.3743,
+              "width": 0.0746,
+              "height": 0.062
+            },
+            {
+              "controlId": "ltdr-arm",
+              "x": 0.2648,
+              "y": 0.3743,
+              "width": 0.0771,
+              "height": 0.06
+            },
+            {
+              "controlId": "lstnflr-on",
+              "x": 0.3573,
+              "y": 0.3763,
+              "width": 0.0746,
+              "height": 0.06
+            },
+            {
+              "controlId": "radar-off",
+              "x": 0.1645,
+              "y": 0.5004,
+              "width": 0.0925,
+              "height": 0.0765
+            },
+            {
+              "controlId": "ins-off",
+              "x": 0.3368,
+              "y": 0.4963,
+              "width": 0.0694,
+              "height": 0.0868
+            },
+            {
+              "controlId": "probe-extend",
+              "x": 0.1388,
+              "y": 0.6679,
+              "width": 0.0771,
+              "height": 0.0682
+            },
+            {
+              "controlId": "apu-on",
+              "x": 0.1131,
+              "y": 0.8271,
+              "width": 0.0797,
+              "height": 0.0641
+            },
+            {
+              "controlId": "crank-left",
+              "x": 0.1645,
+              "y": 0.9202,
+              "width": 0.0925,
+              "height": 0.0682
+            },
+            {
+              "controlId": "formation-decrease",
+              "x": 0.3728,
+              "y": 0.6679,
+              "width": 0.1054,
+              "height": 0.0765
+            },
+            {
+              "controlId": "position-decrease",
+              "x": 0.3213,
+              "y": 0.7858,
+              "width": 0.0951,
+              "height": 0.0806
+            },
+            {
+              "controlId": "strobe-bright",
+              "x": 0.3008,
+              "y": 0.9036,
+              "width": 0.0771,
+              "height": 0.0641
+            },
+            {
+              "controlId": "wing-inhibit",
+              "x": 0.3933,
+              "y": 0.9057,
+              "width": 0.0797,
+              "height": 0.06
+            },
+            {
+              "controlId": "rud-trim-left",
+              "x": 0.5476,
+              "y": 0.8871,
+              "width": 0.1157,
+              "height": 0.0951
+            },
+            {
+              "controlId": "reset",
+              "x": 0.6787,
+              "y": 0.885,
+              "width": 0.072,
+              "height": 0.062
+            },
+            {
+              "controlId": "panel-slider",
+              "x": 0.8149,
+              "y": 0.8912,
+              "width": 0.0617,
+              "height": 0.1199
+            }
+          ]
+        },
+        {
+          "id": "thumb",
+          "name": "Thumb controls",
+          "image": "Hardware/Images/moza-mtp-thumb-cutout.png",
+          "source": "https://cdn.shopify.com/s/files/1/0937/0802/6176/files/MOZA-MTP-Throttle-img-3_f559d19a-5a3c-456d-9666-2b79900e88b9.webp?v=1754042351",
+          "hotspots": [
+            {
+              "controlId": "right-top-hat-up",
+              "x": 0.5442,
+              "y": 0.1115,
+              "width": 0.0915,
+              "height": 0.1019
+            },
+            {
+              "controlId": "right-rocker-up",
+              "x": 0.4802,
+              "y": 0.1654,
+              "width": 0.0564,
+              "height": 0.1173
+            },
+            {
+              "controlId": "right-bottom-hat-left",
+              "x": 0.471,
+              "y": 0.2769,
+              "width": 0.0945,
+              "height": 0.1
+            },
+            {
+              "controlId": "right-button",
+              "x": 0.4146,
+              "y": 0.3423,
+              "width": 0.0732,
+              "height": 0.0788
+            }
+          ]
+        },
+        {
+          "id": "grips",
+          "name": "Rear grip controls",
+          "image": "Hardware/Images/moza-mtp-grips-photo-cutout.png",
+          "source": "https://boostedmedia.net/wp-content/uploads/2025/03/MOZA-MTP-Throttle-Review-image-11.webp",
+          "hotspots": [
+            {
+              "controlId": "slew-up",
+              "x": 0.5778,
+              "y": 0.2007,
+              "width": 0.2083,
+              "height": 0.2375
+            },
+            {
+              "controlId": "left-rocker-up",
+              "x": 0.6917,
+              "y": 0.398,
+              "width": 0.0667,
+              "height": 0.2007
+            },
+            {
+              "controlId": "left-button",
+              "x": 0.7944,
+              "y": 0.3177,
+              "width": 0.1139,
+              "height": 0.1438
+            },
+            {
+              "controlId": "left-button-2",
+              "x": 0.9,
+              "y": 0.3445,
+              "width": 0.1083,
+              "height": 0.1438
+            }
+          ]
+        },
+        {
+          "id": "outer",
+          "name": "Outer lever switch",
+          "image": "Hardware/Images/moza-mtp-outer-cutout.png",
+          "source": "https://cdn.shopify.com/s/files/1/0937/0802/6176/files/MOZA-MTP-Throttle-img-1_1c1dd87b-87aa-4497-89ed-d534b2620d8f.webp?v=1783431102",
+          "hotspots": [
+            {
+              "controlId": "left-hat-up",
+              "x": 0.411,
+              "y": 0.291,
+              "width": 0.084,
+              "height": 0.079
+            }
+          ]
+        }
+      ],
+      "controls": [
+        {
+          "id": "throttle-left",
+          "name": "Left throttle",
+          "kind": "Axis"
+        },
+        {
+          "id": "throttle-right",
+          "name": "Right throttle",
+          "kind": "Axis"
+        },
+        {
+          "id": "slew-up",
+          "name": "Slew ministick · Up",
+          "kind": "Hat",
+          "location": "slew"
+        },
+        {
+          "id": "slew-right",
+          "name": "Slew ministick · Right",
+          "kind": "Hat",
+          "location": "slew"
+        },
+        {
+          "id": "slew-down",
+          "name": "Slew ministick · Down",
+          "kind": "Hat",
+          "location": "slew"
+        },
+        {
+          "id": "slew-left",
+          "name": "Slew ministick · Left",
+          "kind": "Hat",
+          "location": "slew"
+        },
+        {
+          "id": "slew-press",
+          "name": "Slew ministick · Press",
+          "kind": "Hat",
+          "location": "slew"
+        },
+        {
+          "id": "slew-x",
+          "name": "Slew ministick · X axis",
+          "kind": "Axis",
+          "location": "slew"
+        },
+        {
+          "id": "slew-y",
+          "name": "Slew ministick · Y axis",
+          "kind": "Axis",
+          "location": "slew"
+        },
+        {
+          "id": "left-button",
+          "name": "Rear grip button 1",
+          "kind": "Button"
+        },
+        {
+          "id": "right-top-hat-up",
+          "name": "Upper right hat · Up",
+          "kind": "Hat",
+          "location": "right-top-hat"
+        },
+        {
+          "id": "right-top-hat-right",
+          "name": "Upper right hat · Right",
+          "kind": "Hat",
+          "location": "right-top-hat"
+        },
+        {
+          "id": "right-top-hat-down",
+          "name": "Upper right hat · Down",
+          "kind": "Hat",
+          "location": "right-top-hat"
+        },
+        {
+          "id": "right-top-hat-left",
+          "name": "Upper right hat · Left",
+          "kind": "Hat",
+          "location": "right-top-hat"
+        },
+        {
+          "id": "right-top-hat-press",
+          "name": "Upper right hat · Press",
+          "kind": "Hat",
+          "location": "right-top-hat"
+        },
+        {
+          "id": "right-button",
+          "name": "Lower right button",
+          "kind": "Button"
+        },
+        {
+          "id": "lgen-normal",
+          "name": "Left generator · Normal",
+          "kind": "Button",
+          "location": "lgen",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "lgen-off",
+          "name": "Left generator · Off",
+          "kind": "Button",
+          "location": "lgen",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "batt-on",
+          "name": "Battery · On",
+          "kind": "Button",
+          "location": "batt",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "batt-override",
+          "name": "Battery · Override",
+          "kind": "Button",
+          "location": "batt",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "rgen-normal",
+          "name": "Right generator · Normal",
+          "kind": "Button",
+          "location": "rgen",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "rgen-off",
+          "name": "Right generator · Off",
+          "kind": "Button",
+          "location": "rgen",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "flir-on",
+          "name": "FLIR · On",
+          "kind": "Button",
+          "location": "flir",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "flir-standby",
+          "name": "FLIR · Standby",
+          "kind": "Button",
+          "location": "flir",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "flir-off",
+          "name": "FLIR · Off",
+          "kind": "Button",
+          "location": "flir",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "ltdr-arm",
+          "name": "Laser target designator · Arm",
+          "kind": "Button",
+          "location": "ltdr",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "ltdr-safe",
+          "name": "Laser target designator · Safe",
+          "kind": "Button",
+          "location": "ltdr",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "lstnflr-on",
+          "name": "Laser spot tracker · On",
+          "kind": "Button",
+          "location": "lstnflr",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "lstnflr-off",
+          "name": "Laser spot tracker · Off",
+          "kind": "Button",
+          "location": "lstnflr",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "radar-off",
+          "name": "Radar · Off",
+          "kind": "Button",
+          "location": "radar",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "radar-standby",
+          "name": "Radar · Standby",
+          "kind": "Button",
+          "location": "radar",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "radar-operate",
+          "name": "Radar · Operate",
+          "kind": "Button",
+          "location": "radar",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "radar-emergency",
+          "name": "Radar · Emergency",
+          "kind": "Button",
+          "location": "radar",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "ins-off",
+          "name": "INS selector · Off",
+          "kind": "Button",
+          "location": "ins",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "ins-carrier-align",
+          "name": "INS selector · Carrier align",
+          "kind": "Button",
+          "location": "ins",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "ins-ground-align",
+          "name": "INS selector · Ground align",
+          "kind": "Button",
+          "location": "ins",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "ins-navigation",
+          "name": "INS selector · Navigation",
+          "kind": "Button",
+          "location": "ins",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "ins-test",
+          "name": "INS selector · Test",
+          "kind": "Button",
+          "location": "ins",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "probe-extend",
+          "name": "Refuel probe · Extend",
+          "kind": "Button",
+          "location": "probe",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "probe-retract",
+          "name": "Refuel probe · Retract",
+          "kind": "Button",
+          "location": "probe",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "probe-emergency-extend",
+          "name": "Refuel probe · Emergency extend",
+          "kind": "Button",
+          "location": "probe",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "apu-on",
+          "name": "APU · On",
+          "kind": "Button",
+          "location": "apu"
+        },
+        {
+          "id": "apu-off",
+          "name": "APU · Off",
+          "kind": "Button",
+          "location": "apu"
+        },
+        {
+          "id": "crank-left",
+          "name": "Engine crank · Left",
+          "kind": "Button",
+          "location": "crank"
+        },
+        {
+          "id": "crank-off",
+          "name": "Engine crank · Off",
+          "kind": "Button",
+          "location": "crank"
+        },
+        {
+          "id": "crank-right",
+          "name": "Engine crank · Right",
+          "kind": "Button",
+          "location": "crank"
+        },
+        {
+          "id": "formation-decrease",
+          "name": "Formation light · Decrease",
+          "kind": "Button",
+          "location": "formation"
+        },
+        {
+          "id": "formation-increase",
+          "name": "Formation light · Increase",
+          "kind": "Button",
+          "location": "formation"
+        },
+        {
+          "id": "position-decrease",
+          "name": "Position light · Decrease",
+          "kind": "Button",
+          "location": "position"
+        },
+        {
+          "id": "position-increase",
+          "name": "Position light · Increase",
+          "kind": "Button",
+          "location": "position"
+        },
+        {
+          "id": "strobe-bright",
+          "name": "Strobe switch · Bright",
+          "kind": "Button",
+          "location": "strobe",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "strobe-dim",
+          "name": "Strobe switch · Dim",
+          "kind": "Button",
+          "location": "strobe",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "wing-inhibit",
+          "name": "Wing fold interlock · Inhibit",
+          "kind": "Button",
+          "location": "wing",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "wing-normal",
+          "name": "Wing fold interlock · Normal",
+          "kind": "Button",
+          "location": "wing",
+          "isLatchingSwitch": true
+        },
+        {
+          "id": "rud-trim-left",
+          "name": "Rudder trim · Left",
+          "kind": "Button",
+          "location": "rud-trim"
+        },
+        {
+          "id": "rud-trim-right",
+          "name": "Rudder trim · Right",
+          "kind": "Button",
+          "location": "rud-trim"
+        },
+        {
+          "id": "rud-trim-push",
+          "name": "Rudder trim · Push",
+          "kind": "Button",
+          "location": "rud-trim"
+        },
+        {
+          "id": "reset",
+          "name": "Trim reset",
+          "kind": "Button"
+        },
+        {
+          "id": "panel-slider",
+          "name": "Right panel slider",
+          "kind": "Axis"
+        },
+        {
+          "id": "left-button-2",
+          "name": "Rear grip button 2",
+          "kind": "Button"
+        },
+        {
+          "id": "left-hat-up",
+          "name": "Outer lever switch / Up",
+          "kind": "Button",
+          "location": "left-hat"
+        },
+        {
+          "id": "left-hat-center",
+          "name": "Outer lever switch / Center",
+          "kind": "Button",
+          "location": "left-hat"
+        },
+        {
+          "id": "left-hat-down",
+          "name": "Outer lever switch / Down",
+          "kind": "Button",
+          "location": "left-hat"
+        },
+        {
+          "id": "left-rocker-up",
+          "name": "Rear grip rocker / Up",
+          "kind": "Button",
+          "location": "left-rocker"
+        },
+        {
+          "id": "left-rocker-press",
+          "name": "Rear grip rocker / Press",
+          "kind": "Button",
+          "location": "left-rocker"
+        },
+        {
+          "id": "left-rocker-down",
+          "name": "Rear grip rocker / Down",
+          "kind": "Button",
+          "location": "left-rocker"
+        },
+        {
+          "id": "right-rocker-up",
+          "name": "Upper thumb hat / Up",
+          "kind": "Hat",
+          "location": "right-rocker"
+        },
+        {
+          "id": "right-rocker-right",
+          "name": "Upper thumb hat / Right",
+          "kind": "Hat",
+          "location": "right-rocker"
+        },
+        {
+          "id": "right-rocker-down",
+          "name": "Upper thumb hat / Down",
+          "kind": "Hat",
+          "location": "right-rocker"
+        },
+        {
+          "id": "right-rocker-left",
+          "name": "Upper thumb hat / Left",
+          "kind": "Hat",
+          "location": "right-rocker"
+        },
+        {
+          "id": "right-rocker-press",
+          "name": "Upper thumb hat / Press",
+          "kind": "Hat",
+          "location": "right-rocker"
+        },
+        {
+          "id": "right-bottom-hat-left",
+          "name": "Lower thumb switch / Left",
+          "kind": "Button",
+          "location": "right-bottom-hat"
+        },
+        {
+          "id": "right-bottom-hat-press",
+          "name": "Lower thumb switch / Press",
+          "kind": "Button",
+          "location": "right-bottom-hat"
+        },
+        {
+          "id": "right-bottom-hat-right",
+          "name": "Lower thumb switch / Right",
+          "kind": "Button",
+          "location": "right-bottom-hat"
+        }
+      ]
+    },
+    {
+      "id": "moza-mfy-pro",
+      "references": [
+        "https://mozaracing.com/products/mfy-pro-yoke",
+        "https://cdn.shopify.com/s/files/1/0937/0802/6176/files/MOZA_MFY_Pro_Yoke_Handle_User_Manual.pdf",
+        "https://mozaracing.com/cdn/shop/files/MOZA_MFY_Yoke_Block_pc_update.png?v=1785229480&width=1899"
+      ],
+      "referenceNotes": [
+        "Use Learn input for the Windows signals reported by each control. The two trigger axes can be configured as a combined rudder axis or as separate axes in MOZA Cockpit.",
+        "The touchscreen menu remains configured in MOZA Cockpit."
+      ],
+      "views": [
+        {
+          "id": "front",
+          "name": "Yoke front",
+          "image": "Hardware/Images/moza-mfy-pro-front-cutout.png",
+          "source": "https://cdn.shopify.com/s/files/1/0937/0802/6176/files/MFY-Yoke-Pro-1.png?v=1785122409",
+          "hotspots": [
+            {
+              "controlId": "aux-stick-up",
+              "x": 0.23,
+              "y": 0.128,
+              "width": 0.075,
+              "height": 0.103
+            },
+            {
+              "controlId": "ap-left",
+              "x": 0.156,
+              "y": 0.148,
+              "width": 0.06,
+              "height": 0.087
+            },
+            {
+              "controlId": "trim-up",
+              "x": 0.186,
+              "y": 0.195,
+              "width": 0.074,
+              "height": 0.086
+            },
+            {
+              "controlId": "pov-stick-up",
+              "x": 0.772,
+              "y": 0.126,
+              "width": 0.071,
+              "height": 0.101
+            },
+            {
+              "controlId": "ap-right",
+              "x": 0.843,
+              "y": 0.138,
+              "width": 0.055,
+              "height": 0.083
+            },
+            {
+              "controlId": "view-up",
+              "x": 0.801,
+              "y": 0.185,
+              "width": 0.079,
+              "height": 0.085
+            }
+          ]
+        },
+        {
+          "id": "rear",
+          "name": "Rear bumpers and triggers",
+          "image": "Hardware/Images/moza-mfy-pro-rear-cutout.png",
+          "source": "https://mozaracing.com/cdn/shop/files/MOZA_MFY_Yoke_Block_pc_update.png?v=1785229480&width=1899",
+          "hotspots": [
+            {
+              "controlId": "ptt-left",
+              "x": 0.43,
+              "y": 0.303,
+              "width": 0.125,
+              "height": 0.158
+            },
+            {
+              "controlId": "combined-trigger",
+              "x": 0.414,
+              "y": 0.532,
+              "width": 0.132,
+              "height": 0.268
+            },
+            {
+              "controlId": "ptt-right",
+              "x": 0.912,
+              "y": 0.494,
+              "width": 0.071,
+              "height": 0.126
+            },
+            {
+              "controlId": "right-trigger-axis",
+              "x": 0.895,
+              "y": 0.683,
+              "width": 0.11,
+              "height": 0.223
+            }
+          ]
+        }
+      ],
+      "controls": [
+        {
+          "id": "aux-stick-up",
+          "name": "Auxiliary ministick / Up",
+          "kind": "Hat",
+          "location": "aux-stick"
+        },
+        {
+          "id": "aux-stick-right",
+          "name": "Auxiliary ministick / Right",
+          "kind": "Hat",
+          "location": "aux-stick"
+        },
+        {
+          "id": "aux-stick-down",
+          "name": "Auxiliary ministick / Down",
+          "kind": "Hat",
+          "location": "aux-stick"
+        },
+        {
+          "id": "aux-stick-left",
+          "name": "Auxiliary ministick / Left",
+          "kind": "Hat",
+          "location": "aux-stick"
+        },
+        {
+          "id": "aux-stick-press",
+          "name": "Auxiliary ministick / Press",
+          "kind": "Button",
+          "location": "aux-stick"
+        },
+        {
+          "id": "aux-stick-x",
+          "name": "Auxiliary ministick / X axis",
+          "kind": "Axis",
+          "location": "aux-stick"
+        },
+        {
+          "id": "aux-stick-y",
+          "name": "Auxiliary ministick / Y axis",
+          "kind": "Axis",
+          "location": "aux-stick"
+        },
+        {
+          "id": "pov-stick-up",
+          "name": "POV ministick / Up",
+          "kind": "Hat",
+          "location": "pov-stick"
+        },
+        {
+          "id": "pov-stick-right",
+          "name": "POV ministick / Right",
+          "kind": "Hat",
+          "location": "pov-stick"
+        },
+        {
+          "id": "pov-stick-down",
+          "name": "POV ministick / Down",
+          "kind": "Hat",
+          "location": "pov-stick"
+        },
+        {
+          "id": "pov-stick-left",
+          "name": "POV ministick / Left",
+          "kind": "Hat",
+          "location": "pov-stick"
+        },
+        {
+          "id": "pov-stick-press",
+          "name": "POV ministick / Press",
+          "kind": "Button",
+          "location": "pov-stick"
+        },
+        {
+          "id": "pov-stick-x",
+          "name": "POV ministick / X axis",
+          "kind": "Axis",
+          "location": "pov-stick"
+        },
+        {
+          "id": "pov-stick-y",
+          "name": "POV ministick / Y axis",
+          "kind": "Axis",
+          "location": "pov-stick"
+        },
+        {
+          "id": "trim-up",
+          "name": "Trim switch / Up",
+          "kind": "Hat",
+          "location": "trim"
+        },
+        {
+          "id": "trim-right",
+          "name": "Trim switch / Right",
+          "kind": "Hat",
+          "location": "trim"
+        },
+        {
+          "id": "trim-down",
+          "name": "Trim switch / Down",
+          "kind": "Hat",
+          "location": "trim"
+        },
+        {
+          "id": "trim-left",
+          "name": "Trim switch / Left",
+          "kind": "Hat",
+          "location": "trim"
+        },
+        {
+          "id": "trim-press",
+          "name": "Trim switch / Press",
+          "kind": "Button",
+          "location": "trim"
+        },
+        {
+          "id": "trim-up-right",
+          "name": "Trim switch / Up Right",
+          "kind": "Hat",
+          "location": "trim"
+        },
+        {
+          "id": "trim-down-right",
+          "name": "Trim switch / Down Right",
+          "kind": "Hat",
+          "location": "trim"
+        },
+        {
+          "id": "trim-down-left",
+          "name": "Trim switch / Down Left",
+          "kind": "Hat",
+          "location": "trim"
+        },
+        {
+          "id": "trim-up-left",
+          "name": "Trim switch / Up Left",
+          "kind": "Hat",
+          "location": "trim"
+        },
+        {
+          "id": "view-up",
+          "name": "View switch / Up",
+          "kind": "Hat",
+          "location": "view"
+        },
+        {
+          "id": "view-right",
+          "name": "View switch / Right",
+          "kind": "Hat",
+          "location": "view"
+        },
+        {
+          "id": "view-down",
+          "name": "View switch / Down",
+          "kind": "Hat",
+          "location": "view"
+        },
+        {
+          "id": "view-left",
+          "name": "View switch / Left",
+          "kind": "Hat",
+          "location": "view"
+        },
+        {
+          "id": "view-press",
+          "name": "View switch / Press",
+          "kind": "Button",
+          "location": "view"
+        },
+        {
+          "id": "view-up-right",
+          "name": "View switch / Up Right",
+          "kind": "Hat",
+          "location": "view"
+        },
+        {
+          "id": "view-down-right",
+          "name": "View switch / Down Right",
+          "kind": "Hat",
+          "location": "view"
+        },
+        {
+          "id": "view-down-left",
+          "name": "View switch / Down Left",
+          "kind": "Hat",
+          "location": "view"
+        },
+        {
+          "id": "view-up-left",
+          "name": "View switch / Up Left",
+          "kind": "Hat",
+          "location": "view"
+        },
+        {
+          "id": "ap-left",
+          "name": "Left AP disconnect",
+          "kind": "Button"
+        },
+        {
+          "id": "ap-right",
+          "name": "Right AP disconnect",
+          "kind": "Button"
+        },
+        {
+          "id": "ptt-left",
+          "name": "Left push-to-talk bumper",
+          "kind": "Button"
+        },
+        {
+          "id": "ptt-right",
+          "name": "Right push-to-talk bumper",
+          "kind": "Button"
+        },
+        {
+          "id": "combined-trigger",
+          "name": "Combined rudder axis",
+          "kind": "Axis",
+          "location": "left-trigger"
+        },
+        {
+          "id": "left-trigger-axis",
+          "name": "Left trigger axis",
+          "kind": "Axis",
+          "location": "left-trigger"
+        },
+        {
+          "id": "right-trigger-axis",
+          "name": "Right trigger axis",
+          "kind": "Axis",
+          "location": "right-trigger"
+        }
+      ]
+    }
+  ]
+}

@@ -49,7 +49,9 @@ internal static class StandaloneFlightSimInstalls
             _ => ([], [])
         };
         return GameInstallations.RegisteredInstallPaths(registration.Names, registration.Executables)
-            .Select(InstallFolder).FirstOrDefault(folder => folder is not null && IsSwg(folder, gameId));
+            .Select(InstallFolder).FirstOrDefault(folder => folder is not null && IsSwg(folder, gameId))
+            ?? (gameId == "swg-legends" ? CommonInstall("StarWarsGalaxies", folder => IsSwg(folder, gameId))
+                ?? CommonInstall("StarWarsGalaxiesLegends", folder => IsSwg(folder, gameId)) : null);
     }
 
     public static bool IsSwg(string folder, string gameId)

@@ -6,7 +6,8 @@ internal sealed class GuidedInputSweep(
     IReadOnlyList<HardwareControl> steps,
     IEnumerable<string> learnedTokens)
 {
-    internal sealed record Step(HardwareControl Control, InputSignal? Signal, string? PreviousToken);
+    internal sealed record Step(HardwareControl Control, InputSignal? Signal, string? PreviousToken, bool HardwareShift,
+        bool WasUnlearned);
 
     private readonly HashSet<string> _used = new(learnedTokens, StringComparer.OrdinalIgnoreCase);
     private readonly HashSet<InputSignal> _candidates = [];
@@ -17,26 +18,29 @@ internal sealed class GuidedInputSweep(
     public int Count => steps.Count;
     public bool CanGoBack => _completed.Count > 0;
     public int Learned => _completed.Count(step => step.Signal is not null);
-    public int Skipped => _completed.Count - Learned;
+    public int HardwareShifts => _completed.Count(step => step.HardwareShift);
+    public int Skipped => _completed.Count - Learned - HardwareShifts;
     public IReadOnlyCollection<InputSignal> Candidates => _candidates;
 
-    public void Observe(IEnumerable<InputSignal> signals)
+    public bool IsLearned(InputSignal signal) => _used.Contains(signal.Token);
+
+    public void Observe(IEnumerable<InputSignal> signals, bool includeLearned = false)
     {
         foreach (var signal in signals)
         {
-            if (!_used.Contains(signal.Token))
+            if (includeLearned || !IsLearned(signal))
                 _candidates.Add(signal);
         }
     }
 
     public void ClearCandidates() => _candidates.Clear();
 
-    public void Advance(InputSignal? signal, string? previousToken = null)
+    public void Advance(InputSignal? signal, string? previousToken = null, bool hardwareShift = false, bool wasUnlearned = false)
     {
         var control = Current ?? throw new InvalidOperationException("The input sweep is complete.");
         if (signal is not null && !_used.Add(signal.Token))
             throw new InvalidOperationException("That input is already learned in this layer.");
-        _completed.Push(new Step(control, signal, previousToken));
+        _completed.Push(new Step(control, signal, previousToken, hardwareShift, wasUnlearned));
         _candidates.Clear();
     }
 

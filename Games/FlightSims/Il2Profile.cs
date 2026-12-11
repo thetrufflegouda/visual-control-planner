@@ -107,15 +107,20 @@ public sealed partial class Il2Profile
 
     public void SaveChanges()
     {
+        var writes = ToWrites();
+        if (writes.Count == 0)
+            return;
+        NativeBindingWrites.Commit(writes, EnsureClosed, createBackups: false);
+        _actions.Accept(writes[0].Content);
+        _map.Accept(writes[1].Content);
+    }
+
+    internal IReadOnlyList<NativeBindingWrite> ToWrites()
+    {
         byte[] actions = _actions.Bytes();
         byte[] map = _map.Bytes();
-        if (actions.AsSpan().SequenceEqual(_actions.Original) && map.AsSpan().SequenceEqual(_map.Original))
-            return;
-
-        NativeBindingWrites.Commit([new(SourcePath, _actions.Original, actions), new(MapPath, _map.Original, map)],
-            EnsureClosed, createBackups: false);
-        _actions.Accept(actions);
-        _map.Accept(map);
+        return actions.AsSpan().SequenceEqual(_actions.Original) && map.AsSpan().SequenceEqual(_map.Original) ? [] :
+            [new(SourcePath, _actions.Original, actions), new(MapPath, _map.Original, map)];
     }
 
     private IEnumerable<ActionRow> ActionRows() => _actions.Lines.Select((line, index) => (Line: line, Index: index))

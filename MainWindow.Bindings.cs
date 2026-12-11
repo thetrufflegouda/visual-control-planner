@@ -18,14 +18,18 @@ public partial class MainWindow
 {
     private BindingPlan _plan = new();
     private IReadOnlyList<GameAction> _actions = [];
-    private readonly Dictionary<string, IReadOnlyList<GameAction>> _starCatalogs = new(StringComparer.OrdinalIgnoreCase);
+    private (string Folder, DateTime Modified, long Length)? _starCatalogRevision;
     private GameProfiles _profiles = new();
     private int _catalogRequest;
     private JoystickCapture? _capture;
     private DispatcherTimer? _learnTimer;
     private DateTime _learnUntil;
+    private bool _awaitingLearnArm;
+    private readonly HashSet<InputSignal> _latchingLearnCandidates = [];
+    private long _lastLatchingPress;
     private BindingActivation _bindingActivation;
     private ControlAddress? _activationAddress;
+    private const string AxisLearnPrompt = "Move just this axis toward the end of its travel and hold it briefly.";
 
     private GameTarget? SelectedGame => GamePicker.SelectedItem as GameTarget;
     private string Layer => LayerPicker.SelectedItem as string ?? "Normal";
@@ -34,6 +38,10 @@ public partial class MainWindow
 
     private async void GameChanged(object sender, SelectionChangedEventArgs e)
     {
+        if (_liveGameId is { } active && active != SelectedGame?.Id)
+            StopNativePlay();
+        if (_inputMonitorUsers > 0)
+            RefreshInputMonitor();
         _bindingActivation = BindingActivation.Default;
         _activationAddress = null;
         await LoadGame();
@@ -41,8 +49,34 @@ public partial class MainWindow
 
     private string GameFolder(GameTarget game) => _plan.GameFolders.GetValueOrDefault(game.Id, game.Folder);
 
+    private string CatalogFolder(GameTarget game)
+    {
+        string folder = GameFolder(game);
+        return Directory.Exists(folder) ? folder : game.Folder;
+    }
+
     private bool IsCurrentGameRequest(BindingPlan plan, GameTarget game, int request) =>
         ReferenceEquals(plan, _plan) && game == SelectedGame && request == _catalogRequest;
+
+    private static (string Folder, DateTime Modified, long Length)? StarCatalogRevision(string folder)
+    {
+        var archive = new FileInfo(Path.Combine(folder, "Data.p4k"));
+        try { return archive.Exists ? (folder, archive.LastWriteTimeUtc, archive.Length) : null; }
+        catch (IOException) { return null; }
+    }
+
+    private async Task RefreshStarCatalogAfterActivation()
+    {
+        if (SelectedGame is not { IsStarCitizen: true } game || _readingDiagramSources || _exportInProgress || _startingNative)
+            return;
+        var plan = _plan;
+        int request = _catalogRequest;
+        string folder = CatalogFolder(game);
+        var revision = await Task.Run(() => StarCatalogRevision(folder));
+        if (!_closed && IsCurrentGameRequest(plan, game, request) && !_exportInProgress && !_startingNative &&
+            revision != _starCatalogRevision)
+            await LoadGame();
+    }
 
     private async Task LoadGame()
     {
@@ -51,8 +85,9 @@ public partial class MainWindow
             return;
         int request = ++_catalogRequest;
         var plan = _plan;
-        var folder = GameFolder(target);
+        var folder = CatalogFolder(target);
         var output = OutputFor(target);
+        var bundled = PlanningActionCatalog.ForGame(target.Id);
         _readingDiagramSources = true;
         StopLearning();
         _actions = [];
@@ -62,7 +97,7 @@ public partial class MainWindow
         };
         _aircraft = null;
         _dcsProfiles.Clear();
-        var character = target.IsSwg && output == OutputMode.JoystickGremlin
+        var character = target.IsSwg && output != OutputMode.DirectToGame
             ? RoutedGameProfilePath(target) : plan.CharacterProfiles.GetValueOrDefault(target.Id);
         SelectOutput(target);
         AircraftRow.Visibility = target.Kind is GameKind.Dcs or GameKind.Il2 ? Visibility.Visible : Visibility.Collapsed;
@@ -86,16 +121,18 @@ public partial class MainWindow
             }
             if (target.IsStarCitizen)
             {
-                if (!_starCatalogs.TryGetValue(folder, out var actions))
-                    actions = await Task.Run(() => StarCitizenGame.LoadActions(folder));
+                var revision = await Task.Run(() => StarCatalogRevision(folder));
                 if (!IsCurrentGameRequest(plan, target, request))
                     return;
-                _starCatalogs[folder] = actions;
+                _starCatalogRevision = revision;
+                var actions = revision is null ? bundled : await Task.Run(() => StarCitizenGame.LoadActions(folder));
+                if (!IsCurrentGameRequest(plan, target, request))
+                    return;
                 _actions = actions;
             }
             else if (target.IsSwg)
             {
-                var catalog = await Task.Run(() => SwgCatalog.Load(folder, character));
+                var catalog = await Task.Run(() => SwgCatalog.ForPlanning(folder, character));
                 if (!IsCurrentGameRequest(plan, target, request))
                     return;
                 _profiles = _profiles with { SwgCatalog = catalog };
@@ -106,10 +143,28 @@ public partial class MainWindow
                 var flightActions = await LoadFlightActions(target, folder, request);
                 if (!IsCurrentGameRequest(plan, target, request))
                     return;
-                _actions = flightActions;
+                _actions = target.IsKerbal ? flightActions : PlanningActionCatalog.Merge(flightActions, bundled);
             }
 
-            if (target.IsStarCitizen || (output == OutputMode.DirectToGame && target.Kind != GameKind.Dcs))
+            if (output == OutputMode.DirectToGame && IsRewiredTarget(target))
+            {
+                var source = await FindRewiredBindingPath(target, NativeSettings(target));
+                if (!IsCurrentGameRequest(plan, target, request))
+                    return;
+                if (source is not null && File.Exists(source))
+                {
+                    string? executable = NativeSettings(target).GameExecutable;
+                    var rewired = await Task.Run(() =>
+                    {
+                        var (catalog, _) = ReadRewiredCatalog(source, executable);
+                        return (new RewiredBindings(source, catalog, []), catalog);
+                    });
+                    if (!IsCurrentGameRequest(plan, target, request))
+                        return;
+                    _profiles = _profiles with { Rewired = rewired };
+                }
+            }
+            else if (target.IsStarCitizen || (output == OutputMode.DirectToGame && target.Kind != GameKind.Dcs))
             {
                 var source = target.Kind switch
                 {
@@ -122,34 +177,53 @@ public partial class MainWindow
                 var profiles = _profiles;
                 var actions = _actions;
                 bool globalIl2 = _il2Aircraft.IsGlobal;
-                var loaded = await Task.Run(() => profiles.ReadNative(target.Kind, folder, source, actions, globalIl2));
+                var loaded = await Task.Run(() => target.ClassicEdition is { } edition
+                    ? ReadClassicStarWarsProfiles(profiles, edition, folder, source, actions)
+                    : profiles.ReadNative(target.Kind, folder, source, actions, globalIl2));
                 if (!IsCurrentGameRequest(plan, target, request))
                     return;
                 _profiles = loaded;
             }
-            if (output == OutputMode.JoystickGremlin)
-            {
-                var gremlinPath = GremlinProfilePath(target);
-                if (File.Exists(gremlinPath))
-                    _profiles = _profiles with { Gremlin = GremlinProfile.Load(gremlinPath) };
-            }
             var aircraftStatus = Il2AircraftStatus(target);
-            Notify(target.Kind == GameKind.CustomVJoy && _actions.Count == 0 ? "Use Edit actions to create or import your list."
+            string? keymapStatus = target.IsSwg && _profiles.SwgCatalog?.SourceFiles.Count == 0
+                ? " · Select a character keymap to write bindings" : null;
+            string? catalogStatus = _aircraft is { } dcs ? DcsPlanningCatalog.Status(dcs) :
+                target.IsStarCitizen && _starCatalogRevision is null ? "Offline catalog" : null;
+            Notify(target.UsesFileActionCatalog && _actions.Count == 0 ? "Find game actions from an executable or open Custom actions to import a file."
                 : $"{ActiveGameLabel(target)} · {_actions.Count} game actions" +
-                    (aircraftStatus is null ? "" : $" · {aircraftStatus}"));
+                    (aircraftStatus is null ? "" : $" · {aircraftStatus}") + keymapStatus +
+                    (catalogStatus is null ? "" : $" · {catalogStatus}"));
         }
         catch (Exception error)
         {
             if (!IsCurrentGameRequest(plan, target, request))
                 return;
-            bool canOfferInstallPicker = _actions.Count == 0 && !_plan.GameFolders.ContainsKey(target.Id) &&
-                !_plan.SourceProfiles.ContainsKey(ScopeOf(target)) && !_plan.CharacterProfiles.ContainsKey(target.Id);
-            Notify(canOfferInstallPicker && MissingGameInstallation(target, folder)
-                ? $"Couldn't locate the {target.Name} installation. Use Game files… to choose its folder."
-                : error.Message);
+            if (_actions.Count == 0 && bundled.Count > 0)
+            {
+                _actions = bundled;
+                bool offline = MissingGameInstallation(target, folder) &&
+                    !File.Exists(_plan.SourceProfiles.GetValueOrDefault(ScopeOf(target)));
+                Notify($"{ActiveGameLabel(target)} · {_actions.Count} game actions · Offline catalog" +
+                    (offline ? "" : $" · {error.Message}"));
+            }
+            else
+            {
+                bool canOfferInstallPicker = _actions.Count == 0 && !_plan.GameFolders.ContainsKey(target.Id) &&
+                    !_plan.SourceProfiles.ContainsKey(ScopeOf(target)) && !_plan.CharacterProfiles.ContainsKey(target.Id);
+                Notify(canOfferInstallPicker && MissingGameInstallation(target, folder)
+                    ? $"Couldn't locate the {target.Name} installation. Use Game files… to choose its folder."
+                    : error.Message);
+            }
         }
+        if (output == OutputMode.VcpNative && MigrateLegacyRouting(target) is { } notice)
+            Notify(notice);
+        if (output == OutputMode.VcpNative && !_exportInProgress)
+            StageLegacyProfileBindings(target);
         _readingDiagramSources = false;
+        if (target.IsKerbal)
+            SelectOutput(target);
         UpdateProfileButton(target);
+        RefreshNativePlay();
         RenderActionList();
         UpdateControl(revealAssignment: true);
     }
@@ -161,6 +235,8 @@ public partial class MainWindow
         GameKind.Il2 => !StandaloneFlightSimInstalls.IsIl2(folder),
         GameKind.WarThunder => !StandaloneFlightSimInstalls.IsWarThunder(folder),
         GameKind.Elite => !StandaloneFlightSimInstalls.IsEliteDangerous(folder),
+        GameKind.ClassicStarWars => !Directory.Exists(folder),
+        GameKind.CliffsOfDover => !Directory.Exists(folder),
         GameKind.Swg => !StandaloneFlightSimInstalls.IsSwg(folder, game.Id),
         _ => false
     };
@@ -174,97 +250,60 @@ public partial class MainWindow
 
     private void UpdateProfileButton(GameTarget game)
     {
-        bool gremlin = OutputFor(game) == OutputMode.JoystickGremlin;
-        System.Windows.Automation.AutomationProperties.SetName(SourceButton,
-            gremlin ? "Choose Joystick Gremlin profile" : "Choose source profile");
-        bool useRoutedProfile = gremlin && SupportsRoutedGameBindings(game);
-        RoutedGameProfilePanel.Visibility = useRoutedProfile ? Visibility.Visible : Visibility.Collapsed;
-        var gameProfile = useRoutedProfile ? RoutedGameProfilePath(game) : null;
-        RoutedGameProfileButton.Content = gameProfile is not null && File.Exists(gameProfile)
-            ? FriendlyProfile(gameProfile) : "Choose game binding profile…";
-        RoutedGameProfileButton.ToolTip = gameProfile;
-        SourceButton.IsEnabled = true;
-        NewProfileButton.IsEnabled = OutputFor(game) == OutputMode.JoystickGremlin ||
-            (game.Kind != GameKind.Squadrons && !game.IsMsfs &&
-                !(game.Kind == GameKind.Il2 && !_il2Aircraft.IsGlobal));
-        var path = CurrentProfilePath(game);
-        var added = FindAddedGame(game);
-        GameFilesButton.Content = game.Kind switch
-        {
-            GameKind.CustomVJoy => "Edit actions…", GameKind.Squadrons => "Squadrons settings…",
-            GameKind.CliffsOfDover => "Cliffs controls…", GameKind.Discovered => "Binding file…",
-            GameKind.Msfs2020 or GameKind.Msfs2024 => "Control files…", _ => "Game files…"
-        };
-        GameFilesButton.ToolTip = game.Kind switch
-        {
-            GameKind.CustomVJoy => "Create or import custom actions in this plan.",
-            GameKind.Squadrons => SquadronsProfile(game) ?? GameFolder(game),
-            GameKind.CliffsOfDover => CliffsControlsTooltip(game),
-            GameKind.Msfs2020 or GameKind.Msfs2024 => _plan.SourceProfiles.GetValueOrDefault(game.Id) ?? GameFolder(game),
-            _ => added?.BindingFile ?? GameFolder(game)
-        };
-        if (OutputFor(game) == OutputMode.DirectToGame && Il2AircraftStatus(game) is { } aircraftStatus)
-        {
-            SourceButton.Content = _plan.SourceProfiles.ContainsKey(ScopeOf(game)) && File.Exists(path)
-                ? Path.GetFileName(path) : aircraftStatus;
-            SourceButton.ToolTip = string.Join(Environment.NewLine, new[] { aircraftStatus,
-                File.Exists(path) ? path : ProfileDialogDirectory(game), Il2NativeRestriction(game) }
-                .Where(text => !string.IsNullOrWhiteSpace(text)));
-            return;
-        }
-        if (game.Kind == GameKind.Il2 && OutputFor(game) == OutputMode.DirectToGame && path.Length > 0)
-        {
-            var map = Il2Profile.CompanionPath(path);
-            SourceButton.Content = File.Exists(path) && File.Exists(map)
-                ? $"{Path.GetFileName(path)} + {Path.GetFileName(map)}" : "Choose profile…";
-            SourceButton.ToolTip = $"{path}{Environment.NewLine}{map}";
-            return;
-        }
-        SourceButton.Content = File.Exists(path) ? FriendlyProfile(path) : gremlin ? "Choose Gremlin profile…" : "Choose profile…";
-        var sources = new[] { File.Exists(path) ? path : ProfileDialogDirectory(game) }
-            .Concat(!gremlin && game.IsSwg ? _profiles.SwgCatalog?.SourceFiles ?? [] : []);
-        if (game.Kind == GameKind.Discovered && added?.BindingFile is { } catalogPath)
-            sources = sources.Append($"Game actions · {catalogPath}");
-        SourceButton.ToolTip = string.Join(Environment.NewLine, sources.Where(source => source.Length > 0).Distinct());
+        bool direct = OutputFor(game) == OutputMode.DirectToGame;
+        WriteBindingsButton.Visibility = direct ? Visibility.Visible : Visibility.Collapsed;
+        NativePlayButton.Visibility = direct ? Visibility.Collapsed : Visibility.Visible;
+        VJoyHeaderTools.Visibility = NativePlayButton.Visibility;
+        HidHideSettingsButton.Visibility = NativePlayButton.Visibility;
+        CustomGameActionsButton.Visibility = game.UsesFileActionCatalog ? Visibility.Visible : Visibility.Collapsed;
+        DiscoverCustomActionsButton.Visibility = CustomGameActionsButton.Visibility;
+        LearnGameBindingsButton.Visibility = game.UsesFileActionCatalog && !IsRewiredTarget(game)
+            ? Visibility.Visible : Visibility.Collapsed;
+        var profile = direct ? CurrentProfilePath(game) : game.IsSwg ? RoutedGameProfilePath(game) : null;
+        var location = File.Exists(profile) ? profile : direct ? ProfileDialogDirectory(game) : game.IsSwg ? GameFolder(game) : null;
+        const string locationHelp = "Choose where VCP looks for the game and which binding file it updates.";
+        GameFilesButton.ToolTip = string.IsNullOrWhiteSpace(location) ? locationHelp : $"{locationHelp}\n{location}";
+        UpdateNativePlayButton();
     }
 
     private async void ChooseSource(object sender, RoutedEventArgs e)
     {
-        if (SelectedGame is not { } game)
+        if (SelectedGame is not { } game || !CanChangeGameFiles(game))
             return;
-        bool gremlin = OutputFor(game) == OutputMode.JoystickGremlin;
-        if (!gremlin && game.Kind == GameKind.Dcs)
+        if (game.IsSwg)
+        {
+            if (UsesVirtualRoutes(game))
+                await PickRoutedGameProfile(game);
+            else
+                await ChooseCharacterMap(game);
+            return;
+        }
+        if (UsesVirtualRoutes(game))
+            return;
+        if (game.Kind == GameKind.Dcs)
         {
             ChooseDcsDeviceProfile(sender, e);
             return;
         }
-        if (!gremlin && game.IsSwg)
-        {
-            await ChooseCharacterMap(game);
-            return;
-        }
-        if (!gremlin && game.Kind == GameKind.Squadrons)
+        if (game.Kind == GameKind.Squadrons)
         {
             await ChooseSquadronsProfile(game);
             return;
         }
-        if (!gremlin && game.IsMsfs)
+        if (game.IsMsfs)
         {
             await ChooseMsfsBindingProfile(game);
             return;
         }
         var dialog = new OpenFileDialog
         {
-            Title = gremlin ? "Open Joystick Gremlin profile" : $"Open {game.Name} binding profile",
-            Filter = gremlin || game.IsStarCitizen ? "Profile XML (*.xml)|*.xml" : FlightProfileFilter(game.Kind),
+            Title = $"Open {game.Name} binding profile",
+            Filter = game.IsStarCitizen ? "Profile XML (*.xml)|*.xml" : FlightProfileFilter(game.Kind),
             InitialDirectory = ProfileDialogDirectory(game)
         };
         if (dialog.ShowDialog(this) == true)
         {
-            if (gremlin)
-                _plan.GremlinProfiles[game.Id] = dialog.FileName;
-            else
-                _plan.SourceProfiles[ScopeOf(game)] = dialog.FileName;
+            _plan.SourceProfiles[ScopeOf(game)] = dialog.FileName;
             await LoadGame();
         }
     }
@@ -273,7 +312,14 @@ public partial class MainWindow
     {
         if (SelectedGame is not { } game)
             return;
-        if (game.Kind == GameKind.CustomVJoy)
+        try { await ChooseGameFolder(this, game); }
+        catch (Exception error) when (error is IOException or UnauthorizedAccessException or ArgumentException or InvalidOperationException or System.Runtime.InteropServices.COMException)
+        { ShowNativeMessage($"Couldn't open the game files. {error.Message}"); }
+    }
+
+    private async Task ChooseGameFolder(Window owner, GameTarget game)
+    {
+        if (game.UsesFileActionCatalog)
         {
             await EditCustomGameActions(game);
             return;
@@ -298,26 +344,9 @@ public partial class MainWindow
             await ChangeDiscoveredFile(game);
             return;
         }
-        if (game.IsSwg)
-        {
-            var choice = ReviewWindow.Pick(this, "SWG game files", new[] { "Install folder", "Character keymap" });
-            if (choice is null)
-                return;
-            if (choice == "Character keymap")
-            {
-                await ChooseCharacterMap(game);
-                return;
-            }
-        }
-        string currentFolder = GameFolder(game);
-        var dialog = new OpenFolderDialog
-        {
-            Title = $"Choose {game.Name} install folder",
-            InitialDirectory = Directory.Exists(currentFolder) ? currentFolder : ""
-        };
-        if (dialog.ShowDialog(this) != true)
+        string? folder = ShowGameFolderPicker($"Choose {game.Name} install folder", GameFolder(game), dialog => dialog.ShowDialog(owner));
+        if (folder is null)
             return;
-        string folder = dialog.FolderName;
         if (game.IsStarCitizen)
         {
             var install = StarCitizenInstall.ResolveLiveDirectory(folder);
@@ -329,8 +358,12 @@ public partial class MainWindow
             folder = install;
         }
         _plan.GameFolders[game.Id] = folder;
+        if (game.IsSwg && UsesVirtualRoutes(game))
+        {
+            _plan.SetRoutedProfile(ScopeOf(game), "", null);
+            _plan.SetRoutedProfile(ScopeOf(game), GremlinProfilePath(game), null);
+        }
         _plan.CharacterProfiles.Remove(game.Id);
-        _starCatalogs.Remove(folder);
         await LoadGame();
     }
 
@@ -350,7 +383,18 @@ public partial class MainWindow
         };
         if (keymap.ShowDialog(this) != true)
             return;
-        _plan.CharacterProfiles[game.Id] = keymap.FileName;
+        var plan = _plan;
+        string install = GameFolder(game);
+        string selected = keymap.FileName;
+        var catalog = await Task.Run(() => SwgCatalog.ForPlanning(install, selected));
+        if (!ReferenceEquals(_plan, plan) || SelectedGame?.Id != game.Id || UsesVirtualRoutes(game))
+            return;
+        if (catalog.SourceFiles.Count == 0)
+        {
+            Notify("Choose a valid saved SWG character keymap.");
+            return;
+        }
+        _plan.CharacterProfiles[game.Id] = selected;
         await LoadGame();
     }
 
@@ -368,19 +412,30 @@ public partial class MainWindow
         ReadSavedGremlinShift();
         RefreshGremlinLayer();
         var address = CurrentAddress;
+        bool hardwareShift = address is not null && _plan.IsHardwareShift(address);
         ControlTitle.Text = _control?.Name.ToUpperInvariant() ?? "CHOOSE A CONTROL";
-        LearnButton.IsEnabled = address is not null && _hardware is not null && ConnectedDevice(_hardware) is not null;
-        ManualInputButton.IsEnabled = address is not null;
-        var signal = address is null ? null : _plan.GetSignal(PhysicalAddress(address, _hardware));
+        var physicalSignal = address is null ? null : _plan.GetPhysicalSignal(PhysicalAddress(address, _hardware));
+        bool offPosition = physicalSignal?.IsButtonOffPosition == true;
+        bool connected = _hardware is not null && ConnectedDevice(_hardware) is not null;
+        LearnButton.IsEnabled = address is not null && !hardwareShift && !offPosition && connected;
+        LearnButton.ToolTip = _capture is not null ? "Stop detecting this control’s physical input."
+            : address is null ? "Select a control on the photo before learning its input."
+            : hardwareShift || offPosition ? "This control already has a hardware shift or switch-off role."
+            : connected ? "Move or press this control to record the input it sends to Windows."
+            : "Connect and pair this controller to detect its physical input.";
+        ManualInputButton.IsEnabled = address is not null && !hardwareShift && !offPosition;
+        var signal = offPosition ? null : physicalSignal;
+        UnlearnButton.Visibility = physicalSignal is null ? Visibility.Collapsed : Visibility.Visible;
         var hint = address is null ? null : ReferenceSignal(address, _hardware);
-        var routes = address is not null && SelectedGame is { } game && OutputFor(game) == OutputMode.JoystickGremlin
+        var routes = address is not null && SelectedGame is { } game && UsesVirtualRoutes(game)
             ? ControlRoutes(game, address) : [];
         InputSummary.Text = address is null ? "Click a control on the hardware."
-            : signal is not null ? signal.ToString()
+            : hardwareShift ? (signal is null ? "Hardware shift modifier" : $"Hardware shift · {signal}")
+            : physicalSignal is not null ? physicalSignal.ToString()
             : hint is not null ? $"Reference: {hint} · Learn to verify"
             : "Input needs learning";
         UpdateVirtualRouting(routes);
-        RefreshGremlinModifier(address, signal ?? hint);
+        RefreshInputRole(address, physicalSignal ?? hint);
         RefreshBindingActivations(address, signal ?? hint);
         RefreshAssignments(address, signal ?? hint, routes);
         if (revealAssignment)
@@ -388,6 +443,7 @@ public partial class MainWindow
         RenderActionList();
         RefreshGuidedLearnControls();
         RefreshControlPad();
+        UpdateSetupGuide();
         QueueDiagramRefresh();
     }
 
@@ -397,6 +453,8 @@ public partial class MainWindow
         if (hardware is null)
             return null;
         address = PhysicalAddress(address, hardware);
+        if (_plan.UnlearnedSignal(address) is not null || _plan.GetPhysicalSignal(address)?.IsButtonOffPosition == true)
+            return null;
         if (address.Layer is not ("Normal" or "Mode 1"))
             return null;
         if (!CanUseReferenceInputs(hardware))
@@ -448,7 +506,7 @@ public partial class MainWindow
                 if (outputs.Length == 0)
                     AssignmentEmpty.Text = "Choose a vJoy output or assign an action to route this control.";
                 var path = RoutedGameProfilePath(game);
-                if (outputs.Length > 0 && !File.Exists(path))
+                if (outputs.Length > 0 && !UsesDeviceProfileWriter(game) && !File.Exists(path))
                     AssignmentEmpty.Text = "Choose a game binding profile to see actions for this route.";
 
                 var saved = ReadRoutedGameBindings(game, path, outputs);
@@ -484,7 +542,8 @@ public partial class MainWindow
         }
         if (ActivationButtons.Visibility == Visibility.Visible && SelectedGame is { } target)
         {
-            var byActivation = rows.ToLookup(row => row.Edit is { } edit ? EditActivation(target, edit)
+            var byActivation = rows.Where(row => row.Action.Map != WarThunderAxisButtons.Map)
+                .ToLookup(row => row.Edit is { } edit ? EditActivation(target, edit)
                 : row.Original?.Activation ?? BindingActivation.Default);
             if (selectedNewControl && !byActivation[SelectedActivation(target)].Any() && byActivation.FirstOrDefault() is { } assigned)
             {
@@ -496,9 +555,17 @@ public partial class MainWindow
                 var activation = (BindingActivation)button.Tag;
                 int count = byActivation[activation].Count();
                 button.Content = activation.Label().ToUpperInvariant() + (count > 0 ? " •" : "");
-                button.ToolTip = $"{activation.Label()} · {count} binding{(count == 1 ? "" : "s")}";
+                var help = activation switch
+                {
+                    BindingActivation.Tap => "Use a quick press to trigger the action.",
+                    BindingActivation.DoubleTap => "Use two quick presses to trigger the action.",
+                    BindingActivation.Hold => "Hold the control down to trigger the action.",
+                    _ => "Use the game’s default behavior for this action."
+                };
+                button.ToolTip = $"{help}\n{count} binding{(count == 1 ? "" : "s")}";
             }
-            AssignmentPicker.ItemsSource = byActivation[SelectedActivation(target)].ToArray();
+            AssignmentPicker.ItemsSource = byActivation[SelectedActivation(target)]
+                .Concat(rows.Where(row => row.Action.Map == WarThunderAxisButtons.Map)).ToArray();
         }
         else
             AssignmentPicker.ItemsSource = rows;
@@ -506,7 +573,7 @@ public partial class MainWindow
     }
 
     private static BindingActivation EditActivation(GameTarget game, BindingEdit edit) =>
-        game.Kind == GameKind.WarThunder && !edit.Action.IsAxis && edit.Activation == BindingActivation.Default
+        game.Kind == GameKind.WarThunder && !edit.Action.IsAxis && edit.Action.Map != WarThunderAxisButtons.Map && edit.Activation == BindingActivation.Default
             ? BindingActivation.Tap : edit.Activation;
 
     private bool EditForOutput(GameTarget game, BindingEdit edit)
@@ -553,6 +620,21 @@ public partial class MainWindow
 
     private IEnumerable<GameBinding> NativeAssignments(HardwareDefinition device, InputSignal signal)
     {
+        if (_profiles.Rewired is { } rewired && ConnectedDevice(device) is { } rewiredDevice)
+        {
+            var physical = TryRewiredPhysicalInput(rewiredDevice, signal);
+            return physical is null ? [] : rewired.File.ReadPhysical(physical)
+                .SelectMany(address => _actions.Where(action => FindRewiredAction(rewired.Catalog, action)?.Rewired == address))
+                .Select(action => new GameBinding(action.Map, action.Id, signal.Token)).ToArray();
+        }
+        if (_profiles.AllianceUpgrade is { } upgrade && ConnectedDevice(device) is not null)
+        {
+            var (vendor, product) = ControllerProductIds(device);
+            return upgrade.Bindings(ClassicAllianceBindings.ControllerId(vendor, product), signal, _connected.Count == 1);
+        }
+        if (SelectedGame is { ClassicEdition: not null } classic &&
+            _plan.NativeJoysticks.GetValueOrDefault(classic.Id) == device.Id)
+            return _profiles.ClassicStarWarsBindings.Where(binding => binding.Input == signal.Token);
         if (_profiles.Msfs.Length > 0 && SelectedGame is { IsMsfs: true } msfs && ConnectedDevice(device) is { } msfsDevice &&
             UniqueMsfsProfile(msfs, msfsDevice) is { } msfsProfile)
             return msfsProfile.Bindings.Where(binding => binding.Input == signal.Token);
@@ -592,7 +674,7 @@ public partial class MainWindow
                 ? $"axisId:{mapped.NativeDirectInputAxis(signal.Index)}"
                 : signal.Kind == "button" && signal.Index <= mapped.ButtonsCount && mapped.ButtonsOffset >= 0
                     ? $"joyButton:{mapped.NativeButton(signal.Index)}" : null;
-            return thunder.Bindings.Where(binding => binding.Input.Equals(key, StringComparison.Ordinal))
+            return thunder.ReadBindings(WarThunderKnownAxisIds()).Where(binding => binding.Input.Equals(key, StringComparison.Ordinal))
                 .Select(binding => binding with { Input = signal.Token });
         }
         return [];
@@ -631,14 +713,23 @@ public partial class MainWindow
     private void UpdateAssignButton()
     {
         if (AssignButton is not null)
-            AssignButton.IsEnabled = CurrentAddress is { } address && !IsGremlinModifier(address) && ActionPicker.SelectedItem is ActionRow;
+            AssignButton.IsEnabled = CurrentAddress is { } address && !IsGremlinModifier(address) &&
+                _plan.GetPhysicalSignal(PhysicalAddress(address, _hardware))?.IsButtonOffPosition != true &&
+                ActionPicker.SelectedItem is ActionRow;
+        if (WarThunderAxisSettingsButton is not null)
+            WarThunderAxisSettingsButton.Visibility = SelectedGame?.Kind == GameKind.WarThunder &&
+                ActionPicker.SelectedItem is ActionRow { Action: var action } && WarThunderAxisId(action) is not null
+                ? Visibility.Visible : Visibility.Collapsed;
     }
 
     private void AssignmentSelectionChanged(object sender, SelectionChangedEventArgs e)
     {
         var row = AssignmentPicker.SelectedItem as AssignmentRow;
         RemoveButton.IsEnabled = row?.Edit is not null || row is { Original: not null, Inherited: false };
-        RemoveButton.ToolTip = row?.Inherited == true ? "Edit this binding in the base layer, or route this Shift control to its own vJoy input." : null;
+        RemoveButton.ToolTip = row?.Inherited == true
+            ? "Edit this binding in the base layer, or route this Shift control to its own vJoy input."
+            : row is null ? "Select an assigned action to remove it from this control."
+            : "Remove the selected action from this control when the plan’s bindings are applied.";
         if (row is not null)
         {
             RevealAssignedAction(row.Action);
@@ -650,26 +741,34 @@ public partial class MainWindow
 
     private void StageAction()
     {
-        if (SelectedGame is not { } game || CurrentAddress is not { } address || IsGremlinModifier(address) ||
+        if (_startingNative || _exportInProgress || SelectedGame is not { } game || CurrentAddress is not { } address || IsGremlinModifier(address) ||
             ActionPicker.SelectedItem is not ActionRow { Action: var action })
             return;
+        if (_plan.GetPhysicalSignal(PhysicalAddress(address, _hardware)) is { IsButtonOffPosition: true } position)
+        {
+            Notify($"{_control?.Name} · {position}");
+            return;
+        }
         if ((AssignmentPicker.ItemsSource as IEnumerable<AssignmentRow>)?.Any(row =>
             SameAction(row.Action, action) && (row.Edit is { RemoveInput: null } || row.Original is not null)) == true)
         {
             Notify($"{action.Name} is already assigned here.");
             return;
         }
-        if (game.IsSwg && OutputFor(game) == OutputMode.DirectToGame &&
+        if ((game.IsSwg || game.ClassicEdition is not null) && OutputFor(game) == OutputMode.DirectToGame &&
             !_plan.NativeJoysticks.ContainsKey(game.Id))
             _plan.NativeJoysticks[game.Id] = address.Device;
         bool direct = OutputFor(game) == OutputMode.DirectToGame;
+        if (direct && game.ClassicEdition is not null)
+            _plan.Edits.RemoveAll(edit => edit.Game == ScopeOf(game) && edit.Address == address &&
+                !edit.ViaVJoy && edit.RemoveInput is null && !SameAction(edit.Action, action));
         bool routed = !direct && SupportsRoutedGameBindings(game) && CanWriteRoutedAction(game, action);
         var routedProfile = routed ? RoutedGameProfilePath(game) : null;
-        var activation = SelectedActivation(game);
+        var activation = action.Map == WarThunderAxisButtons.Map ? BindingActivation.Default : SelectedActivation(game);
         GremlinOutput? routedOutput = null;
         if (routed)
         {
-            if (_plan.GetVirtualRoute(ScopeOf(game), address) is { Output: null } choosing &&
+            if (VisualRouteSelection(game, address) is { Output: null } choosing &&
                 ControlRoutes(game, address).Any(row => row.Target.Output is { } output && output.DeviceId != choosing.DeviceId))
             {
                 Notify("Choose an input on the selected vJoy device before assigning this action.");
@@ -689,14 +788,14 @@ public partial class MainWindow
             EditActivation(game, edit) == activation && edit.RemoveInput is not null) : 0;
         if (undone == 0)
             _plan.Edits.Add(new BindingEdit(ScopeOf(game), address, action)
-                { Activation = activation, ViaVJoy = routed, RoutedOutput = routedOutput, RoutedProfile = routedProfile });
+                { Activation = activation, ViaVJoy = routed, OutputModeExplicit = true, RoutedOutput = routedOutput, RoutedProfile = routedProfile });
         UpdateControl();
         Notify("");
     }
 
     private void RemoveAssignment(object sender, RoutedEventArgs e)
     {
-        if (SelectedGame is not { } game || CurrentAddress is not { } address ||
+        if (_startingNative || _exportInProgress || SelectedGame is not { } game || CurrentAddress is not { } address ||
             AssignmentPicker.SelectedItem is not AssignmentRow selected)
             return;
         if (selected.Edit is { } edit)
@@ -708,6 +807,7 @@ public partial class MainWindow
                 Activation = binding.Activation,
                 NativeActivation = binding.NativeActivation,
                 ViaVJoy = selected.RoutedOutput is not null,
+                OutputModeExplicit = true,
                 RoutedOutput = selected.RoutedOutput,
                 RoutedProfile = selected.RoutedOutput is not null ? RoutedGameProfilePath(game) : null
             });
@@ -730,9 +830,24 @@ public partial class MainWindow
         var signal = ReviewWindow.Pick(this, "Set input manually", options);
         if (signal is not null)
         {
-            _plan.Remember(PhysicalAddress(address, _hardware), signal);
+            var physical = PhysicalAddress(address, _hardware);
+            RememberPhysicalInput(physical, signal);
             UpdateControl(revealAssignment: true);
             Notify($"{_control.Name} · {signal}");
+        }
+    }
+
+    private void UnlearnInput(object sender, RoutedEventArgs e)
+    {
+        if (CurrentAddress is not { } address)
+            return;
+        StopLearning();
+        var physical = PhysicalAddress(address, _hardware);
+        if (_plan.Unlearn(physical))
+        {
+            NativeReservationInputChanged(physical, explicitRoute: true);
+            UpdateControl();
+            Notify($"Cleared learned input for {_control?.Name} · {address.Layer}");
         }
     }
 
@@ -747,25 +862,40 @@ public partial class MainWindow
         if (CurrentAddress is not { } address || _control is null || _hardware is null ||
             ConnectedDevice(_hardware) is not { } device || _input is null)
             return;
+        StopSelectByInput();
         try
         {
             bool axes = _control.Kind.Equals("axis", StringComparison.OrdinalIgnoreCase);
             _capture = _input.Open(device, new WindowInteropHelper(this).Handle, axes);
-            _learnUntil = DateTime.UtcNow.AddSeconds(12);
+            RefreshSelectByInputButton();
+            RefreshControllerReadButton();
             LearnButton.Content = "Cancel";
-            InputSummary.Text = axes ? "Move only the selected axis."
-                : $"{address.Layer} · press the selected control.";
-            if (_control.Id.Contains("stage-2", StringComparison.Ordinal))
-                InputSummary.Text = "Hold the first detent, click Learn, then press through.";
-            _learnTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(20) };
-            _learnTimer.Tick += ReadLearnedInput;
-            _learnTimer.Start();
+            LearnButton.ToolTip = "Stop detecting this control’s physical input.";
+            if (_control.IsLatchingSwitch)
+            {
+                _awaitingLearnArm = true;
+                InputSummary.Text = PrepareLatchingInput;
+                RefreshGuidedLearnControls();
+                return;
+            }
+            StartSingleInputTimer(axes ? AxisLearnPrompt
+                : _control.Id.Contains("stage-2", StringComparison.Ordinal) ? "Hold the first detent, click Learn, then press through."
+                : $"{address.Layer} · press the selected control.");
         }
         catch (Exception error)
         {
             StopLearning();
             Notify(error.Message);
         }
+    }
+
+    private void StartSingleInputTimer(string prompt)
+    {
+        _learnUntil = DateTime.UtcNow.AddSeconds(12);
+        InputSummary.Text = prompt;
+        _learnTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(20) };
+        _learnTimer.Tick += ReadLearnedInput;
+        _learnTimer.Start();
     }
 
     private void ReadLearnedInput(object? sender, EventArgs e)
@@ -779,14 +909,41 @@ public partial class MainWindow
             Notify("No matching controller input received. Select the layer first and retry, or set the input manually.");
             return;
         }
-        if (!_capture.TryReadChanges(out var changes) || changes.Count == 0)
+        bool latching = _control?.IsLatchingSwitch == true;
+        if ((latching && !IsActive) || !_capture.TryReadChanges(out var changes))
+        {
+            if (latching)
+            {
+                _learnTimer?.Stop();
+                _learnTimer = null;
+                _latchingLearnCandidates.Clear();
+                _awaitingLearnArm = true;
+                InputSummary.Text = PrepareLatchingInput;
+                RefreshGuidedLearnControls();
+            }
+            return;
+        }
+        if (latching)
+        {
+            if (changes.Count > 0)
+            {
+                _latchingLearnCandidates.UnionWith(changes);
+                _lastLatchingPress = System.Diagnostics.Stopwatch.GetTimestamp();
+            }
+            if (_latchingLearnCandidates.Count == 0 ||
+                System.Diagnostics.Stopwatch.GetElapsedTime(_lastLatchingPress) < LatchingInput.SettleInterval)
+                return;
+            changes = LatchingInput.CandidatesAtRest(_latchingLearnCandidates, _capture.IsHeld);
+        }
+        if (changes.Count == 0)
             return;
         var address = CurrentAddress;
         StopLearning();
         var signal = changes.Count == 1 ? changes[0] : ReviewWindow.Pick(this, "Multiple inputs detected", changes);
         if (address is not null && signal is not null)
         {
-            _plan.Remember(PhysicalAddress(address, _hardware), signal);
+            var physical = PhysicalAddress(address, _hardware);
+            RememberPhysicalInput(physical, signal);
             Notify($"Learned {signal} · {address.Layer}");
         }
         UpdateControl(revealAssignment: signal is not null);
@@ -794,11 +951,13 @@ public partial class MainWindow
 
     private void StopLearning()
     {
-        StopGuidedLearn();
+        _awaitingLearnArm = false;
+        _latchingLearnCandidates.Clear();
         _learnTimer?.Stop();
         _learnTimer = null;
         _capture?.Dispose();
         _capture = null;
+        StopGuidedLearn();
         if (LearnButton is not null)
             LearnButton.Content = "Learn this control";
     }

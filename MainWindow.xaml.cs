@@ -9,6 +9,7 @@ using VisualControlsBinder.Hardware;
 using VisualControlsBinder.Hardware.Custom;
 using VisualControlsBinder.Inputs;
 using VisualControlsBinder.Planner;
+using VisualControlsBinder.Runtime;
 
 namespace VisualControlsBinder;
 
@@ -24,17 +25,27 @@ public partial class MainWindow : Window
     private HardwareControl? _control;
     private bool _updatingControls;
 
-    public MainWindow() : this(new PlanSessionStore()) { }
+    public MainWindow() : this(new PlanSessionStore(Environment.GetEnvironmentVariable("VCP_WORKING_PLAN_PATH"))) { }
 
     internal MainWindow(PlanSessionStore sessions)
     {
         _planSessions = sessions;
         InitializeComponent();
         PreviewKeyDown += CancelPhotoTurnWithEscape;
+        SourceInitialized += (_, _) => StartControllerArrivalListener();
+        Activated += async (_, _) =>
+        {
+            ScheduleControllerReadback();
+            await RefreshStarCatalogAfterActivation();
+        };
         Loaded += Start;
-        Closing += SavePlanSession;
+        Closing += CloseOrMinimizeToTray;
         Closed += (_, _) =>
         {
+            _closed = true;
+            _controllerArrivalTimer?.Stop();
+            CloseNativeRuntime();
+            StopSelectByInput();
             StopLearning();
             _input?.Dispose();
         };
@@ -52,12 +63,16 @@ public partial class MainWindow : Window
         {
             Notify(error.Message);
         }
+        try { DriverHidHide.Recover(); }
+        catch (Exception error) { _nativeFault = $"HidHide recovery needs attention. {error.Message}"; }
         try { _addedGames = AddedGameStore.Load(); }
         catch (Exception error) { Notify($"Could not read added games. {error.Message}"); }
         GamePicker.DisplayMemberPath = nameof(GameTarget.Name);
         PopulateGamePicker(RestorePlanSession());
         ScanDevices();
+        bool restoredPlan = _restoredPlanSelection is not null;
         RestoreSelectedDeviceAndControl();
+        Dispatcher.BeginInvoke(() => BeginPlannerSetup(restoredPlan), System.Windows.Threading.DispatcherPriority.ApplicationIdle);
     }
 
     private static T? Single<T>(IEnumerable<T> candidates) where T : class
@@ -70,6 +85,7 @@ public partial class MainWindow : Window
     {
         if (_photoTurn is not null)
             EndPhotoTurn();
+        StopSelectByInput();
         StopLearning();
         _hardware = (DevicePicker.SelectedItem as HardwareChoice)?.Definition;
         _view = _hardware?.Views.FirstOrDefault();
@@ -89,6 +105,7 @@ public partial class MainWindow : Window
         ViewTabs.Children.Clear();
         var canTurn = _hardware?.Views.Count > 1;
         PhotoCanvas.Cursor = canTurn ? Cursors.ScrollWE : null;
+        PhotoTurnHint.Visibility = canTurn ? Visibility.Visible : Visibility.Collapsed;
         if (_hardware is null)
             return;
         foreach (var view in _hardware.Views)
@@ -99,15 +116,6 @@ public partial class MainWindow : Window
             tab.Click += (_, _) => ShowPhotoView(view);
             ViewTabs.Children.Add(tab);
         }
-        if (canTurn)
-            ViewTabs.Children.Add(new TextBlock
-            {
-                Text = "Drag sideways to turn",
-                FontSize = 11,
-                Margin = new Thickness(4, 4, 4, 4),
-                VerticalAlignment = VerticalAlignment.Center,
-                Foreground = Brush("TextSecondary")
-            });
     }
 
     private void ShowPhotoView(HardwareView view)
@@ -122,15 +130,19 @@ public partial class MainWindow : Window
     private void ControlChanged(object sender, SelectionChangedEventArgs e)
     {
         if (!_updatingControls && ControlPicker.SelectedItem is HardwareControl control)
+            RevealControl(control);
+    }
+
+    private void RevealControl(HardwareControl control, bool stopLearning = true)
+    {
+        string location = control.Location ?? control.Id;
+        if (_view?.Hotspots.Any(spot => LocationOf(spot.ControlId) == location) != true &&
+            _hardware?.Views.FirstOrDefault(view => view.Hotspots.Any(spot => LocationOf(spot.ControlId) == location)) is { } view)
         {
-            var location = control.Location ?? control.Id;
-            if (_view?.Hotspots.Any(spot => LocationOf(spot.ControlId) == location) != true && _hardware is not null)
-            {
-                _view = _hardware.Views.FirstOrDefault(view => view.Hotspots.Any(spot => LocationOf(spot.ControlId) == location)) ?? _view;
-                DrawViewTabs();
-            }
-            SelectControl(control);
+            _view = view;
+            DrawViewTabs();
         }
+        SelectControl(control, stopLearning);
     }
 
     private void SelectControl(HardwareControl? chosen, bool stopLearning = true)
@@ -191,7 +203,11 @@ public partial class MainWindow : Window
 
         if (photo is not null)
         {
-            var image = new Image { Source = photo, Width = width, Height = height, IsHitTestVisible = false };
+            var image = new Image
+            {
+                Source = photo, Width = width, Height = height,
+                Stretch = Stretch.Fill, IsHitTestVisible = false
+            };
             RenderOptions.SetBitmapScalingMode(image, BitmapScalingMode.HighQuality);
             if (mirrored)
             {
@@ -211,6 +227,9 @@ public partial class MainWindow : Window
             Place(body, left, top);
         }
 
+        var imageBounds = new Rect(left, top, width, height);
+        double scaleY = height * sourceHeight / (sourceHeight - cropTop * 2);
+        double topInset = (double)cropTop / sourceHeight;
         foreach (var spot in _view.Hotspots.OrderByDescending(item => item.Width * item.Height))
         {
             var target = _hardware.Controls.FirstOrDefault(item => item.Id == spot.ControlId);
@@ -218,11 +237,14 @@ public partial class MainWindow : Window
                 continue;
             bool selected = _control is not null && (target.Location ?? target.Id) == (_control.Location ?? _control.Id);
             var part = custom?.Parts.FirstOrDefault(item => item.Id == (target.Location ?? target.Id));
-            double scaleY = height * sourceHeight / (sourceHeight - cropTop * 2);
-            var control = CreateHotspot(target, selected, part, spot.Width * width, spot.Height * scaleY);
             double x = mirrored ? 1 - spot.X : spot.X;
-            double y = spot.Y - (double)cropTop / sourceHeight;
-            Place(control, left + x * width - control.Width / 2, top + y * scaleY - control.Height / 2);
+            var bounds = new Rect(left + (x - spot.Width / 2) * width,
+                top + (spot.Y - topInset - spot.Height / 2) * scaleY, spot.Width * width, spot.Height * scaleY);
+            bounds.Intersect(imageBounds);
+            if (bounds.IsEmpty || bounds.Width <= 0 || bounds.Height <= 0)
+                continue;
+            var control = CreateHotspot(target, selected, part, bounds.Width, bounds.Height);
+            Place(control, bounds.Left, bounds.Top);
         }
     }
 
@@ -254,10 +276,13 @@ public partial class MainWindow : Window
         {
             border.SetValue(Border.BackgroundProperty, new SolidColorBrush(Color.FromArgb(100, accent.R, accent.G, accent.B)));
             border.SetValue(Border.BorderBrushProperty, Brush("Accent"));
-            border.SetValue(EffectProperty, new DropShadowEffect
+            if (part is not null)
             {
-                Color = accent, BlurRadius = 12, ShadowDepth = 0, Opacity = 0.85
-            });
+                border.SetValue(EffectProperty, new DropShadowEffect
+                {
+                    Color = accent, BlurRadius = 12, ShadowDepth = 0, Opacity = 0.85
+                });
+            }
         }
         var button = new Button
         {
@@ -266,6 +291,7 @@ public partial class MainWindow : Window
             Content = part is null ? null : CustomPanelDrawing.CreatePart(part.Kind, part.QuarterTurns)
         };
         AutomationProperties.SetName(button, target.Name);
+        SetControlTooltip(button, target, includeGestures: true);
         button.Click += (_, _) => SelectControl(target);
         return button;
     }

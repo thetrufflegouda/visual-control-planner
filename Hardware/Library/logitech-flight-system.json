@@ -1,0 +1,525 @@
+{
+  "manufacturer": "Logitech / Saitek",
+  "devices": [
+    {
+      "id": "logitech-flight-yoke-system",
+      "name": "LOGITECH G FLIGHT YOKE SYSTEM",
+      "vendorId": 1699,
+      "productId": 2988,
+      "layout": "logitech-flight-yoke-system"
+    },
+    {
+      "id": "logitech-flight-quadrant-usb",
+      "name": "LOGITECH G FLIGHT THROTTLE QUADRANT — USB",
+      "vendorId": 1699,
+      "productId": 3117,
+      "layout": "logitech-flight-quadrant-usb"
+    },
+    {
+      "id": "logitech-flight-rudder-pedals",
+      "name": "LOGITECH G FLIGHT RUDDER PEDALS",
+      "vendorId": 1699,
+      "productId": 1891,
+      "layout": "logitech-flight-rudder-pedals"
+    }
+  ],
+  "layouts": [
+    {
+      "id": "logitech-flight-yoke-system",
+      "references": [
+        "https://www.logitech.com/assets/65148/2/flight-yoke-system.pdf",
+        "https://support.logi.com/hc/en-ca/articles/360023462873-Flight-Yoke-System-Technical-Specifications"
+      ],
+      "referenceNotes": [
+        "The bundled six-pin quadrant plugs into the yoke. Its controls appear on the yoke's USB controller.",
+        "The chronograph buttons operate the clock, and the mode switch selects the Logitech programming mode. Neither has a bindable hotspot here.",
+        "Controls without a suggested input need a Windows Learn input capture."
+      ],
+      "views": [
+        {
+          "id": "yoke",
+          "name": "Top and grip controls",
+          "image": "Hardware/Images/logitech-flight-yoke-top-photo.png",
+          "source": "https://resource.logitechg.com/w_950,c_limit,f_png/d_transparent.gif/content/dam/gaming/en/products/flight-yoke-system/yoke-gallery-4.png",
+          "hotspots": [
+            {
+              "controlId": "roll",
+              "x": 0.688654,
+              "y": 0.487805,
+              "width": 0.100264,
+              "height": 0.12892
+            },
+            {
+              "controlId": "face-button",
+              "x": 0.802111,
+              "y": 0.083624,
+              "width": 0.034301,
+              "height": 0.045296
+            },
+            {
+              "controlId": "right-upper-up",
+              "x": 0.846966,
+              "y": 0.087108,
+              "width": 0.036939,
+              "height": 0.066202
+            },
+            {
+              "controlId": "right-lower-up",
+              "x": 0.812665,
+              "y": 0.135889,
+              "width": 0.050132,
+              "height": 0.038328
+            },
+            {
+              "controlId": "pov-up",
+              "x": 0.802111,
+              "y": 0.905923,
+              "width": 0.05277,
+              "height": 0.073171
+            },
+            {
+              "controlId": "left-rocker-up",
+              "x": 0.846966,
+              "y": 0.937282,
+              "width": 0.039578,
+              "height": 0.052265
+            }
+          ]
+        },
+        {
+          "id": "rear",
+          "name": "Left grip rear button",
+          "image": "Hardware/Images/logitech-flight-yoke-left-rear-photo.png",
+          "source": "https://i.ebayimg.com/images/g/ilsAAeSw0CNpTW2X/s-l960.jpg",
+          "hotspots": [
+            {
+              "controlId": "rear-button",
+              "x": 0.6744792,
+              "y": 0.5863636,
+              "width": 0.1927083,
+              "height": 0.1272727
+            }
+          ]
+        },
+        {
+          "id": "quadrant",
+          "name": "Throttle quadrant",
+          "image": "Hardware/Images/logitech-flight-quadrant-photo.png",
+          "source": "https://multimedia.bbycastatic.ca/multimedia/products/1500x1500/122/12295/12295786.jpg",
+          "hotspots": [
+            {
+              "controlId": "lever-1",
+              "x": 0.392777,
+              "y": 0.112474,
+              "width": 0.155756,
+              "height": 0.139059
+            },
+            {
+              "controlId": "lever-2",
+              "x": 0.528217,
+              "y": 0.116564,
+              "width": 0.106095,
+              "height": 0.122699
+            },
+            {
+              "controlId": "lever-3",
+              "x": 0.654628,
+              "y": 0.08589,
+              "width": 0.106095,
+              "height": 0.122699
+            },
+            {
+              "controlId": "rocker-1-up",
+              "x": 0.665914,
+              "y": 0.875256,
+              "width": 0.069977,
+              "height": 0.143149
+            },
+            {
+              "controlId": "rocker-2-up",
+              "x": 0.794582,
+              "y": 0.848671,
+              "width": 0.072235,
+              "height": 0.145194
+            },
+            {
+              "controlId": "rocker-3-up",
+              "x": 0.916479,
+              "y": 0.795501,
+              "width": 0.072235,
+              "height": 0.143149
+            }
+          ]
+        }
+      ],
+      "controls": [
+        {
+          "id": "roll",
+          "name": "Yoke roll axis",
+          "kind": "Axis",
+          "suggestedInput": "x",
+          "location": "roll"
+        },
+        {
+          "id": "pitch",
+          "name": "Yoke pitch axis",
+          "kind": "Axis",
+          "suggestedInput": "y",
+          "location": "roll"
+        },
+        {
+          "id": "rear-button",
+          "name": "Left grip rear button",
+          "kind": "Button",
+          "suggestedInput": "button1"
+        },
+        {
+          "id": "face-button",
+          "name": "Right grip button",
+          "kind": "Button",
+          "suggestedInput": "button2"
+        },
+        {
+          "id": "pov-up",
+          "name": "POV Up",
+          "kind": "Button",
+          "suggestedInput": "hat1_up",
+          "location": "pov"
+        },
+        {
+          "id": "pov-right",
+          "name": "POV Right",
+          "kind": "Button",
+          "suggestedInput": "hat1_right",
+          "location": "pov"
+        },
+        {
+          "id": "pov-down",
+          "name": "POV Down",
+          "kind": "Button",
+          "suggestedInput": "hat1_down",
+          "location": "pov"
+        },
+        {
+          "id": "pov-left",
+          "name": "POV Left",
+          "kind": "Button",
+          "suggestedInput": "hat1_left",
+          "location": "pov"
+        },
+        {
+          "id": "left-rocker-up",
+          "name": "Yoke rocker T1",
+          "kind": "Button",
+          "suggestedInput": "button3",
+          "location": "left-rocker-up"
+        },
+        {
+          "id": "left-rocker-down",
+          "name": "Yoke rocker T2",
+          "kind": "Button",
+          "suggestedInput": "button4",
+          "location": "left-rocker-up"
+        },
+        {
+          "id": "right-upper-up",
+          "name": "Yoke rocker T3",
+          "kind": "Button",
+          "suggestedInput": "button5",
+          "location": "right-upper-up"
+        },
+        {
+          "id": "right-upper-down",
+          "name": "Yoke rocker T4",
+          "kind": "Button",
+          "suggestedInput": "button6",
+          "location": "right-upper-up"
+        },
+        {
+          "id": "right-lower-up",
+          "name": "Yoke rocker T5",
+          "kind": "Button",
+          "suggestedInput": "button7",
+          "location": "right-lower-up"
+        },
+        {
+          "id": "right-lower-down",
+          "name": "Yoke rocker T6",
+          "kind": "Button",
+          "suggestedInput": "button8",
+          "location": "right-lower-up"
+        },
+        {
+          "id": "lever-1",
+          "name": "Left lever axis",
+          "kind": "Axis",
+          "suggestedInput": "z"
+        },
+        {
+          "id": "detent-1",
+          "name": "Left lever detent",
+          "kind": "Button",
+          "location": "lever-1"
+        },
+        {
+          "id": "rocker-1-up",
+          "name": "Quadrant rocker T1",
+          "kind": "Button",
+          "suggestedInput": "button15",
+          "location": "rocker-1-up"
+        },
+        {
+          "id": "rocker-1-down",
+          "name": "Quadrant rocker T2",
+          "kind": "Button",
+          "suggestedInput": "button16",
+          "location": "rocker-1-up"
+        },
+        {
+          "id": "lever-2",
+          "name": "Middle lever axis",
+          "kind": "Axis",
+          "suggestedInput": "rotx"
+        },
+        {
+          "id": "detent-2",
+          "name": "Middle lever detent",
+          "kind": "Button",
+          "location": "lever-2"
+        },
+        {
+          "id": "rocker-2-up",
+          "name": "Quadrant rocker T3",
+          "kind": "Button",
+          "suggestedInput": "button17",
+          "location": "rocker-2-up"
+        },
+        {
+          "id": "rocker-2-down",
+          "name": "Quadrant rocker T4",
+          "kind": "Button",
+          "suggestedInput": "button18",
+          "location": "rocker-2-up"
+        },
+        {
+          "id": "lever-3",
+          "name": "Right lever axis",
+          "kind": "Axis",
+          "suggestedInput": "roty"
+        },
+        {
+          "id": "detent-3",
+          "name": "Right lever detent",
+          "kind": "Button",
+          "location": "lever-3"
+        },
+        {
+          "id": "rocker-3-up",
+          "name": "Quadrant rocker T5",
+          "kind": "Button",
+          "suggestedInput": "button19",
+          "location": "rocker-3-up"
+        },
+        {
+          "id": "rocker-3-down",
+          "name": "Quadrant rocker T6",
+          "kind": "Button",
+          "suggestedInput": "button20",
+          "location": "rocker-3-up"
+        }
+      ]
+    },
+    {
+      "id": "logitech-flight-quadrant-usb",
+      "references": [
+        "https://www.logitech.com/assets/65155/2/flight-throttle-quadrant.pdf",
+        "https://support.logi.com/hc/en-us/articles/360023462893-Flight-Throttle-Quadrant-Technical-Specifications"
+      ],
+      "referenceNotes": [
+        "This quadrant has its own USB connector. Learn its controls for the connected device."
+      ],
+      "views": [
+        {
+          "id": "quadrant",
+          "name": "Throttle quadrant",
+          "image": "Hardware/Images/logitech-flight-quadrant-photo.png",
+          "source": "https://multimedia.bbycastatic.ca/multimedia/products/1500x1500/122/12295/12295786.jpg",
+          "hotspots": [
+            {
+              "controlId": "lever-1",
+              "x": 0.392777,
+              "y": 0.112474,
+              "width": 0.155756,
+              "height": 0.139059
+            },
+            {
+              "controlId": "lever-2",
+              "x": 0.528217,
+              "y": 0.116564,
+              "width": 0.106095,
+              "height": 0.122699
+            },
+            {
+              "controlId": "lever-3",
+              "x": 0.654628,
+              "y": 0.08589,
+              "width": 0.106095,
+              "height": 0.122699
+            },
+            {
+              "controlId": "rocker-1-up",
+              "x": 0.665914,
+              "y": 0.875256,
+              "width": 0.069977,
+              "height": 0.143149
+            },
+            {
+              "controlId": "rocker-2-up",
+              "x": 0.794582,
+              "y": 0.848671,
+              "width": 0.072235,
+              "height": 0.145194
+            },
+            {
+              "controlId": "rocker-3-up",
+              "x": 0.916479,
+              "y": 0.795501,
+              "width": 0.072235,
+              "height": 0.143149
+            }
+          ]
+        }
+      ],
+      "controls": [
+        {
+          "id": "lever-1",
+          "name": "Left lever axis",
+          "kind": "Axis"
+        },
+        {
+          "id": "detent-1",
+          "name": "Left lever detent",
+          "kind": "Button",
+          "location": "lever-1"
+        },
+        {
+          "id": "rocker-1-up",
+          "name": "Quadrant rocker T1",
+          "kind": "Button",
+          "location": "rocker-1-up"
+        },
+        {
+          "id": "rocker-1-down",
+          "name": "Quadrant rocker T2",
+          "kind": "Button",
+          "location": "rocker-1-up"
+        },
+        {
+          "id": "lever-2",
+          "name": "Middle lever axis",
+          "kind": "Axis"
+        },
+        {
+          "id": "detent-2",
+          "name": "Middle lever detent",
+          "kind": "Button",
+          "location": "lever-2"
+        },
+        {
+          "id": "rocker-2-up",
+          "name": "Quadrant rocker T3",
+          "kind": "Button",
+          "location": "rocker-2-up"
+        },
+        {
+          "id": "rocker-2-down",
+          "name": "Quadrant rocker T4",
+          "kind": "Button",
+          "location": "rocker-2-up"
+        },
+        {
+          "id": "lever-3",
+          "name": "Right lever axis",
+          "kind": "Axis"
+        },
+        {
+          "id": "detent-3",
+          "name": "Right lever detent",
+          "kind": "Button",
+          "location": "lever-3"
+        },
+        {
+          "id": "rocker-3-up",
+          "name": "Quadrant rocker T5",
+          "kind": "Button",
+          "location": "rocker-3-up"
+        },
+        {
+          "id": "rocker-3-down",
+          "name": "Quadrant rocker T6",
+          "kind": "Button",
+          "location": "rocker-3-up"
+        }
+      ]
+    },
+    {
+      "id": "logitech-flight-rudder-pedals",
+      "references": [
+        "https://www.logitech.com/assets/65127/2/flight-rudder-pedals.pdf",
+        "https://support.logi.com/hc/en-ca/articles/360023347213-Recalibrate-the-Flight-Rudder-Pedals-Axes-RegEdit",
+        "https://www.logitechg.com/en-us/shop/p/flight-simulator-rudder-pedals.945-000024"
+      ],
+      "referenceNotes": [
+        "Three axes. Use Learn input for the connected pedals. The center tension dial is mechanical."
+      ],
+      "views": [
+        {
+          "id": "pedals",
+          "name": "Rudder pedals",
+          "image": "Hardware/Images/logitech-flight-rudder-photo.png",
+          "source": "https://resource.logitechg.com/w_692%2Cc_lpad%2Car_4%3A3%2Cq_auto%2Cf_auto%2Cdpr_1.0/d_transparent.gif/content/dam/gaming/en/products/flight-rudder-pedals/flight-rudder-pedals-gallery-1.png?v=1",
+          "hotspots": [
+            {
+              "controlId": "left-brake",
+              "x": 0.174935,
+              "y": 0.136364,
+              "width": 0.174935,
+              "height": 0.175758
+            },
+            {
+              "controlId": "right-brake",
+              "x": 0.825065,
+              "y": 0.130303,
+              "width": 0.180157,
+              "height": 0.172727
+            },
+            {
+              "controlId": "rudder",
+              "x": 0.519582,
+              "y": 0.557576,
+              "width": 0.21671,
+              "height": 0.081818
+            }
+          ]
+        }
+      ],
+      "controls": [
+        {
+          "id": "left-brake",
+          "name": "Left toe brake",
+          "kind": "Axis"
+        },
+        {
+          "id": "right-brake",
+          "name": "Right toe brake",
+          "kind": "Axis"
+        },
+        {
+          "id": "rudder",
+          "name": "Rudder axis",
+          "kind": "Axis"
+        }
+      ]
+    }
+  ]
+}

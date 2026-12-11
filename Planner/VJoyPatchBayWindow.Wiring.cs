@@ -153,7 +153,7 @@ public partial class VJoyPatchBayWindow
             e.Handled = true;
         }
         else if (e.Key is Key.Delete or Key.Back && RemoveRouteButton.IsEnabled &&
-            !KindPicker.IsDropDownOpen && !PhysicalDevicePicker.IsDropDownOpen &&
+            !PhysicalDevicePicker.IsDropDownOpen &&
             !LayerFilter.IsDropDownOpen && !OutputDevicePicker.IsDropDownOpen)
         {
             RemoveSelectedRoutes();

@@ -1,0 +1,195 @@
+{
+  "manufacturer": "VKB",
+  "devices": [
+    {"id": "vkb-fat-black-mamba-mk2-mk3", "name": "VKB FAT BLACK MAMBA MK.II / MK.III", "vendorId": 0, "productId": 0, "layout": "vkb-fat-black-mamba-mk2-mk3"},
+    {"id": "vkb-vintage-fat-black-mamba", "name": "VKB VINTAGE FAT BLACK MAMBA — KG12", "vendorId": 0, "productId": 0, "layout": "vkb-vintage-fat-black-mamba"}
+  ],
+  "layouts": [
+    {
+      "id": "vkb-fat-black-mamba-mk2-mk3",
+      "references": ["https://forum.il2sturmovik.com/topic/19229-vkb-stratojet-gladiator-update-and-fat-black-mamba-mkiii/", "https://flightsimcontrols.com/wp-content/uploads/2021/05/controller_2_15_En.pdf", "https://forum.il2sturmovik.com/topic/11121-t-rudderfbm-by-vkb/", "https://www.manualslib.com/manual/2178314/Defender-Cobra-M5.html"],
+      "referenceNotes": ["The Mk.II, Mk.III and Vintage share the Fat Black Mamba base control groups.", "Use Input Learn for the selected firmware profile. Toggles and encoders can be configured to expose different signals.", "Original archived owner photographs document the base controls. The Vintage retains the same base and fits the older KG12 grip."],
+      "views": [
+        {"id": "face", "name": "Cobra grip controls", "image": "Hardware/Images/vkb-fat-black-mamba-cobra-grip.png", "source": "https://s7.hostingkartinok.com/uploads/thumbs/2014/09/bb9557a657ac3d9f225c2a2dd34e141c.png",
+         "hotspots": [
+          {"controlId": "left-button", "x": 0.169, "y": 0.367, "width": 0.12, "height": 0.109},
+          {"controlId": "right-button", "x": 0.53, "y": 0.383, "width": 0.099, "height": 0.114},
+          {"controlId": "button-hat-up", "x": 0.35, "y": 0.222, "width": 0.137, "height": 0.165},
+          {"controlId": "pov-up", "x": 0.528, "y": 0.172, "width": 0.166, "height": 0.177},
+          {"controlId": "mode-1", "x": 0.453, "y": 0.432, "width": 0.065, "height": 0.118},
+          {"controlId": "secondary-trigger", "x": 0.774, "y": 0.571, "width": 0.117, "height": 0.16}
+         ]},
+        {"id": "trigger", "name": "Cobra trigger side", "image": "Hardware/Images/vkb-fat-black-mamba-cobra-trigger.png", "source": "https://s7.hostingkartinok.com/uploads/thumbs/2014/09/f349cd120ce6f16c47b72009471cd6fa.png",
+         "hotspots": [
+          {"controlId": "primary-trigger", "x": 0.198, "y": 0.467, "width": 0.165, "height": 0.11},
+          {"controlId": "pinky-trigger", "x": 0.533, "y": 0.834, "width": 0.119, "height": 0.162}
+         ]},
+        {"id": "base", "name": "Fat Black Mamba gimbal", "image": "Hardware/Images/vkb-fat-black-mamba-base.png", "source": "https://s7.hostingkartinok.com/uploads/thumbs/2014/09/140440f25ab594ba25f7b363f03a9f0f.png",
+         "hotspots": [
+          {"controlId": "stick-x", "x": 0.53, "y": 0.295, "width": 0.35, "height": 0.28}
+         ]},
+        {"id": "connectors", "name": "Connector-side encoder", "image": "Hardware/Images/vkb-fat-black-mamba-encoder.png", "source": "https://s7.hostingkartinok.com/uploads/thumbs/2014/09/0d9bb65206aabb2ac48a0c2db0463ee0.png",
+         "hotspots": [
+          {"controlId": "front-encoder-cw", "x": 0.374, "y": 0.282, "width": 0.267, "height": 0.33}
+         ]},
+        {"id": "rear", "name": "Rudder trim, gear and flaps", "image": "Hardware/Images/vkb-fat-black-mamba-rear.png", "source": "https://s7.hostingkartinok.com/uploads/thumbs/2014/09/264b1d3b9fd65b02ac2a9c5f43a6c4ff.png",
+         "hotspots": [
+          {"controlId": "rudder-trim-cw", "x": 0.42, "y": 0.313, "width": 0.3, "height": 0.307},
+          {"controlId": "gear-up", "x": 0.343, "y": 0.7, "width": 0.175, "height": 0.132},
+          {"controlId": "flaps-up", "x": 0.588, "y": 0.789, "width": 0.16, "height": 0.23}
+         ]},
+        {"id": "left", "name": "Trim and rotary controls", "image": "Hardware/Images/vkb-fat-black-mamba-left.png", "source": "https://s7.hostingkartinok.com/uploads/thumbs/2014/09/88cd49cea35f6b72d275201974d54170.png",
+         "hotspots": [
+          {"controlId": "elevator-trim-cw", "x": 0.702, "y": 0.765, "width": 0.245, "height": 0.269},
+          {"controlId": "throttle", "x": 0.479, "y": 0.376, "width": 0.305, "height": 0.356},
+          {"controlId": "propeller", "x": 0.858, "y": 0.302, "width": 0.273, "height": 0.396},
+          {"controlId": "mixture-up", "x": 0.422, "y": 0.787, "width": 0.193, "height": 0.192}
+         ]},
+        {"id": "right", "name": "Start, pump, magnetos and battery", "image": "Hardware/Images/vkb-fat-black-mamba-right.png", "source": "https://s7.hostingkartinok.com/uploads/thumbs/2014/09/1072b130bb2d39998d60b5a3f3845a5e.png",
+         "hotspots": [
+          {"controlId": "start", "x": 0.213, "y": 0.328, "width": 0.216, "height": 0.229},
+          {"controlId": "oil-pump-up", "x": 0.538, "y": 0.338, "width": 0.172, "height": 0.107},
+          {"controlId": "magneto-left-up", "x": 0.225, "y": 0.665, "width": 0.15, "height": 0.133},
+          {"controlId": "magneto-right-up", "x": 0.385, "y": 0.699, "width": 0.111, "height": 0.144},
+          {"controlId": "battery-up", "x": 0.567, "y": 0.855, "width": 0.197, "height": 0.176}
+         ]}
+      ],
+      "controls": [
+        {"id": "left-button", "name": "Left face button", "kind": "Button"},
+        {"id": "right-button", "name": "Right face button", "kind": "Button"},
+        {"id": "primary-trigger", "name": "Top folding trigger", "kind": "Button"},
+        {"id": "secondary-trigger", "name": "Button beneath the folding trigger", "kind": "Button"},
+        {"id": "pinky-trigger", "name": "Lower trigger", "kind": "Button"},
+        {"id": "button-hat-up", "name": "Four-way button hat up", "kind": "Button", "location": "button-hat"},
+        {"id": "button-hat-right", "name": "Four-way button hat right", "kind": "Button", "location": "button-hat"},
+        {"id": "button-hat-down", "name": "Four-way button hat down", "kind": "Button", "location": "button-hat"},
+        {"id": "button-hat-left", "name": "Four-way button hat left", "kind": "Button", "location": "button-hat"},
+        {"id": "pov-up", "name": "8-way POV hat up", "kind": "Button", "location": "pov"},
+        {"id": "pov-up-right", "name": "8-way POV hat up right", "kind": "Button", "location": "pov"},
+        {"id": "pov-right", "name": "8-way POV hat right", "kind": "Button", "location": "pov"},
+        {"id": "pov-down-right", "name": "8-way POV hat down right", "kind": "Button", "location": "pov"},
+        {"id": "pov-down", "name": "8-way POV hat down", "kind": "Button", "location": "pov"},
+        {"id": "pov-down-left", "name": "8-way POV hat down left", "kind": "Button", "location": "pov"},
+        {"id": "pov-left", "name": "8-way POV hat left", "kind": "Button", "location": "pov"},
+        {"id": "pov-up-left", "name": "8-way POV hat up left", "kind": "Button", "location": "pov"},
+        {"id": "mode-1", "name": "Mode selector 1", "kind": "Button", "location": "mode", "isLatchingSwitch": true},
+        {"id": "mode-2", "name": "Mode selector 2", "kind": "Button", "location": "mode", "isLatchingSwitch": true},
+        {"id": "mode-3", "name": "Mode selector 3", "kind": "Button", "location": "mode", "isLatchingSwitch": true},
+        {"id": "stick-x", "name": "Stick X axis", "kind": "Axis", "location": "stick", "suggestedInput": "x"},
+        {"id": "stick-y", "name": "Stick Y axis", "kind": "Axis", "location": "stick", "suggestedInput": "y"},
+        {"id": "front-encoder-cw", "name": "Connector-side encoder clockwise", "kind": "Button", "location": "front-encoder"},
+        {"id": "front-encoder-ccw", "name": "Connector-side encoder counterclockwise", "kind": "Button", "location": "front-encoder"},
+        {"id": "front-encoder-press", "name": "Connector-side encoder press", "kind": "Button", "location": "front-encoder"},
+        {"id": "elevator-trim-cw", "name": "Elevator trim encoder clockwise", "kind": "Button", "location": "elevator-trim"},
+        {"id": "elevator-trim-ccw", "name": "Elevator trim encoder counterclockwise", "kind": "Button", "location": "elevator-trim"},
+        {"id": "elevator-trim-press", "name": "Elevator trim encoder press", "kind": "Button", "location": "elevator-trim"},
+        {"id": "throttle", "name": "Left rotary pot axis", "kind": "Axis"},
+        {"id": "propeller", "name": "Right rotary pot axis", "kind": "Axis"},
+        {"id": "mixture-up", "name": "Mixture return switch up", "kind": "Button", "location": "mixture"},
+        {"id": "mixture-down", "name": "Mixture return switch down", "kind": "Button", "location": "mixture"},
+        {"id": "start", "name": "Start button", "kind": "Button"},
+        {"id": "magneto-left-up", "name": "Left magneto switch up", "kind": "Button", "location": "magneto-left", "isLatchingSwitch": true},
+        {"id": "magneto-left-down", "name": "Left magneto switch down", "kind": "Button", "location": "magneto-left", "isLatchingSwitch": true},
+        {"id": "magneto-right-up", "name": "Right magneto switch up", "kind": "Button", "location": "magneto-right", "isLatchingSwitch": true},
+        {"id": "magneto-right-down", "name": "Right magneto switch down", "kind": "Button", "location": "magneto-right", "isLatchingSwitch": true},
+        {"id": "oil-pump-up", "name": "Oil pump switch up", "kind": "Button", "location": "oil-pump", "isLatchingSwitch": true},
+        {"id": "oil-pump-down", "name": "Oil pump switch down", "kind": "Button", "location": "oil-pump", "isLatchingSwitch": true},
+        {"id": "battery-up", "name": "Battery switch up", "kind": "Button", "location": "battery", "isLatchingSwitch": true},
+        {"id": "battery-down", "name": "Battery switch down", "kind": "Button", "location": "battery", "isLatchingSwitch": true},
+        {"id": "rudder-trim-cw", "name": "Rudder trim encoder clockwise", "kind": "Button", "location": "rudder-trim"},
+        {"id": "rudder-trim-ccw", "name": "Rudder trim encoder counterclockwise", "kind": "Button", "location": "rudder-trim"},
+        {"id": "rudder-trim-press", "name": "Rudder trim encoder press", "kind": "Button", "location": "rudder-trim"},
+        {"id": "gear-up", "name": "Gear switch up", "kind": "Button", "location": "gear", "isLatchingSwitch": true},
+        {"id": "gear-down", "name": "Gear switch down", "kind": "Button", "location": "gear", "isLatchingSwitch": true},
+        {"id": "flaps-up", "name": "Flaps three-position switch up", "kind": "Button", "location": "flaps", "isLatchingSwitch": true},
+        {"id": "flaps-down", "name": "Flaps three-position switch down", "kind": "Button", "location": "flaps", "isLatchingSwitch": true}
+      ]
+    },
+    {
+      "id": "vkb-vintage-fat-black-mamba",
+      "references": ["https://forum.il2sturmovik.com/topic/19913-introducing-the-vkb-vintage-fat-black-mamba-joystick/", "https://flightsimcontrols.com/wp-content/uploads/2021/05/controller_2_15_En.pdf", "https://forum.il2sturmovik.com/topic/11121-t-rudderfbm-by-vkb/"],
+      "referenceNotes": ["The Mk.II, Mk.III and Vintage share the Fat Black Mamba base control groups.", "Use Input Learn for the selected firmware profile. Toggles and encoders can be configured to expose different signals.", "Original archived owner photographs document the base controls. The Vintage retains the same base and fits the older KG12 grip."],
+      "views": [
+        {"id": "thumb", "name": "KG12 Gen.1 thumb side", "image": "Hardware/Images/vkb-kg12-legacy-grip.png", "source": "https://vkbsimcontrollers.com/cdn/shop/files/KG-12_Gen.1__For_GF_1200_04_ec90ca53-1894-4843-b676-306fef3fbdd4.webp?width=800",
+         "hotspots": [
+          {"controlId": "trigger", "x": 0.16, "y": 0.338, "width": 0.09, "height": 0.22},
+          {"controlId": "bomb-release", "x": 0.56, "y": 0.112, "width": 0.191, "height": 0.064},
+          {"controlId": "thumb-hat-up", "x": 0.556, "y": 0.28, "width": 0.26, "height": 0.234},
+          {"controlId": "pinky-shift", "x": 0.518, "y": 0.868, "width": 0.111, "height": 0.129}
+         ]},
+        {"id": "index", "name": "KG12 Gen.1 trigger side", "image": "Hardware/Images/vkb-kg12-legacy-grip-index.png", "source": "https://vkbsimcontrollers.com/cdn/shop/files/KG-12_Gen.1__For_GF_1200_03_d58b37b7-ccd0-46c9-80d0-69b8b4c94be4.webp?width=800",
+         "hotspots": [
+          {"controlId": "trigger", "x": 0.793, "y": 0.374, "width": 0.087, "height": 0.22},
+          {"controlId": "bomb-release", "x": 0.531, "y": 0.094, "width": 0.148, "height": 0.061},
+          {"controlId": "pinky-shift", "x": 0.516, "y": 0.862, "width": 0.101, "height": 0.112}
+         ]},
+        {"id": "base", "name": "Fat Black Mamba gimbal", "image": "Hardware/Images/vkb-fat-black-mamba-base.png", "source": "https://s7.hostingkartinok.com/uploads/thumbs/2014/09/140440f25ab594ba25f7b363f03a9f0f.png",
+         "hotspots": [
+          {"controlId": "stick-x", "x": 0.53, "y": 0.295, "width": 0.35, "height": 0.28}
+         ]},
+        {"id": "connectors", "name": "Connector-side encoder", "image": "Hardware/Images/vkb-fat-black-mamba-encoder.png", "source": "https://s7.hostingkartinok.com/uploads/thumbs/2014/09/0d9bb65206aabb2ac48a0c2db0463ee0.png",
+         "hotspots": [
+          {"controlId": "front-encoder-cw", "x": 0.374, "y": 0.282, "width": 0.267, "height": 0.33}
+         ]},
+        {"id": "rear", "name": "Rudder trim, gear and flaps", "image": "Hardware/Images/vkb-fat-black-mamba-rear.png", "source": "https://s7.hostingkartinok.com/uploads/thumbs/2014/09/264b1d3b9fd65b02ac2a9c5f43a6c4ff.png",
+         "hotspots": [
+          {"controlId": "rudder-trim-cw", "x": 0.42, "y": 0.313, "width": 0.3, "height": 0.307},
+          {"controlId": "gear-up", "x": 0.343, "y": 0.7, "width": 0.175, "height": 0.132},
+          {"controlId": "flaps-up", "x": 0.588, "y": 0.789, "width": 0.16, "height": 0.23}
+         ]},
+        {"id": "left", "name": "Trim and rotary controls", "image": "Hardware/Images/vkb-fat-black-mamba-left.png", "source": "https://s7.hostingkartinok.com/uploads/thumbs/2014/09/88cd49cea35f6b72d275201974d54170.png",
+         "hotspots": [
+          {"controlId": "elevator-trim-cw", "x": 0.702, "y": 0.765, "width": 0.245, "height": 0.269},
+          {"controlId": "throttle", "x": 0.479, "y": 0.376, "width": 0.305, "height": 0.356},
+          {"controlId": "propeller", "x": 0.858, "y": 0.302, "width": 0.273, "height": 0.396},
+          {"controlId": "mixture-up", "x": 0.422, "y": 0.787, "width": 0.193, "height": 0.192}
+         ]},
+        {"id": "right", "name": "Start, pump, magnetos and battery", "image": "Hardware/Images/vkb-fat-black-mamba-right.png", "source": "https://s7.hostingkartinok.com/uploads/thumbs/2014/09/1072b130bb2d39998d60b5a3f3845a5e.png",
+         "hotspots": [
+          {"controlId": "start", "x": 0.213, "y": 0.328, "width": 0.216, "height": 0.229},
+          {"controlId": "oil-pump-up", "x": 0.538, "y": 0.338, "width": 0.172, "height": 0.107},
+          {"controlId": "magneto-left-up", "x": 0.225, "y": 0.665, "width": 0.15, "height": 0.133},
+          {"controlId": "magneto-right-up", "x": 0.385, "y": 0.699, "width": 0.111, "height": 0.144},
+          {"controlId": "battery-up", "x": 0.567, "y": 0.855, "width": 0.197, "height": 0.176}
+         ]}
+      ],
+      "controls": [
+        {"id": "trigger", "name": "Folding trigger", "kind": "Button"},
+        {"id": "bomb-release", "name": "Top button", "kind": "Button"},
+        {"id": "thumb-hat-up", "name": "Thumb hat up", "kind": "Button", "location": "thumb-hat"},
+        {"id": "thumb-hat-right", "name": "Thumb hat right", "kind": "Button", "location": "thumb-hat"},
+        {"id": "thumb-hat-down", "name": "Thumb hat down", "kind": "Button", "location": "thumb-hat"},
+        {"id": "thumb-hat-left", "name": "Thumb hat left", "kind": "Button", "location": "thumb-hat"},
+        {"id": "pinky-shift", "name": "Pinky button / hardware Shift", "kind": "Button"},
+        {"id": "stick-x", "name": "Stick X axis", "kind": "Axis", "location": "stick", "suggestedInput": "x"},
+        {"id": "stick-y", "name": "Stick Y axis", "kind": "Axis", "location": "stick", "suggestedInput": "y"},
+        {"id": "front-encoder-cw", "name": "Connector-side encoder clockwise", "kind": "Button", "location": "front-encoder"},
+        {"id": "front-encoder-ccw", "name": "Connector-side encoder counterclockwise", "kind": "Button", "location": "front-encoder"},
+        {"id": "front-encoder-press", "name": "Connector-side encoder press", "kind": "Button", "location": "front-encoder"},
+        {"id": "elevator-trim-cw", "name": "Elevator trim encoder clockwise", "kind": "Button", "location": "elevator-trim"},
+        {"id": "elevator-trim-ccw", "name": "Elevator trim encoder counterclockwise", "kind": "Button", "location": "elevator-trim"},
+        {"id": "elevator-trim-press", "name": "Elevator trim encoder press", "kind": "Button", "location": "elevator-trim"},
+        {"id": "throttle", "name": "Left rotary pot axis", "kind": "Axis"},
+        {"id": "propeller", "name": "Right rotary pot axis", "kind": "Axis"},
+        {"id": "mixture-up", "name": "Mixture return switch up", "kind": "Button", "location": "mixture"},
+        {"id": "mixture-down", "name": "Mixture return switch down", "kind": "Button", "location": "mixture"},
+        {"id": "start", "name": "Start button", "kind": "Button"},
+        {"id": "magneto-left-up", "name": "Left magneto switch up", "kind": "Button", "location": "magneto-left", "isLatchingSwitch": true},
+        {"id": "magneto-left-down", "name": "Left magneto switch down", "kind": "Button", "location": "magneto-left", "isLatchingSwitch": true},
+        {"id": "magneto-right-up", "name": "Right magneto switch up", "kind": "Button", "location": "magneto-right", "isLatchingSwitch": true},
+        {"id": "magneto-right-down", "name": "Right magneto switch down", "kind": "Button", "location": "magneto-right", "isLatchingSwitch": true},
+        {"id": "oil-pump-up", "name": "Oil pump switch up", "kind": "Button", "location": "oil-pump", "isLatchingSwitch": true},
+        {"id": "oil-pump-down", "name": "Oil pump switch down", "kind": "Button", "location": "oil-pump", "isLatchingSwitch": true},
+        {"id": "battery-up", "name": "Battery switch up", "kind": "Button", "location": "battery", "isLatchingSwitch": true},
+        {"id": "battery-down", "name": "Battery switch down", "kind": "Button", "location": "battery", "isLatchingSwitch": true},
+        {"id": "rudder-trim-cw", "name": "Rudder trim encoder clockwise", "kind": "Button", "location": "rudder-trim"},
+        {"id": "rudder-trim-ccw", "name": "Rudder trim encoder counterclockwise", "kind": "Button", "location": "rudder-trim"},
+        {"id": "rudder-trim-press", "name": "Rudder trim encoder press", "kind": "Button", "location": "rudder-trim"},
+        {"id": "gear-up", "name": "Gear switch up", "kind": "Button", "location": "gear", "isLatchingSwitch": true},
+        {"id": "gear-down", "name": "Gear switch down", "kind": "Button", "location": "gear", "isLatchingSwitch": true},
+        {"id": "flaps-up", "name": "Flaps three-position switch up", "kind": "Button", "location": "flaps", "isLatchingSwitch": true},
+        {"id": "flaps-down", "name": "Flaps three-position switch down", "kind": "Button", "location": "flaps", "isLatchingSwitch": true}
+      ]
+    }
+  ]
+}

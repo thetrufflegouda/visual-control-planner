@@ -4,11 +4,13 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using VisualControlsBinder.Games;
 using VisualControlsBinder.Inputs;
+using VisualControlsBinder.Runtime;
 
 namespace VisualControlsBinder.Planner;
 
 internal sealed record ControlAddress(string Device, string Control, string Layer);
 internal sealed record LearnedControl(ControlAddress Address, string Token);
+internal sealed record HardwareShiftControl(string Device, string Control);
 internal sealed record BindingEdit(string Game, ControlAddress Address, GameAction Action, string? RemoveInput = null)
 {
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
@@ -17,6 +19,8 @@ internal sealed record BindingEdit(string Game, ControlAddress Address, GameActi
     public string? NativeActivation { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
     public bool ViaVJoy { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool OutputModeExplicit { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public GremlinOutput? RoutedOutput { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
@@ -34,14 +38,17 @@ internal sealed record PlannedDevice(string LayoutId, Guid? InstanceId = null, G
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? RightPanelLayoutId { get; init; }
 
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool KeepOffline { get; init; }
+
     [JsonIgnore]
     public string Id => SlotId ?? LayoutId;
 
     public string DisplayName(string layoutName) =>
         SlotId is null ? layoutName : $"{layoutName} · {SlotId[(LayoutId.Length + 1)..]}";
 }
-internal enum OutputMode { DirectToGame, JoystickGremlin }
-internal enum GameKind { StarCitizen, Swg, Dcs, WarThunder, Il2, Elite, Discovered, Squadrons, CustomVJoy, Msfs2020, Msfs2024, CliffsOfDover }
+internal enum OutputMode { DirectToGame, JoystickGremlin, VcpNative }
+internal enum GameKind { StarCitizen, Swg, Dcs, WarThunder, Il2, Elite, Discovered, Squadrons, CustomVJoy, Msfs2020, Msfs2024, CliffsOfDover, ClassicStarWars, KerbalSpaceProgram }
 internal sealed record VirtualRoute(string Game, ControlAddress Address, int DeviceId, GremlinOutput? Output);
 internal sealed record VirtualRouteRemoval(string Game, ControlAddress Address, GremlinOutput Output,
     string? InputToken = null, Guid? InstanceId = null, bool Applied = false)
@@ -60,11 +67,16 @@ internal sealed record GremlinShiftSetting(string Game, ControlAddress Address, 
 
 internal sealed class BindingPlan
 {
+    private const int NativePlanVersion = 5;
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web) { WriteIndented = true };
 
     public int Version { get; set; } = 3;
     public List<PlannedDevice> Devices { get; set; } = [];
     public List<LearnedControl> Learned { get; set; } = [];
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public List<LearnedControl>? UnlearnedControls { get; set; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public List<HardwareShiftControl>? HardwareShiftControls { get; set; }
     public List<BindingEdit> Edits { get; set; } = [];
     public List<GameAction> CustomActions { get; set; } = [];
     public Dictionary<string, string> GameFolders { get; set; } = new(StringComparer.Ordinal);
@@ -76,6 +88,29 @@ internal sealed class BindingPlan
     public Dictionary<string, string> NativeJoysticks { get; set; } = new(StringComparer.Ordinal);
     public List<VirtualRoute> VirtualRoutes { get; set; } = [];
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public Dictionary<string, NativePlanSettings>? NativeRuntime { get; set; }
+
+    public NativePlanSettings NativeSettings(string game) =>
+        NativeRuntime?.GetValueOrDefault(game) ?? new NativePlanSettings();
+
+    public IReadOnlyList<GameAction> FileActions(GameTarget game) => game.IsKerbal
+        ? NativeSettings(game.Id).ImportedActions ?? [] : CustomActions;
+
+    public void SetFileActions(GameTarget game, List<GameAction> actions)
+    {
+        if (game.IsKerbal)
+            SetNativeSettings(game.Id, NativeSettings(game.Id) with { ImportedActions = actions });
+        else
+            CustomActions = actions;
+    }
+
+    public void SetNativeSettings(string game, NativePlanSettings settings)
+    {
+        NativeRuntime ??= new(StringComparer.Ordinal);
+        NativeRuntime[game] = settings;
+        Version = NativePlanVersion;
+    }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public List<VirtualRouteRemoval>? RemovedVirtualRoutes { get; set; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public List<DcsProfileSelection>? DcsProfiles { get; set; }
@@ -83,15 +118,17 @@ internal sealed class BindingPlan
     public List<GremlinShiftSetting>? GremlinShifts { get; set; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public List<RoutedProfileSelection>? RoutedProfiles { get; set; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public List<WarThunderAxisEdit>? WarThunderAxes { get; set; }
 
     public string? GetRoutedProfile(string game, string gremlinPath) => RoutedProfiles?
         .FirstOrDefault(item => item.Game == game && item.GremlinPath.Equals(gremlinPath, StringComparison.OrdinalIgnoreCase))?.GamePath;
 
-    public void SetRoutedProfile(string game, string gremlinPath, string gamePath)
+    public void SetRoutedProfile(string game, string gremlinPath, string? gamePath)
     {
-        RoutedProfiles ??= [];
-        RoutedProfiles.RemoveAll(item => item.Game == game && item.GremlinPath.Equals(gremlinPath, StringComparison.OrdinalIgnoreCase));
-        RoutedProfiles.Add(new RoutedProfileSelection(game, gremlinPath, Path.GetFullPath(gamePath)));
+        RoutedProfiles?.RemoveAll(item => item.Game == game && item.GremlinPath.Equals(gremlinPath, StringComparison.OrdinalIgnoreCase));
+        if (gamePath is not null)
+            (RoutedProfiles ??= []).Add(new RoutedProfileSelection(game, gremlinPath, Path.GetFullPath(gamePath)));
     }
 
     public GremlinShiftSetting? GetGremlinShift(string game) => GremlinShifts?.FirstOrDefault(item => item.Game == game);
@@ -139,8 +176,10 @@ internal sealed class BindingPlan
     }
 
     public bool HasMappedDeviceInputs(string slotId) => Learned.Any(item => item.Address.Device == slotId)
+        || HardwareShiftControls?.Any(item => item.Device == slotId) == true
         || Edits.Any(item => item.Address.Device == slotId) || VirtualRoutes.Any(item => item.Address.Device == slotId)
-        || RemovedVirtualRoutes?.Any(item => item.Address.Device == slotId && !item.Applied) == true;
+        || RemovedVirtualRoutes?.Any(item => item.Address.Device == slotId && !item.Applied) == true
+        || NativeRuntime?.Values.Any(settings => settings.HasDeviceReferences(slotId)) == true;
 
     public bool RemoveDevice(string slotId)
     {
@@ -149,12 +188,21 @@ internal sealed class BindingPlan
             return false;
         Devices.RemoveAt(index);
         Learned.RemoveAll(item => item.Address.Device == slotId);
+        UnlearnedControls?.RemoveAll(item => item.Address.Device == slotId);
+        if (UnlearnedControls?.Count == 0)
+            UnlearnedControls = null;
+        HardwareShiftControls?.RemoveAll(item => item.Device == slotId);
+        if (HardwareShiftControls?.Count == 0)
+            HardwareShiftControls = null;
         Edits.RemoveAll(item => item.Address.Device == slotId);
         if (GremlinShifts is not null)
             for (int i = 0; i < GremlinShifts.Count; i++)
                 if (GremlinShifts[i].Address.Device == slotId)
                     GremlinShifts[i] = GremlinShifts[i] with { Behavior = null };
         VirtualRoutes.RemoveAll(item => item.Address.Device == slotId);
+        if (NativeRuntime is not null)
+            foreach (string game in NativeRuntime.Keys.ToArray())
+                NativeRuntime[game] = NativeRuntime[game].WithoutDevice(slotId);
         DcsProfiles?.RemoveAll(profile => profile.DeviceId == slotId);
         if (DcsProfiles?.Count == 0)
             DcsProfiles = null;
@@ -231,19 +279,60 @@ internal sealed class BindingPlan
             removals[index] = change with { Applied = true, InstanceId = device, InputToken = input };
     }
 
-    public InputSignal? GetSignal(ControlAddress address) =>
+    public InputSignal? GetPhysicalSignal(ControlAddress address) =>
         InputSignal.Parse(Learned.FirstOrDefault(item => item.Address == address)?.Token);
+
+    public InputSignal? GetSignal(ControlAddress address) =>
+        GetPhysicalSignal(address) is { IsButtonOffPosition: false } signal ? signal : null;
+
+    public InputSignal? UnlearnedSignal(ControlAddress address) =>
+        InputSignal.Parse(UnlearnedControls?.FirstOrDefault(item => item.Address == address)?.Token);
+
+    public bool Unlearn(ControlAddress address)
+    {
+        var learned = Learned.FirstOrDefault(item => item.Address == address);
+        if (learned is null)
+            return false;
+        Learned.RemoveAll(item => item.Address == address);
+        (UnlearnedControls ??= []).Add(learned);
+        return true;
+    }
+
+    public bool IsHardwareShift(ControlAddress address) =>
+        HardwareShiftControls?.Contains(new HardwareShiftControl(address.Device, address.Control)) == true;
+
+    public void SetHardwareShift(ControlAddress address, bool enabled)
+    {
+        var marker = new HardwareShiftControl(address.Device, address.Control);
+        if (enabled)
+        {
+            HardwareShiftControls ??= [];
+            if (!HardwareShiftControls.Contains(marker))
+                HardwareShiftControls.Add(marker);
+        }
+        else
+        {
+            HardwareShiftControls?.Remove(marker);
+            if (HardwareShiftControls?.Count == 0)
+                HardwareShiftControls = null;
+        }
+    }
 
     public void Remember(ControlAddress address, InputSignal signal)
     {
         Learned.RemoveAll(item => item.Address == address);
         Learned.Add(new LearnedControl(address, signal.Token));
+        UnlearnedControls?.RemoveAll(item => item.Address == address);
+        if (UnlearnedControls?.Count == 0)
+            UnlearnedControls = null;
     }
 
     public BindingPlan CreateShareableCopy() => new()
     {
-        Devices = Devices.Select(device => device with { InstanceId = null, ProductId = null }).ToList(),
+        Devices = Devices.Select(device => device with { InstanceId = null, ProductId = null, KeepOffline = false }).ToList(),
         Learned = [.. Learned],
+        UnlearnedControls = UnlearnedControls?.ToList(),
+        HardwareShiftControls = HardwareShiftControls?.ToList(),
         Edits = Edits.Where(edit => edit.RemoveInput is null)
             .Select(edit => edit with { RoutedProfile = null, NativeActivation = null }).ToList(),
         CustomActions = [.. CustomActions],
@@ -251,6 +340,9 @@ internal sealed class BindingPlan
         Aircraft = new(Aircraft, StringComparer.Ordinal),
         NativeJoysticks = new(NativeJoysticks, StringComparer.Ordinal),
         VirtualRoutes = [.. VirtualRoutes],
+        WarThunderAxes = WarThunderAxes?.ToList(),
+        Version = NativeRuntime is null ? 3 : NativePlanVersion,
+        NativeRuntime = NativeRuntime?.ToDictionary(pair => pair.Key, pair => pair.Value.Shareable(), StringComparer.Ordinal),
         GremlinShifts = GremlinShifts?.Where(shift => shift.Behavior is not null)
             .Select(shift => shift with { BaseMode = null }).ToList()
     };
@@ -260,6 +352,9 @@ internal sealed class BindingPlan
         .Concat(DcsProfiles?.Select(profile => profile.Path) ?? [])
         .Concat(RoutedProfiles?.SelectMany(profile => new[] { profile.GremlinPath, profile.GamePath }) ?? [])
         .Concat(Edits.Select(edit => edit.RoutedProfile))
+        .Concat(NativeRuntime?.Values.SelectMany(settings => settings.GameBindings.Select(edit => edit.RoutedProfile)
+            .Append(settings.GameExecutable).Append(settings.CustomBindingFile)
+            .Append(settings.CustomActionOrigin?.File).Append(settings.CustomActionOrigin?.Executable)) ?? [])
         .Any(IsNetworkOrDevicePath);
 
     private static bool IsNetworkOrDevicePath(string? path)
@@ -281,13 +376,27 @@ internal sealed class BindingPlan
 
     internal static BindingPlan Normalize(BindingPlan plan)
     {
-        if (plan.Version is not (1 or 2 or 3) || plan.Edits is null || plan.Learned is null || plan.CustomActions is null || plan.GameFolders is null ||
+        if (plan.Version is not (1 or 2 or 3 or 4 or NativePlanVersion) || plan.Edits is null || plan.Learned is null || plan.CustomActions is null || plan.GameFolders is null ||
             plan.SourceProfiles is null || plan.CharacterProfiles is null || plan.OutputModes is null ||
             plan.GremlinProfiles is null || plan.Aircraft is null || plan.NativeJoysticks is null || plan.VirtualRoutes is null)
             throw new InvalidDataException("This plan uses an unsupported format.");
         if (plan.Learned.Any(item => item?.Address is null) || plan.Edits.Any(item => item?.Address is null || item.Action is null)
             || plan.VirtualRoutes.Any(item => item?.Address is null))
             throw new InvalidDataException("This plan contains an incomplete controller or action reference.");
+        if (plan.UnlearnedControls is { } unlearned &&
+            (unlearned.Any(item => item?.Address is not { } address || string.IsNullOrWhiteSpace(address.Device) ||
+                string.IsNullOrWhiteSpace(address.Control) || string.IsNullOrWhiteSpace(address.Layer) || InputSignal.Parse(item.Token) is null) ||
+             unlearned.Select(item => item.Address).Distinct().Count() != unlearned.Count ||
+             plan.Learned.Any(item => unlearned.Any(omitted => omitted.Address == item.Address))))
+            throw new InvalidDataException("This plan contains an invalid unlearned control.");
+        if (plan.HardwareShiftControls is { } hardwareShifts &&
+            (hardwareShifts.Any(item => item is null || string.IsNullOrWhiteSpace(item.Device) || string.IsNullOrWhiteSpace(item.Control)) ||
+             hardwareShifts.Distinct().Count() != hardwareShifts.Count))
+            throw new InvalidDataException("This plan contains an invalid hardware shift control.");
+        if (plan.WarThunderAxes is { } axisEdits &&
+            (axisEdits.Any(edit => edit is null || !edit.IsValid()) ||
+             axisEdits.DistinctBy(edit => (edit.ViaVJoy, edit.AxisId)).Count() != axisEdits.Count))
+            throw new InvalidDataException("This plan contains invalid War Thunder axis settings.");
         if (plan.RoutedProfiles?.Any(item => item?.GremlinPath is null || string.IsNullOrWhiteSpace(item.Game) ||
             string.IsNullOrWhiteSpace(item.GamePath)) == true || plan.Edits.Any(edit => edit.ViaVJoy &&
             (edit.RoutedOutput is not { DeviceId: >= 1 and <= 16, InputId: >= 1, Kind: "button" or "axis" } ||
@@ -332,7 +441,9 @@ internal sealed class BindingPlan
                 !Path.IsPathFullyQualified(path) || !path.EndsWith(".diff.lua", StringComparison.OrdinalIgnoreCase)) ||
                 dcsProfiles.GroupBy(profile => (profile.ModuleId, profile.DeviceId)).Any(group => group.Count() > 1)))
             throw new InvalidDataException("This plan contains an invalid DCS profile selection.");
-        plan.Version = 3;
+        if (plan.NativeRuntime?.Any(item => string.IsNullOrWhiteSpace(item.Key) || item.Value is null || !item.Value.IsValid()) == true)
+            throw new InvalidDataException("This plan contains an invalid native runtime setup.");
+        plan.Version = plan.NativeRuntime is null ? 3 : NativePlanVersion;
         return plan;
     }
 
@@ -348,7 +459,9 @@ internal sealed class BindingPlan
 
     public string Fingerprint() => Convert.ToHexString(SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(this, Json)));
 
-    public void Save(string path) => PlanSessionStore.WriteAtomically(path, JsonSerializer.SerializeToUtf8Bytes(this, Json));
+    internal byte[] ToBytes() => JsonSerializer.SerializeToUtf8Bytes(this, Json);
+
+    public void Save(string path) => PlanSessionStore.WriteAtomically(path, ToBytes());
 }
 
 internal sealed record GameTarget(string Id, string Name, string Folder, GameKind Kind)
@@ -356,10 +469,15 @@ internal sealed record GameTarget(string Id, string Name, string Folder, GameKin
     public bool IsStarCitizen => Kind == GameKind.StarCitizen;
     public bool IsSwg => Kind == GameKind.Swg;
     public bool IsMsfs => Kind is GameKind.Msfs2020 or GameKind.Msfs2024;
-    public bool SupportsNativeEditing => Kind is GameKind.StarCitizen or GameKind.Swg or GameKind.WarThunder or GameKind.Il2 or GameKind.Elite
-        or GameKind.Dcs or GameKind.Squadrons or GameKind.CliffsOfDover or GameKind.Msfs2020 or GameKind.Msfs2024;
-    public OutputMode DefaultOutput => Kind is GameKind.StarCitizen or GameKind.Il2
-        ? OutputMode.DirectToGame : OutputMode.JoystickGremlin;
+    public bool IsKerbal => Kind == GameKind.KerbalSpaceProgram;
+    public bool UsesFileActionCatalog => Kind == GameKind.CustomVJoy || IsKerbal;
+    public ClassicStarWarsEdition? ClassicEdition => Kind == GameKind.ClassicStarWars
+        ? ClassicStarWarsGame.Editions.FirstOrDefault(edition => edition.Id == Id) : null;
+    public bool SupportsNativeEditing => ClassicEdition?.HasDirectBindings == true ||
+        Kind is GameKind.StarCitizen or GameKind.Swg or GameKind.WarThunder or GameKind.Il2 or GameKind.Elite
+        or GameKind.Dcs or GameKind.Squadrons or GameKind.CliffsOfDover or GameKind.Msfs2020 or GameKind.Msfs2024 or GameKind.KerbalSpaceProgram;
+    public OutputMode DefaultOutput => ClassicEdition?.HasDirectBindings == true || Kind is GameKind.StarCitizen or GameKind.Il2
+        ? OutputMode.DirectToGame : OutputMode.VcpNative;
 
     public static IReadOnlyList<GameTarget> All { get; } =
     [
@@ -376,6 +494,9 @@ internal sealed record GameTarget(string Id, string Name, string Folder, GameKin
         new("star-wars-squadrons", "Star Wars: Squadrons", SquadronsGame.DefaultSettingsFolder, GameKind.Squadrons),
         new("msfs-2020", "Microsoft Flight Simulator 2020", MsfsGame.DefaultFolder(false), GameKind.Msfs2020),
         new("msfs-2024", "Microsoft Flight Simulator 2024", MsfsGame.DefaultFolder(true), GameKind.Msfs2024),
-        new("custom-vjoy", "Custom to vJoy", "", GameKind.CustomVJoy)
+        new("kerbal-space-program", "Kerbal Space Program", GameInstallations.SteamGame("Kerbal Space Program"), GameKind.KerbalSpaceProgram),
+        .. ClassicStarWarsGame.Editions.Select(edition => new GameTarget(edition.Id, edition.Name,
+            edition.InstallFolder, GameKind.ClassicStarWars)),
+        new("custom-vjoy", "Custom controls", "", GameKind.CustomVJoy)
     ];
 }

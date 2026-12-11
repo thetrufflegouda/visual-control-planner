@@ -1,8 +1,8 @@
 # Visual Control Planner
 
-[![Download for Windows](docs/downloads/windows.svg)](https://github.com/thetrufflegouda/visual-control-planner/releases/download/v1.0/VCP-1.0-Windows-x64.zip)
+[![Download for Windows](docs/downloads/windows.svg)](https://github.com/thetrufflegouda/visual-control-planner/releases/download/v1.1/VCP-1.1-Windows-x64.zip)
 
-Visual Control Planner is an open source Windows app that aims to make planning, binding, and keeping track of your sim control profiles easier and more interactive, all in one place. It makes in-game binding options for supported games searchable and easy to assign to specific controls across multiple devices.
+Visual Control Planner is an open source Windows app for mapping flight and space sim controls. Choose your devices, select controls on their photos, and assign game actions. Use your physical devices directly or route them through vJoy.
 
 [Screenshots](#screenshots) · [Features](#features) · [Supported games](#supported-games) · [Download and install](#download-and-install) · [Changelog](CHANGELOG.md)
 
@@ -12,7 +12,7 @@ Visual Control Planner is an open source Windows app that aims to make planning,
 
 ![Visual Control Planner with a Star Citizen plan loaded and a VKB Gunfighter control selected](media/screenshots/main-planner.png)
 
-The Star Citizen plan shows the right VKB Gunfighter trigger, where it routes in vJoy, and the actions assigned to it in the game.
+A sample plan shows how a physical control routes to vJoy and which game action it sends.
 
 ### Binding diagram
 
@@ -28,7 +28,7 @@ You can browse a large library of flight sim gear by manufacturer, save the devi
 
 ### My Devices
 
-![My Devices showing the saved sim controls and a selected custom Arduino button box](media/screenshots/my-devices.png)
+![My Devices displaying saved controller layouts](media/screenshots/my-devices.png)
 
 Open **My Devices** to find the gear you've saved and add it to another plan.
 
@@ -42,25 +42,29 @@ VCP also supports creating custom devices in an editor for anyone with homebrewe
 
 ![Physical inputs wired to vJoy outputs](media/screenshots/vjoy-patch-bay.png)
 
-The patch bay shows which physical controls route to each vJoy button or axis. You can wire controls individually or auto-map buttons and available axes. Gremlin can use a button as a hold or toggle modifier alongside your controller's hardware shift layers.
+The patch bay shows which physical controls route to each vJoy button or axis. You can wire controls individually or start with **Auto-map**.
 
 ## Features
 
 ### Creating and sharing plans
 
-You can create a binding plan for a friend using their hardware setup. Use **Share plan…** to save a `.vbind.json` copy with your planned assignments, learned inputs, and vJoy routes. The copy leaves out your local paths and controller pairings, so your friend can connect their hardware and select their own game profile. Use **Save plan…** to keep those settings in your own working copy. You can also plan your own bindings before you've made your next gear purchase.
+Use **Plan → Save shareable copy…** to save a `.vbind.json` with your assignments, learned inputs, and vJoy routes. VCP omits local paths and controller pairings so the recipient can match their own devices and game files. Use **Save plan…** to keep your working copy. You can add devices from the library and plan bindings offline.
 
 ### Learning your controls
 
-Click a control on the device image to see its assignments and jump to the corresponding game action. Learn one control at a time, or use **Input Configurator** to go through the buttons and axes on a hardware layer in order.
+Click a control on the device photo to see its assignments, or use **Select by input** on a connected controller. Learn a single input or step through a hardware layer. VCP can also read mappings from supported VKB Gunfighter SCG and VIRPIL CM3 configurations.
 
 ### Writing bindings to a game
 
-You can manage your bindings or write them directly to a supported game file from the app. You can even create full mappings to vJoy and write them to a new Joystick Gremlin profile. For Star Citizen, War Thunder, and SWG Space, VCP can also update an existing Gremlin profile and write those vJoy bindings directly to the game file in the same export. **Preview / Export** shows the destination and changes before writing.
+Use **Binding location…** to select the game or binding file. **Apply to game** writes supported assignments. In vJoy mode, **Activate** starts live remapping and applies supported bindings when the game is ready for updates.
 
-### Custom to vJoy
+### Live remapping
 
-Custom to vJoy is an option for games outside VCP's built-in catalog or whose binding files VCP can't read. It serves as a way to map your physical devices to one or more vJoy devices and plan what they'll be bound to. Use **Edit actions** to create your own action names and categories so they match the game's binding menu. You can export the routes to Joystick Gremlin and keep the plan open as a reference while you set up those bindings in the game.
+Use **Auto-map…** to reserve vJoy outputs or map known inputs, including supported hardware-shifted buttons. Edit response curves, axis splits and merges, thresholds, relative axes, and keyboard outputs in **vJoy settings…**. **Live monitor…** shows physical input and virtual output. You can import compatible mappings from an existing Joystick Gremlin profile.
+
+### Custom games
+
+Choose **Custom controls** and point VCP at a game executable or binding file to find actions. You can edit the action list, compare saved files to identify a binding format, or use vJoy in the game’s own binding screen. Direct writes depend on the format VCP can identify.
 
 ## Supported games
 
@@ -70,6 +74,7 @@ Custom to vJoy is an option for games outside VCP's built-in catalog or whose bi
 - IL-2 Sturmovik Cliffs of Dover Blitz
 - Microsoft Flight Simulator 2020 and 2024
 - Star Citizen
+- Star Wars: X-Wing, TIE Fighter, X-Wing vs. TIE Fighter, and X-Wing Alliance (supported Steam editions)
 - Star Wars: Squadrons
 - SWG Legends and SWG Restoration
 - War Thunder
@@ -78,9 +83,10 @@ Profile formats, device setup, and export options vary by game. See [Using VCP](
 
 ## Download and install
 
-1. Open [Releases](https://github.com/thetrufflegouda/visual-control-planner/releases) and download `VCP-1.0-Windows-x64.zip`.
+1. Download `VCP-1.1-Windows-x64.zip` using the Windows button at the top of this page.
 2. Extract the ZIP and run `VisualControlPlanner.exe`.
-3. Keep `Support` beside the EXE. The portable executable includes the .NET Desktop Runtime.
+3. Keep `Support` and `Install-Drivers.ps1` beside the EXE. The package includes the .NET Desktop Runtime.
+4. If you choose vJoy and the drivers are missing, VCP offers to install vJoy and HidHide. You can also run the included driver setup script.
 
 ## Build from source
 
@@ -91,9 +97,7 @@ dotnet build -c Release
 ./Publish-Portable.ps1 -Destination dist/VCP-Windows-x64
 ```
 
-## Project status
-
-VCP 1.0 is the current Windows x64 release. See the [changelog](CHANGELOG.md) for what's in this build.
+To upgrade, extract the new release into its own folder. VCP reopens the working plan from the Windows user’s app data.
 
 ## License
 

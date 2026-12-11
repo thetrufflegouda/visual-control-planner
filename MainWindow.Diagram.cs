@@ -67,7 +67,7 @@ public partial class MainWindow
     {
         string scope = ScopeOf(game);
         var hardware = PlannedLayouts();
-        bool gremlin = OutputFor(game) == OutputMode.JoystickGremlin;
+        bool gremlin = UsesVirtualRoutes(game);
         bool IncludeGremlinAddress(ControlAddress address) => !IsGremlinModifier(address) &&
             (address.Layer != GremlinShiftLayer || ActiveGremlinShift is { Behavior: not null });
         var bindings = gremlin ? [] : NativeBindings();

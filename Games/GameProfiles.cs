@@ -18,6 +18,9 @@ internal sealed record GameProfiles
     public MsfsBindingProfile[] Msfs { get; init; } = [];
     public IReadOnlyList<GameBinding> Il2Bindings { get; init; } = [];
     public Il2JoystickSlots? Il2Slots { get; init; }
+    public IReadOnlyList<GameBinding> ClassicStarWarsBindings { get; init; } = [];
+    public ClassicAllianceBindings? AllianceUpgrade { get; init; }
+    public (RewiredBindings File, UnityActionCatalog.Catalog Catalog)? Rewired { get; init; }
     public GremlinProfile? Gremlin { get; init; }
 
     public static string? FindWarThunderProfile(string folder) =>
@@ -38,7 +41,7 @@ internal sealed record GameProfiles
     public GameProfiles ReadNative(GameKind kind, string folder, string? path,
         IReadOnlyList<GameAction> actions, bool globalIl2)
     {
-        if (kind == GameKind.Swg && SwgCatalog is { } swg)
+        if (kind == GameKind.Swg && SwgCatalog is { SourceFiles.Count: > 0 } swg)
             return this with { SwgNative = SwgNativeProfile.Load(swg.SourceFiles) };
         if (kind is GameKind.Msfs2020 or GameKind.Msfs2024)
             return this with { Msfs = ReadMsfsProfiles(folder, kind == GameKind.Msfs2024, path) };

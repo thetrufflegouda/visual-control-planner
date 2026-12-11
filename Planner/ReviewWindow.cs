@@ -19,14 +19,30 @@ internal static class ReviewWindow
         return Show(owner, title, text, action, 640, 440);
     }
 
-    public static T? Pick<T>(Window owner, string title, IReadOnlyList<T> choices, int width = 465) where T : class
+    public static T? Pick<T>(Window owner, string title, IReadOnlyList<T> choices, int width = 465,
+        Func<T, string?>? describe = null) where T : class
     {
-        var list = new ListBox { ItemsSource = choices, SelectedIndex = 0 };
+        var list = new ListBox();
+        if (describe is null)
+            list.ItemsSource = choices;
+        else
+        {
+            foreach (var choice in choices)
+            {
+                var help = describe(choice);
+                var row = new ListBoxItem { Content = choice, ToolTip = help };
+                AutomationProperties.SetHelpText(row, help ?? "");
+                list.Items.Add(row);
+            }
+        }
+        list.SelectedIndex = 0;
         AutomationProperties.SetName(list, title);
-        return Show(owner, title, list, "Select", width, 325) ? list.SelectedItem as T : null;
+        return Show(owner, title, list, "Select", width, 325) && list.SelectedIndex >= 0
+            ? choices[list.SelectedIndex] : null;
     }
 
-    internal static bool Show(Window owner, string title, FrameworkElement content, string action, int width, int height)
+    internal static bool Show(Window owner, string title, FrameworkElement content, string action, int width, int height,
+        Func<string?>? validate = null)
     {
         var window = new Window
         {
@@ -50,11 +66,24 @@ internal static class ReviewWindow
         var cancel = new Button { Content = "Cancel", IsCancel = true, Margin = new Thickness(0, 0, 8, 0) };
         var confirm = new Button { Content = action, IsDefault = true };
         confirm.SetResourceReference(FrameworkElement.StyleProperty, "PrimaryButton");
-        confirm.Click += (_, _) => window.DialogResult = true;
+        var error = new TextBlock { TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center };
+        error.SetResourceReference(TextBlock.ForegroundProperty, "ShiftAccent");
+        confirm.Click += (_, _) =>
+        {
+            if (validate?.Invoke() is { } message)
+                error.Text = message;
+            else
+                window.DialogResult = true;
+        };
         footer.Children.Add(cancel);
         footer.Children.Add(confirm);
-        DockPanel.SetDock(footer, Dock.Bottom);
-        layout.Children.Add(footer);
+        var buttons = new DockPanel();
+        DockPanel.SetDock(footer, Dock.Right);
+        buttons.Children.Add(footer);
+        if (validate is not null)
+            buttons.Children.Add(error);
+        DockPanel.SetDock(buttons, Dock.Bottom);
+        layout.Children.Add(buttons);
         layout.Children.Add(content);
         window.Content = layout;
         return window.ShowDialog() == true;

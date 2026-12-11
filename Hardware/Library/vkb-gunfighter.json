@@ -26,7 +26,7 @@
         {
           "id": "thumb",
           "name": "Grip side",
-          "image": "Hardware/Images/vkb-kg12-gen2-thumb.jpg",
+          "image": "Hardware/Images/vkb-kg12-gen2-thumb.png",
           "hotspots": [
             {"controlId": "bomb-release", "x": 0.461, "y": 0.170, "width": 0.068, "height": 0.043},
             {"controlId": "thumb-hat-up", "x": 0.472, "y": 0.223, "width": 0.066, "height": 0.056},
@@ -39,7 +39,7 @@
         {
           "id": "trigger",
           "name": "Trigger side",
-          "image": "Hardware/Images/vkb-kg12-gen2-trigger.jpg",
+          "image": "Hardware/Images/vkb-kg12-gen2-trigger.png",
           "hotspots": [
             {"controlId": "trigger", "x": 0.474, "y": 0.304, "width": 0.062, "height": 0.139},
             {"controlId": "pinky-lever", "x": 0.513, "y": 0.647, "width": 0.043, "height": 0.128},
@@ -49,7 +49,7 @@
         {
           "id": "rear",
           "name": "Hat side",
-          "image": "Hardware/Images/vkb-kg12-gen2-rear.jpg",
+          "image": "Hardware/Images/vkb-kg12-gen2-rear.png",
           "hotspots": [
             {"controlId": "bomb-release", "x": 0.488, "y": 0.149, "width": 0.063, "height": 0.041},
             {"controlId": "thumb-hat-up", "x": 0.393, "y": 0.200, "width": 0.073, "height": 0.058},
@@ -76,7 +76,7 @@
         {
           "id": "gimbal",
           "name": "Gunfighter gimbal",
-          "image": "Hardware/Images/vkb-gunfighter-mk4-base-top.jpg",
+          "image": "Hardware/Images/vkb-gunfighter-mk4-base-top.png",
           "hotspots": [
             {"controlId": "stick-x", "x": 0.502, "y": 0.551, "width": 0.133, "height": 0.108}
           ]

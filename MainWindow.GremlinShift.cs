@@ -10,11 +10,11 @@ namespace VisualControlsBinder;
 public partial class MainWindow
 {
     private const string GremlinShiftLayer = GremlinShiftSetting.Layer;
-    private bool _settingGremlinModifier;
+    private bool _settingInputRole;
     private GremlinShiftSetting? _savedGremlinShift;
     private GremlinProfileShift? _savedGremlinModifier;
 
-    private GremlinShiftSetting? ActiveGremlinShift => SelectedGame is { } game && OutputFor(game) == OutputMode.JoystickGremlin
+    private GremlinShiftSetting? ActiveGremlinShift => SelectedGame is { } game && UsesVirtualRoutes(game)
         ? _plan.GetGremlinShift(ScopeOf(game)) ?? _savedGremlinShift : null;
 
     private string? GremlinShiftDescription
@@ -23,7 +23,7 @@ public partial class MainWindow
         {
             if (ActiveGremlinShift is not { Behavior: { } behavior } shift)
                 return null;
-            string label = behavior == GremlinShiftBehavior.Toggle ? "GREMLIN SHIFT TOGGLE" : "GREMLIN SHIFT HOLD";
+            string label = behavior == GremlinShiftBehavior.Toggle ? "SOFTWARE SHIFT TOGGLE" : "SOFTWARE SHIFT HOLD";
             if (FindPlannedLayout(shift.Address.Device) is { } layout &&
                 layout.Controls.FirstOrDefault(control => control.Id == shift.Address.Control) is { } control)
                 return $"{label} · {layout.Name} · {control.Name}";
@@ -106,47 +106,71 @@ public partial class MainWindow
         MarkCurrent(GremlinShiftLayerButton, Layer == GremlinShiftLayer);
     }
 
-    private void RefreshGremlinModifier(ControlAddress? address, InputSignal? signal)
+    private void RefreshInputRole(ControlAddress? address, InputSignal? signal)
     {
-        bool available = SelectedGame is { } game && OutputFor(game) == OutputMode.JoystickGremlin &&
-            address is not null && address.Layer != GremlinShiftLayer &&
-            _control?.Kind.Equals("axis", StringComparison.OrdinalIgnoreCase) != true && signal?.Kind is null or "button";
-        GremlinShiftOptions.Visibility = available ? Visibility.Visible : Visibility.Collapsed;
-        if (!available)
+        if (address is null || _control is null || _control.Kind.Equals("axis", StringComparison.OrdinalIgnoreCase))
+        {
+            InputRoleOptions.Visibility = Visibility.Collapsed;
             return;
-        _settingGremlinModifier = true;
+        }
+        InputRoleOptions.Visibility = Visibility.Visible;
+        bool softwareShift = !IsGuidedLearning && SelectedGame is { } game && UsesVirtualRoutes(game) &&
+            address.Layer != GremlinShiftLayer && signal?.Kind is null or "button";
+        _settingInputRole = true;
         try
         {
-            GremlinShiftPicker.IsEnabled = !IsGuidedLearning;
-            GremlinShiftPicker.SelectedIndex = IsGremlinModifier(address) ? ActiveGremlinShift?.Behavior switch
+            SoftwareShiftHoldRole.Visibility = softwareShift ? Visibility.Visible : Visibility.Collapsed;
+            SoftwareShiftToggleRole.Visibility = SoftwareShiftHoldRole.Visibility;
+            InputRolePicker.IsEnabled = !IsGuidedLearning || _guidedSweep?.Current is not null;
+            InputRolePicker.SelectedIndex = _plan.IsHardwareShift(address) ? 3 :
+                softwareShift && IsGremlinModifier(address) ? ActiveGremlinShift?.Behavior switch
             {
                 GremlinShiftBehavior.Momentary => 1,
                 GremlinShiftBehavior.Toggle => 2,
                 _ => 0
             } : 0;
         }
-        finally { _settingGremlinModifier = false; }
+        finally { _settingInputRole = false; }
     }
 
-    private void GremlinModifierChanged(object sender, SelectionChangedEventArgs e)
+    private void InputRoleChanged(object sender, SelectionChangedEventArgs e)
     {
-        if (_settingGremlinModifier || CurrentAddress is not { } address || SelectedGame is not { } game ||
-            OutputFor(game) != OutputMode.JoystickGremlin || GremlinShiftOptions.Visibility != Visibility.Visible)
+        if (_settingInputRole || CurrentAddress is not { } address || InputRolePicker.SelectedIndex < 0 ||
+            InputRoleOptions.Visibility != Visibility.Visible)
             return;
-        var behavior = GremlinShiftPicker.SelectedIndex switch
+        bool hardwareShift = InputRolePicker.SelectedIndex == 3;
+        if (_guidedSweep is { Current: { } current } sweep)
+        {
+            if (hardwareShift && current.Id == address.Control)
+            {
+                _plan.SetHardwareShift(address, true);
+                sweep.Advance(null, hardwareShift: true);
+                ShowGuidedStep(discardPending: true);
+            }
+            return;
+        }
+
+        bool wasHardwareShift = _plan.IsHardwareShift(address);
+        _plan.SetHardwareShift(address, hardwareShift);
+        var behavior = InputRolePicker.SelectedIndex switch
         {
             1 => GremlinShiftBehavior.Momentary,
             2 => GremlinShiftBehavior.Toggle,
             _ => (GremlinShiftBehavior?)null
         };
-        var previous = ActiveGremlinShift;
-        if (behavior is null && !IsGremlinModifier(address))
+        bool softwareChanged = SelectedGame is { } game && UsesVirtualRoutes(game) && address.Layer != GremlinShiftLayer &&
+            (behavior is not null || IsGremlinModifier(address));
+        if (softwareChanged && SelectedGame is { } selected)
+        {
+            var previous = ActiveGremlinShift;
+            _plan.SetGremlinShift(ScopeOf(selected), behavior is null && previous is not null ? previous.Address : address,
+                behavior, previous?.BaseMode);
+        }
+        if (!softwareChanged && hardwareShift == wasHardwareShift)
             return;
-        _plan.SetGremlinShift(ScopeOf(game), behavior is null && previous is not null ? previous.Address : address,
-            behavior, previous?.BaseMode);
         UpdateControl(revealAssignment: true);
-        Notify(behavior is null ? "Gremlin Shift turned off. Preview / export to update the profile."
-            : $"{_control?.Name} is reserved for Gremlin Shift. Preview / export to apply.");
+        Notify(hardwareShift ? "Marked as a hardware shift modifier."
+            : softwareChanged ? "Software shift updated. Activate the plan to apply it." : "Hardware shift label removed.");
     }
 
     private void ShowGremlinShiftLayer(object sender, RoutedEventArgs e) =>

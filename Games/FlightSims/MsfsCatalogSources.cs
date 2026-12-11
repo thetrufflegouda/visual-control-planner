@@ -11,12 +11,14 @@ internal sealed partial class MsfsCatalogSources
     private static readonly StringComparer IgnoreCase = StringComparer.OrdinalIgnoreCase;
     private readonly string[] _contentFolders;
     private readonly string[] _packageFolders;
+    private readonly string[] _installedPackagesFolders;
     private readonly bool _is2024;
 
     public MsfsCatalogSources(string folder, bool is2024)
     {
         _is2024 = is2024;
         string selected = string.IsNullOrWhiteSpace(folder) ? MsfsGame.DefaultFolder(is2024) : Path.GetFullPath(folder);
+        _installedPackagesFolders = ConfiguredPackagesFolders(selected).Distinct(IgnoreCase).ToArray();
         _contentFolders = ContentFolders(selected).Distinct(IgnoreCase).Where(Directory.Exists).ToArray();
         _packageFolders = PackageFolders(selected).Distinct(IgnoreCase).Where(Directory.Exists).ToArray();
     }
@@ -29,11 +31,14 @@ internal sealed partial class MsfsCatalogSources
 
         foreach (string packages in _packageFolders)
         {
-            string profiles = Path.Combine(packages, "asobo-input-profiles-pc", "InputProfiles");
-            foreach (string path in ProfileXml(profiles, 4))
-                yield return path;
+            foreach (string package in new[] { "asobo-input-profiles-pc", "fs-input-profiles" })
+                foreach (string path in ProfileXml(Path.Combine(packages, package, "InputProfiles"), 4))
+                    yield return path;
         }
     }
+
+    internal string? Community2024Folder() => _is2024 && _installedPackagesFolders.FirstOrDefault(Directory.Exists) is { } packages
+        ? Path.Combine(packages, "Community2024") : null;
 
     public Dictionary<string, string> ReadEnglishLabels()
     {
@@ -55,12 +60,14 @@ internal sealed partial class MsfsCatalogSources
         foreach (var drive in DriveInfo.GetDrives().Where(drive => drive.DriveType == DriveType.Fixed))
             yield return Path.Combine(drive.RootDirectory.FullName, "XboxGames", storeName, "Content");
 
-        string steamName = _is2024 ? "MSFS2024" : "MicrosoftFlightSimulator";
         foreach (string library in GameInstallations.SteamLibraries())
         {
-            string installation = Path.Combine(library, "steamapps", "common", steamName);
-            yield return installation;
-            yield return Path.Combine(installation, "Content");
+            foreach (string steamName in _is2024 ? new[] { "Limitless", "MSFS2024" } : ["MicrosoftFlightSimulator"])
+            {
+                string installation = Path.Combine(library, "steamapps", "common", steamName);
+                yield return installation;
+                yield return Path.Combine(installation, "Content");
+            }
         }
     }
 
@@ -69,22 +76,37 @@ internal sealed partial class MsfsCatalogSources
         foreach (string content in _contentFolders)
             yield return Path.Combine(content, "Packages");
 
-        string settings = MsfsGame.DefaultFolder(_is2024);
-        foreach (string root in new[] { selected, settings }.Distinct(IgnoreCase))
+        foreach (string configured in _installedPackagesFolders)
+            foreach (string relative in OfficialLocations())
+                yield return Path.Combine(configured, relative);
+        foreach (string location in SettingsFolders(selected))
+            foreach (string relative in OfficialLocations())
+                yield return Path.Combine(location, "Packages", relative);
+    }
+
+    private IEnumerable<string> ConfiguredPackagesFolders(string selected)
+    {
+        foreach (string location in SettingsFolders(selected))
         {
-            foreach (string location in new[] { root, Path.Combine(root, "LocalCache") })
-            {
-                if (ReadSmallFile(Path.Combine(location, "UserCfg.opt"), MaxSettingsBytes) is { } options)
-                {
-                    var match = InstalledPackagesPath().Match(options);
-                    string configured = match.Groups["path"].Value;
-                    if (Path.IsPathFullyQualified(configured))
-                        foreach (string relative in OfficialLocations())
-                            yield return Path.Combine(configured, relative);
-                }
-                foreach (string relative in OfficialLocations())
-                    yield return Path.Combine(location, "Packages", relative);
-            }
+            if (ReadSmallFile(Path.Combine(location, "UserCfg.opt"), MaxSettingsBytes) is not { } options)
+                continue;
+            var match = InstalledPackagesPath().Match(options);
+            string configured = match.Groups["path"].Value;
+            if (Path.IsPathFullyQualified(configured))
+                yield return Path.GetFullPath(configured);
+        }
+    }
+
+    private IEnumerable<string> SettingsFolders(string selected)
+    {
+        string steamSettings = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+            _is2024 ? "Microsoft Flight Simulator 2024" : "Microsoft Flight Simulator");
+        bool selectedSteamInstall = selected.Split(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar).Contains("steamapps", IgnoreCase);
+        string fallback = selectedSteamInstall ? steamSettings : MsfsGame.DefaultFolder(_is2024);
+        foreach (string root in new[] { selected, fallback }.Distinct(IgnoreCase))
+        {
+            yield return root;
+            yield return Path.Combine(root, "LocalCache");
         }
     }
 

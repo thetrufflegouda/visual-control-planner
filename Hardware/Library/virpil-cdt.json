@@ -73,7 +73,7 @@
             {"controlId": "side-button", "x": 0.12976, "y": 0.14369, "width": 0.04325, "height": 0.03919},
             {"controlId": "trigger-first", "x": 0.26298, "y": 0.27576, "width": 0.05536, "height": 0.0566},
             {"controlId": "flip-up", "x": 0.22318, "y": 0.31205, "width": 0.0346, "height": 0.05951},
-            {"controlId": "brake", "x": 0.34429, "y": 0.45428, "width": 0.03979, "height": 0.07692}
+            {"controlId": "brake", "x": 0.3442907, "y": 0.436865, "width": 0.0415225, "height": 0.0377358}
           ]
         },
         {
@@ -127,11 +127,11 @@
         {"id": "mini-press", "name": "Ministick press", "kind": "Button", "location": "mini"},
         {"id": "mini-x", "name": "Ministick horizontal axis", "kind": "Axis", "suggestedInput": "rotx", "location": "mini"},
         {"id": "mini-y", "name": "Ministick vertical axis", "kind": "Axis", "suggestedInput": "roty", "location": "mini"},
-        {"id": "mode-slider-up", "name": "Mode slider up", "kind": "Switch", "location": "mode-slider"},
-        {"id": "mode-slider-down", "name": "Mode slider down", "kind": "Switch", "location": "mode-slider"},
+        {"id": "mode-slider-up", "name": "Mode slider up", "kind": "Switch", "location": "mode-slider", "isLatchingSwitch": true},
+        {"id": "mode-slider-down", "name": "Mode slider down", "kind": "Switch", "location": "mode-slider", "isLatchingSwitch": true},
         {"id": "paddle", "name": "Grip paddle switch", "kind": "Button"},
-        {"id": "flip-up", "name": "Flip trigger up", "kind": "Switch", "location": "flip"},
-        {"id": "flip-down", "name": "Flip trigger down", "kind": "Switch", "location": "flip"},
+        {"id": "flip-up", "name": "Flip trigger up", "kind": "Switch", "location": "flip", "isLatchingSwitch": true},
+        {"id": "flip-down", "name": "Flip trigger down", "kind": "Switch", "location": "flip", "isLatchingSwitch": true},
         {"id": "trigger-first", "name": "Main trigger first stage", "kind": "Button", "location": "trigger"},
         {"id": "trigger-second", "name": "Main trigger second stage", "kind": "Button", "location": "trigger"},
         {"id": "brake", "name": "Brake lever axis", "kind": "Axis"},
@@ -209,7 +209,7 @@
             {"controlId": "side-button", "x": 0.86964, "y": 0.14184, "width": 0.04288, "height": 0.0383},
             {"controlId": "trigger-first", "x": 0.72384, "y": 0.27376, "width": 0.05489, "height": 0.05532},
             {"controlId": "flip-up", "x": 0.77873, "y": 0.30922, "width": 0.03431, "height": 0.05816},
-            {"controlId": "brake", "x": 0.65523, "y": 0.44397, "width": 0.03945, "height": 0.07518}
+            {"controlId": "brake", "x": 0.6560892, "y": 0.4304965, "width": 0.0463122, "height": 0.0411348}
           ]
         },
         {
@@ -263,11 +263,11 @@
         {"id": "mini-press", "name": "Ministick press", "kind": "Button", "location": "mini"},
         {"id": "mini-x", "name": "Ministick horizontal axis", "kind": "Axis", "suggestedInput": "rotx", "location": "mini"},
         {"id": "mini-y", "name": "Ministick vertical axis", "kind": "Axis", "suggestedInput": "roty", "location": "mini"},
-        {"id": "mode-slider-up", "name": "Mode slider up", "kind": "Switch", "location": "mode-slider"},
-        {"id": "mode-slider-down", "name": "Mode slider down", "kind": "Switch", "location": "mode-slider"},
+        {"id": "mode-slider-up", "name": "Mode slider up", "kind": "Switch", "location": "mode-slider", "isLatchingSwitch": true},
+        {"id": "mode-slider-down", "name": "Mode slider down", "kind": "Switch", "location": "mode-slider", "isLatchingSwitch": true},
         {"id": "paddle", "name": "Grip paddle switch", "kind": "Button"},
-        {"id": "flip-up", "name": "Flip trigger up", "kind": "Switch", "location": "flip"},
-        {"id": "flip-down", "name": "Flip trigger down", "kind": "Switch", "location": "flip"},
+        {"id": "flip-up", "name": "Flip trigger up", "kind": "Switch", "location": "flip", "isLatchingSwitch": true},
+        {"id": "flip-down", "name": "Flip trigger down", "kind": "Switch", "location": "flip", "isLatchingSwitch": true},
         {"id": "trigger-first", "name": "Main trigger first stage", "kind": "Button", "location": "trigger"},
         {"id": "trigger-second", "name": "Main trigger second stage", "kind": "Button", "location": "trigger"},
         {"id": "brake", "name": "Brake lever axis", "kind": "Axis"},
