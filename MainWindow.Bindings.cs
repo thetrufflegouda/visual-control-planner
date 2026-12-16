@@ -824,6 +824,12 @@ public partial class MainWindow
             return;
         }
         if (OutputFor(game) == OutputMode.Xbox) return;
+        bool spaceMouseAxis = IsSpaceMouseAxis(address);
+        if (spaceMouseAxis && OutputFor(game) == OutputMode.DirectToGame)
+        {
+            Notify(SpaceMouseNeedsVJoy);
+            return;
+        }
         if (game.ClassicEdition is { DosConfig: null } editionWithAxes && action.Map == ClassicStarWarsGame.AxisMap &&
             !ClassicStarWarsGame.UsesAllianceHook(editionWithAxes, GameFolder(game)))
         {
@@ -892,7 +898,7 @@ public partial class MainWindow
             _plan.Edits.Add(new BindingEdit(ScopeOf(game), address, action)
                 { Activation = activation, ViaVJoy = routed, OutputModeExplicit = true, RoutedOutput = routedOutput, RoutedProfile = routedProfile });
         UpdateControl();
-        Notify("");
+        Notify(spaceMouseAxis ? SpaceMouseHeldPositionWarning(action) ?? "" : "");
     }
 
     private void RemoveAssignment(object sender, RoutedEventArgs e)

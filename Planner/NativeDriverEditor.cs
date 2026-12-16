@@ -74,7 +74,7 @@ internal static class NativeDriverEditor
     public static NativePlanSettings? EditVisibility(Window owner, NativePlanSettings settings,
         IReadOnlyDictionary<string, string> slots, IReadOnlyDictionary<string, Guid> pairings,
         IReadOnlyList<DriverHidHideDevice> devices, DriverHidHideState current,
-        IReadOnlyList<string> detectedGameExecutables, string? liveStatusMessage = null)
+        IReadOnlyList<string> detectedGameExecutables, string? liveStatusMessage = null, bool hasSpaceMouse = false)
     {
         var window = EditorWindow(owner, "HidHide Settings", 760);
         window.MinWidth = 560;
@@ -143,9 +143,23 @@ internal static class NativeDriverEditor
 
         var (table, collect) = VisibilityDeviceTable(settings, slots, pairings, devices, current.HiddenDevices);
         body.Children.Add(Card(table));
+        CheckBox? pauseThreeDxWare = null;
+        if (hasSpaceMouse || !settings.PauseThreeDxWare)
+        {
+            var spaceMouse = new StackPanel();
+            pauseThreeDxWare = Check("Close 3DxWare while this plan is active", settings.PauseThreeDxWare);
+            AutomationProperties.SetName(pauseThreeDxWare, "Close 3DxWare while this plan is active");
+            spaceMouse.Children.Add(pauseThreeDxWare);
+            var note = Secondary("Stops 3DxWare's keyboard and mouse emulation reaching the game alongside VCP. " +
+                "Deactivate starts 3DxWare again. Leave this off to keep 3DxWare running for other apps.");
+            note.Margin = new Thickness(24, 2, 0, 0);
+            spaceMouse.Children.Add(note);
+            body.Children.Add(Card(spaceMouse));
+        }
         return ShowEditor(window, body, () => collect() with
         {
-            GameExecutable = chosenExecutable ?? (File.Exists(source) ? source : null)
+            GameExecutable = chosenExecutable ?? (File.Exists(source) ? source : null),
+            PauseThreeDxWare = pauseThreeDxWare?.IsChecked ?? settings.PauseThreeDxWare
         });
     }
 

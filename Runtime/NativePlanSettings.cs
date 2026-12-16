@@ -31,6 +31,8 @@ internal sealed record NativePlanSettings
     public int? GameVJoyDeviceId { get; init; }
     public IReadOnlyList<string> HiddenSlots { get; init; } = [];
     public IReadOnlyList<string> HiddenInstances { get; init; } = [];
+    // Close 3DxWare while a plan that reads a SpaceMouse is active, so its keyboard and mouse emulation stays out of the game.
+    public bool PauseThreeDxWare { get; init; } = true;
     public string? GameExecutable { get; init; }
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? CustomBindingFile { get; init; }

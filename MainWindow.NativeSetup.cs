@@ -247,7 +247,7 @@ public partial class MainWindow
             var pairings = slots.Keys.Select(slot => (Slot: slot, Pair: NativeDevicePairing(settings, slot)))
                 .Where(item => item.Pair is not null).ToDictionary(item => item.Slot, item => item.Pair!.InstanceId, StringComparer.Ordinal);
             if (NativeDriverEditor.EditVisibility(this, settings, slots, pairings, devices, state,
-                detected, issues.Count == 0 ? null : string.Join(Environment.NewLine, issues)) is { } updated)
+                detected, issues.Count == 0 ? null : string.Join(Environment.NewLine, issues), PlanHasSpaceMouse()) is { } updated)
                 ApplyNativeEditorChanges(game, updated);
         }
         catch (Exception error) { ShowNativeMessage(error.Message); }

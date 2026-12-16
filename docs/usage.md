@@ -39,6 +39,10 @@ Use **Plan → Check for updates…** to check manually. If GitHub is unreachabl
 
 For multiple layouts, use **Modes…** to define a mode and select the mode to edit above the action list. Select a learned button or hat direction and choose **Macro…** to set up keystrokes, hold times, pauses and repeats.
 
+### SpaceMouse
+
+Pair a 3Dconnexion SpaceMouse with its library layout and route the cap through vJoy. VCP reads the six cap axes from the device itself, because games and Joystick Gremlin get them as an ever-growing total. Cap axes can't be assigned with **Physical controllers** as the output. The cap springs back to centre, so use it for rate controls such as look, strafe or throttle changes. VCP warns when a cap axis drives an action that usually holds a setting, such as a throttle; use a **Relative axis** route for those. While a plan is active, VCP hides the SpaceMouse from the game through HidHide when it is installed, and closes 3DxWare so its keyboard and mouse emulation stays out of the game. **Deactivate** starts 3DxWare again. To keep 3DxWare running, untick **Close 3DxWare while this plan is active** in **Hide controllers**. The SpaceMouse Pro layout is checked on a wired Pro.
+
 ### Python scripts
 
 In **vJoy Settings → Python scripts**, choose **New or import**. Use the example or import a trusted Python file. **Check settings** reads literal declarations without executing the code. Choose the input devices, buttons, axes or hats and vJoy destinations. **Test** runs one simulated frame after approval. Save the script, save to the plan and save the plan file. Reactivate after changing a script.

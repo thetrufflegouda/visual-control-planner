@@ -87,6 +87,8 @@ internal sealed class DirectInputReader : IDisposable
 
     public IReadOnlyList<JoystickDevice> Enumerate() => _input
         .GetDevices(DeviceClass.GameControl, DeviceEnumerationFlags.AttachedOnly)
+        // 3DxWare's virtual "KMJ Emulator" joystick only mirrors a SpaceMouse. Pair the SpaceMouse itself.
+        .Where(device => !device.ProductName.Contains("KMJ Emulator", StringComparison.OrdinalIgnoreCase))
         .Select(device => new JoystickDevice(device.InstanceGuid, device.ProductGuid, device.ProductName.Trim())
         {
             NativeName = device.ProductName,
@@ -181,11 +183,14 @@ internal sealed class JoystickCapture : IDisposable
     private readonly bool _axes;
     private readonly BufferedInputEvent[] _events;
     private readonly DigitalInputTracker _digital;
+    private readonly SpaceMouseAxes? _spaceMouse;
     private AxisInputTracker? _analog;
 
     public JoystickCapture(IDirectInputDevice8 device, bool axes, int bufferSize)
     {
         _device = device;
+        // Guided learn opens without axes but still reads them, so always take SpaceMouse axes from HID.
+        _spaceMouse = SpaceMouseAxes.TryOpen(device);
         _axes = axes;
         _events = new BufferedInputEvent[bufferSize];
         var capabilities = device.Capabilities;
@@ -233,7 +238,9 @@ internal sealed class JoystickCapture : IDisposable
             long now = Stopwatch.GetTimestamp();
             if (_analog is null)
             {
-                _analog = new AxisInputTracker(DirectInputAxes.ReadRanges(_device));
+                _analog = _spaceMouse is { } spaceMouse
+                    ? new AxisInputTracker(spaceMouse.Ranges, AxisLearnThresholds.SpaceMouse)
+                    : new AxisInputTracker(DirectInputAxes.ReadRanges(_device));
                 _analog.Arm(current, now);
             }
             changes = _analog.Read(current, now, ignoreAxis);
@@ -296,11 +303,15 @@ internal sealed class JoystickCapture : IDisposable
         var vtable = *(nint**)device;
         var getDeviceState = (delegate* unmanaged[Stdcall]<nint, int, RawJoystickState*, int>)vtable[GetDeviceStateSlot];
         fixed (RawJoystickState* pointer = &state)
-            return getDeviceState(device, sizeof(RawJoystickState), pointer) >= 0;
+            if (getDeviceState(device, sizeof(RawJoystickState), pointer) < 0)
+                return false;
+        _spaceMouse?.Apply(ref state);
+        return true;
     }
 
     public void Dispose()
     {
+        _spaceMouse?.Dispose();
         _device.Unacquire();
         _device.Dispose();
     }
@@ -428,6 +439,16 @@ internal sealed class DigitalInputTracker(int buttonCount, int povCount)
     };
 }
 
+// Travel and lead are shares of the full axis span, so 0.5 is a full deflection from centre.
+internal sealed record AxisLearnThresholds(double Travel, double Lead, TimeSpan Hold)
+{
+    public static AxisLearnThresholds Standard { get; } = new(0.38, 0.15, TimeSpan.FromMilliseconds(180));
+
+    // A SpaceMouse cap springs back to centre and every push leaks into the other five axes.
+    // Ask for a near-full deflection that clearly leads the others, held a little longer.
+    public static AxisLearnThresholds SpaceMouse { get; } = new(0.4, 0.25, TimeSpan.FromMilliseconds(250));
+}
+
 internal static class DirectInputAxes
 {
     public const int Count = 8;
@@ -456,12 +477,12 @@ internal static class DirectInputAxes
     }
 }
 
-internal sealed class AxisInputTracker(IReadOnlyList<InputRange?> ranges)
+internal sealed class AxisInputTracker(IReadOnlyList<InputRange?> ranges, AxisLearnThresholds? thresholds = null)
 {
-    private const double MinTravel = 0.38;
-    private const double MinLead = 0.15;
+    private readonly double MinTravel = (thresholds ?? AxisLearnThresholds.Standard).Travel;
+    private readonly double MinLead = (thresholds ?? AxisLearnThresholds.Standard).Lead;
     private static readonly TimeSpan BaselineInterval = TimeSpan.FromMilliseconds(220);
-    private static readonly TimeSpan HoldInterval = TimeSpan.FromMilliseconds(180);
+    private readonly TimeSpan HoldInterval = (thresholds ?? AxisLearnThresholds.Standard).Hold;
     private RawJoystickState _baseline;
     private long? _armingStarted;
     private InputSignal? _candidate;

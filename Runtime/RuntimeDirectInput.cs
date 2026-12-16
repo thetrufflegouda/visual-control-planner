@@ -39,6 +39,7 @@ internal sealed class RuntimeDirectInput : IDisposable
         private readonly IDirectInputDevice8 device;
         private readonly BufferedInputEvent[] buffer;
         private readonly InputRange?[] ranges;
+        private readonly SpaceMouseAxes? spaceMouse;
 
         public Capture(IDirectInputDevice8 device)
         {
@@ -46,7 +47,8 @@ internal sealed class RuntimeDirectInput : IDisposable
             var capabilities = device.Capabilities;
             State.ButtonCount = Math.Clamp(capabilities.ButtonCount, 0, State.Buttons.Length);
             State.HatCount = Math.Clamp(capabilities.PovCount, 0, State.Hats.Length);
-            ranges = DirectInputAxes.ReadRanges(device);
+            spaceMouse = SpaceMouseAxes.TryOpen(device);
+            ranges = spaceMouse?.Ranges ?? DirectInputAxes.ReadRanges(device);
             buffer = TryEnableBuffer(device) ? new BufferedInputEvent[BufferedCapacity] : [];
             device.Acquire().CheckError();
             if (!TryRead(out RawJoystickState state))
@@ -122,7 +124,10 @@ internal sealed class RuntimeDirectInput : IDisposable
             nint pointer = device.NativePointer;
             var getState = (delegate* unmanaged[Stdcall]<nint, int, RawJoystickState*, int>)(*(nint**)pointer)[GetDeviceStateSlot];
             fixed (RawJoystickState* data = &state)
-                return getState(pointer, sizeof(RawJoystickState), data) >= 0;
+                if (getState(pointer, sizeof(RawJoystickState), data) < 0)
+                    return false;
+            spaceMouse?.Apply(ref state);
+            return true;
         }
 
         private unsafe ReadOnlySpan<BufferedInputEvent> ReadEvents()
@@ -141,6 +146,7 @@ internal sealed class RuntimeDirectInput : IDisposable
 
         public void Dispose()
         {
+            spaceMouse?.Dispose();
             device.Unacquire();
             device.Dispose();
         }

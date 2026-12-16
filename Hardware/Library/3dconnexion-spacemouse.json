@@ -1,0 +1,282 @@
+{
+  "manufacturer": "3Dconnexion",
+  "devices": [
+    {
+      "id": "3dconnexion-spacemouse-pro",
+      "name": "3DCONNEXION SPACEMOUSE PRO",
+      "vendorId": 1133,
+      "productId": 50731,
+      "layout": "3dconnexion-spacemouse-pro"
+    }
+  ],
+  "layouts": [
+    {
+      "id": "3dconnexion-spacemouse-pro",
+      "references": [
+        "https://3dconnexion.com/uk/product/spacemouse-pro/"
+      ],
+      "referenceNotes": [
+        "VCP reads the six cap axes from the device's HID reports. DirectInput reports them as an unbounded running sum.",
+        "Route cap axes through VCP to vJoy. Games reading the SpaceMouse directly get unusable axes.",
+        "The cap springs back to centre, so it suits rate controls: look, strafe, throttle changes. Avoid outputs that hold a position.",
+        "Positive axis values: slide right, slide back toward you, push down, tilt back, tilt left edge down, twist clockwise. Checked on a wired Pro."
+      ],
+      "views": [
+        {
+          "id": "top",
+          "name": "Top",
+          "image": "Hardware/Images/3dconnexion-spacemouse-pro-face-cutout.png",
+          "source": "Contributor photo, MIT licence",
+          "hotspots": [
+            {
+              "controlId": "cap-slide-x",
+              "x": 0.499,
+              "y": 0.3295,
+              "width": 0.4094,
+              "height": 0.2799
+            },
+            {
+              "controlId": "button-menu",
+              "x": 0.1949,
+              "y": 0.5617,
+              "width": 0.078,
+              "height": 0.0445
+            },
+            {
+              "controlId": "button-fit",
+              "x": 0.7895,
+              "y": 0.5693,
+              "width": 0.078,
+              "height": 0.0445
+            },
+            {
+              "controlId": "button-t",
+              "x": 0.9064,
+              "y": 0.334,
+              "width": 0.0682,
+              "height": 0.07
+            },
+            {
+              "controlId": "button-r",
+              "x": 0.8577,
+              "y": 0.4631,
+              "width": 0.0682,
+              "height": 0.0668
+            },
+            {
+              "controlId": "button-f",
+              "x": 0.7895,
+              "y": 0.4472,
+              "width": 0.0682,
+              "height": 0.0668
+            },
+            {
+              "controlId": "button-rotate",
+              "x": 0.8285,
+              "y": 0.3232,
+              "width": 0.078,
+              "height": 0.0573
+            },
+            {
+              "controlId": "button-1",
+              "x": 0.1511,
+              "y": 0.1896,
+              "width": 0.1267,
+              "height": 0.07
+            },
+            {
+              "controlId": "button-2",
+              "x": 0.271,
+              "y": 0.1177,
+              "width": 0.1365,
+              "height": 0.0604
+            },
+            {
+              "controlId": "button-3",
+              "x": 0.731,
+              "y": 0.1177,
+              "width": 0.1365,
+              "height": 0.0604
+            },
+            {
+              "controlId": "button-4",
+              "x": 0.8499,
+              "y": 0.1959,
+              "width": 0.1267,
+              "height": 0.07
+            },
+            {
+              "controlId": "button-esc",
+              "x": 0.115,
+              "y": 0.3022,
+              "width": 0.1365,
+              "height": 0.0445
+            },
+            {
+              "controlId": "button-alt",
+              "x": 0.1657,
+              "y": 0.4663,
+              "width": 0.1267,
+              "height": 0.0509
+            },
+            {
+              "controlId": "button-shift",
+              "x": 0.0828,
+              "y": 0.3868,
+              "width": 0.0682,
+              "height": 0.0827
+            },
+            {
+              "controlId": "button-ctrl",
+              "x": 0.1784,
+              "y": 0.3836,
+              "width": 0.1072,
+              "height": 0.0636
+            },
+            {
+              "controlId": "button-view",
+              "x": 0.8528,
+              "y": 0.3899,
+              "width": 0.078,
+              "height": 0.0445
+            }
+          ]
+        }
+      ],
+      "controls": [
+        {
+          "id": "cap-slide-x",
+          "name": "Cap slide left/right",
+          "kind": "Axis",
+          "suggestedInput": "x",
+          "location": "cap"
+        },
+        {
+          "id": "cap-slide-y",
+          "name": "Cap slide forward/back",
+          "kind": "Axis",
+          "suggestedInput": "y",
+          "location": "cap"
+        },
+        {
+          "id": "cap-lift",
+          "name": "Cap pull up/push down",
+          "kind": "Axis",
+          "suggestedInput": "z",
+          "location": "cap"
+        },
+        {
+          "id": "cap-tilt-pitch",
+          "name": "Cap tilt forward/back",
+          "kind": "Axis",
+          "suggestedInput": "rotx",
+          "location": "cap"
+        },
+        {
+          "id": "cap-tilt-roll",
+          "name": "Cap tilt left/right",
+          "kind": "Axis",
+          "suggestedInput": "roty",
+          "location": "cap"
+        },
+        {
+          "id": "cap-twist",
+          "name": "Cap twist",
+          "kind": "Axis",
+          "suggestedInput": "rotz",
+          "location": "cap"
+        },
+        {
+          "id": "button-menu",
+          "name": "Menu",
+          "kind": "Button",
+          "suggestedInput": "button1"
+        },
+        {
+          "id": "button-fit",
+          "name": "Fit",
+          "kind": "Button",
+          "suggestedInput": "button2"
+        },
+        {
+          "id": "button-t",
+          "name": "T (top view)",
+          "kind": "Button",
+          "suggestedInput": "button3"
+        },
+        {
+          "id": "button-r",
+          "name": "R (right view)",
+          "kind": "Button",
+          "suggestedInput": "button4"
+        },
+        {
+          "id": "button-f",
+          "name": "F (front view)",
+          "kind": "Button",
+          "suggestedInput": "button5"
+        },
+        {
+          "id": "button-rotate",
+          "name": "Rotate view",
+          "kind": "Button",
+          "suggestedInput": "button6"
+        },
+        {
+          "id": "button-1",
+          "name": "1",
+          "kind": "Button",
+          "suggestedInput": "button7"
+        },
+        {
+          "id": "button-2",
+          "name": "2",
+          "kind": "Button",
+          "suggestedInput": "button8"
+        },
+        {
+          "id": "button-3",
+          "name": "3",
+          "kind": "Button",
+          "suggestedInput": "button9"
+        },
+        {
+          "id": "button-4",
+          "name": "4",
+          "kind": "Button",
+          "suggestedInput": "button10"
+        },
+        {
+          "id": "button-esc",
+          "name": "Esc",
+          "kind": "Button",
+          "suggestedInput": "button11"
+        },
+        {
+          "id": "button-alt",
+          "name": "Alt",
+          "kind": "Button",
+          "suggestedInput": "button12"
+        },
+        {
+          "id": "button-shift",
+          "name": "Shift",
+          "kind": "Button",
+          "suggestedInput": "button13"
+        },
+        {
+          "id": "button-ctrl",
+          "name": "Ctrl",
+          "kind": "Button",
+          "suggestedInput": "button14"
+        },
+        {
+          "id": "button-view",
+          "name": "View lock",
+          "kind": "Button",
+          "suggestedInput": "button15"
+        }
+      ]
+    }
+  ]
+}

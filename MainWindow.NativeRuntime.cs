@@ -5,6 +5,7 @@ using System.Windows.Interop;
 using System.Windows.Threading;
 using Microsoft.Win32;
 using VisualControlsBinder.Games;
+using VisualControlsBinder.Inputs;
 using VisualControlsBinder.Planner;
 using VisualControlsBinder.Runtime;
 
@@ -15,6 +16,7 @@ public partial class MainWindow
     private NativePlayWindow? _nativePlay;
     private RuntimeEngine? _nativeEngine;
     private DriverHidHideLease? _nativeVisibility;
+    private ThreeDxWareLease? _threeDxPause;
     private bool _liveXbox;
     private string? _liveGameId;
     private string? _liveScope;
@@ -385,9 +387,16 @@ public partial class MainWindow
                 }
             }
             if (!xbox) ValidateNativeOutputs(outputs, deferredVJoy);
-            if ((settings.HiddenSlots.Count > 0 || settings.HiddenInstances.Count > 0) && setup.CanApply("HidHide settings"))
+            // A SpaceMouse reaches the game only through VCP: games read its axes as an unbounded running sum.
+            var spaceMice = connected.Where(device => bindings.ContainsValue(device.Id) && SpaceMouseAxes.IsSpaceMouse(device))
+                .Select(device => device.Id).ToHashSet();
+            bool hideSpaceMice = spaceMice.Count > 0 && DriverHidHide.Read().Available;
+            if ((settings.HiddenSlots.Count > 0 || settings.HiddenInstances.Count > 0 || hideSpaceMice) && setup.CanApply("HidHide settings"))
             {
                 var cloaked = ResolveDeviceVisibility(settings, bindings);
+                if (hideSpaceMice)
+                    cloaked = [.. cloaked.Union(DriverHidHide.ReadDevices().Where(device => spaceMice.Contains(device.DirectInputId))
+                        .Select(device => device.InstanceId), StringComparer.OrdinalIgnoreCase)];
                 string folder = GameFolder(game);
                 var clients = await Task.Run(() => GameExecutables.Resolve(game, folder, settings.GameExecutable, settings.CustomActionOrigin?.Executable));
                 if (_closed || !ReferenceEquals(plan, _plan) || SelectedGame != game)
@@ -395,6 +404,8 @@ public partial class MainWindow
                 if (setup.CanApply("HidHide settings"))
                     _nativeVisibility = DriverHidHide.Apply(cloaked, clients);
             }
+            if (spaceMice.Count > 0 && settings.PauseThreeDxWare)
+                _threeDxPause = await Task.Run(ThreeDxWarePause.Pause);
 
             var journal = usesVJoy && SupportsRoutedGameBindings(game) ? NativeGameEdits(game, settings) : [];
             RoutedGameExport? gameExport = null;
@@ -563,6 +574,12 @@ public partial class MainWindow
             _nativeVisibility = null;
         }
         catch (Exception error) { _nativeFault = $"{_nativeFault} Could not restore HidHide settings. {error.Message}".Trim(); }
+        try
+        {
+            _threeDxPause?.Restore();
+            _threeDxPause = null;
+        }
+        catch (Exception error) { _nativeFault = $"{_nativeFault} Could not restart 3DxWare. {error.Message}".Trim(); }
         UpdateNativePlayButton();
         if (_nativeFault is not null)
             ShowNativeMessage(_nativeFault);

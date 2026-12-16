@@ -71,6 +71,8 @@ public partial class MainWindow : Window
         }
         try { DriverHidHide.Recover(); }
         catch (Exception error) { _nativeFault = $"HidHide recovery needs attention. {error.Message}"; }
+        try { ThreeDxWarePause.Recover(); }
+        catch (Exception error) { _nativeFault = $"{_nativeFault} 3DxWare restart needs attention. {error.Message}".Trim(); }
         try { _addedGames = AddedGameStore.Load(); }
         catch (Exception error) { Notify($"Could not read added games. {error.Message}"); }
         GamePicker.DisplayMemberPath = nameof(GameTarget.Name);
