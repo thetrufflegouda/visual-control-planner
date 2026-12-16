@@ -206,6 +206,7 @@ public partial class MainWindow
     {
         GameKind.Dcs => "DCS binding profile (*.diff.lua)|*.diff.lua",
             GameKind.CliffsOfDover => "Cliffs of Dover controls (*.ini)|*.ini",
+        GameKind.AceCombat8 => AceCombat8Filter,
         GameKind.WarThunder => "War Thunder control profile (*.blk)|*.blk",
         GameKind.Il2 => "IL-2 action file (*.actions)|*.actions",
         GameKind.Elite => "Elite Dangerous control profile (*.binds)|*.binds",
@@ -219,6 +220,7 @@ public partial class MainWindow
             GameKind.Dcs => ExportDcs(game, edits),
             GameKind.Squadrons => ExportSquadrons(game, edits),
             GameKind.CliffsOfDover => ExportCliffs(game, edits),
+            GameKind.AceCombat8 => ExportAceCombat8(game, edits),
             GameKind.Elite => ExportElite(game, edits),
             GameKind.WarThunder => ExportWarThunder(game, edits),
             GameKind.Il2 => ExportIl2(game, edits),

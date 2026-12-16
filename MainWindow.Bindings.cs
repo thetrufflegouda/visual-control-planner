@@ -198,6 +198,7 @@ public partial class MainWindow
                     GameKind.StarCitizen => StarProfilePath(target),
                     GameKind.Squadrons => SquadronsProfile(target),
                     GameKind.CliffsOfDover => CliffsProfilePath(target),
+                    GameKind.AceCombat8 => AceCombat8ProfilePath(target),
                     GameKind.Msfs2020 or GameKind.Msfs2024 => plan.SourceProfiles.GetValueOrDefault(MsfsBindingProfileKey(target)),
                     _ => FlightProfilePath(target)
                 };
@@ -270,6 +271,7 @@ public partial class MainWindow
         GameKind.Elite => !StandaloneFlightSimInstalls.IsEliteDangerous(folder),
         GameKind.ClassicStarWars => !Directory.Exists(folder),
         GameKind.CliffsOfDover => !Directory.Exists(folder),
+        GameKind.AceCombat8 => !AceCombat8Game.IsInstallation(folder),
         GameKind.Swg => !StandaloneFlightSimInstalls.IsSwg(folder, game.Id),
         _ => false
     };
@@ -372,6 +374,11 @@ public partial class MainWindow
         if (game.Kind == GameKind.CliffsOfDover)
         {
             await ChooseCliffsControls(game);
+            return;
+        }
+        if (game.Kind == GameKind.AceCombat8)
+        {
+            await ChooseAceCombat8Profile(game);
             return;
         }
         if (game.IsMsfs)
@@ -653,6 +660,8 @@ public partial class MainWindow
             CliffsBindingProfile.EncodeInput(cliffsSlot, signal) is { } cliffsInput)
             return cliffs.Bindings.Where(binding => binding.Input.Equals(cliffsInput, StringComparison.OrdinalIgnoreCase))
                 .Select(binding => binding with { Input = signal.Token });
+        if (_profiles.AceCombat8 is { } aceCombat && ConnectedDevice(device) is { } aceCombatDevice)
+            return AceCombat8Bindings(aceCombat, aceCombatDevice, signal);
         if (_profiles.Squadrons is { } squadrons && ConnectedDevice(device) is { } controller &&
             squadrons.FindDeviceSlot(controller.Name) is { } squadronSlot)
             return _profiles.SquadronsBindings.Where(binding => binding.DeviceSlot == squadronSlot && binding.Token == signal.Token)

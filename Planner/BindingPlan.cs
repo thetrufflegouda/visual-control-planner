@@ -56,7 +56,7 @@ internal sealed record PlannedDevice(string LayoutId, Guid? InstanceId = null, G
         SlotId is null ? layoutName : $"{layoutName} · {SlotId[(LayoutId.Length + 1)..]}";
 }
 internal enum OutputMode { DirectToGame, JoystickGremlin, VcpNative, Xbox }
-internal enum GameKind { StarCitizen, Swg, Dcs, WarThunder, Il2, Elite, Discovered, Squadrons, CustomVJoy, Msfs2020, Msfs2024, CliffsOfDover, ClassicStarWars, KerbalSpaceProgram }
+internal enum GameKind { StarCitizen, Swg, Dcs, WarThunder, Il2, Elite, Discovered, Squadrons, CustomVJoy, Msfs2020, Msfs2024, CliffsOfDover, ClassicStarWars, KerbalSpaceProgram, AceCombat8 }
 internal sealed record VirtualRoute(string Game, ControlAddress Address, int DeviceId, GremlinOutput? Output);
 internal sealed record VirtualRouteRemoval(string Game, ControlAddress Address, GremlinOutput Output,
     string? InputToken = null, Guid? InstanceId = null, bool Applied = false)
@@ -521,8 +521,9 @@ internal sealed record GameTarget(string Id, string Name, string Folder, GameKin
         ? ClassicStarWarsGame.Editions.FirstOrDefault(edition => edition.Id == Id) : null;
     public bool SupportsNativeEditing => ClassicEdition?.HasDirectBindings == true ||
         Kind is GameKind.StarCitizen or GameKind.Swg or GameKind.WarThunder or GameKind.Il2 or GameKind.Elite
-        or GameKind.Dcs or GameKind.Squadrons or GameKind.CliffsOfDover or GameKind.Msfs2020 or GameKind.Msfs2024 or GameKind.KerbalSpaceProgram;
-    public OutputMode DefaultOutput => ClassicEdition?.HasDirectBindings == true || Kind is GameKind.StarCitizen or GameKind.Il2
+        or GameKind.Dcs or GameKind.Squadrons or GameKind.CliffsOfDover or GameKind.Msfs2020 or GameKind.Msfs2024 or GameKind.KerbalSpaceProgram
+        or GameKind.AceCombat8;
+    public OutputMode DefaultOutput => ClassicEdition?.HasDirectBindings == true || Kind is GameKind.StarCitizen or GameKind.Il2 or GameKind.AceCombat8
         ? OutputMode.DirectToGame : OutputMode.VcpNative;
 
     public static IReadOnlyList<GameTarget> All { get; } =
@@ -536,6 +537,7 @@ internal sealed record GameTarget(string Id, string Name, string Folder, GameKin
         new("war-thunder", "War Thunder", WarThunderGame.DefaultInstallDirectory, GameKind.WarThunder),
         new("il2", "IL-2 Sturmovik: Battle of Stalingrad / Great Battles", Il2Game.DefaultInstallDirectory, GameKind.Il2),
         new("il2-cliffs-of-dover", "IL-2 Sturmovik: Cliffs of Dover Blitz", CliffsOfDoverGame.DefaultInstallDirectory, GameKind.CliffsOfDover),
+        new("ace-combat-8", "ACE COMBAT 8: Wings of Theve", AceCombat8Game.DefaultInstallDirectory, GameKind.AceCombat8),
         new("elite-dangerous", "Elite Dangerous", EliteDangerousGame.DefaultInstallDirectory, GameKind.Elite),
         new("star-wars-squadrons", "Star Wars: Squadrons", SquadronsGame.DefaultSettingsFolder, GameKind.Squadrons),
         new("msfs-2020", "Microsoft Flight Simulator 2020", MsfsGame.DefaultFolder(false), GameKind.Msfs2020),

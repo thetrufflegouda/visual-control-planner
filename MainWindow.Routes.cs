@@ -75,6 +75,8 @@ public partial class MainWindow
             return SquadronsProfile(game) ?? "";
         if (game.Kind == GameKind.CliffsOfDover)
             return CliffsProfilePath(game);
+        if (game.Kind == GameKind.AceCombat8)
+            return AceCombat8ProfilePath(game);
         if (game.IsMsfs)
         {
             var selected = _plan.SourceProfiles.GetValueOrDefault(MsfsBindingProfileKey(game));

@@ -71,6 +71,12 @@ Opening or creating a plan leaves existing game assignments out of it. To bring 
 
 You can deactivate and reactivate vJoy routes while a game is running. A route can send a button or axis the game already recognizes. To change a Flight Simulator preset from VCP, exit the simulator and wait for sync before applying your bindings.
 
+### ACE COMBAT 8
+
+ACE COMBAT 8 keeps flight stick bindings in one `FlightStick.ini` under `%LOCALAPPDATA%\BANDAI NAMCO Entertainment\ACE COMBAT 8\Saved\Config\Windows`. Start the game once with your controllers connected so it adds a section for each of them, then close it. **Apply to game** writes each controller's own section, or the game's built-in template for a supported model. The game rewrites the file when it closes, so VCP leaves it read-only after writing. **Read and apply from binding file** brings existing assignments into the plan.
+
+The game reads yaw as on or off. Wingman command names on the hat come from community guides. If Steam Input also maps your controllers, turn it off for the game.
+
 ### Match controller presets in Flight Simulator 2024
 
 Connect your physical controllers and select **Apply to game**. In vJoy mode, **Activate** also writes your bindings. VCP shows a setup guide the first time a preset needs matching. You can reopen it from **Binding location → Match presets**.

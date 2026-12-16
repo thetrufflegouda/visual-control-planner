@@ -34,6 +34,7 @@ public partial class MainWindow
             GameKind.WarThunder => [Path.GetDirectoryName(WarThunderGame.FindActiveProfile()), WarThunderGame.SavesDirectory],
             GameKind.Elite => [EliteDangerousGame.BindingsDirectory, EliteDangerousGame.SchemeDirectory(install)],
             GameKind.CliffsOfDover => [CliffsOfDoverGame.BindingsDirectory],
+            GameKind.AceCombat8 => [AceCombat8Game.ConfigDirectory],
             GameKind.Squadrons => [SquadronsGame.SettingsFolderForInstall(install)],
             GameKind.Msfs2020 or GameKind.Msfs2024 => [MsfsGame.FindProfileFolder(install, game.Kind == GameKind.Msfs2024)],
             _ => []

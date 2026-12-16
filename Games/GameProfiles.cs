@@ -15,6 +15,7 @@ internal sealed record GameProfiles
     public SquadronsProfile? Squadrons { get; init; }
     public IReadOnlyList<SquadronsBinding> SquadronsBindings { get; init; } = [];
     public CliffsBindingProfile? Cliffs { get; init; }
+    public AceCombat8Profile? AceCombat8 { get; init; }
     public MsfsBindingProfile[] Msfs { get; init; } = [];
     public IReadOnlyList<GameBinding> Il2Bindings { get; init; } = [];
     public Il2Aircraft? Il2Selection { get; init; }
@@ -66,6 +67,8 @@ internal sealed record GameProfiles
                 return this with { Squadrons = squadrons, SquadronsBindings = squadrons.Bindings(actions).ToArray() };
             case GameKind.CliffsOfDover:
                 return this with { Cliffs = CliffsBindingProfile.Load(path) };
+            case GameKind.AceCombat8:
+                return this with { AceCombat8 = AceCombat8Profile.Load(path) };
             case GameKind.Il2:
                 return this with
                 {

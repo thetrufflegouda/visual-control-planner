@@ -128,6 +128,8 @@ public partial class MainWindow
             return VisibleMsfsProfiles(game, controller).Any();
         if (_profiles.Cliffs is { } cliffs)
             return GetCliffsSlot(cliffs, controller) != null;
+        if (_profiles.AceCombat8 is { } aceCombat)
+            return aceCombat.FindSection(controller) != null;
         if (_profiles.Squadrons is { } squadrons)
             return squadrons.FindDeviceSlot(controller.Name) != null;
         return _profiles.Rewired != null || _profiles.LearnedPhysical != null || _profiles.AllianceUpgrade != null;

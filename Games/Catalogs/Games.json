@@ -1,4 +1,27 @@
 {
+  "ace-combat-8": [
+    {"Map": "FlightStick", "Id": "AccelDecel", "Category": "Flight", "Section": "", "Name": "High-G Turn"},
+    {"Map": "FlightStick", "Id": "AutoPilot", "Category": "Flight", "Section": "", "Name": "Autopilot"},
+    {"Map": "FlightStick", "Id": "Gear", "Category": "Flight", "Section": "", "Name": "Landing Gear"},
+    {"Map": "FlightStick", "Id": "Pitch", "Category": "Flight", "Section": "", "Name": "Pitch", "IsAxis": true},
+    {"Map": "FlightStick", "Id": "Roll", "Category": "Flight", "Section": "", "Name": "Roll (Standard: Turn)", "IsAxis": true},
+    {"Map": "FlightStick", "Id": "Throttle", "Category": "Flight", "Section": "", "Name": "Throttle", "IsAxis": true},
+    {"Map": "FlightStick", "Id": "Yaw", "Category": "Flight", "Section": "", "Name": "Yaw (Digital In Game)", "IsAxis": true},
+    {"Map": "FlightStick", "Id": "Flare", "Category": "Weapons", "Section": "", "Name": "Flares"},
+    {"Map": "FlightStick", "Id": "Gun", "Category": "Weapons", "Section": "", "Name": "Machine Gun"},
+    {"Map": "FlightStick", "Id": "Missile", "Category": "Weapons", "Section": "", "Name": "Fire Missile / Special Weapon"},
+    {"Map": "FlightStick", "Id": "Weapon", "Category": "Weapons", "Section": "", "Name": "Change Weapon"},
+    {"Map": "FlightStick", "Id": "Radar", "Category": "Targeting", "Section": "", "Name": "Radar Map"},
+    {"Map": "FlightStick", "Id": "Target", "Category": "Targeting", "Section": "", "Name": "Switch Target / Hold: Look At Target"},
+    {"Map": "FlightStick", "Id": "CameraPitch", "Category": "Camera", "Section": "", "Name": "Look Up / Down", "IsAxis": true},
+    {"Map": "FlightStick", "Id": "CameraYaw", "Category": "Camera", "Section": "", "Name": "Look Left / Right", "IsAxis": true},
+    {"Map": "FlightStick", "Id": "View", "Category": "Camera", "Section": "", "Name": "Change View"},
+    {"Map": "FlightStick", "Id": "HatDown", "Category": "Wingman Commands", "Section": "", "Name": "Hat Down: Cover Me"},
+    {"Map": "FlightStick", "Id": "HatLeft", "Category": "Wingman Commands", "Section": "", "Name": "Hat Left: Disperse"},
+    {"Map": "FlightStick", "Id": "HatRight", "Category": "Wingman Commands", "Section": "", "Name": "Hat Right: Special Weapons On/Off"},
+    {"Map": "FlightStick", "Id": "HatUp", "Category": "Wingman Commands", "Section": "", "Name": "Hat Up: Attack My Target"},
+    {"Map": "FlightStick", "Id": "Pause", "Category": "General", "Section": "", "Name": "Pause"}
+  ],
   "elite-dangerous": [
     {"Map": "Controls", "Id": "AheadThrust", "Category": "Controls", "Section": "", "Name": "Ahead Thrust", "IsAxis": true},
     {"Map": "Controls", "Id": "AheadThrust_Landing", "Category": "Controls", "Section": "", "Name": "Ahead Thrust Landing", "IsAxis": true},

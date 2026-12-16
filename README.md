@@ -116,6 +116,7 @@ Choose **Custom controls** and point VCP at a game executable or binding file to
 
 ## Supported games
 
+- ACE COMBAT 8
 - DCS World
 - Elite Dangerous
 - IL-2 Sturmovik Great Battles

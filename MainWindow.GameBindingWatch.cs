@@ -462,6 +462,8 @@ public partial class MainWindow
                     CliffsBindingProfile.EncodeInput(slot, signal) is { } cliffsInput)
                     deviceBindings[output] = cliffs.Bindings.Where(b => b.Input.Equals(cliffsInput, StringComparison.OrdinalIgnoreCase))
                         .Select(b => b with { Input = token }).ToArray();
+                else if (_profiles.AceCombat8 is { } aceCombat)
+                    deviceBindings[output] = AceCombat8Bindings(aceCombat, device, signal).ToArray();
                 else if (_profiles.Il2Slots is { } slots && slots.FindSlot(device.Id, device.Name) is { } il2 &&
                     Il2JoystickSlots.Encode(il2, signal) is { } il2Input)
                     deviceBindings[output] = _profiles.Il2Bindings.Where(b => b.Input == il2Input)

@@ -40,6 +40,7 @@ public partial class MainWindow
             GameKind.Dcs or GameKind.Msfs2020 or GameKind.Msfs2024 => "controller profile",
             GameKind.Swg => "character keymap",
             GameKind.Squadrons => "settings file",
+            GameKind.AceCombat8 => "FlightStick.ini",
             _ => "binding profile"
         };
         if (!string.IsNullOrWhiteSpace(selectedName))
@@ -136,6 +137,7 @@ public partial class MainWindow
             GameKind.Swg => "Save controls in SWG to create the character's keymaps.",
             GameKind.Squadrons => "VCP creates the Squadrons controls file when you apply bindings.",
             GameKind.Msfs2020 or GameKind.Msfs2024 => "VCP creates missing controller presets when you apply bindings.",
+            GameKind.AceCombat8 => AceCombat8SingleFile,
             _ => null
         };
     }
@@ -148,6 +150,8 @@ public partial class MainWindow
             return "Manage aircraft key mapping profiles in IL-2. VCP can duplicate the Global pair.";
         if (game.Kind == GameKind.Dcs && _selectedDcsProfile?.Error is { } error)
             return error;
+        if (game.Kind == GameKind.AceCombat8)
+            return AceCombat8SingleFile;
         if (game.IsSwg && _profiles.SwgCatalog is not { SourceFiles.Count: > 0 })
             return "Choose a saved character keymap first.";
         if (!File.Exists(source))

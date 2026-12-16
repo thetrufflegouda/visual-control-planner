@@ -27,6 +27,7 @@ internal static class GameExecutables
         GameKind.Msfs2024 => ["FlightSimulator2024.exe"],
         GameKind.CliffsOfDover => ["Launcher64.exe"],
         GameKind.KerbalSpaceProgram => ["KSP_x64.exe", "KSP.exe"],
+        GameKind.AceCombat8 => [AceCombat8Game.Executable],
         _ => []
     };
 
@@ -110,6 +111,7 @@ internal static class GameExecutables
             GameKind.Il2 => ("IL-2 Sturmovik Battle of Stalingrad", "307960"),
             GameKind.CliffsOfDover => ("IL-2 Sturmovik Cliffs of Dover Blitz", "754530"),
             GameKind.KerbalSpaceProgram => ("Kerbal Space Program", "220200"),
+            GameKind.AceCombat8 => ("ACE COMBAT 8", AceCombat8Game.SteamAppId),
             _ => null
         };
         if (steam is { } title)
