@@ -159,6 +159,11 @@ internal sealed class RuntimeEvaluator
     }
 
     public string ActiveMode { get; private set; }
+    // Pulse timing needs a finer system timer than the default 15.6 ms tick.
+    public bool NeedsFineTiming => routes.Any(UsesPulses);
+
+    private static bool UsesPulses(CompiledRoute? route) => route is not null &&
+        (route.Setting.Kind == RuntimeRouteKind.PulsedAxis || UsesPulses(route.Next) || UsesPulses(route.Branch));
     public IReadOnlyList<string> SourceSlots { get; }
     public IReadOnlyList<int> VirtualDevices { get; }
 
@@ -430,6 +435,8 @@ internal sealed class RuntimeEvaluator
                 return (AdvanceRelativeAxis(route, direction, elapsed), 0);
             case RuntimeRouteKind.TapHold:
                 return EvaluateTapHold(route, source > 0, time);
+            case RuntimeRouteKind.PulsedAxis:
+                return (EvaluatePulsedAxis(route, value, time), 0);
             default:
                 throw new InvalidOperationException("The input route contains an unsupported transform.");
         }
@@ -574,6 +581,36 @@ internal sealed class RuntimeEvaluator
         }
     }
 
+    // Drives a game control that only reads full deflection: the output jumps to the end in the axis
+    // direction for a share of each period that grows with deflection. Pulses shorter than the minimum
+    // keep the minimum length and come less often, and a new deflection starts a pulse at once.
+    private static double EvaluatePulsedAxis(CompiledRoute route, double value, double time)
+    {
+        RuntimeRoute setting = route.Setting;
+        int direction = Math.Sign(value);
+        double duty = Math.Min(1, Math.Abs(value) / setting.Threshold);
+        if (direction == 0 || duty <= 0)
+        {
+            route.Direction = 0;
+            return 0;
+        }
+        if (direction != route.Direction)
+        {
+            route.Direction = direction;
+            route.PressedAt = time;
+        }
+        double minimum = Math.Max(MinimumDigitalPulseSeconds, setting.PulseMilliseconds / 1000d);
+        double on = duty * setting.PulsePeriodMilliseconds / 1000d;
+        double cycle = setting.PulsePeriodMilliseconds / 1000d;
+        if (on < minimum)
+            (on, cycle) = (minimum, Math.Min(RuntimePulsedAxis.MaximumCycleSeconds, minimum / duty));
+        if (duty >= 1 || cycle - on < minimum / 2)
+            return direction;
+        if (time - route.PressedAt >= cycle)
+            route.PressedAt += cycle * Math.Floor((time - route.PressedAt) / cycle);
+        return time - route.PressedAt < on ? direction : 0;
+    }
+
     private void EmitDigital(RuntimeOutput output, bool pressed, bool stretch = false)
     {
         if (!pressed) return;
@@ -710,6 +747,8 @@ internal sealed class RuntimeEvaluator
                 Enum.IsDefined(route.AxisActivation) && Enum.IsDefined(route.SecondaryAxisActivation) && route.Rate > 0 &&
                 ValidThresholds(route.Threshold, route.ReleaseThreshold) && ValidSecondaryThresholds(route),
             RuntimeRouteKind.TapHold => source.IsDigital && secondary is null && hasAlternate,
+            RuntimeRouteKind.PulsedAxis => axisSource && secondary is null && !hasAlternate && route.Threshold is > 0 and <= 1 &&
+                route.PulsePeriodMilliseconds is >= RuntimePulsedAxis.MinimumPeriodMilliseconds and <= 10_000,
             _ => false
         };
         if (!valid || (route.Curve is not null && !axisSource) || !OutputFitsSignal(output, signal) || !OutputFitsSignal(alternate, signal))

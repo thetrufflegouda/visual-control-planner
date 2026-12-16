@@ -1,5 +1,6 @@
 using System.Collections.Concurrent;
 using System.Diagnostics;
+using System.Runtime.InteropServices;
 using SharpGen.Runtime;
 
 namespace VisualControlsBinder.Runtime;
@@ -122,6 +123,8 @@ internal sealed class RuntimeEngine : IDisposable
         PythonWorker? python = null;
         Exception? fault = null;
         bool started = false;
+        // Ask Windows for a 1 ms timer while pulses run, so the loop below wakes every few milliseconds.
+        bool fineTiming = evaluator.NeedsFineTiming && timeBeginPeriod(1) == 0;
         try
         {
             if (evaluator.AllScripts.Any())
@@ -228,9 +231,17 @@ internal sealed class RuntimeEngine : IDisposable
             {
                 Volatile.Write(ref snapshot, RuntimeSnapshot.Empty with { Mode = evaluator.ActiveMode });
             }
+            if (fineTiming)
+                timeEndPeriod(1);
             running = false;
         }
     }
+
+    [DllImport("winmm.dll")]
+    private static extern uint timeBeginPeriod(uint period);
+
+    [DllImport("winmm.dll")]
+    private static extern uint timeEndPeriod(uint period);
 
     private static Exception Combine(Exception? previous, Exception current) =>
         previous is null ? current : new InvalidOperationException($"{previous.Message} Cleanup also failed: {current.Message}", previous);

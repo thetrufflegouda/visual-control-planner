@@ -59,6 +59,7 @@ internal sealed class NativeRouteEditor : Window
     private readonly TextBox initial = new();
     private readonly TextBox hold = new();
     private readonly TextBox pulse = new();
+    private readonly TextBox period = new();
     private readonly TextBlock status = new() { TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 12, 0) };
     private readonly TextBlock primarySourceLabel;
     private readonly TextBlock secondarySourceLabel;
@@ -69,8 +70,13 @@ internal sealed class NativeRouteEditor : Window
     private readonly TextBlock secondaryThresholdLabel;
     private readonly TextBlock secondaryReleaseLabel;
     private readonly TextBlock rateLabel;
+    private readonly TextBlock pulseLabel;
+    private readonly TextBlock pulseHelp = new() { TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 0, 9),
+        Text = "For games that read this control as on or off. The output jumps to the end of the axis in the direction you push, " +
+            "for a share of each period that grows as you push further. Use the response curve below for a dead zone and to make small movements count more." };
     private readonly TextBlock axisHoldHelp = new() { Margin = new Thickness(0, 0, 0, 9) };
-    private readonly CurveFields curve;
+    private readonly Func<double?>? readCurveAxis;
+    private CurveFields curve;
     private readonly StackPanel body = new();
     private readonly StackPanel secondarySourceRow;
     private readonly StackPanel secondaryOutputRow;
@@ -89,6 +95,7 @@ internal sealed class NativeRouteEditor : Window
     private readonly StackPanel initialRow;
     private readonly StackPanel holdRow;
     private readonly StackPanel pulseRow;
+    private readonly StackPanel periodRow;
     private TextBox? capturingKey;
     private Button? captureButton;
     private RuntimeRoute? result;
@@ -248,6 +255,7 @@ internal sealed class NativeRouteEditor : Window
         initial.Text = Format(defaults.InitialValue);
         hold.Text = Format(defaults.HoldMilliseconds);
         pulse.Text = Format(defaults.PulseMilliseconds);
+        period.Text = Format(defaults.PulsePeriodMilliseconds);
         body.Children.Add(mergeRow = CreateRow("Combine axes by", merge, out _));
         body.Children.Add(splitRow = CreateRow("Split position (−1 to 1)", split, out _));
         body.Children.Add(centerRow = CreateRow("Threshold center (−1 to 1)", center, out _));
@@ -261,11 +269,20 @@ internal sealed class NativeRouteEditor : Window
         body.Children.Add(rateRow = CreateRow("Change per second", rate, out rateLabel));
         body.Children.Add(initialRow = CreateRow("Initial axis position (−1 to 1)", initial, out _));
         body.Children.Add(holdRow = CreateRow("Hold delay (ms)", hold, out _));
-        body.Children.Add(pulseRow = CreateRow("Pulse length (ms)", pulse, out _));
-        curve = new CurveFields(route?.Curve, readStepAxis ?? (readAxis is null ? null : () =>
-            (fixedPrimarySource ?? source.Selection) is { } input ? readAxis(input) : null));
+        pulseHelp.SetResourceReference(FrameworkElement.StyleProperty, "SecondaryText");
+        body.Children.Add(pulseHelp);
+        body.Children.Add(periodRow = CreateRow("Pulse period (ms)", period, out _));
+        body.Children.Add(pulseRow = CreateRow("Pulse length (ms)", pulse, out pulseLabel));
+        readCurveAxis = readStepAxis ?? (readAxis is null ? null : () =>
+            (fixedPrimarySource ?? source.Selection) is { } input ? readAxis(input) : null);
+        curve = new CurveFields(route?.Curve, readCurveAxis);
         body.Children.Add(curve.Content);
-        kind.SelectionChanged += (_, _) => Refresh();
+        kind.SelectionChanged += (_, _) =>
+        {
+            if (RouteKind == RuntimeRouteKind.PulsedAxis && route?.Kind != RuntimeRouteKind.PulsedAxis)
+                UsePulsedAxisDefaults();
+            Refresh();
+        };
         buttonSide.SelectionChanged += (_, _) => Refresh();
         useSecondSource.Click += (_, _) => Refresh();
         useSecondOutput.Click += (_, _) => Refresh();
@@ -276,6 +293,20 @@ internal sealed class NativeRouteEditor : Window
     }
 
     private RuntimeRouteKind RouteKind => Selected<RuntimeRouteKind>(kind);
+
+    private void UsePulsedAxisDefaults()
+    {
+        threshold.Text = Format(RuntimePulsedAxis.DefaultFullOutput);
+        pulse.Text = Format(RuntimePulsedAxis.DefaultMinimumPulseMilliseconds);
+        period.Text = Format(RuntimePulsedAxis.DefaultPeriodMilliseconds);
+        if (curve.Read() is not null)
+            return;
+        // Short pulses barely move the aircraft, so small deflections need a steep start to be felt.
+        int index = body.Children.IndexOf(curve.Content);
+        body.Children.Remove(curve.Content);
+        curve = new CurveFields(RuntimePulsedAxis.DefaultCurve, readCurveAxis);
+        body.Children.Insert(index, curve.Content);
+    }
 
     private void Refresh()
     {
@@ -298,7 +329,8 @@ internal sealed class NativeRouteEditor : Window
         Visible(splitRow, routeKind == RuntimeRouteKind.SplitAxis);
         Visible(centerRow, heldOutput);
         Visible(axisHoldHelp, heldOutput || dualRelative);
-        Visible(thresholdRow, digitalThreshold || dualRelative);
+        bool pulsed = routeKind == RuntimeRouteKind.PulsedAxis;
+        Visible(thresholdRow, digitalThreshold || dualRelative || pulsed);
         Visible(releaseRow, heldOutput || dualRelative);
         Visible(secondaryThresholdRow, dualRelative || heldOutput && usesSecondOutput);
         Visible(secondaryReleaseRow, dualRelative || heldOutput && usesSecondOutput);
@@ -307,7 +339,10 @@ internal sealed class NativeRouteEditor : Window
         Visible(rateRow, rateAxis);
         Visible(initialRow, rateAxis);
         Visible(holdRow, routeKind is RuntimeRouteKind.TapHold or RuntimeRouteKind.ButtonsToAxis);
-        Visible(pulseRow, routeKind is RuntimeRouteKind.TapHold or RuntimeRouteKind.AxisDeltaToButtons);
+        Visible(pulseRow, pulsed || routeKind is RuntimeRouteKind.TapHold or RuntimeRouteKind.AxisDeltaToButtons);
+        Visible(periodRow, pulsed);
+        Visible(pulseHelp, pulsed);
+        pulseLabel.Text = pulsed ? "Shortest pulse (ms)" : "Pulse length (ms)";
 
         bool low = Selected<RuntimeAxisButtonDirection>(buttonSide) == RuntimeAxisButtonDirection.Low;
         string mainSide = low ? "Low" : "High";
@@ -335,8 +370,12 @@ internal sealed class NativeRouteEditor : Window
             : "Use a fraction of the travel from center to each end. The output stays held until the axis returns to its release point.";
         string mainThreshold = dualRelative ? "Increase" : mainSide;
         string otherThreshold = dualRelative ? "Decrease" : otherSide;
-        thresholdLabel.Text = routeKind == RuntimeRouteKind.AxisDeltaToButtons ? "Axis movement per pulse (0 to 2)"
-            : $"{mainThreshold} press threshold (0 to 1)";
+        thresholdLabel.Text = routeKind switch
+        {
+            RuntimeRouteKind.AxisDeltaToButtons => "Axis movement per pulse (0 to 2)",
+            RuntimeRouteKind.PulsedAxis => "Held fully from deflection (0 to 1)",
+            _ => $"{mainThreshold} press threshold (0 to 1)"
+        };
         releaseLabel.Text = $"{mainThreshold} release threshold (0 to 1)";
         secondaryThresholdLabel.Text = $"{otherThreshold} press threshold (blank uses {mainThreshold.ToLowerInvariant()})";
         secondaryReleaseLabel.Text = $"{otherThreshold} release threshold (blank uses {mainThreshold.ToLowerInvariant()})";
@@ -412,6 +451,12 @@ internal sealed class NativeRouteEditor : Window
                 RuntimeRouteKind.RelativeAxis => route with { Rate = Number(rate, "Change per second", 0, 100), InitialValue = Number(initial, "Initial position", -1, 1) },
                 RuntimeRouteKind.AxesToRelativeAxis => ReadDualAxisRoute(route),
                 RuntimeRouteKind.TapHold => route with { HoldMilliseconds = Milliseconds(hold, "Hold delay", 0), PulseMilliseconds = Milliseconds(pulse, "Pulse length", 10) },
+                RuntimeRouteKind.PulsedAxis => route with
+                {
+                    Threshold = PositiveNumber(threshold, "Held fully from deflection", 1),
+                    PulseMilliseconds = Milliseconds(pulse, "Shortest pulse", 10),
+                    PulsePeriodMilliseconds = Milliseconds(period, "Pulse period", RuntimePulsedAxis.MinimumPeriodMilliseconds)
+                },
                 _ => route
             };
             _ = new RuntimeEvaluator(new RuntimeProfile { BaseMode = modeName ?? "Default", Routes = [result] });
@@ -549,6 +594,7 @@ internal sealed class NativeRouteEditor : Window
         RuntimeRouteKind.RelativeAxis => "Relative axis",
         RuntimeRouteKind.AxesToRelativeAxis => "Two axes increase or decrease one axis",
         RuntimeRouteKind.TapHold => "Tap or hold",
+        RuntimeRouteKind.PulsedAxis => "Pulse an on/off axis by deflection",
         _ => value.ToString()
     };
 

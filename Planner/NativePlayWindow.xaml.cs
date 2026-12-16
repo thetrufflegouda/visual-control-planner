@@ -177,6 +177,7 @@ public partial class NativePlayWindow : Window
         RuntimeRouteKind.AxesToRelativeAxis => "Axes increase / decrease",
         RuntimeRouteKind.RelativeAxis => "Relative axis",
         RuntimeRouteKind.TapHold => "Tap / hold",
+        RuntimeRouteKind.PulsedAxis => "Pulsed axis",
         _ => route.Kind.ToString()
     };
 

@@ -14,7 +14,8 @@ internal enum RuntimeRouteKind
     ButtonsToAxis,
     RelativeAxis,
     TapHold,
-    AxesToRelativeAxis
+    AxesToRelativeAxis,
+    PulsedAxis
 }
 
 internal enum RuntimeAxisMerge
@@ -87,6 +88,7 @@ internal sealed record RuntimeRoute(RuntimeSource Source, RuntimeRouteKind Kind,
     public double InitialValue { get; init; }
     public int HoldMilliseconds { get; init; } = 250;
     public int PulseMilliseconds { get; init; } = 50;
+    public int PulsePeriodMilliseconds { get; init; } = RuntimePulsedAxis.DefaultPeriodMilliseconds;
     public IReadOnlyList<RuntimeStackStep> Stack { get; init; } = [];
 }
 
@@ -176,4 +178,22 @@ internal interface IRuntimeOutputSink : IDisposable
     void SetHat(int device, int hat, int angle);
     void SetKey(RuntimeKey key, bool pressed);
     void Stop();
+}
+
+internal static class RuntimePulsedAxis
+{
+    // Tuned in ACE COMBAT 8 with rudder pedals driving its digital yaw.
+    public const int DefaultPeriodMilliseconds = 300;
+    public const int DefaultMinimumPulseMilliseconds = 35;
+    public const double DefaultFullOutput = 0.9;
+    public const int MinimumPeriodMilliseconds = 20;
+    public const double MaximumCycleSeconds = 1;
+
+    // A 2% dead zone and a square-root response.
+    public static RuntimeAxisCurve DefaultCurve { get; } = new()
+    {
+        Symmetric = true, LowerDeadzone = -0.02, UpperDeadzone = 0.02,
+        Points = [new(-1, -1), new(-0.5, -0.71), new(-0.2, -0.45), new(-0.05, -0.22), new(0, 0),
+            new(0.05, 0.22), new(0.2, 0.45), new(0.5, 0.71), new(1, 1)]
+    };
 }

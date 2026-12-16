@@ -106,7 +106,7 @@ To bring existing game assignments into a plan, choose **Binding location → Re
 
 ### Live remapping
 
-Use **Auto-map…** to reserve vJoy outputs or map known inputs, including supported hardware-shifted buttons. Edit response curves, axis splits and merges, thresholds, relative axes, and keyboard outputs in **vJoy settings…**. **Live monitor…** shows physical input and virtual output. You can import compatible mappings from an existing Joystick Gremlin profile.
+Use **Auto-map…** to reserve vJoy outputs or map known inputs, including supported hardware-shifted buttons. Edit response curves, axis splits and merges, thresholds, relative axes, pulsed on/off axes, and keyboard outputs in **vJoy settings…**. **Live monitor…** shows physical input and virtual output. You can import compatible mappings from an existing Joystick Gremlin profile.
 
 In vJoy mode you can use **Macro…** for a sequence of keystrokes or **Modes…** to switch between sets of assignments. **Python scripts…** in vJoy settings supports plan scripts and compatible Gremlin plugins. Use **Add Python…** in a route to transform one input. [Read the scripting guide](docs/usage.md#python-scripts) before running a script. Python runs with your Windows permissions. Only run code you trust.
 
