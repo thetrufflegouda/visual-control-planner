@@ -525,6 +525,11 @@ internal sealed record GameTarget(string Id, string Name, string Folder, GameKin
     public OutputMode DefaultOutput => ClassicEdition?.HasDirectBindings == true || Kind is GameKind.StarCitizen or GameKind.Il2
         ? OutputMode.DirectToGame : OutputMode.VcpNative;
 
+    // WPF asks each list row for its accessible name through ToString. The
+    // generated record text would also read every property, including the
+    // classic edition's registry-backed install folder.
+    public override string ToString() => Name;
+
     public static IReadOnlyList<GameTarget> All { get; } =
     [
         new("star-citizen", "Star Citizen", StarCitizenGame.DefaultInstallDirectory, GameKind.StarCitizen),

@@ -11,7 +11,10 @@ internal sealed record ClassicStarWarsEdition(string Id, string Name, string Ste
     ClassicBinaryJoystickLayout? BinaryConfig = null, bool TieFighter = false)
 {
     public bool HasDirectBindings => WindowsConfig is not null || DosConfig is not null || BinaryConfig is not null;
-    public string InstallFolder => GameInstallations.SteamGame(SteamFolder, SteamAppId, IsInstallation,
+    // Keep the install search below out of the generated record text.
+    public override string ToString() => Name;
+
+    public string InstallFolder =>GameInstallations.SteamGame(SteamFolder, SteamAppId, IsInstallation,
         () => StandaloneFolders().FirstOrDefault(IsInstallation));
 
     private IEnumerable<string> StandaloneFolders()
